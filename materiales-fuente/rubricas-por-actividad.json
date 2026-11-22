@@ -482,6 +482,69 @@
         "clave": ["Centro (6, −1) y radio 5", "General: $x^2+y^2-12x+2y+12=0$   (D = −12, E = 2, F = 36 + 1 − 25 = 12)"] }
     ]
   },
+  "serie12circgeneral": {
+    "titulo": "Serie 12. Circunferencia: de la ecuación general al centro y al radio",
+    "claveTitulo": "Serie 12 · Clave de respuestas (sólo para la profesora)",
+    "autor": "DTI. Maria del Carmen Pérez Zarate",
+    "estudiante": "Estudiante________________________________________________  Fecha______________  Grupo______________",
+    "propositoTitulo": "PROPÓSITO",
+    "proposito": "Evaluar el desarrollo de habilidades para trabajar con la ecuación general de la circunferencia x² + y² + Dx + Ey + F = 0: completar cuadrados para llegar a la ecuación ordinaria, encontrar el centro y el radio, graficarla con compás, e interpretar el resultado (una circunferencia, un solo punto, ningún punto o una ecuación que no es circunferencia), justificando cada paso.",
+    "instruccionesTitulo": "INSTRUCCIONES:",
+    "instruccionesIntro": "Resuelve cada ejercicio:",
+    "pasos": [
+      "Haz tus cálculos en el cuaderno y escribe tus respuestas en la hoja. En «Procedimiento» escribe los pasos de completar cuadrados.",
+      "Una ecuación es una circunferencia cuando los coeficientes de x² y de y² son iguales (A = C) y no hay término xy. Si A = C ≠ 1, divide toda la ecuación entre A antes de empezar.",
+      "Agrupa los términos en x y los términos en y, pasa F al lado derecho y completa cada cuadrado: suma la mitad del coeficiente elevada al cuadrado, a los dos lados de la igualdad. Escribe la ecuación ordinaria (x − h)² + (y − k)² = r².",
+      "El centro (h, k) tiene los signos contrarios a los de los paréntesis y el radio es la raíz positiva de r². Puedes revisar tu resultado con h = −D/2, k = −E/2 y r² = h² + k² − F.",
+      "En los ejercicios 3, 5 y 7 traza la circunferencia con regla y compás en una hoja aparte, cuadriculada y con el número del ejercicio: ubica el centro, pon la punta del compás en él y ábrelo la longitud del radio (no hace falta medir: cuenta los cuadritos). Marca el centro y el radio.",
+      "En los ejercicios 8, 9 y 10 fíjate primero si A = C y, después de completar cuadrados, en el signo del lado derecho: marca lo que representa la ecuación y explica por qué en «Porque»."
+    ],
+    "partes": [
+      { "titulo": "Parte 1 · Completar cuadrados con A = C = 1 (ejercicios 1 a 3)", "n": 3 },
+      { "titulo": "Parte 2 · Cuando falta un término (ejercicios 4 y 5)", "n": 2 },
+      { "titulo": "Parte 3 · Cuando A = C es distinto de 1 (ejercicios 6 y 7)", "n": 2 },
+      { "titulo": "Parte 4 · ¿Siempre es una circunferencia? (ejercicios 8 a 10)", "n": 3 }
+    ],
+    "sdf": ["Circunferencia", "Un solo punto", "Ningún punto", "No es circunferencia"],
+    "lineaProc": "Procedimiento: ______________________",
+    "lineaProc2": "_______________________________________",
+    "lineaPor": "Porque: _____________________________",
+    "lineaPor2": "_______________________________________",
+    "rubricaTitulo": "Rúbrica (matriz de niveles de evaluación)",
+    "claveNota": "En los ejercicios 1 a 7 el radio es un número entero y la ecuación sí es una circunferencia. La ecuación ordinaria puede escribirse con los binomios en cualquier orden. En los ejercicios 6 y 7 el alumno debe dividir toda la ecuación entre A antes de completar cuadrados. En los ejercicios 3, 5 y 7 el alumno traza la circunferencia con compás en hoja aparte: centro correcto, radio correcto y centro y radio marcados. En la Parte 4 vale la justificación («Porque»): r² = 0 es un solo punto, r² negativo no tiene ningún punto (un cuadrado nunca es negativo) y con A ≠ C no es circunferencia.",
+    "ejercicios": [
+      { "enunciado": "$x^2+y^2-8x+2y+8=0$",
+        "lineas": ["Ecuación ordinaria: ________________________", "Centro: ( ____ , ____ )        Radio: ________", "@proc"],
+        "clave": ["$(x^2-8x+16)+(y^2+2y+1)=-8+16+1$", "Ordinaria: $(x-4)^2+(y+1)^2=9$", "Centro (4, −1) y radio 3   (revisión: h = 8/2 = 4, k = −2/2 = −1, r² = 16 + 1 − 8 = 9)"] },
+      { "enunciado": "$x^2+y^2+6x-10y+18=0$",
+        "lineas": ["Ecuación ordinaria: ________________________", "Centro: ( ____ , ____ )        Radio: ________", "@proc"],
+        "clave": ["$(x^2+6x+9)+(y^2-10y+25)=-18+9+25$", "Ordinaria: $(x+3)^2+(y-5)^2=16$", "Centro (−3, 5) y radio 4   (revisión: r² = 9 + 25 − 18 = 16)"] },
+      { "enunciado": "$x^2+y^2-4x+6y-12=0$",
+        "lineas": ["Ecuación ordinaria: ________________________", "Centro: ( ____ , ____ )        Radio: ________", "Gráfica con compás en hoja aparte.", "@proc"],
+        "clave": ["$(x^2-4x+4)+(y^2+6y+9)=12+4+9$", "Ordinaria: $(x-2)^2+(y+3)^2=25$", "Centro (2, −3) y radio 5   (revisión: r² = 4 + 9 + 12 = 25)"] },
+      { "enunciado": "$x^2+y^2-10x-11=0$",
+        "lineas": ["Ecuación ordinaria: ________________________", "Centro: ( ____ , ____ )        Radio: ________", "@proc"],
+        "clave": ["No hay término en y (E = 0): $(x^2-10x+25)+y^2=11+25$", "Ordinaria: $(x-5)^2+y^2=36$", "Centro (5, 0) y radio 6"] },
+      { "enunciado": "$x^2+y^2+8y+7=0$",
+        "lineas": ["Ecuación ordinaria: ________________________", "Centro: ( ____ , ____ )        Radio: ________", "Gráfica con compás en hoja aparte.", "@proc"],
+        "clave": ["No hay término en x (D = 0): $x^2+(y^2+8y+16)=-7+16$", "Ordinaria: $x^2+(y+4)^2=9$", "Centro (0, −4) y radio 3"] },
+      { "enunciado": "$2x^2+2y^2+8x-12y-24=0$",
+        "lineas": ["Dividida entre A: ________________________ = 0", "Ecuación ordinaria: ________________________", "Centro: ( ____ , ____ )        Radio: ________", "@proc"],
+        "clave": ["A = C = 2: dividida entre 2 queda $x^2+y^2+4x-6y-12=0$", "$(x^2+4x+4)+(y^2-6y+9)=12+4+9$", "Ordinaria: $(x+2)^2+(y-3)^2=25$", "Centro (−2, 3) y radio 5"] },
+      { "enunciado": "$3x^2+3y^2-6x+18y-18=0$",
+        "lineas": ["Dividida entre A: ________________________ = 0", "Ecuación ordinaria: ________________________", "Centro: ( ____ , ____ )        Radio: ________", "Gráfica con compás en hoja aparte.", "@proc"],
+        "clave": ["A = C = 3: dividida entre 3 queda $x^2+y^2-2x+6y-6=0$", "$(x^2-2x+1)+(y^2+6y+9)=6+1+9$", "Ordinaria: $(x-1)^2+(y+3)^2=16$", "Centro (1, −3) y radio 4"] },
+      { "enunciado": "$x^2+y^2+4x-2y+5=0$",
+        "lineas": ["Ecuación ordinaria: ________________________", "@proc", "Representa: @sdf", "@por"],
+        "clave": ["$(x^2+4x+4)+(y^2-2y+1)=-5+4+1$", "Ordinaria: $(x+2)^2+(y-1)^2=0$", "Representa un solo punto: el centro (−2, 1). Porque r² = 0 y una suma de cuadrados es 0 sólo si los dos son 0, es decir, x = −2 y y = 1."] },
+      { "enunciado": "$x^2+y^2-6x+4y+20=0$",
+        "lineas": ["Ecuación ordinaria: ________________________", "@proc", "Representa: @sdf", "@por"],
+        "clave": ["$(x^2-6x+9)+(y^2+4y+4)=-20+9+4$", "Ordinaria: $(x-3)^2+(y+2)^2=-7$", "No representa ningún punto. Porque un cuadrado nunca es negativo, así que la suma de dos cuadrados no puede ser −7."] },
+      { "enunciado": "$2x^2+3y^2-8x+6y-1=0$",
+        "lineas": ["A = ________        C = ________", "Representa: @sdf", "@por"],
+        "clave": ["A = 2 y C = 3", "No es una circunferencia. Porque los coeficientes de x² y de y² son distintos (A ≠ C): no se puede dividir entre un número para que los dos queden en 1, y no se llega a la forma (x − h)² + (y − k)² = r²."] }
+    ]
+  },
   "actividades": [
     {
       "id": "signos",
@@ -2735,6 +2798,77 @@
           "n3": "Valida con ejemplos: sustituye un punto de la circunferencia en su ecuación general y comprueba que da 0, y compara dos circunferencias con el mismo radio y distinto centro para ver cómo cambian D y E.",
           "n4": "Explica la estructura del argumento: la circunferencia son los puntos a distancia r del centro (hipótesis); de ahí la ecuación ordinaria, su desarrollo y la ecuación general (conclusión). Distingue entre lo que supone y lo que comprueba al sustituir el punto.",
           "n5": "Elabora una cadena de argumentos que generaliza: desarrolla con letras y deduce D, E y F para cualquier centro y radio, relaciona el resultado con el caso h = 0 y k = 0 y distingue convencerse con un ejemplo de demostrar para todos los valores."
+        }
+      ]
+    },
+    {
+      "id": "serie12circgeneral",
+      "titulo": "Matemáticas 3 · Tema 7 · Serie 12: circunferencia, de la ecuación general al centro y al radio (Word)",
+      "file": "",
+      "ocurrencia": 0,
+      "evidencia": [
+        "Las 10 respuestas de la hoja: la ecuación ordinaria, el centro y el radio, y en la Parte 4 lo que representa la ecuación con su «Porque», con el procedimiento escrito.",
+        "Los pasos de completar cuadrados en cada ejercicio (agrupar, la mitad de cada coeficiente y su cuadrado sumado a los dos lados, los binomios) y la división entre A en los ejercicios 6 y 7.",
+        "Las tres gráficas hechas con compás en hoja aparte (ejercicios 3, 5 y 7): centro correcto, radio correcto y centro y radio marcados.",
+        "La justificación de los ejercicios 8, 9 y 10: r² igual a 0 es un solo punto, r² negativo no tiene ningún punto y A ≠ C no es circunferencia."
+      ],
+      "errores": [
+        "Calcula mal la mitad del coeficiente o pierde el signo: en x² − 8x suma 8² en lugar de (−4)², o escribe (x + 4)².",
+        "Suma el cuadrado que completa sólo de un lado de la igualdad y no del otro.",
+        "Escribe el centro con los mismos signos que aparecen en los paréntesis: de (x + 3)² + (y − 5)² = 16 toma el centro (3, −5) en lugar de (−3, 5).",
+        "En 3x² + 3y² − 6x + 18y − 18 = 0 no divide entre 3 (toma r² = 48 en lugar de 16) o divide sólo algunos términos.",
+        "Al pasar F al lado derecho no le cambia el signo, y obtiene un r² equivocado.",
+        "Cuando falta un término (por ejemplo, no hay término en y) no escribe y² solo o se confunde con el centro.",
+        "Dice que siempre es una circunferencia aunque r² sea 0 o negativo, o dice que sí lo es en 2x² + 3y² + … sin comparar los coeficientes de x² y de y²."
+      ],
+      "rows": [
+        {
+          "id": "COM",
+          "observar": [
+            "Escribe cada paso de completar cuadrados (dividir entre A, agrupar, sumar los cuadrados a los dos lados, escribir los binomios) y la ecuación ordinaria completa.",
+            "Usa el vocabulario adecuado (completar cuadrados, binomio, centro, radio, r², un solo punto).",
+            "En la Parte 4 explica con sus palabras qué representa la ecuación (una circunferencia, un solo punto, ningún punto o no es circunferencia) y por qué."
+          ],
+          "n1": "Escribe sólo el centro y el radio (o «sí» o «no») sin mostrar cómo los obtuvo: no hay agrupación, ni cuadrados completados, ni ecuación ordinaria. Casi no usa vocabulario matemático.",
+          "n23": "Escribe algunos pasos pero omite otros (por ejemplo, no muestra lo que suma a los dos lados o salta de la ecuación general al centro) y usa el vocabulario de manera limitada; hay omisiones de signos o de paréntesis.",
+          "n4": "Escribe todos los pasos de completar cuadrados y la ecuación ordinaria con notación correcta en casi todos los ejercicios, y explica con claridad qué representa la ecuación en la Parte 4; puede tener una omisión menor.",
+          "n5": "Expresa su trabajo por diferentes medios (pasos de completar cuadrados, ecuación ordinaria, las fórmulas h = −D/2 y k = −E/2, o el dibujo de la circunferencia) con notación correcta, y explica de manera oral o escrita cómo resolvería una ecuación nueva."
+        },
+        {
+          "id": "REP_ALG",
+          "observar": [
+            "Identifica A y C, y divide toda la ecuación entre A en los ejercicios 6 y 7 (A = C = 2 y A = C = 3).",
+            "Calcula la mitad de cada coeficiente y su cuadrado, con los signos correctos (también con coeficientes negativos o cuando falta un término), y lo suma a los dos lados.",
+            "Escribe los binomios al cuadrado con el signo correcto y lee el centro con los signos contrarios a los de los paréntesis."
+          ],
+          "n1": "Aún no usa correctamente las expresiones algebraicas: no completa el cuadrado (suma números sin relación con el coeficiente), no suma a los dos lados o escribe los binomios sin relación con la ecuación.",
+          "n23": "Hace uso de la sintaxis y la semántica del lenguaje algebraico: completa cuadrados en los casos con coeficientes positivos y A = C = 1, pero se equivoca con los signos negativos, al sumar a los dos lados o cuando hay que dividir entre A.",
+          "n4": "Comprende y maneja las propiedades del lenguaje algebraico: completa cuadrados correctamente en casi todos los casos (con coeficientes negativos, con un término faltante y dividiendo entre A) y lee bien el centro y el radio.",
+          "n5": "Dota de significado y generaliza las propiedades: completa cuadrados con letras y deduce h = −D/2, k = −E/2 y r² = h² + k² − F, los usa para comprobar sus resultados y explica por qué el procedimiento sirve para cualquier ecuación de la forma x² + y² + Dx + Ey + F = 0."
+        },
+        {
+          "id": "MOD",
+          "observar": [
+            "Decide si la ecuación puede ser una circunferencia comparando A y C (y que no hay término xy) antes de empezar, sobre todo en el ejercicio 10.",
+            "Después de completar cuadrados interpreta el lado derecho: r² positivo (circunferencia), igual a 0 (un solo punto) o negativo (ningún punto).",
+            "Revisa su resultado: comprueba con h = −D/2, k = −E/2 y r² = h² + k² − F, o desarrolla su ecuación ordinaria y verifica que obtiene la ecuación general original."
+          ],
+          "n1": "Usa los datos aleatoriamente: no compara A y C, suma o resta números sin relación con los coeficientes, y no interpreta el lado derecho ni revisa su resultado.",
+          "n23": "Identifica en los casos directos que A = C y obtiene el centro y el radio con un procedimiento, pero no siempre interpreta el signo de r² (por ejemplo, saca raíz de un número negativo en el ejercicio 9) y revisa poco.",
+          "n45": "Verifica que A = C, completa cuadrados e interpreta r² (circunferencia, un solo punto o ningún punto) en todos los casos. Revisa que su resultado sea razonable (desarrolla la ecuación ordinaria o usa las fórmulas), detecta y corrige sus errores y resuelve una ecuación nueva con el mismo método."
+        },
+        {
+          "id": "ARG",
+          "observar": [
+            "Justifica por qué lo que suma a un lado de la igualdad lo suma también al otro.",
+            "Explica por qué r² negativo no tiene ningún punto (un cuadrado nunca es negativo) y por qué r² = 0 es un solo punto (ejercicios 8 y 9).",
+            "Explica por qué una ecuación con A ≠ C no es una circunferencia (ejercicio 10)."
+          ],
+          "n1": "Defiende su respuesta con frases como «así se hace» o «me salió», sin justificar lo que suma ni cómo interpretó el resultado.",
+          "n2": "Explica con sus palabras («si da negativo no hay puntos») por qué decidió así, con pocos términos matemáticos.",
+          "n3": "Valida con ejemplos: sustituye el centro que encontró en la ecuación original o desarrolla su ecuación ordinaria para comprobar que regresa a la general, y da ejemplos de ecuaciones que sí y que no son circunferencias.",
+          "n4": "Explica la estructura del argumento: al sumar lo mismo a los dos lados la ecuación no cambia (hipótesis), así que la ecuación ordinaria es equivalente a la general y de ella se lee el centro y el radio (conclusión). Distingue los tres casos de r² (positivo, cero y negativo) y los justifica.",
+          "n5": "Elabora una cadena de argumentos que generaliza: completa cuadrados con letras en x² + y² + Dx + Ey + F = 0, deduce que r² = h² + k² − F y las condiciones para que sea circunferencia, un punto o ningún punto, y distingue convencerse con ejemplos de demostrar para todos los valores."
         }
       ]
     },

@@ -210,7 +210,7 @@ $B.Add((P (Run $s.propositoTitulo 0 $true) 60))
 $B.Add((P (Run $s.proposito) 200 '<w:jc w:val="both"/>'))
 $B.Add((P (Run $s.instruccionesTitulo 0 $true) 60))
 $B.Add((P (Run $s.instruccionesIntro) 80))
-$letras = 'a', 'b', 'c', 'd', 'e'
+$letras = 'a', 'b', 'c', 'd', 'e', 'f'
 for ($q = 0; $q -lt $s.pasos.Count; $q++) {
   $B.Add((P ((Run ($letras[$q] + ')  ') 0 $true) + (Run $s.pasos[$q])) 40 '<w:ind w:left="567" w:hanging="283"/>'))
 }
