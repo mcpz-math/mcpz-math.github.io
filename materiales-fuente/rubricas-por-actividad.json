@@ -385,6 +385,42 @@
         "clave": ["A: 49 + 36 = 85 > 81 → fuera", "B: 25 + 36 = 61 < 81 → dentro", "C: 0 + 81 = 81 → sobre"] }
     ]
   },
+  "serie14circorigen": {
+    "titulo": "Serie 14. Circunferencia con centro en (0,0)",
+    "claveTitulo": "Serie 14 · Clave de respuestas (sólo para la profesora)",
+    "ejercicios": [
+      { "enunciado": "Centro (0, 0) y radio 8.",
+        "lineas": ["Ecuación: $x^2+y^2=$ ________", "Diámetro: ________", "@proc"],
+        "clave": ["$x^2+y^2=64$", "Diámetro = 16"] },
+      { "enunciado": "Centro (0, 0) y radio 13.",
+        "lineas": ["Ecuación: $x^2+y^2=$ ________", "Diámetro: ________", "@proc"],
+        "clave": ["$x^2+y^2=169$", "Diámetro = 26"] },
+      { "enunciado": "Centro (0, 0) y diámetro 20.",
+        "lineas": ["Radio: ________", "Ecuación: $x^2+y^2=$ ________", "@proc"],
+        "clave": ["Radio = 10", "$x^2+y^2=100$"] },
+      { "enunciado": "$x^2+y^2=9$",
+        "lineas": ["Radio: ________        Diámetro: ________", "Puntos donde corta a los ejes: (____, 0)  (____, 0)  (0, ____)  (0, ____)", "Gráfica con compás en hoja aparte.", "@proc"],
+        "clave": ["Radio = 3, diámetro = 6", "Cortes: (3, 0), (−3, 0), (0, 3), (0, −3)"] },
+      { "enunciado": "$x^2+y^2=81$",
+        "lineas": ["Radio: ________        Diámetro: ________", "Puntos donde corta a los ejes: (____, 0)  (____, 0)  (0, ____)  (0, ____)", "Gráfica con compás en hoja aparte.", "@proc"],
+        "clave": ["Radio = 9, diámetro = 18", "Cortes: (9, 0), (−9, 0), (0, 9), (0, −9)"] },
+      { "enunciado": "$4x^2+4y^2=64$",
+        "lineas": ["Dividida entre 4: $x^2+y^2=$ ________", "Radio: ________        Diámetro: ________", "Puntos donde corta a los ejes: (____, 0)  (____, 0)  (0, ____)  (0, ____)", "Gráfica con compás en hoja aparte.", "@proc"],
+        "clave": ["Dividida entre 4: $x^2+y^2=16$", "Radio = 4, diámetro = 8", "Cortes: (4, 0), (−4, 0), (0, 4), (0, −4)"] },
+      { "enunciado": "Centro (0, 0); la circunferencia pasa por el punto (−3, −4).",
+        "lineas": ["$r^2=$ ________", "Ecuación: $x^2+y^2=$ ________", "Radio: ________", "@proc"],
+        "clave": ["$r^2=(-3)^2+(-4)^2=9+16=25$", "$x^2+y^2=25$", "Radio = 5"] },
+      { "enunciado": "Centro (0, 0); la circunferencia pasa por el punto (12, −16).",
+        "lineas": ["$r^2=$ ________", "Ecuación: $x^2+y^2=$ ________", "Radio: ________", "@proc"],
+        "clave": ["$r^2=12^2+(-16)^2=144+256=400$", "$x^2+y^2=400$", "Radio = 20"] },
+      { "enunciado": "Circunferencia $x^2+y^2=64$.",
+        "lineas": ["A(4, −7):  $x^2+y^2=$ ______   @sdf", "B(−8, 0):  $x^2+y^2=$ ______   @sdf", "C(5, −5):  $x^2+y^2=$ ______   @sdf", "@por"],
+        "clave": ["A: 16 + 49 = 65 > 64 → fuera", "B: 64 + 0 = 64 → sobre", "C: 25 + 25 = 50 < 64 → dentro"] },
+      { "enunciado": "Circunferencia $x^2+y^2=169$.",
+        "lineas": ["A(5, −12):  $x^2+y^2=$ ______   @sdf", "B(−10, 9):  $x^2+y^2=$ ______   @sdf", "C(6, −11):  $x^2+y^2=$ ______   @sdf", "@por"],
+        "clave": ["A: 25 + 144 = 169 → sobre", "B: 100 + 81 = 181 > 169 → fuera", "C: 36 + 121 = 157 < 169 → dentro"] }
+    ]
+  },
   "serie10circhk": {
     "titulo": "Serie 10. Circunferencia con centro en (h,k)",
     "claveTitulo": "Serie 10 · Clave de respuestas (sólo para la profesora)",
@@ -2562,7 +2598,7 @@
     },
     {
       "id": "serie8circorigen",
-      "titulo": "Matemáticas 3 · Tema 7 · Serie 8: circunferencia con centro en (0,0) (Word)",
+      "titulo": "Matemáticas 3 · Tema 7 · Series 8, 9 y 14: circunferencia con centro en (0,0) (Word)",
       "file": "",
       "ocurrencia": 0,
       "evidencia": [
