@@ -10,7 +10,7 @@
 # Una serie nueva (p. ej. serie9circorigen, con -Serie serie9circorigen) solo trae titulo, claveTitulo y ejercicios:
 # lo demas (propositos, instrucciones, partes, rubrica, nota de la clave) se toma de serie8circorigen.
 # -Plantilla: bloque del que se toma lo que falta (por defecto serie8circorigen; para las series de centro (h,k): serie10circhk).
-param([string]$Root, [string]$Base, [string]$Out, [string]$OutClave = '', [string]$Serie = 'serie8circorigen', [string]$Rubrica = 'serie8circorigen', [string]$Plantilla = 'serie8circorigen')
+param([string]$Root, [string]$Base, [string]$Out, [string]$OutClave = '', [string]$Serie = 'serie8circorigen', [string]$Rubrica = 'serie8circorigen', [string]$Plantilla = 'serie8circorigen', [string]$Titulo = '', [string]$ClaveTitulo = '')
 $ErrorActionPreference = 'Stop'
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 $matriz = [IO.File]::ReadAllText((Join-Path $Root 'materiales-fuente\matriz-niveles-evaluacion.json'), $utf8) | ConvertFrom-Json
@@ -23,6 +23,8 @@ $bul = [string][char]0x2022
 $dot = [char]0x00B7
 $ii = [char]0x00ED
 $boxOff = [string][char]0x2610
+if ($Titulo -ne '') { $s.titulo = $Titulo }
+if ($ClaveTitulo -ne '') { $s.claveTitulo = $ClaveTitulo }
 $nEj = $s.ejercicios.Count
 $suma = 0; foreach ($pt in $s.partes) { $suma += [int]$pt.n }
 if ($suma -ne $nEj) { throw "Las partes suman $suma ejercicios y hay $nEj." }

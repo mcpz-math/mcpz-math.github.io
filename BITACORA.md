@@ -2173,3 +2173,7 @@ Registro de lo que vamos haciendo, en orden cronológico.
 - En el temario (`matematicas-3/index.html`) los subtemas de Parábola ahora dicen «Vértice (0,0)» y «Vértice (h,k)» (la parábola tiene vértice, no centro); en las páginas de Elipse e Hipérbola queda «Centro».
 - Se comprobó a mano cada ejemplo (ecuaciones, vértices, focos, directrices y lados rectos), que el HTML esté balanceado y que las dos figuras se dibujen bien.
 - Pendiente (si Carmen los quiere): apunte en PDF/Word de la clase, ejercicios con revisión automática y rúbrica con la matriz, y una Serie en Word, como en Circunferencia.
+
+## 2026-11-25 (Serie 3 en Word: Circunferencia con centro en (0,0))
+- A pedido de Carmen, la **Serie 3** en Word de circunferencia con centro en (0,0): son exactamente los 10 ejercicios de la Serie 14 (misma hoja, mismas 4 partes y misma rúbrica con la matriz), sólo con el título «Serie 3». Archivos en `Escritorio\IEMS\Matemàticas III\`: `Serie 3_Circunferencia centro en el origen.docx` (para los alumnos) y `…_CLAVE.docx` (para la profesora).
+- Se genera con `generar-serie-circunferencia.ps1 -Serie serie14circorigen -Titulo "Serie 3. Circunferencia con centro en (0,0)" -ClaveTitulo "..."` (el script ahora acepta `-Titulo` y `-ClaveTitulo` para cambiar el número de una serie sin repetir sus ejercicios). Se comprobó que el XML esté bien formado; conviene abrirla una vez en Word.
