@@ -2249,3 +2249,7 @@ Registro de lo que vamos haciendo, en orden cronológico.
 - Tipos: eje mayor horizontal o vertical y a, b (20); encontrar c (20); el foco (15); vértice y extremo del eje menor (10); igualar a 1 (10); de los elementos a la ecuación —vértices y focos, focos y eje menor, vértices y excentricidad— (15); lado recto y excentricidad como fracción, se acepta sin simplificar (10).
 - Las soluciones van un cálculo por renglón, con los pasos en negritas y fracciones apiladas. Se probaron los 100 ejercicios (respuesta correcta y respuesta mala) en la vista previa.
 - Estilo nuevo `.frac.frac-in` en `assets/style.css`: fracción con casillas para escribir numerador y denominador.
+
+## 2026-11-28 (Elipse con centro en el origen: rúbrica de los ejercicios y botón «Ver la gráfica»)
+- Nueva rúbrica con la matriz de niveles para los ejercicios de la página (sección «Rúbrica · Elipse con centro en (0,0)», después del Resumen): Comunicación, Representación geométrica, Representación algebraica y Argumentación. Actividad `elipseorigen` en `materiales-fuente/rubricas-por-actividad.json`; se regeneró la guía en Word.
+- Cada uno de los 100 ejercicios tiene el botón «Ver la gráfica»: la elipse en cuadrícula con sus vértices (V, V′), focos (F, F′) y extremos del eje menor (B, B′). Pedido de Carmen.

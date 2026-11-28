@@ -3325,6 +3325,77 @@
           "n5": "Elabora una cadena de argumentos que generaliza: relaciona la suma constante 2a de la definición con a² = b² + c² y con la ecuación, y explica qué pasa cuando a = b (circunferencia). Distingue convencerse con un dibujo de demostrar."
         }
       ]
+    },
+    {
+      "id": "elipseorigen",
+      "titulo": "Matemáticas 3 · Tema 9 · Elipse con centro en (0,0)",
+      "file": "matematicas-3/tema-09-elipse-centro-origen.html",
+      "ocurrencia": 0,
+      "evidencia": [
+        "Los ejercicios al azar de la página resueltos en el cuaderno, un cálculo por renglón: a² y a, b² y b, c² = a² − b², la división entre el número de la derecha y la ecuación completa.",
+        "La gráfica de al menos una elipse hecha a mano en hoja cuadriculada: centro en el origen, vértices, extremos del eje menor y focos bien ubicados, y una curva ovalada sin picos.",
+        "La justificación de al menos tres ejercicios: por qué el eje mayor es horizontal o vertical, y de dónde salen el lado recto y la excentricidad."
+      ],
+      "errores": [
+        "Toma a y b como los denominadores: si los denominadores son 25 y 16 dice que a = 25 y b = 16 (olvida sacar la raíz cuadrada).",
+        "Calcula c con c² = a² + b² en lugar de c² = a² − b².",
+        "Decide horizontal o vertical por el orden de los términos y no por el denominador más grande.",
+        "Escribe el foco o el vértice sobre el eje equivocado: en una elipse vertical pone (c, 0) en lugar de (0, c).",
+        "Al igualar a 1 divide sólo un término, o pone cada denominador debajo de la variable equivocada.",
+        "Al escribir la ecuación desde los elementos pone a y b en lugar de a² y b², o a² debajo de la variable equivocada.",
+        "Confunde el lado recto (2b² entre a) con 2b, o calcula la excentricidad como a entre c (le sale mayor que 1)."
+      ],
+      "rows": [
+        {
+          "id": "COM",
+          "observar": [
+            "Escribe en el cuaderno los cálculos que lo llevan a cada respuesta, uno en cada renglón (a² = …, a = …, c² = a² − b², el lado recto y la excentricidad).",
+            "Usa el vocabulario adecuado (eje mayor, eje menor, vértices, focos, lado recto, excentricidad, horizontal, vertical).",
+            "Rotula su gráfica: el centro, los vértices, los extremos del eje menor y los focos."
+          ],
+          "n1": "Escribe sólo los resultados en la página, sin cálculos en el cuaderno, y casi no usa vocabulario matemático; su gráfica no tiene rótulos o no se entiende. No usa ningún apoyo, como un dibujo o una tabla.",
+          "n23": "Escribe algunos cálculos pero omite otros (por ejemplo, no muestra cómo obtiene c o cómo iguala a 1) y usa el vocabulario de manera limitada; su gráfica tiene los vértices pero le faltan los focos o los extremos del eje menor.",
+          "n4": "Escribe los cálculos renglón por renglón en casi todos los ejercicios, con el vocabulario adecuado, y explica con claridad por qué el eje mayor es horizontal o vertical. Su gráfica está rotulada con claridad; puede tener una omisión menor.",
+          "n5": "Expresa su trabajo por diferentes medios (ecuación, cálculos, gráfica y palabras) con notación correcta, y explica de manera oral o escrita cómo obtendría los elementos o la ecuación de una elipse nueva."
+        },
+        {
+          "id": "REP_GEO",
+          "observar": [
+            "Ubica los vértices a unidades del centro sobre el eje mayor y los extremos del eje menor b unidades sobre el otro eje.",
+            "Ubica los focos sobre el eje mayor, c unidades del centro, dentro de la elipse.",
+            "Une los puntos con una curva suave y ovalada, sin picos en los vértices, alargada hacia el lado correcto."
+          ],
+          "n1": "Sabe que la elipse es un óvalo, pero la dibuja a mano libre sin ubicar los vértices, alargada hacia el lado equivocado o con picos.",
+          "n23": "Describe la elipse (centro en el origen, eje mayor y eje menor) y ubica los vértices en los casos sencillos, pero se equivoca al ubicar los focos o confunde el eje mayor con el menor en la elipse vertical.",
+          "n4": "Ubica correctamente el centro, los vértices, los extremos del eje menor y los focos, e interpreta en el dibujo si el eje mayor es horizontal o vertical. La curva es suave y ovalada.",
+          "n5": "Infiere e integra las relaciones: sin graficar anticipa cómo se verá la elipse (hacia dónde está alargada, qué tan alargada según la excentricidad, dónde quedan los focos) y lo confirma con la gráfica."
+        },
+        {
+          "id": "REP_ALG",
+          "observar": [
+            "Saca la raíz cuadrada de los denominadores para obtener a y b, y calcula c con c² = a² − b².",
+            "Iguala la ecuación a 1 dividiendo todos los términos entre el número de la derecha.",
+            "Escribe la ecuación desde los elementos con a² debajo de la variable del eje mayor, y escribe el lado recto y la excentricidad como fracción."
+          ],
+          "n1": "Aún no usa correctamente las expresiones algebraicas: toma los denominadores como a y b, calcula c con c² = a² + b² o no sabe cómo escribir la ecuación desde los elementos.",
+          "n23": "Hace uso de la sintaxis y la semántica del lenguaje algebraico en los casos directos (de la ecuación igualada a 1 a sus elementos), pero se equivoca al igualar a 1, al usar la excentricidad o al poner a² debajo de la variable correcta.",
+          "n4": "Comprende y maneja las propiedades del lenguaje algebraico: obtiene a, b, c, los vértices, los focos, el lado recto y la excentricidad; iguala a 1; escribe la ecuación desde los vértices y los focos, los focos y el eje menor, o los vértices y la excentricidad.",
+          "n5": "Dota de significado y generaliza las propiedades: explica por qué a² es el denominador más grande, por qué c² = a² − b² sale de la definición de la elipse y por qué la excentricidad de una elipse siempre está entre 0 y 1."
+        },
+        {
+          "id": "ARG",
+          "observar": [
+            "Justifica si el eje mayor es horizontal o vertical señalando dónde está el denominador más grande, no sólo dice la respuesta.",
+            "Verifica su ecuación sustituyendo un vértice o un extremo del eje menor.",
+            "Explica por qué los focos quedan sobre el eje mayor y dentro de la elipse (c es menor que a)."
+          ],
+          "n1": "Defiende su respuesta con frases como «así se ve» o «me salió», sin señalar el denominador más grande ni verificar.",
+          "n2": "Explica con sus palabras («el número más grande está debajo de y², por eso está parada») por qué decidió así, con pocos términos matemáticos.",
+          "n3": "Valida con ejemplos: sustituye los vértices o los extremos del eje menor para comprobar que cumplen su ecuación y da ejemplos y no-ejemplos de puntos de la elipse.",
+          "n4": "Explica la estructura del argumento: como a > b (hipótesis), a² es el denominador más grande y el eje mayor está del lado de esa variable (conclusión). Verifica su conclusión sustituyendo los vértices.",
+          "n5": "Elabora una cadena de argumentos que generaliza: relaciona la suma constante 2a de la definición con a² = b² + c² y con la ecuación, y explica qué pasa cuando a = b (circunferencia). Distingue convencerse con un dibujo de demostrar."
+        }
+      ]
     }
   ]
 }
