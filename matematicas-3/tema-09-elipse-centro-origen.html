@@ -341,6 +341,25 @@
     <li><span>Une los puntos con una curva <strong>suave y ovalada</strong>, sin picos en los vértices.</span></li>
   </ol>
 
+  <!-- Ejercicios -->
+  <p class="section-label" id="ejercicios-elipse-origen">Ejercicios: elipse con centro en (0,0)</p>
+  <div class="callout">
+    <div class="k">Instrucciones</div>
+    <p>Resuelve cada ejercicio en tu cuaderno, un cálculo en cada renglón, y escribe tu respuesta. Oprime <strong>Comprobar</strong>
+       (o la tecla Enter) y la página te dirá si es correcta. Hay ejercicios de decidir si el eje mayor es horizontal o vertical,
+       de encontrar a, b y c, los vértices y los focos, de igualar la ecuación a 1, de escribir la ecuación a partir de sus
+       elementos y de calcular el lado recto y la excentricidad. Recuerda: <strong>a² es el denominador más grande</strong> y
+       <strong>c² = a² − b²</strong>.</p>
+    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>100</strong>. Cuando termines, oprime
+       <strong>Otros 10 ejercicios</strong> para volver a intentar con ejercicios diferentes.</p>
+  </div>
+
+  <div class="practice-grid" id="eo-grid"></div>
+  <p class="practice-score" id="eo-score"></p>
+  <p style="text-align:center; margin:-1.6rem 0 2.5rem;">
+    <button type="button" class="pg-btn" id="eo-new">Otros 10 ejercicios (volver a intentar)</button>
+  </p>
+
   <p class="section-label">Resumen</p>
   <div class="example-box">
     <ul class="def-list">
@@ -360,6 +379,181 @@
   <footer class="site-footer">
     DTI. Maria del Carmen Pérez Zarate · Matemáticas · IEMS
   </footer>
+
+  <script src="../assets/practica-tarjetas.js?v=20261030r"></script>
+  <script>
+  // Ejercicios de la elipse con centro en (0,0): 10 al azar de un banco de 100 (de menor a mayor dificultad)
+  (function () {
+    var h = Practica.h, M = '−', NUM = 'inputmode="numeric" ';
+    function fr(n, d) { return '<span class="frac frac-inline"><span class="num">' + n + '</span><span class="den">' + d + '</span></span>'; }
+    function eqH(A, B) { return fr('x²', A) + ' + ' + fr('y²', B) + ' = 1'; }
+    function eqOf(a, b, v) { return v ? eqH(b * b, a * a) : eqH(a * a, b * b); }   // v = 1: eje mayor vertical (a² debajo de y²)
+    function sg(n) { return n < 0 ? M + Math.abs(n) : String(n); }
+    function pt(x, y) { return '(' + sg(x) + ', ' + sg(y) + ')'; }
+    function coef(k) { return k === 1 ? '' : String(k); }
+    function eje(v) { return v ? 'vertical' : 'horizontal'; }
+    function red(p, q) { var g = h.gcd(p, q); return [p / g, q / g]; }
+    function num(f, label, w) { return h.inputHTML(f, label, 'flex:0 1 ' + (w || '4.5rem') + ';', NUM); }
+    function par(fx, fy, label) { return '<span class="eq">(</span>' + num(fx, label + ', primera coordenada', '3.6rem') + '<span class="eq">,</span>' + num(fy, label + ', segunda coordenada', '3.6rem') + '<span class="eq">)</span>'; }
+    function fracIn(fn, fd, label) {
+      return '<span class="frac frac-in"><span class="num">' + h.inputHTML(fn, label + ', numerador', '', NUM) + '</span><span class="den">' + h.inputHTML(fd, label + ', denominador', '', NUM) + '</span></span>';
+    }
+    function fila(html) { return '<div class="practice-row" style="margin-top:0.45rem;">' + html + '</div>'; }
+
+    // revisa una lista de respuestas: {fs: [casillas], ok: function (valores) → true/false, hint} o {opt: 'q', ans: 'v', hint}
+    function revisa(ctx, items) {
+      var vals = {};
+      for (var i = 0; i < items.length; i++) {
+        var it = items[i];
+        if (it.opt) { if (!ctx.chosen[it.opt]) return { msg: 'Elige si el eje mayor es horizontal o vertical.' }; continue; }
+        for (var k = 0; k < it.fs.length; k++) {
+          var raw = ctx.inp[it.fs[k]].value.trim();
+          if (!raw) return { msg: 'Completa todas las casillas antes de comprobar.' };
+          var v = h.parseNat(raw);
+          if (v == null) return { bad: true, msg: '<span class="no">Escribe sólo números enteros,</span> por ejemplo <strong>12</strong>.' };
+          vals[it.fs[k]] = v;
+        }
+      }
+      var wrong = [], msgs = [];
+      items.forEach(function (it, i) {
+        var bien = it.opt ? ctx.chosen[it.opt] === it.ans : it.ok(it.fs.map(function (f) { return vals[f]; }));
+        if (!bien) { wrong.push(i); if (it.hint && msgs.indexOf(it.hint) < 0) msgs.push(it.hint); }
+      });
+      return { wrong: wrong, msgs: msgs, total: items.length };
+    }
+    function igual(x) { return function (v) { return v[0] === x; }; }
+    function par2(x, y) { return function (v) { return v[0] === x && v[1] === y; }; }
+    function fracEq(p, q) { return function (v) { return v[1] > 0 && v[0] * q === p * v[1]; }; }   // acepta fracciones equivalentes
+
+    // pasos que se repiten en las soluciones (un cálculo por renglón)
+    function solEje(a, v) { return '<strong>El denominador más grande es ' + (a * a) + ', y está debajo de ' + (v ? 'y²' : 'x²') + ':</strong><br>el eje mayor es <strong>' + eje(v) + '</strong>'; }
+    function solAB(a, b) { return '<strong>Saca la raíz de los denominadores:</strong><br>a² = ' + (a * a) + '<br>a = √' + (a * a) + '<br>a = ' + a + '<br>b² = ' + (b * b) + '<br>b = √' + (b * b) + '<br>b = ' + b; }
+    function solC(a, b, c) { return '<strong>Encuentra c:</strong><br>c² = a² − b²<br>c² = ' + (a * a) + ' − ' + (b * b) + '<br>c² = ' + (c * c) + '<br>c = √' + (c * c) + '<br>c = ' + c; }
+    var hintC = 'c no es un denominador: se obtiene con <strong>c² = a² − b²</strong> y después se saca la raíz.';
+
+    // ---- banco de 100 ejercicios ----
+    var BANK = [];
+    // A (20): ¿horizontal o vertical?, a y b
+    [[3, 2, 0], [4, 3, 0], [5, 2, 1], [6, 5, 1], [7, 3, 0], [8, 5, 1], [9, 4, 0], [10, 7, 1], [6, 2, 0], [5, 3, 1],
+     [7, 6, 1], [9, 2, 1], [8, 3, 0], [11, 6, 0], [12, 5, 1], [4, 2, 1], [10, 3, 0], [7, 5, 1], [13, 9, 0], [6, 4, 1]]
+      .forEach(function (e) { BANK.push({ t: 'A', a: e[0], b: e[1], v: e[2] }); });
+    // B (20): encontrar c
+    var T10 = [[5, 4, 3], [5, 3, 4], [10, 8, 6], [10, 6, 8], [13, 12, 5], [13, 5, 12], [17, 15, 8], [17, 8, 15], [15, 12, 9], [15, 9, 12]];
+    [0, 1].forEach(function (v) { T10.forEach(function (e) { BANK.push({ t: 'B', a: e[0], b: e[1], c: e[2], v: (v + e[2]) % 2 }); }); });
+    // C (15): los focos
+    [[5, 4, 3, 1], [10, 8, 6, 0], [13, 12, 5, 1], [5, 3, 4, 0], [10, 6, 8, 1], [13, 5, 12, 0], [17, 15, 8, 1], [17, 8, 15, 0],
+     [15, 12, 9, 0], [15, 9, 12, 1], [25, 24, 7, 0], [25, 7, 24, 1], [20, 16, 12, 1], [20, 12, 16, 0], [26, 24, 10, 0]]
+      .forEach(function (e) { BANK.push({ t: 'C', a: e[0], b: e[1], c: e[2], v: e[3] }); });
+    // D (10): vértice y extremo del eje menor
+    [[6, 4, 0], [7, 2, 1], [9, 5, 0], [8, 6, 1], [12, 7, 0], [5, 2, 1], [11, 4, 0], [10, 9, 1], [4, 3, 0], [14, 6, 1]]
+      .forEach(function (e) { BANK.push({ t: 'D', a: e[0], b: e[1], v: e[2] }); });
+    // E (10): igualar a 1 (Bx² + Ay² = AB  →  x²/A + y²/B = 1)
+    [[25, 9], [9, 4], [16, 4], [36, 4], [9, 25], [4, 16], [25, 16], [16, 25], [49, 4], [4, 36]]
+      .forEach(function (e) { BANK.push({ t: 'E', A: e[0], B: e[1] }); });
+    // F (15): de los elementos a la ecuación
+    [[5, 3, 0], [5, 4, 1], [10, 6, 1], [13, 12, 0], [17, 8, 0]].forEach(function (e) { BANK.push({ t: 'F', k: 'vf', a: e[0], c: e[1], v: e[2] }); });
+    [[4, 3, 0], [6, 8, 1], [5, 12, 0], [12, 9, 1], [8, 15, 1]].forEach(function (e) { BANK.push({ t: 'F', k: 'fb', b: e[0], c: e[1], v: e[2] }); });
+    [[10, 6, 0], [5, 4, 1], [13, 5, 0], [15, 9, 1], [20, 16, 0]].forEach(function (e) { BANK.push({ t: 'F', k: 'ae', a: e[0], c: e[1], v: e[2] }); });
+    // G (10): lado recto y excentricidad
+    [[5, 4, 3, 0], [5, 3, 4, 1], [10, 8, 6, 1], [10, 6, 8, 0], [13, 12, 5, 0], [13, 5, 12, 1], [17, 15, 8, 0], [17, 8, 15, 1], [15, 12, 9, 1], [15, 9, 12, 0]]
+      .forEach(function (e) { BANK.push({ t: 'G', a: e[0], b: e[1], c: e[2], v: e[3] }); });
+
+    Practica.setup({
+      id: 'eo', bank: BANK, anchor: 'ejercicios-elipse-origen',
+      card: function (e, n) {
+        var a = e.a, b = e.b, c = e.c, v = e.v, items, body, sol;
+        if (e.t === 'A') {
+          items = [
+            { opt: 'o', ans: v ? 'v' : 'h', hint: 'Fíjate en el denominador <strong>más grande</strong>: si está debajo de x² el eje mayor es horizontal; si está debajo de y², vertical.' },
+            { fs: ['a'], ok: igual(a), hint: 'a es la raíz del denominador más grande, no el denominador.' },
+            { fs: ['b'], ok: igual(b), hint: 'b es la raíz del denominador más chico, no el denominador.' }
+          ];
+          body = '<div class="practice-ask">Eje mayor:</div>' + h.optsHTML('o', [['h', 'Horizontal'], ['v', 'Vertical']], false) +
+                 fila('<span class="eq">a =</span>' + num('a', 'a, ejercicio ' + n) + '<span class="eq">b =</span>' + num('b', 'b, ejercicio ' + n));
+          sol = solEje(a, v) + '<br>' + solAB(a, b);
+          return { head: eqOf(a, b, v), body: body, check: function (ctx) { return revisa(ctx, items); }, sol: sol };
+        }
+        if (e.t === 'B') {
+          items = [{ fs: ['c'], ok: igual(c), hint: hintC }];
+          body = '<div class="practice-ask">¿Cuánto vale c?</div>' + fila('<span class="eq">c =</span>' + num('c', 'c, ejercicio ' + n));
+          sol = '<strong>Lee a² y b² (a² es el denominador más grande):</strong><br>a² = ' + (a * a) + '<br>b² = ' + (b * b) + '<br>' + solC(a, b, c);
+          return { head: eqOf(a, b, v), body: body, check: function (ctx) { return revisa(ctx, items); }, sol: sol };
+        }
+        if (e.t === 'C') {
+          var fx = v ? 0 : c, fy = v ? c : 0;
+          items = [{ fs: ['x', 'y'], ok: par2(fx, fy), hint: 'Los focos están sobre el <strong>eje mayor</strong>, a c unidades del centro. Primero decide si el eje mayor es horizontal o vertical y calcula c con c² = a² − b².' }];
+          body = '<div class="practice-ask">Escribe el foco que tiene coordenadas positivas (el otro es igual, con signo −):</div>' + fila('<span class="eq">F</span>' + par('x', 'y', 'Foco, ejercicio ' + n));
+          sol = solEje(a, v) + '<br><strong>Lee a² y b²:</strong><br>a² = ' + (a * a) + '<br>b² = ' + (b * b) + '<br>' + solC(a, b, c) +
+                '<br><strong>Los focos están sobre el eje mayor:</strong><br>F' + pt(fx, fy) + ' y F′' + pt(-fx, -fy);
+          return { head: eqOf(a, b, v), body: body, check: function (ctx) { return revisa(ctx, items); }, sol: sol };
+        }
+        if (e.t === 'D') {
+          var vx = v ? 0 : a, vy = v ? a : 0, bx = v ? b : 0, by = v ? 0 : b;
+          items = [
+            { fs: ['vx', 'vy'], ok: par2(vx, vy), hint: 'Los vértices están sobre el <strong>eje mayor</strong>, a unidades del centro (a es la raíz del denominador más grande).' },
+            { fs: ['bx', 'by'], ok: par2(bx, by), hint: 'Los extremos del eje menor están sobre el <strong>otro eje</strong>, b unidades del centro.' }
+          ];
+          body = '<div class="practice-ask">Escribe el vértice V y el extremo del eje menor B que tienen coordenadas positivas:</div>' +
+                 fila('<span class="eq">V</span>' + par('vx', 'vy', 'Vértice, ejercicio ' + n)) +
+                 fila('<span class="eq">B</span>' + par('bx', 'by', 'Extremo del eje menor, ejercicio ' + n));
+          sol = solEje(a, v) + '<br>' + solAB(a, b) + '<br><strong>Vértices (sobre el eje mayor):</strong><br>V' + pt(vx, vy) + ' y V′' + pt(-vx, -vy) +
+                '<br><strong>Extremos del eje menor:</strong><br>B' + pt(bx, by) + ' y B′' + pt(-bx, -by);
+          return { head: eqOf(a, b, v), body: body, check: function (ctx) { return revisa(ctx, items); }, sol: sol };
+        }
+        if (e.t === 'E') {
+          var A = e.A, B = e.B, N = A * B;
+          items = [
+            { fs: ['p'], ok: igual(A), hint: 'Divide <strong>cada término</strong> entre ' + N + ' y simplifica: ' + fr(B + 'x²', N) + ' = ' + fr('x²', A) + '.' },
+            { fs: ['q'], ok: igual(B), hint: 'Divide <strong>cada término</strong> entre ' + N + ' y simplifica: ' + fr(A + 'y²', N) + ' = ' + fr('y²', B) + '.' }
+          ];
+          body = '<div class="practice-ask">Iguala la ecuación a 1:</div>' + fila('<span class="frac frac-in"><span class="num">x²</span><span class="den">' + h.inputHTML('p', 'Denominador de x², ejercicio ' + n, '', NUM) + '</span></span>' +
+                 '<span class="eq">+</span><span class="frac frac-in"><span class="num">y²</span><span class="den">' + h.inputHTML('q', 'Denominador de y², ejercicio ' + n, '', NUM) + '</span></span><span class="eq">= 1</span>');
+          sol = '<strong>Divide todo entre ' + N + ':</strong><br>' + fr(coef(B) + 'x²', N) + ' + ' + fr(coef(A) + 'y²', N) + ' = ' + fr(N, N) +
+                '<br><strong>Simplifica cada fracción:</strong><br>' + eqH(A, B);
+          return { head: coef(B) + 'x² + ' + coef(A) + 'y² = ' + N, body: body, check: function (ctx) { return revisa(ctx, items); }, sol: sol };
+        }
+        if (e.t === 'F') {
+          var A2, B2, head, pasos;
+          if (e.k === 'vf') {
+            A2 = a * a; B2 = A2 - c * c;
+            head = 'Vértices ' + pt(v ? 0 : a, v ? a : 0) + ' y ' + pt(v ? 0 : -a, v ? -a : 0) + '; focos ' + pt(v ? 0 : c, v ? c : 0) + ' y ' + pt(v ? 0 : -c, v ? -c : 0);
+            pasos = '<strong>Lee a y c:</strong><br>a = ' + a + '<br>c = ' + c + '<br><strong>Encuentra b²:</strong><br>b² = a² − c²<br>b² = ' + A2 + ' − ' + (c * c) + '<br>b² = ' + B2;
+          } else if (e.k === 'fb') {
+            B2 = b * b; A2 = B2 + c * c;
+            head = 'Focos ' + pt(v ? 0 : c, v ? c : 0) + ' y ' + pt(v ? 0 : -c, v ? -c : 0) + '; el eje menor mide ' + (2 * b);
+            pasos = '<strong>Lee b y c:</strong><br>2b = ' + (2 * b) + '<br>b = ' + b + '<br>c = ' + c + '<br><strong>Encuentra a²:</strong><br>a² = b² + c²<br>a² = ' + B2 + ' + ' + (c * c) + '<br>a² = ' + A2;
+          } else {
+            A2 = a * a; B2 = A2 - c * c;
+            var r = red(c, a);
+            head = 'Vértices ' + pt(v ? 0 : a, v ? a : 0) + ' y ' + pt(v ? 0 : -a, v ? -a : 0) + '; excentricidad e = ' + fr(r[0], r[1]);
+            pasos = '<strong>Lee a y usa e = ' + fr('c', 'a') + ':</strong><br>a = ' + a + '<br>' + fr('c', a) + ' = ' + fr(r[0], r[1]) + '<br>c = ' + fr(r[0] + ' · ' + a, r[1]) + '<br>c = ' + c +
+                    '<br><strong>Encuentra b²:</strong><br>b² = a² − c²<br>b² = ' + A2 + ' − ' + (c * c) + '<br>b² = ' + B2;
+          }
+          var P = v ? B2 : A2, Q = v ? A2 : B2;
+          var hintF = 'a² va debajo de la variable del <strong>eje mayor</strong> (' + (v ? 'y²' : 'x²') + ', porque los ' + (e.k === 'fb' ? 'focos' : 'vértices') + ' están sobre el eje ' + (v ? 'y' : 'x') + '), y recuerda que a² = b² + c².';
+          items = [{ fs: ['p'], ok: igual(P), hint: hintF }, { fs: ['q'], ok: igual(Q), hint: hintF }];
+          body = '<div class="practice-ask">Completa la ecuación de la elipse con centro en (0, 0):</div>' + fila('<span class="frac frac-in"><span class="num">x²</span><span class="den">' + h.inputHTML('p', 'Denominador de x², ejercicio ' + n, '', NUM) + '</span></span>' +
+                 '<span class="eq">+</span><span class="frac frac-in"><span class="num">y²</span><span class="den">' + h.inputHTML('q', 'Denominador de y², ejercicio ' + n, '', NUM) + '</span></span><span class="eq">= 1</span>');
+          sol = '<strong>El eje mayor es ' + eje(v) + '</strong> (los ' + (e.k === 'fb' ? 'focos' : 'vértices') + ' están sobre el eje ' + (v ? 'y' : 'x') + ').<br>' + pasos +
+                '<br><strong>Ecuación (a² debajo de ' + (v ? 'y²' : 'x²') + '):</strong><br>' + eqH(P, Q);
+          return { head: head, body: body, check: function (ctx) { return revisa(ctx, items); }, sol: sol };
+        }
+        // G: lado recto y excentricidad
+        var B2g = b * b, lr = red(2 * B2g, a), ex = red(c, a);
+        items = [
+          { fs: ['ln', 'ld'], ok: fracEq(2 * B2g, a), hint: 'El lado recto es ' + fr('2b²', 'a') + ': usa b² = ' + B2g + ' y a = ' + a + '.' },
+          { fs: ['en', 'ed'], ok: fracEq(c, a), hint: 'La excentricidad es e = ' + fr('c', 'a') + '. Primero calcula c con c² = a² − b².' }
+        ];
+        body = '<div class="practice-ask">Escribe tus respuestas como fracción (se vale simplificada o sin simplificar):</div>' +
+               fila('<span class="eq">LR =</span>' + fracIn('ln', 'ld', 'Lado recto, ejercicio ' + n) + '<span class="eq" style="margin-left:1rem;">e =</span>' + fracIn('en', 'ed', 'Excentricidad, ejercicio ' + n));
+        sol = '<strong>Lee a² y b²:</strong><br>a² = ' + (a * a) + '<br>a = ' + a + '<br>b² = ' + B2g + '<br>' + solC(a, b, c) +
+              '<br><strong>Lado recto:</strong><br>LR = ' + fr('2b²', 'a') + '<br>LR = ' + fr('2(' + B2g + ')', a) + '<br>LR = ' + fr(2 * B2g, a) + (lr[1] !== a ? '<br>LR = ' + fr(lr[0], lr[1]) : '') +
+              '<br><strong>Excentricidad:</strong><br>e = ' + fr('c', 'a') + '<br>e = ' + fr(c, a) + (ex[1] !== a ? '<br>e = ' + fr(ex[0], ex[1]) : '');
+        return { head: eqOf(a, b, v), body: body, check: function (ctx) { return revisa(ctx, items); }, sol: sol };
+      }
+    });
+  })();
+  </script>
 
 </body>
 </html>

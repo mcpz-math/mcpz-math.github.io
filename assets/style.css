@@ -492,6 +492,10 @@ footer.site-footer {
 .frac .num { padding-bottom: 0.15rem; text-align: center; }
 .frac .den { border-top: 1.5px solid var(--ink); padding-top: 0.15rem; align-self: stretch; text-align: center; } /* la raya cubre todo el numerador */
 .frac.frac-inline { font-size: 0.85rem; margin: 0 0.2rem; }
+/* fracción con casillas para escribir (ejercicios): el número de arriba y el de abajo */
+.frac.frac-in { margin: 0 0.3rem; }
+.frac.frac-in input { width: 3.6rem; flex: none; text-align: center; padding: 0.3rem 0.2rem; }
+.frac.frac-in .den input { margin-top: 0.2rem; }
 
 /* ---- Ejercicios ---- */
 .exercise-grid {

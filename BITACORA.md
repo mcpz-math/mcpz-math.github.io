@@ -2243,3 +2243,9 @@ Registro de lo que vamos haciendo, en orden cronológico.
 - Datos en `materiales-fuente/rubricas-por-actividad.json` (bloque y actividad `serie18elipseorigen`); se regeneró la guía `Guia_para_evaluar_con_la_matriz.docx`.
 - `generar-serie-circunferencia.ps1` ahora entiende fracciones apiladas en las ecuaciones de Word: `{x^2|25}` = x² sobre 25.
 - No se sube al sitio (regla «Sin descargas»).
+
+## 2026-11-28 (Elipse con centro en el origen: banco de 100 ejercicios, 10 al azar)
+- En `matematicas-3/tema-09-elipse-centro-origen.html`, antes del Resumen, nueva sección «Ejercicios: elipse con centro en (0,0)»: 10 ejercicios al azar de un banco de 100, con revisión automática y botón «Otros 10 ejercicios».
+- Tipos: eje mayor horizontal o vertical y a, b (20); encontrar c (20); el foco (15); vértice y extremo del eje menor (10); igualar a 1 (10); de los elementos a la ecuación —vértices y focos, focos y eje menor, vértices y excentricidad— (15); lado recto y excentricidad como fracción, se acepta sin simplificar (10).
+- Las soluciones van un cálculo por renglón, con los pasos en negritas y fracciones apiladas. Se probaron los 100 ejercicios (respuesta correcta y respuesta mala) en la vista previa.
+- Estilo nuevo `.frac.frac-in` en `assets/style.css`: fracción con casillas para escribir numerador y denominador.
