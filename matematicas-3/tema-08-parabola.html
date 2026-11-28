@@ -36,8 +36,9 @@
        circunferencia, no se cierra: sus dos ramas se van abriendo cada vez más.</p>
   </div>
 
-  <figure class="graph-figure">
-    <svg viewBox="0 0 330 400" width="330" height="400" role="img" aria-label="Parábola con vértice en el origen que abre a la derecha, con su foco F, su directriz, su eje, su lado recto y un punto P cuya distancia al foco es igual a su distancia a la directriz">
+  <!-- Figura interactiva: P se mueve sobre y² = 8x (p = 2; 22 px por unidad) y PF = PD siempre -->
+  <figure class="graph-figure elipse-demo" id="parabola-demo">
+    <svg viewBox="0 0 330 400" width="330" height="400" role="img" aria-label="Parábola y al cuadrado igual a 8x con su foco F, su directriz x = −2 y un punto P sobre ella. PF es la distancia de P al foco y PD la distancia de P a la directriz. Al mover P, las dos distancias cambian pero siempre son iguales">
       <!-- ejes -->
       <g stroke="#56604f" stroke-width="1.4" fill="none">
         <line x1="30" y1="200" x2="316" y2="200"/>
@@ -46,36 +47,58 @@
       <!-- directriz -->
       <line x1="66" y1="10" x2="66" y2="392" stroke="#d9650b" stroke-width="2.4" stroke-dasharray="7 5"/>
       <!-- lado recto -->
-      <line x1="154" y1="112" x2="154" y2="288" stroke="#3f6b4a" stroke-width="2.2" stroke-dasharray="6 4"/>
+      <line x1="154" y1="112" x2="154" y2="288" stroke="#3f6b4a" stroke-width="1.6" stroke-dasharray="6 4" opacity="0.7"/>
       <!-- parábola -->
       <polyline fill="none" stroke="#14301f" stroke-width="3" stroke-linejoin="round" points="286,24 280.5,26.8 275,29.6 269.5,32.5 264,35.4 258.5,38.3 253,41.4 247.5,44.4 242,47.6 236.5,50.8 231,54.1 225.5,57.4 220,60.9 214.5,64.4 209,68 203.5,71.7 198,75.5 192.5,79.5 187,83.6 181.5,87.8 176,92.2 170.5,96.8 165,101.6 159.5,106.7 154,112 148.5,117.7 143,123.8 137.5,130.4 132,137.8 126.5,146.1 121,156 115.5,168.9 110,200 115.5,231.1 121,244 126.5,253.9 132,262.2 137.5,269.6 143,276.2 148.5,282.3 154,288 159.5,293.3 165,298.4 170.5,303.2 176,307.8 181.5,312.2 187,316.4 192.5,320.5 198,324.5 203.5,328.3 209,332 214.5,335.6 220,339.1 225.5,342.6 231,345.9 236.5,349.2 242,352.4 247.5,355.6 253,358.6 258.5,361.7 264,364.6 269.5,367.5 275,370.4 280.5,373.2 286,376"/>
-      <!-- distancias iguales: P al foco y P a la directriz -->
-      <line x1="209" y1="68" x2="154" y2="200" stroke="#d9650b" stroke-width="3" stroke-linecap="round"/>
-      <line x1="209" y1="68" x2="66" y2="68" stroke="#d9650b" stroke-width="3" stroke-linecap="round"/>
-      <!-- puntos -->
-      <circle cx="110" cy="200" r="5" fill="#14301f"/>
-      <circle cx="154" cy="200" r="5.5" fill="#c4e86b" stroke="#14301f" stroke-width="1.8"/>
-      <circle cx="209" cy="68" r="5.5" fill="#d9650b" stroke="#14301f" stroke-width="1.5"/>
-      <circle cx="66" cy="68" r="4" fill="#d9650b"/>
-      <circle cx="154" cy="112" r="4.5" fill="#c4e86b" stroke="#14301f" stroke-width="1.5"/>
-      <circle cx="154" cy="288" r="4.5" fill="#c4e86b" stroke="#14301f" stroke-width="1.5"/>
+      <!-- distancias: P al foco (PF) y P a la directriz (PD, perpendicular a ella) -->
+      <line id="pd-lf" x1="209" y1="68" x2="154" y2="200" stroke="#3f6b4a" stroke-width="3.2" stroke-linecap="round"/>
+      <line id="pd-ld" x1="209" y1="68" x2="66" y2="68" stroke="#d9650b" stroke-width="3.2" stroke-linecap="round"/>
+      <!-- marca de ángulo recto en D -->
+      <polyline id="pd-ang" points="66,60 74,60 74,68" fill="none" stroke="#d9650b" stroke-width="1.4"/>
+      <!-- puntos fijos -->
+      <circle cx="110" cy="200" r="4.5" fill="#14301f"/>
+      <circle cx="154" cy="200" r="6" fill="#14301f"/>
+      <circle cx="154" cy="112" r="3.5" fill="#3f6b4a"/>
+      <circle cx="154" cy="288" r="3.5" fill="#3f6b4a"/>
+      <circle id="pd-d" cx="66" cy="68" r="5" fill="#d9650b"/>
       <!-- etiquetas -->
       <g font-family="'IBM Plex Mono', monospace" font-size="14" fill="#14301f">
         <text x="318" y="218">x</text>
         <text x="118" y="16">y</text>
-        <text x="92" y="218">V</text>
-        <text x="158" y="219">F</text>
-        <text x="190" y="58">P</text>
-        <text x="50" y="62" fill="#d9650b">D</text>
-        <text x="162" y="250" fill="#3f6b4a" font-size="12">lado recto</text>
-        <text x="58" y="386" fill="#d9650b" font-size="12" text-anchor="end">directriz</text>
-        <text x="58" y="372" fill="#d9650b" font-size="12" text-anchor="end">x = −2</text>
+        <text id="pd-tv" x="94" y="218" font-weight="700">V</text>
+        <text id="pd-tfoco" x="160" y="219" font-weight="700">F</text>
+        <text id="pd-tlr" x="160" y="250" fill="#3f6b4a" font-size="11">lado recto</text>
+        <text id="pd-tdir" x="61" y="386" fill="#d9650b" font-size="11" text-anchor="end">directriz</text>
+        <text id="pd-tdir2" x="61" y="372" fill="#d9650b" font-size="11" text-anchor="end">x = −2</text>
         <text x="236" y="217" fill="#56604f" font-size="12">eje</text>
+        <text id="pd-tdd" x="72" y="86" fill="#d9650b" font-weight="700">D</text>
+        <text id="pd-t1" x="190" y="140" fill="#3f6b4a" font-weight="700" text-anchor="middle">PF</text>
+        <text id="pd-t2" x="137" y="60" fill="#d9650b" font-weight="700" text-anchor="middle">PD</text>
+        <text id="pd-tp" x="219" y="58" font-weight="700">P</text>
       </g>
+      <!-- punto P (se puede arrastrar) -->
+      <circle id="pd-p" cx="209" cy="68" r="8" fill="#c4e86b" stroke="#14301f" stroke-width="2.2" style="cursor:grab;"/>
     </svg>
-    <figcaption>La parábola y² = 8x. El punto P está a la misma distancia del foco F que de la directriz (PF = PD), y eso pasa
-      con <strong>todos</strong> sus puntos. V es el vértice (el origen) y el eje es el eje x.</figcaption>
+    <div class="ed-lecturas" aria-live="polite">
+      <span class="ed-d1">PF = <strong id="pd-v1">6.5</strong></span>
+      <span class="ed-d2">PD = <strong id="pd-v2">6.5</strong></span>
+      <span class="ed-suma" id="pd-igual">PF = PD</span>
+    </div>
+    <div class="ed-controles">
+      <label for="pd-rango">Mueve el punto P:</label>
+      <input type="range" id="pd-rango" min="-80" max="80" value="60" aria-label="Posición del punto P sobre la parábola">
+      <button type="button" class="pg-btn" id="pd-animar">▶ Que se mueva solo</button>
+    </div>
+    <figcaption>La parábola y² = 8x. Arrastra el punto <strong>P</strong> o mueve la barra. <strong>PF</strong> (de P al foco F) y
+      <strong>PD</strong> (de P a la directriz, en línea recta y perpendicular a ella) cambian, pero <strong>siempre son iguales</strong>.
+      V es el vértice (el origen) y el eje es el eje x.</figcaption>
   </figure>
+
+  <div class="callout">
+    <div class="k no-caps">Lo más importante</div>
+    <p>Cualquier punto P de la parábola está a la <strong>misma distancia del foco que de la directriz</strong>:
+       <strong>PF = PD</strong>, sin importar qué punto tomes.</p>
+  </div>
 
   <div class="example-box">
     <h2>Sus elementos</h2>
@@ -473,6 +496,69 @@
   <footer class="site-footer">
     DTI. Maria del Carmen Pérez Zarate · Matemáticas · IEMS
   </footer>
+
+  <script>
+  // Figura de la definición: P recorre la parábola y² = 8x (foco (2, 0), directriz x = −2) y PF = PD siempre
+  (function () {
+    var box = document.getElementById('parabola-demo'); if (!box) return;
+    function $(id) { return document.getElementById(id); }
+    var svg = box.querySelector('svg'), P = $('pd-p'), LF = $('pd-lf'), LD = $('pd-ld'), D = $('pd-d'), ANG = $('pd-ang');
+    var T1 = $('pd-t1'), T2 = $('pd-t2'), TP = $('pd-tp'), TD = $('pd-tdd'), TV = $('pd-tv'), TF = $('pd-tfoco'), TLR = $('pd-tlr');
+    var V1 = $('pd-v1'), V2 = $('pd-v2'), rango = $('pd-rango'), btn = $('pd-animar');
+    var p = 2, S = 22, OX = 110, OY = 200, DX = 66, FX = 154, yv = 6, paso = 0.1, timer = null;
+    function dibuja() {
+      var x = yv * yv / (4 * p);                       // punto de la parábola: x = y² ÷ 8
+      var px = OX + S * x, py = OY - S * yv, arriba = yv >= 0;
+      var pf = Math.hypot(x - p, yv), pd = x + p;       // distancia al foco (Pitágoras) y a la directriz
+      P.setAttribute('cx', px); P.setAttribute('cy', py);
+      LF.setAttribute('x1', px); LF.setAttribute('y1', py);
+      LD.setAttribute('x1', px); LD.setAttribute('y1', py); LD.setAttribute('y2', py);
+      D.setAttribute('cy', py);
+      var s = arriba ? -1 : 1;                          // la marca de ángulo recto va del lado contrario al eje
+      ANG.setAttribute('points', DX + ',' + (py + 8 * s) + ' ' + (DX + 8) + ',' + (py + 8 * s) + ' ' + (DX + 8) + ',' + py);
+      // PD encima (o debajo) del segmento horizontal; D del otro lado
+      T2.setAttribute('x', ((DX + px) / 2 + 4).toFixed(1)); T2.setAttribute('y', (py + (arriba ? -9 : 21)).toFixed(1));
+      TD.setAttribute('y', (py + (arriba ? 20 : -9)).toFixed(1));
+      // PF junto a la mitad del segmento P–F, hacia la derecha (adentro de la parábola)
+      var mx = (px + FX) / 2, my = (py + OY) / 2, dx = FX - px, dy = OY - py, L = Math.hypot(dx, dy) || 1;
+      var nx = -dy / L, ny = dx / L;
+      if (nx < 0) { nx = -nx; ny = -ny; }
+      if (Math.abs(nx) < 0.35) { ny = arriba ? 1 : -1; nx = 0.3; }
+      T1.setAttribute('x', (mx + nx * 16).toFixed(1)); T1.setAttribute('y', (my + ny * 16 + 5).toFixed(1));
+      T1.style.display = Math.abs(yv) < 1.6 ? 'none' : '';   // junto al vértice no cabe: se lee abajo, en PF =
+      TP.setAttribute('x', (px + 10).toFixed(1)); TP.setAttribute('y', (py + (arriba ? -10 : 24)).toFixed(1));
+      // V, F y "lado recto" se pasan al lado del eje donde no está P
+      TV.setAttribute('y', arriba ? 218 : 193); TF.setAttribute('y', arriba ? 219 : 193); TLR.setAttribute('y', arriba ? 250 : 156);
+      $('pd-tdir2').setAttribute('y', arriba ? 372 : 24); $('pd-tdir').setAttribute('y', arriba ? 386 : 38);   // el nombre de la directriz, lejos de D
+      var t = pd.toFixed(1);
+      V1.textContent = Math.abs(pf - pd) < 1e-9 ? t : pf.toFixed(1); V2.textContent = t;   // PF y PD dan lo mismo
+      rango.value = Math.round(yv * 10);
+    }
+    rango.addEventListener('input', function () { para(); yv = rango.value / 10; dibuja(); });
+    function para() { if (timer) { clearInterval(timer); timer = null; btn.textContent = '▶ Que se mueva solo'; } }
+    btn.addEventListener('click', function () {
+      if (timer) { para(); return; }
+      btn.textContent = '❚❚ Detener';
+      timer = setInterval(function () {
+        yv = Math.round((yv + paso) * 10) / 10;
+        if (yv >= 8 || yv <= -8) paso = -paso;            // va y viene de una rama a la otra
+        dibuja();
+      }, 45);
+    });
+    // arrastrar P: se toma la altura del dedo o del ratón
+    var arrastrando = false;
+    function desde(ev) {
+      var r = svg.getBoundingClientRect(), k = 400 / r.height;
+      var my = (ev.clientY - r.top) * k;
+      yv = Math.max(-8, Math.min(8, Math.round((OY - my) / S * 10) / 10)); dibuja();
+    }
+    P.addEventListener('pointerdown', function (ev) { arrastrando = true; para(); P.setPointerCapture(ev.pointerId); P.style.cursor = 'grabbing'; ev.preventDefault(); });
+    P.addEventListener('pointermove', function (ev) { if (arrastrando) desde(ev); });
+    P.addEventListener('pointerup', function () { arrastrando = false; P.style.cursor = 'grab'; });
+    P.style.touchAction = 'none';
+    dibuja();
+  })();
+  </script>
 
 </body>
 </html>

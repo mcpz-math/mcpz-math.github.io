@@ -430,7 +430,7 @@ footer.site-footer {
 .ver-grafica summary::-webkit-details-marker { display: none; }
 .ver-grafica[open] summary { margin-bottom: 0.3rem; }
 /* Figura interactiva de la elipse: d₁ + d₂ es constante */
-.elipse-demo svg { max-width: 100%; height: auto; touch-action: none; }
+.elipse-demo svg, .parabola-demo svg { max-width: 100%; height: auto; touch-action: none; }
 .ed-lecturas { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin: 0.6rem 0 0.4rem; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.95rem; }
 .ed-lecturas span { border-radius: 999px; padding: 0.3rem 0.9rem; border: 1px solid var(--line); background: var(--surface); }
 .ed-lecturas .ed-d1 { color: #3f6b4a; }

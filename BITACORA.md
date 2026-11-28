@@ -2225,3 +2225,6 @@ Registro de lo que vamos haciendo, en orden cronológico.
 
 ## 2026-11-28 (Elipse: la figura interactiva también en la página principal del tema)
 - En `matematicas-3/tema-09-elipse.html` (sección «¿Qué es una elipse?») se cambió la figura fija (C, F, F′, V, V′) por la figura interactiva de F₁, F₂, P, d₁ y d₂, con el recuadro «Lo más importante»: d₁ + d₂ siempre es constante (= 2a = 10). Pedido de Carmen.
+
+## 2026-11-28 (Parábola: figura interactiva de PF = PD)
+- En `matematicas-3/tema-08-parabola.html` (sección «¿Qué es una parábola?») la figura fija de y² = 8x se cambió por una figura interactiva: el punto P se arrastra sobre la parábola (o con la barra, o con «▶ Que se mueva solo») y se ven PF (de P al foco) y PD (de P a la directriz, perpendicular a ella). Abajo se lee PF = PD siempre. Se agregó el recuadro «Lo más importante». Pedido de Carmen, igual que la figura de la elipse.
