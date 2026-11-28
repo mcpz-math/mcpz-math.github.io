@@ -140,7 +140,8 @@
     <h2>Ejemplo 1: del radio a la ecuación</h2>
     <p>Escribe la ecuación de la circunferencia con centro (0, 0) y radio 7.</p>
     <ol class="steps">
-      <li><span>Eleva el radio al cuadrado: r² = 7² = 49.</span></li>
+      <li><span>Eleva el radio al cuadrado:
+        <span class="calc"><span>r² = 7²</span><span>r² = 7 · 7</span><span>r² = <strong>49</strong></span></span></span></li>
       <li><span>Sustituye en x² + y² = r².</span></li>
     </ol>
     <span class="eq">x² + y² = 49</span>
@@ -151,7 +152,8 @@
     <span class="eq">x² + y² = 36</span>
     <ol class="steps">
       <li><span>El centro es el origen, <strong>(0, 0)</strong>, porque no hay números restando a x ni a y.</span></li>
-      <li><span>r² = 36, entonces <strong>r = 6</strong> (el radio es la raíz positiva).</span></li>
+      <li><span>El número de la derecha es r². El radio es su raíz positiva:
+        <span class="calc"><span>r² = 36</span><span>r = √36</span><span><strong>r = 6</strong></span></span></span></li>
     </ol>
     <p><strong>Centro (0, 0) y radio 6.</strong></p>
   </div>
@@ -161,7 +163,8 @@
     <p>Encuentra la ecuación de la circunferencia con centro (0, 0) que pasa por el punto (3, 4).</p>
     <ol class="steps">
       <li><span>El punto (3, 4) está en la circunferencia, así que sus coordenadas cumplen x² + y² = r².</span></li>
-      <li><span>Sustituye x = 3 y y = 4: r² = 3² + 4² = 9 + 16 = <strong>25</strong>.</span></li>
+      <li><span>Sustituye x = 3 y y = 4:
+        <span class="calc"><span>r² = 3² + 4²</span><span>r² = 9 + 16</span><span>r² = <strong>25</strong></span></span></span></li>
     </ol>
     <span class="eq">x² + y² = 25</span>
     <p style="margin-top:1rem;">El radio es 5. Fíjate que no hace falta calcular la raíz para escribir la ecuación.</p>
@@ -172,8 +175,10 @@
     <span class="eq">3x² + 3y² = 48</span>
     <ol class="steps">
       <li><span>Los coeficientes de x² y de y² son iguales (A = C = 3), así que sí es una circunferencia.</span></li>
-      <li><span>Divide toda la ecuación entre 3: <strong>x² + y² = 16</strong>.</span></li>
-      <li><span>Ahora se lee igual que antes: r² = 16, entonces <strong>r = 4</strong>.</span></li>
+      <li><span>Divide toda la ecuación entre 3 (48 ÷ 3 = 16):
+        <span class="calc"><span>3x² + 3y² = 48</span><span><strong>x² + y² = 16</strong></span></span></span></li>
+      <li><span>Ahora se lee igual que antes:
+        <span class="calc"><span>r² = 16</span><span>r = √16</span><span><strong>r = 4</strong></span></span></span></li>
     </ol>
     <p><strong>Centro (0, 0) y radio 4.</strong></p>
   </div>
@@ -317,7 +322,7 @@
           return numCard(e, n, {
             head: 'Centro (0, 0) y radio ' + e.r, ask: 'Completa la ecuación de la circunferencia', label: 'x² + y² =', aria: 'Lado derecho de la ecuación',
             ans: N, hint: 'A la derecha va <strong>r²</strong>, no r: ' + e.r + '² = ' + e.r + ' · ' + e.r + ' = ' + N + '.',
-            sol: 'r² = ' + e.r + '² = ' + N + '<br>x² + y² = <strong>' + N + '</strong>'
+            sol: 'r² = ' + e.r + '²<br>r² = ' + N + '<br>x² + y² = <strong>' + N + '</strong>'
           });
         }
         if (e.t === 'B') {
@@ -325,7 +330,7 @@
           return numCard(e, n, {
             head: eq(N), ask: '¿Cuánto mide el radio?', label: 'r =', aria: 'Radio',
             ans: e.r, hint: 'El número de la derecha es <strong>r²</strong> = ' + N + '. El radio es su raíz cuadrada positiva: ¿qué número multiplicado por sí mismo da ' + N + '? Es ' + e.r + '.',
-            sol: 'r² = ' + N + '<br>r = √' + N + ' = <strong>' + e.r + '</strong>'
+            sol: 'r² = ' + N + '<br>r = √' + N + '<br>r = <strong>' + e.r + '</strong>'
           });
         }
         if (e.t === 'F') {
@@ -333,7 +338,7 @@
           return numCard(e, n, {
             head: eq(N), ask: '¿Cuánto mide el diámetro?', label: 'diámetro =', aria: 'Diámetro',
             ans: 2 * e.r, hint: 'Primero el radio: r² = ' + N + ', así que r = ' + e.r + '. El diámetro es el <strong>doble</strong> del radio: 2 · ' + e.r + ' = ' + (2 * e.r) + '.',
-            sol: 'r² = ' + N + ' → r = ' + e.r + '<br>diámetro = 2r = 2 · ' + e.r + ' = <strong>' + (2 * e.r) + '</strong>'
+            sol: 'r² = ' + N + '<br>r = √' + N + '<br>r = ' + e.r + '<br>diámetro = 2r<br>diámetro = 2 · ' + e.r + '<br>diámetro = <strong>' + (2 * e.r) + '</strong>'
           });
         }
         if (e.t === 'E') {
@@ -341,7 +346,7 @@
           return numCard(e, n, {
             head: e.k + 'x² + ' + e.k + 'y² = ' + m, ask: '¿Cuánto mide el radio?', label: 'r =', aria: 'Radio',
             ans: e.r, hint: 'Divide <strong>toda</strong> la ecuación entre ' + e.k + ': x² + y² = ' + m + ' ÷ ' + e.k + ' = ' + N + '. Entonces r² = ' + N + ' y r = ' + e.r + '.',
-            sol: 'Dividimos entre ' + e.k + ': x² + y² = ' + N + '<br>r² = ' + N + ' → r = √' + N + ' = <strong>' + e.r + '</strong>'
+            sol: e.k + 'x² + ' + e.k + 'y² = ' + m + '<br>Dividimos entre ' + e.k + ':<br>x² + y² = ' + N + '<br>r² = ' + N + '<br>r = √' + N + '<br>r = <strong>' + e.r + '</strong>'
           });
         }
         if (e.t === 'D') {
@@ -349,14 +354,14 @@
           return numCard(e, n, {
             head: 'Centro (0, 0), la circunferencia pasa por el punto ' + pt(e.a, e.b), ask: 'Completa la ecuación de la circunferencia', label: 'x² + y² =', aria: 'Lado derecho de la ecuación',
             ans: N, hint: 'El punto está en la circunferencia, así que cumple x² + y² = r². Sustituye x = ' + (e.a < 0 ? M + Math.abs(e.a) : e.a) + ' y y = ' + (e.b < 0 ? M + Math.abs(e.b) : e.b) + ': r² = ' + sq(e.a) + ' + ' + sq(e.b) + ' = ' + N + '.',
-            sol: 'r² = ' + sq(e.a) + ' + ' + sq(e.b) + ' = ' + (e.a * e.a) + ' + ' + (e.b * e.b) + ' = ' + N + '<br>x² + y² = <strong>' + N + '</strong>'
+            sol: 'r² = ' + sq(e.a) + ' + ' + sq(e.b) + '<br>r² = ' + (e.a * e.a) + ' + ' + (e.b * e.b) + '<br>r² = ' + N + '<br>x² + y² = <strong>' + N + '</strong>'
           });
         }
         // C: ¿sobre, dentro o fuera?
         N = e.r * e.r; var S = e.a * e.a + e.b * e.b, key = S === N ? 'sobre' : (S < N ? 'dentro' : 'fuera');
         var rel = S === N ? '=' : (S < N ? '&lt;' : '&gt;');
         var txt = { sobre: 'sobre la circunferencia', dentro: 'dentro de la circunferencia', fuera: 'fuera de la circunferencia' };
-        var sol = 'x² + y² = ' + sq(e.a) + ' + ' + sq(e.b) + ' = ' + (e.a * e.a) + ' + ' + (e.b * e.b) + ' = ' + S + '<br>' + S + ' ' + rel + ' ' + N + ' → el punto está <strong>' + txt[key] + '</strong>';
+        var sol = 'x² + y² = ' + sq(e.a) + ' + ' + sq(e.b) + '<br>x² + y² = ' + (e.a * e.a) + ' + ' + (e.b * e.b) + '<br>x² + y² = ' + S + '<br>' + S + ' ' + rel + ' ' + N + ' → el punto está <strong>' + txt[key] + '</strong>';
         return {
           head: 'Circunferencia ' + eq(N) + '. Punto ' + pt(e.a, e.b),
           body: '<div class="practice-ask">¿Dónde está el punto?</div>' + h.optsHTML('t', [['sobre', 'Sobre la circunferencia'], ['dentro', 'Dentro'], ['fuera', 'Fuera']], false),

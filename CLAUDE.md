@@ -44,6 +44,12 @@ y Karla (texto). Estilos compartidos en `assets/style.css`.
   etc.), y no se suben esos documentos al repositorio. Pedido explícito de Carmen (2026-11-28).
   Los apuntes y series en Word/PDF se guardan sólo en `Escritorio\IEMS\` (fuera del sitio).
 
+## Procedimientos por renglones
+- **Cada cálculo de un procedimiento va en su propio renglón**, nunca encadenado en una sola línea
+  (no «r² = 3² + 4² = 9 + 16 = 25», sino r² = 3² + 4² / r² = 9 + 16 / r² = 25, un renglón cada uno).
+  Pedido de Carmen (2026-11-28). En los ejemplos se usa `<span class="calc">` con un `<span>` por renglón
+  (estilo en `assets/style.css`); en las soluciones de los ejercicios generados con JS, un `<br>` por renglón.
+
 ## Geometría plana
 - Todas las construcciones se hacen **con regla y compás, sin medir**: la regla sólo sirve para
   trazar rectas. No se dan medidas de los lados (no hace falta conocerlas). Por ejemplo, el punto
