@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parábola con vértice en (h,k) — Matemáticas 3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Karla:wght@400;700&family=IBM+Plex+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+  <nav class="site-nav">
+    <a class="brand" href="../index.html"><span class="mark"></span> DTI. Maria del Carmen Pérez Zarate</a>
+    <a class="back" href="tema-08-parabola.html">← Parábola</a>
+  </nav>
+
+  <div class="course-header">
+    <div class="k">Matemáticas 3 · Tema 8 · Subtema</div>
+    <h1>Parábola con vértice en (h,k)</h1>
+  </div>
+
+  <p class="section-label" id="vertice-hk">Vértice en (h,k): la ecuación ordinaria</p>
+  <div class="prose">
+    <p>Si el vértice no está en el origen sino en el punto <strong>V(h, k)</strong>, la parábola se <strong>mueve</strong> h unidades
+       a los lados y k unidades hacia arriba o abajo, igual que pasó con la circunferencia. En la ecuación, x se cambia por
+       <strong>(x − h)</strong> y y se cambia por <strong>(y − k)</strong>:</p>
+  </div>
+  <div class="example-box">
+    <span class="eq">(y − k)² = 4p(x − h)</span>
+    <span class="eq">(x − h)² = 4p(y − k)</span>
+    <p style="margin-top:1rem;">La primera abre hacia los lados (su eje es horizontal) y la segunda abre hacia arriba o abajo (su eje es vertical).
+       Si h = 0 y k = 0 volvemos a las ecuaciones del <a href="tema-08-parabola-vertice-origen.html"><strong>subtema anterior</strong></a>. Igual que en la circunferencia, los signos dentro de los
+       paréntesis son los <strong>contrarios</strong> a los de las coordenadas del vértice.</p>
+  </div>
+
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr><th>Ecuación</th><th>Abre hacia…</th><th>Foco</th><th>Directriz</th><th>Eje</th><th>Extremos del lado recto</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>(y − k)² = 4p(x − h)</strong></td><td>la derecha si p &gt; 0<br>la izquierda si p &lt; 0</td><td>(h + p, k)</td><td>x = h − p</td><td>y = k</td><td>(h + p, k + 2p) y (h + p, k − 2p)</td></tr>
+        <tr><td><strong>(x − h)² = 4p(y − k)</strong></td><td>arriba si p &gt; 0<br>abajo si p &lt; 0</td><td>(h, k + p)</td><td>y = k − p</td><td>x = h</td><td>(h + 2p, k + p) y (h − 2p, k + p)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure class="graph-figure">
+    <svg viewBox="0 0 300 336" width="300" height="336" role="img" aria-label="Gráfica de la parábola (y − 2) al cuadrado igual a 8 por (x + 1), con vértice en (−1, 2), foco en (1, 2), directriz x igual a −3 y eje y igual a 2">
+      <g stroke="#dde2dc" stroke-width="1">
+        <line x1="12" y1="12" x2="12" y2="320"/><line x1="34" y1="12" x2="34" y2="320"/><line x1="56" y1="12" x2="56" y2="320"/><line x1="78" y1="12" x2="78" y2="320"/>
+        <line x1="122" y1="12" x2="122" y2="320"/><line x1="144" y1="12" x2="144" y2="320"/><line x1="166" y1="12" x2="166" y2="320"/><line x1="188" y1="12" x2="188" y2="320"/>
+        <line x1="210" y1="12" x2="210" y2="320"/><line x1="232" y1="12" x2="232" y2="320"/>
+        <line x1="12" y1="12" x2="232" y2="12"/><line x1="12" y1="34" x2="232" y2="34"/><line x1="12" y1="56" x2="232" y2="56"/><line x1="12" y1="78" x2="232" y2="78"/>
+        <line x1="12" y1="100" x2="232" y2="100"/><line x1="12" y1="122" x2="232" y2="122"/><line x1="12" y1="144" x2="232" y2="144"/><line x1="12" y1="166" x2="232" y2="166"/>
+        <line x1="12" y1="188" x2="232" y2="188"/><line x1="12" y1="232" x2="232" y2="232"/><line x1="12" y1="254" x2="232" y2="254"/>
+        <line x1="12" y1="276" x2="232" y2="276"/><line x1="12" y1="298" x2="232" y2="298"/><line x1="12" y1="320" x2="232" y2="320"/>
+      </g>
+      <g stroke="#56604f" stroke-width="1.6" fill="none">
+        <line x1="6" y1="210" x2="242" y2="210"/>
+        <line x1="100" y1="326" x2="100" y2="6"/>
+      </g>
+      <!-- directriz y eje -->
+      <line x1="34" y1="12" x2="34" y2="320" stroke="#d9650b" stroke-width="2.4" stroke-dasharray="7 5"/>
+      <line x1="20" y1="166" x2="236" y2="166" stroke="#56604f" stroke-width="1.4" stroke-dasharray="3 4"/>
+      <!-- lado recto -->
+      <line x1="122" y1="78" x2="122" y2="254" stroke="#3f6b4a" stroke-width="2.2" stroke-dasharray="6 4"/>
+      <!-- parábola -->
+      <polyline fill="none" stroke="#14301f" stroke-width="3" stroke-linejoin="round" points="210,13.6 204.5,16.8 199,20.1 193.5,23.4 188,26.9 182.5,30.4 177,34 171.5,37.7 166,41.5 160.5,45.5 155,49.6 149.5,53.8 144,58.2 138.5,62.8 133,67.6 127.5,72.7 122,78 116.5,83.7 111,89.8 105.5,96.4 100,103.8 94.5,112.1 89,122 83.5,134.9 78,166 83.5,197.1 89,210 94.5,219.9 100,228.2 105.5,235.6 111,242.2 116.5,248.3 122,254 127.5,259.3 133,264.4 138.5,269.2 144,273.8 149.5,278.2 155,282.4 160.5,286.5 166,290.5 171.5,294.3 177,298 182.5,301.6 188,305.1 193.5,308.6 199,311.9 204.5,315.2 210,318.4"/>
+      <!-- puntos -->
+      <circle cx="78" cy="166" r="5" fill="#14301f"/>
+      <circle cx="122" cy="166" r="5.5" fill="#c4e86b" stroke="#14301f" stroke-width="1.8"/>
+      <circle cx="122" cy="78" r="4.5" fill="#c4e86b" stroke="#14301f" stroke-width="1.5"/>
+      <circle cx="122" cy="254" r="4.5" fill="#c4e86b" stroke="#14301f" stroke-width="1.5"/>
+      <g font-family="'IBM Plex Mono', monospace" font-size="12" fill="#14301f">
+        <text x="244" y="226">x</text>
+        <text x="106" y="14">y</text>
+        <text x="62" y="160">V</text>
+        <text x="126" y="184">F</text>
+        <text x="130" y="96">(1, 6)</text>
+        <text x="130" y="246">(1, −2)</text>
+        <text x="38" y="26" fill="#d9650b">x = −3</text>
+        <text x="190" y="160" fill="#56604f">y = 2</text>
+        <!-- números de los ejes -->
+        <text x="4" y="224" fill="#56604f" font-size="11">−4</text>
+        <text x="48" y="224" fill="#56604f" font-size="11">−2</text>
+        <text x="138" y="224" fill="#56604f" font-size="11">2</text>
+        <text x="182" y="224" fill="#56604f" font-size="11">4</text>
+        <text x="226" y="224" fill="#56604f" font-size="11">6</text>
+        <text x="96" y="38" fill="#56604f" font-size="11" text-anchor="end">8</text>
+        <text x="96" y="82" fill="#56604f" font-size="11" text-anchor="end">6</text>
+        <text x="96" y="126" fill="#56604f" font-size="11" text-anchor="end">4</text>
+        <text x="96" y="258" fill="#56604f" font-size="11" text-anchor="end">−2</text>
+        <text x="96" y="302" fill="#56604f" font-size="11" text-anchor="end">−4</text>
+      </g>
+    </svg>
+    <figcaption>(y − 2)² = 8(x + 1): vértice V(−1, 2), foco F(1, 2), directriz x = −3 y eje y = 2. Cada cuadrito mide 1 unidad.</figcaption>
+  </figure>
+
+  <p class="section-label no-caps">Ejemplos con vértice en (h,k)</p>
+
+  <div class="example-box">
+    <h2>Ejemplo 6: de la ecuación a sus elementos</h2>
+    <span class="eq">(y − 2)² = 8(x + 1)</span>
+    <ol class="steps">
+      <li><span>Compárala con (y − k)² = 4p(x − h): <strong>k = 2</strong> y <strong>h = −1</strong> (x + 1 = x − (−1)). El vértice es <strong>V(−1, 2)</strong>.</span></li>
+      <li><span>4p = 8, entonces <strong>p = 2</strong>. Como p &gt; 0 y la letra al cuadrado es y, abre hacia la <strong>derecha</strong>.</span></li>
+      <li><span>Foco: (h + p, k) = <strong>(1, 2)</strong>. Directriz: x = h − p = <strong>−3</strong>. Eje: <strong>y = 2</strong>.</span></li>
+      <li><span>Extremos del lado recto: (h + p, k ± 2p) = (1, 6) y (1, −2).</span></li>
+    </ol>
+    <p>Es la parábola de la figura anterior.</p>
+  </div>
+
+  <div class="example-box">
+    <h2>Ejemplo 7: abre hacia abajo</h2>
+    <span class="eq">(x + 3)² = −16(y − 1)</span>
+    <ol class="steps">
+      <li><span>Vértice: <strong>h = −3</strong> y <strong>k = 1</strong>, así que V(−3, 1).</span></li>
+      <li><span>4p = −16, entonces <strong>p = −4</strong>. Como x está al cuadrado y p &lt; 0, abre hacia <strong>abajo</strong>.</span></li>
+      <li><span>Foco: (h, k + p) = <strong>(−3, −3)</strong>. Directriz: y = k − p = <strong>5</strong>. Eje: <strong>x = −3</strong>.</span></li>
+      <li><span>Extremos del lado recto: (h ± 2p, k + p) = (−3 ± 8, −3), es decir, (5, −3) y (−11, −3).</span></li>
+    </ol>
+  </div>
+
+  <div class="example-box">
+    <h2>Ejemplo 8: a partir del vértice y el foco</h2>
+    <p>Encuentra la ecuación de la parábola con vértice V(2, −1) y foco F(2, 2).</p>
+    <ol class="steps">
+      <li><span>El vértice y el foco tienen la misma x: el eje es la recta vertical x = 2, así que la ecuación es de la forma (x − h)² = 4p(y − k).</span></li>
+      <li><span>El foco está <strong>3 unidades arriba</strong> del vértice (de y = −1 a y = 2): <strong>p = 3</strong>, y abre hacia arriba.</span></li>
+      <li><span>Sustituye h = 2, k = −1 y 4p = 12: (x − 2)² = 12(y + 1).</span></li>
+    </ol>
+    <p><strong>Ecuación: (x − 2)² = 12(y + 1).</strong> Su directriz es y = k − p = −4.</p>
+  </div>
+
+  <div class="example-box">
+    <h2>Ejemplo 9: a partir del foco y la directriz</h2>
+    <p>Encuentra la ecuación de la parábola con foco F(−1, 3) y directriz x = 3.</p>
+    <ol class="steps">
+      <li><span>La directriz es vertical, así que el eje es horizontal (y = 3, que pasa por el foco) y la ecuación es de la forma (y − k)² = 4p(x − h).</span></li>
+      <li><span>El vértice está a la mitad entre el foco y la directriz: la x es (−1 + 3) ÷ 2 = 1 y la y es la del foco, 3. <strong>V(1, 3)</strong>.</span></li>
+      <li><span>El foco está <strong>2 unidades a la izquierda</strong> del vértice: <strong>p = −2</strong> (abre hacia la izquierda).</span></li>
+      <li><span>Sustituye h = 1, k = 3 y 4p = −8: (y − 3)² = −8(x − 1).</span></li>
+    </ol>
+    <p><strong>Ecuación: (y − 3)² = −8(x − 1).</strong></p>
+  </div>
+
+  <p class="section-label">Resumen</p>
+  <div class="example-box">
+    <ul class="def-list">
+      <li><strong>Vértice (h,k):</strong> (y − k)² = 4p(x − h) y (x − h)² = 4p(y − k). Foco a p unidades del vértice, directriz a p unidades del otro lado.</li>
+      <li>El signo de <strong>p</strong> dice hacia dónde abre: derecha o arriba si p &gt; 0; izquierda o abajo si p &lt; 0.</li>
+      <li>El <strong>lado recto</strong> mide 4|p|, pasa por el foco y ayuda a graficar.</li>
+    </ul>
+  </div>
+
+  <div class="page-next">
+    <span class="lbl">Siguiente subtema</span>
+    <a href="tema-08-parabola-ecuacion-general.html">Parábola: ecuación general →</a>
+  </div>
+
+  <footer class="site-footer">
+    DTI. Maria del Carmen Pérez Zarate · Matemáticas · IEMS
+  </footer>
+
+</body>
+</html>

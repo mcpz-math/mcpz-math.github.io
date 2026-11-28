@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parábola: ecuación general — Matemáticas 3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Karla:wght@400;700&family=IBM+Plex+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+  <nav class="site-nav">
+    <a class="brand" href="../index.html"><span class="mark"></span> DTI. Maria del Carmen Pérez Zarate</a>
+    <a class="back" href="tema-08-parabola.html">← Parábola</a>
+  </nav>
+
+  <div class="course-header">
+    <div class="k">Matemáticas 3 · Tema 8 · Subtema</div>
+    <h1>Parábola: ecuación general</h1>
+  </div>
+
+  <p class="section-label" id="ecuacion-general">Ecuación general: de la general al vértice y al foco</p>
+  <div class="prose">
+    <p>Si desarrollas los paréntesis de la ecuación ordinaria, queda la <strong>ecuación general</strong> de la parábola. Es la ecuación de
+       segundo grado de la introducción (Ax² + Cy² + Dx + Ey + F = 0) con <strong>una sola letra al cuadrado</strong>:</p>
+  </div>
+  <div class="example-box">
+    <ul class="def-list">
+      <li><strong>Eje horizontal</strong> (abre a la derecha o a la izquierda): A = 0, queda <strong>Cy² + Dx + Ey + F = 0</strong>, con D ≠ 0.</li>
+      <li><strong>Eje vertical</strong> (abre hacia arriba o hacia abajo): C = 0, queda <strong>Ax² + Dx + Ey + F = 0</strong>, con E ≠ 0.</li>
+    </ul>
+    <p style="margin-top:1rem;">Para encontrar el vértice, el foco y la directriz hay que regresar a la forma ordinaria, y eso se hace
+       <strong>completando el cuadrado</strong> de la letra que está al cuadrado, igual que en la circunferencia.</p>
+  </div>
+
+  <p class="section-label no-caps">Pasos para pasar de la general a la ordinaria</p>
+  <ol class="steps">
+    <li><span>Identifica la letra que está <strong>al cuadrado</strong>. Si su coeficiente no es 1, <strong>divide toda la ecuación</strong> entre ese número.</span></li>
+    <li><span><strong>Agrupa</strong> los términos de esa letra del lado izquierdo y pasa todo lo demás (la otra letra y el número) al lado derecho.</span></li>
+    <li><span><strong>Completa el cuadrado</strong>: suma la mitad del coeficiente elevada al cuadrado, <strong>a los dos lados</strong>.</span></li>
+    <li><span>Escribe el lado izquierdo como <strong>binomio al cuadrado</strong>.</span></li>
+    <li><span><strong>Factoriza el lado derecho</strong>, sacando el coeficiente de la otra letra: queda 4p(x − h) o 4p(y − k).</span></li>
+    <li><span>Lee el <strong>vértice</strong> (h, k) (signos contrarios a los de los paréntesis), calcula <strong>p</strong> y encuentra el foco y la directriz.</span></li>
+  </ol>
+
+  <p class="section-label no-caps">Ejemplos con la ecuación general</p>
+
+  <div class="example-box">
+    <h2>Ejemplo 10: eje horizontal</h2>
+    <span class="eq">y² − 6y − 8x + 25 = 0</span>
+    <ol class="steps">
+      <li><span>Sólo y está al cuadrado (no hay x²): es una parábola con eje horizontal y su coeficiente ya es 1.</span></li>
+      <li><span>Agrupa la y y pasa el resto a la derecha: y² − 6y = 8x − 25.</span></li>
+      <li><span>La mitad de −6 es −3 y (−3)² = 9. Suma 9 a los dos lados: y² − 6y + 9 = 8x − 25 + 9, es decir, y² − 6y + 9 = 8x − 16.</span></li>
+      <li><span>Binomio: (y − 3)² = 8x − 16.</span></li>
+      <li><span>Saca factor común 8 en el lado derecho: (y − 3)² = 8(x − 2).</span></li>
+    </ol>
+    <p><strong>Vértice (2, 3). 4p = 8, p = 2: abre hacia la derecha, foco (4, 3) y directriz x = 0.</strong></p>
+  </div>
+
+  <div class="example-box">
+    <h2>Ejemplo 11: eje vertical</h2>
+    <span class="eq">x² + 4x + 8y − 4 = 0</span>
+    <ol class="steps">
+      <li><span>Sólo x está al cuadrado: eje vertical. Agrupa la x: x² + 4x = −8y + 4.</span></li>
+      <li><span>La mitad de 4 es 2 y 2² = 4. Suma 4 a los dos lados: x² + 4x + 4 = −8y + 4 + 4.</span></li>
+      <li><span>Binomio: (x + 2)² = −8y + 8.</span></li>
+      <li><span>Saca factor común −8: (x + 2)² = −8(y − 1).</span></li>
+    </ol>
+    <p><strong>Vértice (−2, 1). 4p = −8, p = −2: abre hacia abajo, foco (−2, −1) y directriz y = 3.</strong></p>
+  </div>
+
+  <div class="example-box">
+    <h2>Ejemplo 12: cuando el coeficiente no es 1</h2>
+    <span class="eq">3y² − 12y − 24x + 12 = 0</span>
+    <ol class="steps">
+      <li><span>Sólo y está al cuadrado y su coeficiente es 3. Divide toda la ecuación entre 3: y² − 4y − 8x + 4 = 0.</span></li>
+      <li><span>Agrupa: y² − 4y = 8x − 4.</span></li>
+      <li><span>La mitad de −4 es −2 y (−2)² = 4: y² − 4y + 4 = 8x − 4 + 4, es decir, y² − 4y + 4 = 8x.</span></li>
+      <li><span>Binomio: (y − 2)² = 8x. Como 8x = 8(x − 0), el vértice tiene h = 0.</span></li>
+    </ol>
+    <p><strong>Vértice (0, 2). p = 2: abre hacia la derecha, foco (2, 2) y directriz x = −2.</strong></p>
+  </div>
+
+  <div class="example-box">
+    <h2>Ejemplo 13: cuando p no es un número entero</h2>
+    <span class="eq">y² + 4y − 6x − 2 = 0</span>
+    <ol class="steps">
+      <li><span>Agrupa: y² + 4y = 6x + 2.</span></li>
+      <li><span>La mitad de 4 es 2 y 2² = 4: y² + 4y + 4 = 6x + 2 + 4.</span></li>
+      <li><span>Binomio y factor común: (y + 2)² = 6x + 6 = 6(x + 1).</span></li>
+      <li><span>Vértice: <strong>V(−1, −2)</strong>. 4p = 6, entonces p =
+        <span class="frac frac-inline"><span class="num">6</span><span class="den">4</span></span> =
+        <span class="frac frac-inline"><span class="num">3</span><span class="den">2</span></span>.</span></li>
+      <li><span>Foco: (h + p, k) =
+        (−1 + <span class="frac frac-inline"><span class="num">3</span><span class="den">2</span></span>, −2) =
+        <strong>(<span class="frac frac-inline"><span class="num">1</span><span class="den">2</span></span>, −2)</strong>.
+        Directriz: x = h − p = −1 − <span class="frac frac-inline"><span class="num">3</span><span class="den">2</span></span> =
+        <strong>−<span class="frac frac-inline"><span class="num">5</span><span class="den">2</span></span></strong>.</span></li>
+    </ol>
+    <p>Abre hacia la derecha. El lado recto mide 4p = 6.</p>
+  </div>
+
+  <div class="example-box">
+    <h2>Ejemplo 14: de la ecuación ordinaria a la general</h2>
+    <span class="eq">(x − 1)² = 12(y + 2)</span>
+    <ol class="steps">
+      <li><span>Desarrolla el binomio y distribuye el 12: x² − 2x + 1 = 12y + 24.</span></li>
+      <li><span>Pasa todo al lado izquierdo, para que quede igualada a cero: x² − 2x + 1 − 12y − 24 = 0.</span></li>
+      <li><span>Junta los números: x² − 2x − 12y − 23 = 0.</span></li>
+    </ol>
+    <p><strong>Ecuación general: x² − 2x − 12y − 23 = 0.</strong> (Puedes revisar completando el cuadrado: debes regresar a la ordinaria.)</p>
+  </div>
+
+  <p class="section-label">Resumen</p>
+  <div class="example-box">
+    <ul class="def-list">
+      <li><strong>Ecuación general:</strong> una sola letra al cuadrado. Divide entre su coeficiente, <strong>completa el cuadrado</strong> y saca factor común en el otro lado para llegar a la ordinaria.</li>
+    </ul>
+  </div>
+
+  <div class="page-next">
+    <span class="lbl">Siguiente tema</span>
+    <a href="tema-09-elipse.html">Elipse →</a>
+  </div>
+
+  <footer class="site-footer">
+    DTI. Maria del Carmen Pérez Zarate · Matemáticas · IEMS
+  </footer>
+
+</body>
+</html>

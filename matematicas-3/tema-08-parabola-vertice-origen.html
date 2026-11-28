@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parábola con vértice en el origen — Matemáticas 3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Karla:wght@400;700&family=IBM+Plex+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+  <nav class="site-nav">
+    <a class="brand" href="../index.html"><span class="mark"></span> DTI. Maria del Carmen Pérez Zarate</a>
+    <a class="back" href="tema-08-parabola.html">← Parábola</a>
+  </nav>
+
+  <div class="course-header">
+    <div class="k">Matemáticas 3 · Tema 8 · Subtema</div>
+    <h1>Parábola con vértice en el origen</h1>
+  </div>
+
+  <p class="section-label" id="vertice-origen">Vértice en (0,0): de la definición a la ecuación</p>
+  <div class="prose">
+    <p>Empecemos con una parábola que abre a la derecha, con el vértice en el origen. Si la distancia del vértice al foco es p,
+       el foco es <strong>F(p, 0)</strong> y la directriz es la recta <strong>x = −p</strong>.</p>
+    <p>Un punto P(x, y) está en la parábola cuando su distancia al foco es igual a su distancia a la directriz. La distancia de P al
+       foco sale con el teorema de Pitágoras, y la distancia de P a la directriz es |x + p|:</p>
+  </div>
+  <div class="example-box">
+    <span class="eq">√((x − p)² + y²) = |x + p|</span>
+    <ol class="steps">
+      <li><span>Eleva al cuadrado los dos lados: (x − p)² + y² = (x + p)².</span></li>
+      <li><span>Desarrolla los binomios: x² − 2px + p² + y² = x² + 2px + p².</span></li>
+      <li><span>Cancela x² y p² de los dos lados y junta: y² = 4px.</span></li>
+    </ol>
+    <p>Esa es la ecuación de la parábola con <strong>vértice (0, 0)</strong>, <strong>foco (p, 0)</strong> y <strong>directriz x = −p</strong>.
+       Si el eje fuera el eje y, el procedimiento sería igual y quedaría x² = 4py.</p>
+  </div>
+
+  <p class="section-label">Las cuatro direcciones</p>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr><th>Ecuación</th><th>Abre hacia…</th><th>Foco</th><th>Directriz</th><th>Eje</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>y² = 4px</strong></td><td>la derecha si p &gt; 0<br>la izquierda si p &lt; 0</td><td>(p, 0)</td><td>x = −p</td><td>el eje x</td></tr>
+        <tr><td><strong>x² = 4py</strong></td><td>arriba si p &gt; 0<br>abajo si p &lt; 0</td><td>(0, p)</td><td>y = −p</td><td>el eje y</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose">
+    <p>Una pista rápida: la letra que está <strong>al cuadrado</strong> te dice sobre qué eje se abre la parábola. Si y está al
+       cuadrado, abre hacia los lados (derecha o izquierda); si x está al cuadrado, abre hacia arriba o hacia abajo. El signo del
+       número del lado derecho dice hacia cuál de las dos.</p>
+  </div>
+  <div class="callout">
+    <div class="k no-caps">¡Cuidado!</div>
+    <p>El número que multiplica a la letra lineal es <strong>4p</strong>, no p. En y² = 8x el coeficiente es 8 = 4p, así que
+       <strong>p = 2</strong>.</p>
+  </div>
+  <div class="example-box">
+    <h2>El lado recto</h2>
+    <p>En y² = 4px, el foco está en x = p. Sustituye x = p: y² = 4p², así que y = ±2p. Los extremos del lado recto son
+       <strong>(p, 2p)</strong> y <strong>(p, −2p)</strong>, y su longitud es <strong>4|p|</strong>. En x² = 4py los extremos son (2p, p) y (−2p, p).
+       Estos dos puntos, junto con el vértice, son muy útiles para <strong>graficar</strong>.</p>
+  </div>
+
+  <p class="section-label no-caps">Ejemplos con vértice en (0,0)</p>
+
+  <div class="example-box">
+    <h2>Ejemplo 1: de la ecuación a sus elementos</h2>
+    <span class="eq">y² = 8x</span>
+    <ol class="steps">
+      <li><span>La letra al cuadrado es y y el número de la derecha es positivo: abre hacia la <strong>derecha</strong>.</span></li>
+      <li><span>4p = 8, entonces <strong>p = 2</strong>.</span></li>
+      <li><span>Foco: (p, 0) = <strong>(2, 0)</strong>. Directriz: x = −p, es decir, <strong>x = −2</strong>.</span></li>
+      <li><span>Lado recto: mide 4p = 8 y sus extremos son (2, 4) y (2, −4).</span></li>
+    </ol>
+    <p>Es la parábola de la figura que se mueve en la página de <a href="tema-08-parabola.html#parabola-demo"><strong>Parábola</strong></a>.</p>
+  </div>
+
+  <div class="example-box">
+    <h2>Ejemplo 2: la parábola abre hacia abajo</h2>
+    <span class="eq">x² = −12y</span>
+    <ol class="steps">
+      <li><span>Ahora x está al cuadrado y el número es negativo: abre hacia <strong>abajo</strong>.</span></li>
+      <li><span>4p = −12, entonces <strong>p = −3</strong>.</span></li>
+      <li><span>Foco: (0, p) = <strong>(0, −3)</strong>. Directriz: y = −p, es decir, <strong>y = 3</strong>.</span></li>
+      <li><span>Lado recto: mide |4p| = 12 y sus extremos son (6, −3) y (−6, −3).</span></li>
+    </ol>
+  </div>
+
+  <div class="example-box">
+    <h2>Ejemplo 3: a partir del foco</h2>
+    <p>Encuentra la ecuación de la parábola con vértice en el origen y foco en (0, 5).</p>
+    <ol class="steps">
+      <li><span>El foco está sobre el eje y, arriba del vértice: la ecuación es de la forma x² = 4py con <strong>p = 5</strong>.</span></li>
+      <li><span>Sustituye: x² = 4(5)y.</span></li>
+    </ol>
+    <p><strong>Ecuación: x² = 20y.</strong> Su directriz es y = −5.</p>
+  </div>
+
+  <div class="example-box">
+    <h2>Ejemplo 4: a partir de la directriz</h2>
+    <p>Encuentra la ecuación de la parábola con vértice en el origen y directriz x = 4.</p>
+    <ol class="steps">
+      <li><span>La directriz es una recta vertical, así que el eje es el eje x: la ecuación es y² = 4px.</span></li>
+      <li><span>La directriz es x = −p, entonces −p = 4 y <strong>p = −4</strong>. El foco queda en (−4, 0): la parábola abre hacia la izquierda.</span></li>
+      <li><span>Sustituye: y² = 4(−4)x.</span></li>
+    </ol>
+    <p><strong>Ecuación: y² = −16x.</strong></p>
+  </div>
+
+  <div class="example-box">
+    <h2>Ejemplo 5: a partir de un punto</h2>
+    <p>Encuentra la ecuación de la parábola con vértice en el origen, que abre hacia la derecha y pasa por el punto (3, 6).</p>
+    <ol class="steps">
+      <li><span>Abre hacia la derecha: y² = 4px con p &gt; 0.</span></li>
+      <li><span>Como (3, 6) está en la parábola, cumple la ecuación: 6² = 4p(3), es decir, 36 = 12p.</span></li>
+      <li><span>Despeja: <strong>p = 3</strong>.</span></li>
+    </ol>
+    <p><strong>Ecuación: y² = 12x.</strong> Foco (3, 0) y directriz x = −3.</p>
+  </div>
+
+  <p class="section-label no-caps">Para graficarla</p>
+  <ol class="steps">
+    <li><span>Marca el <strong>vértice</strong> (el origen).</span></li>
+    <li><span>Calcula p y marca el <strong>foco</strong>. Dibuja la <strong>directriz</strong> (opcional, pero ayuda a ver la curva).</span></li>
+    <li><span>Marca los <strong>extremos del lado recto</strong>: son dos puntos de la parábola que están a 2|p| del eje, uno a cada lado del foco.</span></li>
+    <li><span>Dibuja la curva por el vértice y por esos dos puntos, abriéndola hacia donde indica el signo de p. Si quieres más precisión, calcula otros puntos sustituyendo valores.</span></li>
+  </ol>
+
+  <div class="callout">
+    <div class="k no-caps">Conexión con las funciones cuadráticas</div>
+    <p>La parábola f(x) = ax² que ya conoces del Tema 5 es la misma curva: de y = ax² sale x² =
+       <span class="frac frac-inline"><span class="num">1</span><span class="den">a</span></span> y, así que
+       4p = <span class="frac frac-inline"><span class="num">1</span><span class="den">a</span></span> y
+       p = <span class="frac frac-inline"><span class="num">1</span><span class="den">4a</span></span>. Por ejemplo, la parábola y = x² tiene
+       p = <span class="frac frac-inline"><span class="num">1</span><span class="den">4</span></span>: su foco está en
+       (0, <span class="frac frac-inline"><span class="num">1</span><span class="den">4</span></span>) y su directriz es
+       y = −<span class="frac frac-inline"><span class="num">1</span><span class="den">4</span></span>.</p>
+  </div>
+
+  <p class="section-label">Resumen</p>
+  <div class="example-box">
+    <ul class="def-list">
+      <li>Una parábola son los puntos que están a la <strong>misma distancia del foco y de la directriz</strong>. Su vértice queda a la mitad entre los dos.</li>
+      <li><strong>Vértice (0,0):</strong> y² = 4px (eje horizontal) y x² = 4py (eje vertical). El número que multiplica a la letra lineal es <strong>4p</strong>.</li>
+      <li>El signo de <strong>p</strong> dice hacia dónde abre: derecha o arriba si p &gt; 0; izquierda o abajo si p &lt; 0.</li>
+      <li>El <strong>lado recto</strong> mide 4|p|, pasa por el foco y ayuda a graficar.</li>
+    </ul>
+  </div>
+
+  <div class="page-next">
+    <span class="lbl">Siguiente subtema</span>
+    <a href="tema-08-parabola-vertice-hk.html">Parábola con vértice en (h,k) →</a>
+  </div>
+
+  <footer class="site-footer">
+    DTI. Maria del Carmen Pérez Zarate · Matemáticas · IEMS
+  </footer>
+
+</body>
+</html>
