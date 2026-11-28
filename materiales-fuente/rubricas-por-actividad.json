@@ -725,6 +725,68 @@
         "clave": ["A = 1 y C = 4", "No es una circunferencia. Porque los coeficientes de x² y de y² son distintos (A ≠ C): no se puede dividir entre un número para que los dos queden en 1, y no se llega a la forma (x − h)² + (y − k)² = r²."] }
     ]
   },
+  "serie18elipseorigen": {
+    "titulo": "Serie 18. Elipse con centro en (0,0)",
+    "claveTitulo": "Serie 18 · Clave de respuestas (sólo para la profesora)",
+    "autor": "DTI. Maria del Carmen Pérez Zarate",
+    "estudiante": "Estudiante________________________________________________  Fecha______________  Grupo______________",
+    "propositoTitulo": "PROPÓSITO",
+    "proposito": "Evaluar el desarrollo de habilidades para trabajar con la elipse de centro en el origen: reconocer en su ecuación si el eje mayor es horizontal o vertical; obtener a, b y c (con a² = b² + c²), los vértices, los extremos del eje menor, los focos, el lado recto y la excentricidad; igualar la ecuación a 1 cuando hace falta; graficarla; y escribir la ecuación a partir de sus elementos, justificando cada paso.",
+    "instruccionesTitulo": "INSTRUCCIONES:",
+    "instruccionesIntro": "Resuelve cada ejercicio:",
+    "pasos": [
+      "Haz tus cálculos en el cuaderno y escribe tus respuestas en la hoja. En «Procedimiento» escribe los cálculos principales, un cálculo en cada renglón.",
+      "Recuerda que a² es siempre el denominador más grande: si está debajo de x² el eje mayor es horizontal, y si está debajo de y² es vertical. Los denominadores son a² y b², no a y b; c se obtiene con c² = a² − b².",
+      "En los ejercicios 1 y 2 haz la gráfica en una hoja aparte, cuadriculada y con el número del ejercicio: marca el centro, los dos vértices, los extremos del eje menor y los focos, y únelos con una curva suave y ovalada.",
+      "En los ejercicios 4 y 5 primero divide toda la ecuación entre el número de la derecha para que quede igualada a 1.",
+      "En los ejercicios 6 a 10 decide primero si el eje mayor es horizontal o vertical y después escribe la ecuación."
+    ],
+    "partes": [
+      { "titulo": "Parte 1 · De la ecuación a sus elementos y a la gráfica (ejercicios 1 a 3)", "n": 3 },
+      { "titulo": "Parte 2 · Cuando no está igualada a 1 (ejercicios 4 y 5)", "n": 2 },
+      { "titulo": "Parte 3 · De los elementos a la ecuación (ejercicios 6 a 8)", "n": 3 },
+      { "titulo": "Parte 4 · Con los vértices y un punto (ejercicios 9 y 10)", "n": 2 }
+    ],
+    "lineaProc": "Procedimiento: ______________________",
+    "lineaProc2": "_______________________________________",
+    "lineaPor": "Porque: _____________________________",
+    "lineaPor2": "_______________________________________",
+    "rubricaTitulo": "Rúbrica (matriz de niveles de evaluación)",
+    "claveNota": "Todas las elipses tienen centro en (0, 0). En los ejercicios 1 y 2 el alumno grafica en hoja aparte: centro, vértices, extremos del eje menor y focos bien ubicados, y una curva ovalada sin picos. Se acepta el lado recto y la excentricidad como fracción sin simplificar si está bien calculada.",
+    "sdf": ["Horizontal", "Vertical"],
+    "ejercicios": [
+      { "enunciado": "${x^2|25}+{y^2|16}=1$",
+        "lineas": ["Eje mayor:   @sdf", "a = ______    b = ______    c = ______", "Vértices: ( ___ , ___ ) y ( ___ , ___ )", "Extremos del eje menor: ( ___ , ___ ) y ( ___ , ___ )", "Focos: ( ___ , ___ ) y ( ___ , ___ )", "Lado recto: ______    e = ______", "Gráfica en hoja aparte.", "@proc"],
+        "clave": ["Eje mayor horizontal (25 está debajo de x²)", "a² = 25", "a = 5", "b² = 16", "b = 4", "c² = 25 − 16", "c² = 9", "c = 3", "Vértices (5, 0) y (−5, 0)", "Extremos del eje menor (0, 4) y (0, −4)", "Focos (3, 0) y (−3, 0)", "$LR={2(16)|5}$", "$LR={32|5}$", "$e={3|5}$"] },
+      { "enunciado": "${x^2|36}+{y^2|100}=1$",
+        "lineas": ["Eje mayor:   @sdf", "a = ______    b = ______    c = ______", "Vértices: ( ___ , ___ ) y ( ___ , ___ )", "Extremos del eje menor: ( ___ , ___ ) y ( ___ , ___ )", "Focos: ( ___ , ___ ) y ( ___ , ___ )", "Lado recto: ______    e = ______", "Gráfica en hoja aparte.", "@proc"],
+        "clave": ["Eje mayor vertical (100 está debajo de y²)", "a² = 100", "a = 10", "b² = 36", "b = 6", "c² = 100 − 36", "c² = 64", "c = 8", "Vértices (0, 10) y (0, −10)", "Extremos del eje menor (6, 0) y (−6, 0)", "Focos (0, 8) y (0, −8)", "$LR={2(36)|10}$", "$LR={72|10}$", "$LR={36|5}$", "$e={8|10}$", "$e={4|5}$"] },
+      { "enunciado": "${x^2|169}+{y^2|25}=1$",
+        "lineas": ["Eje mayor:   @sdf", "a = ______    b = ______    c = ______", "Vértices: ( ___ , ___ ) y ( ___ , ___ )", "Extremos del eje menor: ( ___ , ___ ) y ( ___ , ___ )", "Focos: ( ___ , ___ ) y ( ___ , ___ )", "Lado recto: ______    e = ______", "@proc"],
+        "clave": ["Eje mayor horizontal (169 está debajo de x²)", "a² = 169", "a = 13", "b² = 25", "b = 5", "c² = 169 − 25", "c² = 144", "c = 12", "Vértices (13, 0) y (−13, 0)", "Extremos del eje menor (0, 5) y (0, −5)", "Focos (12, 0) y (−12, 0)", "$LR={2(25)|13}$", "$LR={50|13}$", "$e={12|13}$"] },
+      { "enunciado": "$64x^2+100y^2=6400$",
+        "lineas": ["Igualada a 1: ______________________", "Eje mayor:   @sdf", "a = ______    b = ______    c = ______", "Vértices: ( ___ , ___ ) y ( ___ , ___ )", "Focos: ( ___ , ___ ) y ( ___ , ___ )", "@proc"],
+        "clave": ["Se divide todo entre 6400:", "${64x^2|6400}+{100y^2|6400}={6400|6400}$", "${x^2|100}+{y^2|64}=1$", "Eje mayor horizontal", "a = 10", "b = 8", "c² = 100 − 64", "c² = 36", "c = 6", "Vértices (10, 0) y (−10, 0)", "Focos (6, 0) y (−6, 0)"] },
+      { "enunciado": "$25x^2+9y^2=225$",
+        "lineas": ["Igualada a 1: ______________________", "Eje mayor:   @sdf", "a = ______    b = ______    c = ______", "Vértices: ( ___ , ___ ) y ( ___ , ___ )", "Focos: ( ___ , ___ ) y ( ___ , ___ )", "@proc"],
+        "clave": ["Se divide todo entre 225:", "${25x^2|225}+{9y^2|225}={225|225}$", "${x^2|9}+{y^2|25}=1$", "Eje mayor vertical", "a = 5", "b = 3", "c² = 25 − 9", "c² = 16", "c = 4", "Vértices (0, 5) y (0, −5)", "Focos (0, 4) y (0, −4)"] },
+      { "enunciado": "Vértices (0, 13) y (0, −13); focos (0, 5) y (0, −5).",
+        "lineas": ["Eje mayor:   @sdf", "a = ______    c = ______    b² = ______", "Ecuación: ______________________", "@proc"],
+        "clave": ["Eje mayor vertical (los vértices están sobre el eje y)", "a = 13", "c = 5", "b² = a² − c²", "b² = 169 − 25", "b² = 144", "${x^2|144}+{y^2|169}=1$"] },
+      { "enunciado": "Focos (8, 0) y (−8, 0); el eje menor mide 12.",
+        "lineas": ["Eje mayor:   @sdf", "c = ______    b = ______    a² = ______", "Ecuación: ______________________", "@proc"],
+        "clave": ["Eje mayor horizontal (los focos están sobre el eje x)", "c = 8", "2b = 12", "b = 6", "a² = b² + c²", "a² = 36 + 64", "a² = 100", "${x^2|100}+{y^2|36}=1$"] },
+      { "enunciado": "Vértices (15, 0) y (−15, 0); excentricidad $e={4|5}$.",
+        "lineas": ["Eje mayor:   @sdf", "a = ______    c = ______    b² = ______", "Ecuación: ______________________", "@proc"],
+        "clave": ["Eje mayor horizontal", "a = 15", "$e={c|a}={4|5}$", "$c={4(15)|5}$", "c = 12", "b² = 225 − 144", "b² = 81", "${x^2|225}+{y^2|81}=1$"] },
+      { "enunciado": "Vértices (4, 0) y (−4, 0); la elipse pasa por el punto (2, 3).",
+        "lineas": ["Eje mayor:   @sdf", "a² = ______    b² = ______", "Ecuación: ______________________", "@proc"],
+        "clave": ["Eje mayor horizontal, a = 4, a² = 16", "Se sustituye (2, 3) en ${x^2|16}+{y^2|b^2}=1$:", "${4|16}+{9|b^2}=1$", "${9|b^2}=1-{1|4}$", "${9|b^2}={3|4}$", "b² = 12", "${x^2|16}+{y^2|12}=1$"] },
+      { "enunciado": "Vértices (0, 10) y (0, −10); la elipse pasa por el punto (3, 8).",
+        "lineas": ["Eje mayor:   @sdf", "a² = ______    b² = ______", "Ecuación: ______________________", "@proc"],
+        "clave": ["Eje mayor vertical, a = 10, a² = 100", "Se sustituye (3, 8) en ${x^2|b^2}+{y^2|100}=1$:", "${9|b^2}+{64|100}=1$", "${9|b^2}=1-{64|100}$", "${9|b^2}={36|100}$", "b² = 25", "${x^2|25}+{y^2|100}=1$"] }
+    ]
+  },
   "actividades": [
     {
       "id": "signos",
@@ -3190,6 +3252,77 @@
           "n3": "Valida con ejemplos: comprueba con un caso numérico que el punto medio queda a la misma distancia de los extremos, o intercambia los extremos y obtiene el mismo punto medio, y da ejemplos de errores comunes.",
           "n4": "Explica la estructura del argumento: el punto medio divide al segmento en dos partes iguales (hipótesis), por lo que sus coordenadas son el promedio de las de los extremos (conclusión). Comprueba la longitud de las dos mitades con la fórmula de la distancia.",
           "n5": "Elabora una cadena de argumentos que generaliza: deduce la fórmula del punto medio con letras para cualquier segmento, justifica el procedimiento para encontrar un extremo desconocido y relaciona el punto medio con la distancia (cada mitad mide la mitad de la longitud del segmento)."
+        }
+      ]
+    },
+    {
+      "id": "serie18elipseorigen",
+      "titulo": "Matemáticas 3 · Tema 9 · Serie 18: elipse con centro en (0,0) (Word)",
+      "file": "",
+      "ocurrencia": 0,
+      "evidencia": [
+        "Las 10 respuestas de la hoja: eje mayor horizontal o vertical, a, b y c, vértices, extremos del eje menor, focos, lado recto, excentricidad y ecuaciones, con el procedimiento escrito renglón por renglón.",
+        "Las dos gráficas en hoja aparte (ejercicios 1 y 2): centro, vértices, extremos del eje menor y focos bien ubicados y una curva ovalada sin picos.",
+        "En los ejercicios 4, 5, 9 y 10, la división entre el número de la derecha o la sustitución del punto, escritas paso a paso."
+      ],
+      "errores": [
+        "Toma a y b como los denominadores: si los denominadores son 25 y 16 dice que a = 25 y b = 16 (olvida sacar la raíz cuadrada).",
+        "Calcula c con c² = a² + b² (como en Pitágoras con c de hipotenusa) en lugar de c² = a² − b².",
+        "Decide horizontal o vertical por el orden de los términos y no por el denominador más grande: dice que es horizontal una elipse con 36 debajo de x² y 100 debajo de y².",
+        "Pone los vértices o los focos sobre el eje equivocado: en una elipse vertical escribe (±a, 0) en lugar de (0, ±a).",
+        "En 64x² + 100y² = 6400 divide sólo un término entre 6400, o pone 64 debajo de x² y 100 debajo de y² (cruza los denominadores).",
+        "Al escribir la ecuación desde los elementos pone a y b en lugar de a² y b² en los denominadores, o pone a² debajo de la variable equivocada.",
+        "Confunde el lado recto (2b² entre a) con 2b, o calcula la excentricidad como a entre c en lugar de c entre a (le sale mayor que 1)."
+      ],
+      "rows": [
+        {
+          "id": "COM",
+          "observar": [
+            "Escribe los cálculos que lo llevan a la respuesta, uno en cada renglón (a² = …, a = …, c² = a² − b², el lado recto y la excentricidad).",
+            "Usa el vocabulario adecuado (eje mayor, eje menor, vértices, focos, lado recto, excentricidad, horizontal, vertical).",
+            "Rotula su gráfica: el centro, los vértices, los extremos del eje menor y los focos."
+          ],
+          "n1": "Escribe sólo los resultados, sin cálculos, y casi no usa vocabulario matemático; su gráfica no tiene rótulos o no se entiende. No usa ningún apoyo, como un dibujo o una tabla.",
+          "n23": "Escribe algunos cálculos pero omite otros (por ejemplo, no muestra cómo obtiene c o cómo iguala a 1) y usa el vocabulario de manera limitada; su gráfica tiene los vértices pero le faltan los focos o los extremos del eje menor.",
+          "n4": "Escribe los cálculos renglón por renglón en casi todos los ejercicios, con el vocabulario adecuado, y explica con claridad por qué el eje mayor es horizontal o vertical. Su gráfica está rotulada con claridad; puede tener una omisión menor.",
+          "n5": "Expresa su trabajo por diferentes medios (ecuación, cálculos, gráfica y palabras) con notación correcta, y explica de manera oral o escrita cómo obtendría los elementos o la ecuación de una elipse nueva."
+        },
+        {
+          "id": "REP_GEO",
+          "observar": [
+            "Ubica los vértices a unidades del centro sobre el eje mayor y los extremos del eje menor b unidades sobre el otro eje.",
+            "Ubica los focos sobre el eje mayor, c unidades del centro, dentro de la elipse.",
+            "Une los puntos con una curva suave y ovalada, sin picos en los vértices, alargada hacia el lado correcto."
+          ],
+          "n1": "Sabe que la elipse es un óvalo, pero la dibuja a mano libre sin ubicar los vértices, alargada hacia el lado equivocado o con picos.",
+          "n23": "Describe la elipse (centro en el origen, eje mayor y eje menor) y ubica los vértices en los casos sencillos, pero se equivoca al ubicar los focos o confunde el eje mayor con el menor en la elipse vertical.",
+          "n4": "Ubica correctamente el centro, los vértices, los extremos del eje menor y los focos en las dos gráficas, e interpreta en el dibujo si el eje mayor es horizontal o vertical. La curva es suave y ovalada.",
+          "n5": "Infiere e integra las relaciones: sin graficar anticipa cómo se verá la elipse (hacia dónde está alargada, qué tan alargada según la excentricidad, dónde quedan los focos) y lo confirma con la gráfica."
+        },
+        {
+          "id": "REP_ALG",
+          "observar": [
+            "Saca la raíz cuadrada de los denominadores para obtener a y b, y calcula c con c² = a² − b².",
+            "Iguala la ecuación a 1 dividiendo todos los términos entre el número de la derecha.",
+            "Escribe la ecuación desde los elementos con a² debajo de la variable del eje mayor; sustituye un punto y despeja b²."
+          ],
+          "n1": "Aún no usa correctamente las expresiones algebraicas: toma los denominadores como a y b, calcula c con c² = a² + b² o no sabe cómo escribir la ecuación desde los elementos.",
+          "n23": "Hace uso de la sintaxis y la semántica del lenguaje algebraico en los casos directos (de la ecuación igualada a 1 a sus elementos), pero se equivoca al igualar a 1, al usar la excentricidad o al sustituir un punto para obtener b².",
+          "n4": "Comprende y maneja las propiedades del lenguaje algebraico: obtiene a, b, c, los vértices, los focos, el lado recto y la excentricidad; iguala a 1; escribe la ecuación desde los vértices, los focos, el eje menor, la excentricidad o un punto.",
+          "n5": "Dota de significado y generaliza las propiedades: explica por qué a² es el denominador más grande, por qué c² = a² − b² sale de la definición de la elipse y por qué la excentricidad de una elipse siempre está entre 0 y 1."
+        },
+        {
+          "id": "ARG",
+          "observar": [
+            "Justifica si el eje mayor es horizontal o vertical señalando dónde está el denominador más grande, no sólo dice la respuesta.",
+            "Verifica su ecuación sustituyendo un vértice, un extremo del eje menor o el punto dado (por ejemplo, que el punto (2, 3) cumple la ecuación del ejercicio 9).",
+            "Explica por qué los focos quedan sobre el eje mayor y dentro de la elipse (c es menor que a)."
+          ],
+          "n1": "Defiende su respuesta con frases como «así se ve» o «me salió», sin señalar el denominador más grande ni verificar.",
+          "n2": "Explica con sus palabras («el número más grande está debajo de y², por eso está parada») por qué decidió así, con pocos términos matemáticos.",
+          "n3": "Valida con ejemplos: sustituye los vértices o el punto dado para comprobar que cumplen su ecuación y da ejemplos y no-ejemplos de puntos de la elipse.",
+          "n4": "Explica la estructura del argumento: como a > b (hipótesis), a² es el denominador más grande y el eje mayor está del lado de esa variable (conclusión). Verifica su conclusión sustituyendo los vértices.",
+          "n5": "Elabora una cadena de argumentos que generaliza: relaciona la suma constante 2a de la definición con a² = b² + c² y con la ecuación, y explica qué pasa cuando a = b (circunferencia). Distingue convencerse con un dibujo de demostrar."
         }
       ]
     }

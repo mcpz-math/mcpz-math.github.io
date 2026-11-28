@@ -2237,3 +2237,9 @@ Registro de lo que vamos haciendo, en orden cronológico.
 
 ## 2026-11-28 (Elipse: se quitó la tarjeta «Introducción» de los subtemas)
 - En `matematicas-3/tema-09-elipse.html` se quitó la tarjeta «Introducción» de la lista de subtemas (quedan Centro (0,0), Centro (h,k) y Ecuación general). La página `tema-09-elipse-introduccion.html` sigue existiendo y se llega a ella desde el enlace «Introducción a la elipse» de la página Centro (0,0). Pedido de Carmen.
+
+## 2026-11-28 (Serie 18: elipse con centro en el origen, en Word)
+- Se generó `Escritorio\IEMS\Matemàticas III\Serie 18_Elipse centro en el origen.docx` y su `_CLAVE.docx` (10 ejercicios en 4 partes: de la ecuación a sus elementos y la gráfica; cuando no está igualada a 1; de los elementos a la ecuación; con los vértices y un punto), con su rúbrica de la matriz de niveles (Comunicación, Representación geométrica, Representación algebraica y Argumentación). La clave va un cálculo por renglón.
+- Datos en `materiales-fuente/rubricas-por-actividad.json` (bloque y actividad `serie18elipseorigen`); se regeneró la guía `Guia_para_evaluar_con_la_matriz.docx`.
+- `generar-serie-circunferencia.ps1` ahora entiende fracciones apiladas en las ecuaciones de Word: `{x^2|25}` = x² sobre 25.
+- No se sube al sitio (regla «Sin descargas»).

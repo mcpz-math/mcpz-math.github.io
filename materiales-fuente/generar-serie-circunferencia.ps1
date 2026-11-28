@@ -8,6 +8,7 @@
 # Mini-lenguaje de cada linea del JSON: "$x^2+y^2=$" = ecuacion de Word (con "^2" = exponente de un caracter);
 # "@proc" = renglones de Procedimiento; "@por" = renglones de Porque; "@sdf" = casillas Sobre / Dentro / Fuera;
 # "@sdf2" = un segundo juego de casillas (lista "sdf2" del bloque), para una serie que necesita dos.
+# "{x^2|25}" dentro de $...$ = fraccion apilada (x^2 sobre 25).
 # Una serie nueva (p. ej. serie9circorigen, con -Serie serie9circorigen) solo trae titulo, claveTitulo y ejercicios:
 # lo demas (propositos, instrucciones, partes, rubrica, nota de la clave) se toma de serie8circorigen.
 # -Plantilla: bloque del que se toma lo que falta (por defecto serie8circorigen; para las series de centro (h,k): serie10circhk).
@@ -65,7 +66,20 @@ function MParse([string]$t) {
   if ($buf -ne '') { $out += (MR $buf) }
   return $out
 }
-function Mat([string]$t) { return '<m:oMath>' + (MParse $t) + '</m:oMath>' }
+# fracciones apiladas: "{x^2|25}" = x^2 sobre 25 (nunca con diagonal)
+function MParseF([string]$t) {
+  $out = ''; $pos = 0
+  foreach ($m in [regex]::Matches($t, '\{([^{}|]*)\|([^{}]*)\}')) {
+    $pre = $t.Substring($pos, $m.Index - $pos)
+    if ($pre -ne '') { $out += (MParse $pre) }
+    $out += '<m:f><m:fPr><m:ctrlPr>' + $cm + '</m:ctrlPr></m:fPr><m:num>' + (MParse $m.Groups[1].Value) + '</m:num><m:den>' + (MParse $m.Groups[2].Value) + '</m:den></m:f>'
+    $pos = $m.Index + $m.Length
+  }
+  $rest = $t.Substring($pos)
+  if ($rest -ne '') { $out += (MParse $rest) }
+  return $out
+}
+function Mat([string]$t) { return '<m:oMath>' + (MParseF $t) + '</m:oMath>' }
 
 # texto con ecuaciones entre $...$ y casillas @sdf
 $sz = 18
