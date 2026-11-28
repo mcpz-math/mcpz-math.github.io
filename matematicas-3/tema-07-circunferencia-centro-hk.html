@@ -188,9 +188,9 @@
     <h2>Ejemplo 6: centro (2, −1) y pasa por el punto (5, 3)</h2>
     <ol class="steps">
       <li><span>El radio es la distancia del centro al punto:
-        <span class="calc"><span>r² = (5 − 2)² + (3 − (−1))²</span><span>r² = 3² + 4²</span><span>r² = 9 + 16</span><span>r² = <strong>25</strong></span></span></span></li>
+        <span class="calc"><span>r = <span class="rad">√<span class="radicand">(5 − 2)² + (3 − (−1))²</span></span></span><span>r = <span class="rad">√<span class="radicand">3² + 4²</span></span></span><span>r = <span class="rad">√<span class="radicand">9 + 16</span></span></span><span>r = <span class="rad">√<span class="radicand">25</span></span></span><span>r = <strong>5</strong></span></span></span></li>
       <li><span>Ecuación ordinaria:
-        <span class="calc"><span>(x − 2)² + (y + 1)² = 25</span></span></span></li>
+        <span class="calc"><span>(x − 2)² + (y + 1)² = 5²</span><span>(x − 2)² + (y + 1)² = 25</span></span></span></li>
       <li><span>Desarrolla y pasa el 25 al lado izquierdo:
         <span class="calc"><span>(x² − 4x + 4) + (y² + 2y + 1) = 25</span><span>x² − 4x + 4 + y² + 2y + 1 − 25 = 0</span></span></span></li>
       <li><span>Junta los números:
@@ -207,9 +207,9 @@
         <span class="calc"><span>k = <span class="frac frac-inline"><span class="num">2 + (−6)</span><span class="den">2</span></span></span><span>k = <span class="frac frac-inline"><span class="num">−4</span><span class="den">2</span></span></span><span>k = −2</span></span>
         El centro es <strong>(2, −2)</strong>.</span></li>
       <li><span>El radio es la distancia del centro a un extremo, por ejemplo (5, −6):
-        <span class="calc"><span>r² = (5 − 2)² + (−6 − (−2))²</span><span>r² = 3² + (−4)²</span><span>r² = 9 + 16</span><span>r² = <strong>25</strong></span></span></span></li>
+        <span class="calc"><span>r = <span class="rad">√<span class="radicand">(5 − 2)² + (−6 − (−2))²</span></span></span><span>r = <span class="rad">√<span class="radicand">3² + (−4)²</span></span></span><span>r = <span class="rad">√<span class="radicand">9 + 16</span></span></span><span>r = <span class="rad">√<span class="radicand">25</span></span></span><span>r = <strong>5</strong></span></span></span></li>
       <li><span>Ecuación ordinaria:
-        <span class="calc"><span>(x − 2)² + (y + 2)² = 25</span></span></span></li>
+        <span class="calc"><span>(x − 2)² + (y + 2)² = 5²</span><span>(x − 2)² + (y + 2)² = 25</span></span></span></li>
       <li><span>Desarrolla y pasa el 25 al lado izquierdo:
         <span class="calc"><span>(x² − 4x + 4) + (y² + 4y + 4) = 25</span><span>x² − 4x + 4 + y² + 4y + 4 − 25 = 0</span></span></span></li>
       <li><span>Junta los números:
@@ -261,7 +261,7 @@
       <li>El <strong>centro</strong> es (h, k) y el <strong>radio</strong> es r. Los signos dentro de los paréntesis son los contrarios a los del centro.</li>
       <li>Para llegar a la <strong>ecuación general</strong>: desarrolla los binomios, pasa r² a la izquierda y junta los números.</li>
       <li>La ecuación general es <strong>x² + y² + Dx + Ey + F = 0</strong>, con D = −2h, E = −2k y F = h² + k² − r².</li>
-      <li>Si te dan un punto de la circunferencia, calcula r² con la distancia al centro; si te dan los extremos de un diámetro, el centro es su punto medio.</li>
+      <li>Si te dan un punto de la circunferencia, el radio r es la distancia del centro a ese punto (se calcula con raíz cuadrada); si te dan los extremos de un diámetro, el centro es su punto medio.</li>
     </ul>
     <p style="margin-top:0.8rem;">En el siguiente subtema harás el camino contrario: a partir de la ecuación general, encontrarás el centro y el radio.</p>
   </div>
@@ -424,15 +424,14 @@
     for (i = BANK.length - 1; i > 0; i--) { var j = ri(0, i), tmp = BANK[i]; BANK[i] = BANK[j]; BANK[j] = tmp; } // mezclar
 
     // ---- piezas de explicación ----
-    function hintD(hc, D) { return '<strong>D = −2h</strong> = −2(' + tn(hc) + ') = ' + tn(D) + ' (el coeficiente de x).'; }
-    function hintE(kc, E) { return '<strong>E = −2k</strong> = −2(' + tn(kc) + ') = ' + tn(E) + ' (el coeficiente de y).'; }
-    function hintF(hc, kc, R, F) { return '<strong>F = h² + k² − r²</strong> = ' + sq(hc) + ' + ' + sq(kc) + ' − ' + R + ' = ' + (hc * hc) + ' + ' + (kc * kc) + ' − ' + R + ' = ' + tn(F) + ' (el número solo).'; }
-    function solGeneral(hc, kc, R) {
-      var D = -2 * hc, E = -2 * kc, F = hc * hc + kc * kc - R;
-      return 'Ordinaria: ' + ord(hc, kc, R) + '<br>' +
-             'Desarrollo: ' + expand('x', hc) + ' + ' + expand('y', kc) + ' = ' + R + '<br>' +
-             'Números: ' + (hc * hc) + ' + ' + (kc * kc) + ' − ' + R + ' = ' + tn(F) + '<br>' +
-             'General: <strong>' + gen(D, E, F) + '</strong>' + circleSVG(hc, kc, Math.round(Math.sqrt(R)));
+    function raiz(t) { return '<span class="rad">√<span class="radicand">' + t + '</span></span>'; }
+    // conR: escribe primero el radio al cuadrado (r²) antes de la ecuación ordinaria con el número
+    function solGeneral(hc, kc, R, conR) {
+      var D = -2 * hc, E = -2 * kc, F = hc * hc + kc * kc - R, r = Math.round(Math.sqrt(R));
+      return '<strong>Ecuación ordinaria:</strong><br>' + (conR ? binom('x', hc) + ' + ' + binom('y', kc) + ' = ' + r + '²<br>' : '') + ord(hc, kc, R) + '<br>' +
+             '<strong>Desarrolla los binomios:</strong><br>' + expand('x', hc) + ' + ' + expand('y', kc) + ' = ' + R + '<br>' +
+             '<strong>Junta los números:</strong><br>' + (hc * hc) + ' + ' + (kc * kc) + ' − ' + R + ' = ' + tn(F) + '<br>' +
+             '<strong>Ecuación general:</strong><br><strong>' + gen(D, E, F) + '</strong>' + circleSVG(hc, kc, Math.round(Math.sqrt(R)));
     }
 
     // ---- tarjeta genérica: casillas numéricas y, si spec.gen existe, una casilla para escribir la ecuación general ----
@@ -468,9 +467,9 @@
             if (q.R.x2 || q.R.y2 || q.R.x || q.R.y || q.R.c) return { bad: true, msg: '<span class="no">La ecuación general va igualada a cero:</span> pasa todos los términos al lado izquierdo.' };
             var L = q.L, g = spec.gen, errs = [];
             if (L.x2 !== 1 || L.y2 !== 1) errs.push('En la ecuación general los coeficientes de x² y de y² son <strong>1</strong>.');
-            if (L.x !== g.D) errs.push('El coeficiente de x no es correcto. ' + g.hD);
-            if (L.y !== g.E) errs.push('El coeficiente de y no es correcto. ' + g.hE);
-            if (L.c !== g.F) errs.push('El número solo no es correcto. ' + g.hF);
+            if (L.x !== g.D) errs.push('El término en x no es correcto.');
+            if (L.y !== g.E) errs.push('El término en y no es correcto.');
+            if (L.c !== g.F) errs.push('El número solo no es correcto.');
             if (errs.length) { wrong.push('g'); msgs = msgs.concat(errs); }
           }
           return { wrong: wrong, msgs: msgs, total: total };
@@ -479,7 +478,7 @@
       };
     }
     function F_(f, label, aria, ans, hint) { return { f: f, label: label, aria: aria, ans: ans, hint: hint }; }
-    function G_(hc, kc, R) { var D = -2 * hc, E = -2 * kc, F = hc * hc + kc * kc - R; return { D: D, E: E, F: F, hD: hintD(hc, D), hE: hintE(kc, E), hF: hintF(hc, kc, R, F) }; }
+    function G_(hc, kc, R) { return { D: -2 * hc, E: -2 * kc, F: hc * hc + kc * kc - R }; }
 
     Practica.setup({
       id: 'ch', bank: BANK, anchor: 'ejercicios-circ-hk',
@@ -490,30 +489,33 @@
           return card(e, n, {
             head: 'Centro (' + tn(hc) + ', ' + tn(kc) + ') y radio ' + e.r,
             ask: 'Escribe la ecuación general de la circunferencia',
-            fields: [], gen: G_(hc, kc, R), sol: solGeneral(hc, kc, R), graf: [hc, kc, e.r]
+            fields: [], gen: G_(hc, kc, R), sol: solGeneral(hc, kc, R, true), graf: [hc, kc, e.r]
           });
         }
         if (e.t === 'B') {
-          dx = e.a - hc; dy = e.b - kc; R = dx * dx + dy * dy;
-          var solR = 'r² = (' + tn(e.a) + ' − ' + par(hc) + ')² + (' + tn(e.b) + ' − ' + par(kc) + ')²<br>r² = ' + sq(dx) + ' + ' + sq(dy) + '<br>r² = ' + (dx * dx) + ' + ' + (dy * dy) + '<br>r² = <strong>' + R + '</strong>';
+          dx = e.a - hc; dy = e.b - kc; R = dx * dx + dy * dy; var rB = Math.round(Math.sqrt(R));
+          var solR = '<strong>Calcula el radio (la distancia del centro al punto):</strong><br>r = ' + raiz('(' + tn(e.a) + ' − ' + par(hc) + ')² + (' + tn(e.b) + ' − ' + par(kc) + ')²') +
+                     '<br>r = ' + raiz(sq(dx) + ' + ' + sq(dy)) + '<br>r = ' + raiz((dx * dx) + ' + ' + (dy * dy)) + '<br>r = ' + raiz(String(R)) + '<br>r = <strong>' + rB + '</strong>';
           return card(e, n, {
             head: 'Centro (' + tn(hc) + ', ' + tn(kc) + '); la circunferencia pasa por el punto (' + tn(e.a) + ', ' + tn(e.b) + ')',
-            ask: 'Encuentra r² y escribe la ecuación general',
-            fields: [F_('R', 'r² =', 'r al cuadrado', R, 'r² es el cuadrado de la distancia del centro al punto: r² = (' + tn(e.a) + ' − ' + par(hc) + ')² + (' + tn(e.b) + ' − ' + par(kc) + ')² = ' + sq(dx) + ' + ' + sq(dy) + ' = ' + R + '.')],
-            gen: G_(hc, kc, R), sol: solR + '<br>' + solGeneral(hc, kc, R), graf: [hc, kc, Math.round(Math.sqrt(R))]
+            ask: 'Encuentra el radio r y escribe la ecuación general',
+            fields: [F_('r', 'r =', 'radio', rB, 'El radio no es correcto: es la distancia del centro al punto.')],
+            gen: G_(hc, kc, R), sol: solR + '<br>' + solGeneral(hc, kc, R, true), graf: [hc, kc, rB]
           });
         }
         if (e.t === 'C') {
           var x1 = hc - e.dx, y1 = kc - e.dy, x2 = hc + e.dx, y2 = kc + e.dy;
-          R = e.dx * e.dx + e.dy * e.dy;
+          R = e.dx * e.dx + e.dy * e.dy; var rC = Math.round(Math.sqrt(R));
           return card(e, n, {
             head: 'Los extremos de un diámetro son (' + tn(x1) + ', ' + tn(y1) + ') y (' + tn(x2) + ', ' + tn(y2) + ')',
-            ask: 'Encuentra el centro (h, k) y r², y escribe la ecuación general',
-            fields: [F_('h', 'h =', 'h', hc, 'El centro es el punto medio del diámetro: h = ' + fr(tn(x1) + ' + ' + par(x2), 2) + ' = ' + fr(tn(x1 + x2), 2) + ' = ' + tn(hc) + '.'),
-                     F_('k', 'k =', 'k', kc, 'El centro es el punto medio del diámetro: k = ' + fr(tn(y1) + ' + ' + par(y2), 2) + ' = ' + fr(tn(y1 + y2), 2) + ' = ' + tn(kc) + '.'),
-                     F_('R', 'r² =', 'r al cuadrado', R, 'r² es el cuadrado de la distancia del centro a un extremo: (' + tn(x2) + ' − ' + par(hc) + ')² + (' + tn(y2) + ' − ' + par(kc) + ')² = ' + sq(e.dx) + ' + ' + sq(e.dy) + ' = ' + R + '.')],
-            gen: G_(hc, kc, R), graf: [hc, kc, Math.round(Math.sqrt(R))],
-            sol: 'Centro: (' + fr(tn(x1) + ' + ' + par(x2), 2) + ', ' + fr(tn(y1) + ' + ' + par(y2), 2) + ')<br>Centro: (' + tn(hc) + ', ' + tn(kc) + ')<br>r² = ' + sq(e.dx) + ' + ' + sq(e.dy) + '<br>r² = ' + (e.dx * e.dx) + ' + ' + (e.dy * e.dy) + '<br>r² = ' + R + '<br>' + solGeneral(hc, kc, R)
+            ask: 'Encuentra el centro (h, k) y el radio r, y escribe la ecuación general',
+            fields: [F_('h', 'h =', 'h', hc, 'h no es correcto: el centro es el punto medio del diámetro.'),
+                     F_('k', 'k =', 'k', kc, 'k no es correcto: el centro es el punto medio del diámetro.'),
+                     F_('r', 'r =', 'radio', rC, 'El radio no es correcto: es la distancia del centro a un extremo del diámetro.')],
+            gen: G_(hc, kc, R), graf: [hc, kc, rC],
+            sol: '<strong>Centro (el punto medio del diámetro):</strong><br>(' + fr(tn(x1) + ' + ' + par(x2), 2) + ', ' + fr(tn(y1) + ' + ' + par(y2), 2) + ')<br>(' + fr(tn(x1 + x2), 2) + ', ' + fr(tn(y1 + y2), 2) + ')<br>(' + tn(hc) + ', ' + tn(kc) + ')' +
+                 '<br><strong>Calcula el radio (la distancia del centro al extremo (' + tn(x2) + ', ' + tn(y2) + ')):</strong><br>r = ' + raiz('(' + tn(x2) + ' − ' + par(hc) + ')² + (' + tn(y2) + ' − ' + par(kc) + ')²') +
+                 '<br>r = ' + raiz(sq(e.dx) + ' + ' + sq(e.dy)) + '<br>r = ' + raiz((e.dx * e.dx) + ' + ' + (e.dy * e.dy)) + '<br>r = ' + raiz(String(R)) + '<br>r = <strong>' + rC + '</strong><br>' + solGeneral(hc, kc, R, true)
           });
         }
         if (e.t === 'D') {
@@ -523,8 +525,8 @@
             ask: 'Encuentra el centro (h, k) y el radio r',
             fields: [F_('h', 'h =', 'h', hc, 'En (x − h)² el signo es el contrario al del centro: ' + (hc === 0 ? 'como aparece sólo x², h = 0.' : (hc > 0 ? '(x − ' + hc + ') → h = ' + hc + '.' : '(x + ' + (-hc) + ') = (x − (' + M + (-hc) + ')) → h = ' + tn(hc) + '.'))),
                      F_('k', 'k =', 'k', kc, 'En (y − k)² el signo es el contrario al del centro: ' + (kc === 0 ? 'como aparece sólo y², k = 0.' : (kc > 0 ? '(y − ' + kc + ') → k = ' + kc + '.' : '(y + ' + (-kc) + ') = (y − (' + M + (-kc) + ')) → k = ' + tn(kc) + '.'))),
-                     F_('r', 'r =', 'r', e.r, 'El número de la derecha es r² = ' + R + '. El radio es su raíz cuadrada positiva: r = √' + R + ' = ' + e.r + '.')],
-            sol: 'Centro (' + tn(hc) + ', ' + tn(kc) + ')<br>r² = ' + R + '<br>r = √' + R + '<br>r = <strong>' + e.r + '</strong>' + circleSVG(hc, kc, e.r),
+                     F_('r', 'r =', 'r', e.r, 'El radio no es correcto: es la raíz cuadrada del número de la derecha.')],
+            sol: '<strong>Centro (signos contrarios a los de los paréntesis):</strong><br>(' + tn(hc) + ', ' + tn(kc) + ')<br><strong>Radio (la raíz cuadrada del número de la derecha):</strong><br>r = ' + raiz(String(R)) + '<br>r = <strong>' + e.r + '</strong>' + circleSVG(hc, kc, e.r),
             graf: [hc, kc, e.r]
           });
         }

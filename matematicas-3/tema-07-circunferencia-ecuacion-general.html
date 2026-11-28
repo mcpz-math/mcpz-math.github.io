@@ -334,15 +334,15 @@
     // ---- explicación de completar cuadrados ----
     function pasos(kk, hc, kc, N) {
       var D = -2 * hc, E = -2 * kc, F = hc * hc + kc * kc - N, s = '';
-      if (kk !== 1) s += 'Divide toda la ecuación entre ' + kk + ': ' + genEq(1, 1, D, E, F) + '<br>';
-      s += 'Agrupa y pasa el número: ' + group('x', hc) + ' + ' + group('y', kc) + ' = ' + tn(-F) + '<br>';
+      if (kk !== 1) s += '<strong>Divide toda la ecuación entre ' + kk + ':</strong><br>' + genEq(1, 1, D, E, F) + '<br>';
+      s += '<strong>Agrupa y pasa el número al otro lado:</strong><br>' + group('x', hc) + ' + ' + group('y', kc) + ' = ' + tn(-F) + '<br>';
       if (hc !== 0 || kc !== 0) {
         var sum = [], sp = [];
         if (hc !== 0) { sp.push('la mitad de ' + tn(D) + ' es ' + tn(-hc) + ' y ' + par(-hc) + '² = ' + (hc * hc)); sum.push(hc * hc); }
         if (kc !== 0) { sp.push('la mitad de ' + tn(E) + ' es ' + tn(-kc) + ' y ' + par(-kc) + '² = ' + (kc * kc)); sum.push(kc * kc); }
-        s += 'Completa cuadrados (' + sp.join('; ') + ') y suma a los dos lados: ' + done('x', hc) + ' + ' + done('y', kc) + ' = ' + tn(-F) + ' + ' + sum.join(' + ') + '<br>';
+        s += '<strong>Completa cuadrados y suma a los dos lados:</strong><br>' + sp.join('<br>') + '<br>' + done('x', hc) + ' + ' + done('y', kc) + ' = ' + tn(-F) + ' + ' + sum.join(' + ') + '<br>';
       }
-      s += 'Ordinaria: <strong>' + ord(hc, kc, N) + '</strong>';
+      s += '<strong>Ecuación ordinaria:</strong><br><strong>' + ord(hc, kc, N) + '</strong>';
       return s;
     }
 

@@ -2205,3 +2205,9 @@ Registro de lo que vamos haciendo, en orden cronológico.
 - Todas las fracciones están apiladas (clase `.frac`) y las raíces con barra (clase `.rad`). En el temario (`matematicas-3/index.html`) Elipse ahora muestra también el subtema «Introducción».
 - Se comprobó a mano cada ejemplo (a, b, c, vértices, focos, lados rectos, excentricidades y cada paso de completar cuadrados, desarrollando de regreso), que el HTML esté balanceado y que las páginas se vean bien en computadora y en celular (sin nada que se salga de la pantalla).
 - Pendiente (si Carmen los quiere): ejercicios con revisión automática, rúbrica con la matriz y Series en Word, como en Circunferencia.
+
+## 2026-11-28 (Soluciones con pasos en negritas, sin fórmulas que confunden y radio con raíz cuadrada)
+- A pedido de Carmen, en las soluciones de los ejercicios de **Circunferencia** (centro (0,0), centro (h,k) y ecuación general) **el nombre de cada paso va en negritas** y en su propio renglón («Ecuación ordinaria:», «Desarrolla los binomios:», «Junta los números:», «Ecuación general:», «Completa cuadrados y suma a los dos lados:», etc.), con los cálculos debajo, un renglón cada uno.
+- En los ejercicios de **centro (h,k)** se quitaron las pistas con fórmulas («E = −2k = …», «F = h² + k² − r² = …»), porque confundían: ahora sólo dice qué término no es correcto, y la respuesta correcta muestra todo el procedimiento.
+- También en **centro (h,k)**, el radio ahora se pide como **r** (no r²) y se calcula con **raíz cuadrada**: r = √[(x₂ − h)² + (y₂ − k)²], un renglón por paso, hasta r = 5; después la ordinaria se escribe con = 5² y = 25. Se cambiaron igual los ejemplos 6 y 7 y el resumen de la página.
+- Se revisó en la vista previa (soluciones de los tres tipos de tarjeta y la gráfica) sin errores.
