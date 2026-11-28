@@ -6,7 +6,8 @@
 # Uso: powershell -ExecutionPolicy Bypass -File generar-serie-circunferencia.ps1 -Root <sitio> -Base <Serie.docx> -Out <serie.docx> [-OutClave <clave.docx>]
 # Script solo ASCII: el texto con acentos viene del JSON (UTF-8).
 # Mini-lenguaje de cada linea del JSON: "$x^2+y^2=$" = ecuacion de Word (con "^2" = exponente de un caracter);
-# "@proc" = renglones de Procedimiento; "@por" = renglones de Porque; "@sdf" = casillas Sobre / Dentro / Fuera.
+# "@proc" = renglones de Procedimiento; "@por" = renglones de Porque; "@sdf" = casillas Sobre / Dentro / Fuera;
+# "@sdf2" = un segundo juego de casillas (lista "sdf2" del bloque), para una serie que necesita dos.
 # Una serie nueva (p. ej. serie9circorigen, con -Serie serie9circorigen) solo trae titulo, claveTitulo y ejercicios:
 # lo demas (propositos, instrucciones, partes, rubrica, nota de la clave) se toma de serie8circorigen.
 # -Plantilla: bloque del que se toma lo que falta (por defecto serie8circorigen; para las series de centro (h,k): serie10circhk).
@@ -77,7 +78,9 @@ function Rico([string]$t, [int]$size = 18, [bool]$bold = $false) {
     if ($txt.Contains('@sdf')) {
       $pre = $txt.Substring(0, $txt.IndexOf('@sdf'))
       if ($pre -ne '') { $r += (Run $pre $size $bold) }
-      foreach ($o in $s.sdf) { $r += (Run $boxOff $size $false $false 'Segoe UI Symbol') + (Run (' ' + $o + '     ') $size) }
+      $opts = $s.sdf
+      if ($txt.Contains('@sdf2')) { $opts = $s.sdf2 }
+      foreach ($o in $opts) { $r += (Run $boxOff $size $false $false 'Segoe UI Symbol') + (Run (' ' + $o + '     ') $size) }
     } elseif ($txt -ne '') { $r += (Run $txt $size $bold) }
   }
   return $r
