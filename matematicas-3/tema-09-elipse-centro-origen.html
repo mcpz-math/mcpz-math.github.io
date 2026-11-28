@@ -33,38 +33,112 @@
   <p class="section-label">La ecuación con centro en (0,0)</p>
   <div class="example-box">
     <span class="eq"><span class="frac"><span class="num">x²</span><span class="den">a²</span></span> + <span class="frac"><span class="num">y²</span><span class="den">b²</span></span> = 1</span>
-    <p style="margin-top:1rem;">Es la ecuación de la elipse con <strong>centro (0, 0)</strong> y <strong>eje mayor horizontal</strong>
-       (sobre el eje x). Recuerda que <strong>a &gt; b</strong> y que <strong>a² = b² + c²</strong>.</p>
-  </div>
-
-  <div class="example-box">
-    <h2>¿De dónde sale?</h2>
-    <p>Pon los focos en F′(−c, 0) y F(c, 0). Un punto P(x, y) está en la elipse cuando PF′ + PF = 2a. Cada distancia sale con el
-       teorema de Pitágoras:</p>
-    <span class="eq"><span class="rad">√<span class="radicand">(x + c)² + y²</span></span> + <span class="rad">√<span class="radicand">(x − c)² + y²</span></span> = 2a</span>
-    <ol class="steps">
-      <li><span>Deja una raíz sola:
-        <span class="calc"><span><span class="rad">√<span class="radicand">(x + c)² + y²</span></span> = 2a − <span class="rad">√<span class="radicand">(x − c)² + y²</span></span></span></span></span></li>
-      <li><span>Eleva al cuadrado los dos lados:
-        <span class="calc"><span>(x + c)² + y² = 4a² − 4a<span class="rad">√<span class="radicand">(x − c)² + y²</span></span> + (x − c)² + y²</span></span></span></li>
-      <li><span>Desarrolla los binomios y cancela x², c² y y² de los dos lados. Luego divide entre −4:
-        <span class="calc"><span>4cx − 4a² = −4a<span class="rad">√<span class="radicand">(x − c)² + y²</span></span></span><span>a<span class="rad">√<span class="radicand">(x − c)² + y²</span></span> = a² − cx</span></span></span></li>
-      <li><span>Eleva otra vez al cuadrado:
-        <span class="calc"><span>a²(x² − 2cx + c² + y²) = a⁴ − 2a²cx + c²x²</span></span></span></li>
-      <li><span>Cancela −2a²cx y junta los términos:
-        <span class="calc"><span>(a² − c²)x² + a²y² = a²(a² − c²)</span></span></span></li>
-      <li><span>Como a² − c² = b², cambia a² − c² por b². Después divide todo entre a²b²:
-        <span class="calc"><span>b²x² + a²y² = a²b²</span><span><strong><span class="frac frac-inline"><span class="num">x²</span><span class="den">a²</span></span> + <span class="frac frac-inline"><span class="num">y²</span><span class="den">b²</span></span> = 1</strong></span></span></span></li>
-    </ol>
-  </div>
-
-  <div class="prose">
-    <p>Si la elipse está “parada”, con el eje mayor sobre el eje y, el procedimiento es el mismo pero con los focos en (0, ±c), y
-       a² queda debajo de y²:</p>
-  </div>
-  <div class="example-box">
     <span class="eq"><span class="frac"><span class="num">x²</span><span class="den">b²</span></span> + <span class="frac"><span class="num">y²</span><span class="den">a²</span></span> = 1</span>
-    <p style="margin-top:1rem;">Elipse con <strong>centro (0, 0)</strong> y <strong>eje mayor vertical</strong> (sobre el eje y).</p>
+    <p style="margin-top:1rem;">Son las ecuaciones de la elipse con <strong>centro (0, 0)</strong>. En la primera, a² está debajo de x²: el
+       <strong>eje mayor es horizontal</strong> (sobre el eje x). En la segunda, a² está debajo de y²: el <strong>eje mayor es
+       vertical</strong> (sobre el eje y). Recuerda que <strong>a &gt; b</strong> y que <strong>a² = b² + c²</strong>.</p>
+  </div>
+
+  <p class="section-label no-caps">Así se ven: ¿dónde está a²?</p>
+  <div class="case-grid">
+    <div class="case-card">
+      <svg viewBox="0 0 200 190" width="200" height="190" role="img" aria-label="Elipse acostada x cuadrada entre 25 más y cuadrada entre 9 igual a 1: a = 5 sobre el eje x y b = 3 sobre el eje y">
+        <g stroke="#56604f" stroke-width="1.2"><line x1="8" y1="95" x2="192" y2="95"/><line x1="100" y1="8" x2="100" y2="182"/></g>
+        <ellipse cx="100" cy="95" rx="80" ry="48" fill="rgba(196,232,107,0.28)" stroke="#14301f" stroke-width="2.6"/>
+        <line x1="100" y1="95" x2="180" y2="95" stroke="#d9650b" stroke-width="3.2" stroke-linecap="round"/>
+        <line x1="100" y1="95" x2="100" y2="47" stroke="#3f6b4a" stroke-width="3.2" stroke-linecap="round"/>
+        <circle cx="36" cy="95" r="4.5" fill="#c4e86b" stroke="#14301f" stroke-width="1.4"/>
+        <circle cx="164" cy="95" r="4.5" fill="#c4e86b" stroke="#14301f" stroke-width="1.4"/>
+        <circle cx="20" cy="95" r="3.5" fill="#14301f"/><circle cx="180" cy="95" r="3.5" fill="#14301f"/>
+        <g font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">
+          <text x="140" y="111" fill="#d9650b" text-anchor="middle">a = 5</text>
+          <text x="106" y="64" fill="#3f6b4a">b = 3</text>
+          <text x="194" y="110" fill="#56604f" font-weight="400" text-anchor="end">x</text>
+          <text x="106" y="18" fill="#56604f" font-weight="400">y</text>
+        </g>
+      </svg>
+      <h3>a² debajo de x²</h3>
+      <p><span class="frac frac-inline"><span class="num">x²</span><span class="den">25</span></span> + <span class="frac frac-inline"><span class="num">y²</span><span class="den">9</span></span> = 1.
+         a² = 25 está debajo de x²: la elipse está <strong>acostada</strong> (eje mayor horizontal).</p>
+    </div>
+    <div class="case-card">
+      <svg viewBox="0 0 200 190" width="200" height="190" role="img" aria-label="Elipse parada x cuadrada entre 9 más y cuadrada entre 25 igual a 1: a = 5 sobre el eje y y b = 3 sobre el eje x">
+        <g stroke="#56604f" stroke-width="1.2"><line x1="8" y1="95" x2="192" y2="95"/><line x1="100" y1="6" x2="100" y2="184"/></g>
+        <ellipse cx="100" cy="95" rx="48" ry="80" fill="rgba(196,232,107,0.28)" stroke="#14301f" stroke-width="2.6"/>
+        <line x1="100" y1="95" x2="100" y2="15" stroke="#d9650b" stroke-width="3.2" stroke-linecap="round"/>
+        <line x1="100" y1="95" x2="148" y2="95" stroke="#3f6b4a" stroke-width="3.2" stroke-linecap="round"/>
+        <circle cx="100" cy="31" r="4.5" fill="#c4e86b" stroke="#14301f" stroke-width="1.4"/>
+        <circle cx="100" cy="159" r="4.5" fill="#c4e86b" stroke="#14301f" stroke-width="1.4"/>
+        <circle cx="100" cy="15" r="3.5" fill="#14301f"/><circle cx="100" cy="175" r="3.5" fill="#14301f"/>
+        <g font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">
+          <text x="94" y="58" fill="#d9650b" text-anchor="end">a = 5</text>
+          <text x="124" y="88" fill="#3f6b4a" text-anchor="middle">b = 3</text>
+          <text x="194" y="110" fill="#56604f" font-weight="400" text-anchor="end">x</text>
+          <text x="88" y="14" fill="#56604f" font-weight="400" text-anchor="end">y</text>
+        </g>
+      </svg>
+      <h3>a² debajo de y²</h3>
+      <p><span class="frac frac-inline"><span class="num">x²</span><span class="den">9</span></span> + <span class="frac frac-inline"><span class="num">y²</span><span class="den">25</span></span> = 1.
+         a² = 25 está debajo de y²: la elipse está <strong>parada</strong> (eje mayor vertical).</p>
+    </div>
+  </div>
+  <div class="prose">
+    <p>En los dos dibujos, el segmento <strong style="color:#d9650b;">naranja</strong> mide a (del centro al vértice) y el
+       <strong style="color:#3f6b4a;">verde</strong> mide b. Los focos (en verde-lima) siempre quedan sobre el eje mayor, el de a.</p>
+  </div>
+
+  <p class="section-label no-caps">Así se ven: ¿qué pasa si a crece?</p>
+  <div class="prose">
+    <p>En estos dibujos b = 3 no cambia; sólo cambia a. <strong>Entre más grande es a comparada con b, más alargada se ve la
+       elipse</strong> y más se separan sus focos. Si a = b, ya no es elipse: es una circunferencia.</p>
+  </div>
+  <div class="case-grid dos-por-dos">
+    <div class="case-card">
+      <svg viewBox="0 0 160 90" width="160" height="90" role="img" aria-label="Con a = 3 y b = 3 la curva es una circunferencia">
+        <g stroke="#56604f" stroke-width="1"><line x1="4" y1="45" x2="156" y2="45"/><line x1="80" y1="4" x2="80" y2="86"/></g>
+        <ellipse cx="80" cy="45" rx="30" ry="30" fill="rgba(196,232,107,0.28)" stroke="#14301f" stroke-width="2.4"/>
+        <circle cx="80" cy="45" r="3.5" fill="#c4e86b" stroke="#14301f" stroke-width="1.2"/>
+      </svg>
+      <h3>a = 3 (igual que b)</h3>
+      <p><span class="frac frac-inline"><span class="num">x²</span><span class="den">9</span></span> + <span class="frac frac-inline"><span class="num">y²</span><span class="den">9</span></span> = 1.
+         Es una <strong>circunferencia</strong>: los dos focos se juntan en el centro.</p>
+    </div>
+    <div class="case-card">
+      <svg viewBox="0 0 160 90" width="160" height="90" role="img" aria-label="Con a = 4 y b = 3 la elipse es un poco alargada">
+        <g stroke="#56604f" stroke-width="1"><line x1="4" y1="45" x2="156" y2="45"/><line x1="80" y1="4" x2="80" y2="86"/></g>
+        <ellipse cx="80" cy="45" rx="40" ry="30" fill="rgba(196,232,107,0.28)" stroke="#14301f" stroke-width="2.4"/>
+        <circle cx="53.5" cy="45" r="3.5" fill="#c4e86b" stroke="#14301f" stroke-width="1.2"/>
+        <circle cx="106.5" cy="45" r="3.5" fill="#c4e86b" stroke="#14301f" stroke-width="1.2"/>
+      </svg>
+      <h3>a = 4</h3>
+      <p><span class="frac frac-inline"><span class="num">x²</span><span class="den">16</span></span> + <span class="frac frac-inline"><span class="num">y²</span><span class="den">9</span></span> = 1.
+         Casi redonda, apenas <strong>un poco alargada</strong>.</p>
+    </div>
+    <div class="case-card">
+      <svg viewBox="0 0 160 90" width="160" height="90" role="img" aria-label="Con a = 5 y b = 3 la elipse es más alargada">
+        <g stroke="#56604f" stroke-width="1"><line x1="4" y1="45" x2="156" y2="45"/><line x1="80" y1="4" x2="80" y2="86"/></g>
+        <ellipse cx="80" cy="45" rx="50" ry="30" fill="rgba(196,232,107,0.28)" stroke="#14301f" stroke-width="2.4"/>
+        <circle cx="40" cy="45" r="3.5" fill="#c4e86b" stroke="#14301f" stroke-width="1.2"/>
+        <circle cx="120" cy="45" r="3.5" fill="#c4e86b" stroke="#14301f" stroke-width="1.2"/>
+      </svg>
+      <h3>a = 5</h3>
+      <p><span class="frac frac-inline"><span class="num">x²</span><span class="den">25</span></span> + <span class="frac frac-inline"><span class="num">y²</span><span class="den">9</span></span> = 1.
+         <strong>Más alargada</strong>; los focos se separan.</p>
+    </div>
+    <div class="case-card">
+      <svg viewBox="0 0 160 90" width="160" height="90" role="img" aria-label="Con a = 7 y b = 3 la elipse es muy alargada">
+        <g stroke="#56604f" stroke-width="1"><line x1="4" y1="45" x2="156" y2="45"/><line x1="80" y1="4" x2="80" y2="86"/></g>
+        <ellipse cx="80" cy="45" rx="70" ry="30" fill="rgba(196,232,107,0.28)" stroke="#14301f" stroke-width="2.4"/>
+        <circle cx="16.8" cy="45" r="3.5" fill="#c4e86b" stroke="#14301f" stroke-width="1.2"/>
+        <circle cx="143.2" cy="45" r="3.5" fill="#c4e86b" stroke="#14301f" stroke-width="1.2"/>
+      </svg>
+      <h3>a = 7</h3>
+      <p><span class="frac frac-inline"><span class="num">x²</span><span class="den">49</span></span> + <span class="frac frac-inline"><span class="num">y²</span><span class="den">9</span></span> = 1.
+         <strong>Muy alargada</strong>; los focos quedan cerca de los extremos.</p>
+    </div>
+  </div>
+  <div class="prose">
+    <p>Si a² estuviera debajo de y², pasaría lo mismo, pero la elipse se alargaría hacia <strong>arriba y abajo</strong>.</p>
   </div>
 
   <p class="section-label no-caps">¿Horizontal o vertical?</p>

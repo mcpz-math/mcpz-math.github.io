@@ -2228,3 +2228,9 @@ Registro de lo que vamos haciendo, en orden cronológico.
 
 ## 2026-11-28 (Parábola: figura interactiva de PF = PD)
 - En `matematicas-3/tema-08-parabola.html` (sección «¿Qué es una parábola?») la figura fija de y² = 8x se cambió por una figura interactiva: el punto P se arrastra sobre la parábola (o con la barra, o con «▶ Que se mueva solo») y se ven PF (de P al foco) y PD (de P a la directriz, perpendicular a ella). Abajo se lee PF = PD siempre. Se agregó el recuadro «Lo más importante». Pedido de Carmen, igual que la figura de la elipse.
+
+## 2026-11-28 (Elipse con centro en el origen: las dos ecuaciones juntas y figuras de referencia)
+- En `matematicas-3/tema-09-elipse-centro-origen.html`, el recuadro de la ecuación ahora muestra las dos formas: x²/a² + y²/b² = 1 (eje mayor horizontal) y x²/b² + y²/a² = 1 (eje mayor vertical, a² debajo de y²).
+- Se agregaron dibujos de referencia: «¿dónde está a²?» (elipse acostada y elipse parada, con a y b marcados) y «¿qué pasa si a crece?» (b = 3 fijo y a = 3, 4, 5 y 7: de circunferencia a elipse muy alargada).
+- Se quitó el recuadro «¿De dónde sale?» (la deducción de la ecuación) y la ecuación vertical repetida que venía después. Pedido de Carmen.
+- Estilo nuevo `.case-grid.dos-por-dos` (tarjetas en dos columnas) en `assets/style.css`.
