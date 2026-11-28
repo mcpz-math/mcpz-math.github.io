@@ -39,6 +39,11 @@ y Karla (texto). Estilos compartidos en `assets/style.css`.
 - Todos los cursos muestran la etiqueta "Próximamente" excepto los que ya tienen
   contenido activo (actualmente Matemáticas 1, Matemáticas 2 y Matemáticas 3).
 
+## Sin descargas
+- **En ninguna sección del sitio se ponen botones ni enlaces para descargar documentos** (PDF, Word,
+  etc.), y no se suben esos documentos al repositorio. Pedido explícito de Carmen (2026-11-28).
+  Los apuntes y series en Word/PDF se guardan sólo en `Escritorio\IEMS\` (fuera del sitio).
+
 ## Geometría plana
 - Todas las construcciones se hacen **con regla y compás, sin medir**: la regla sólo sirve para
   trazar rectas. No se dan medidas de los lados (no hace falta conocerlas). Por ejemplo, el punto

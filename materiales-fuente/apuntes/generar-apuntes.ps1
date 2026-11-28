@@ -1,12 +1,13 @@
 # Genera los apuntes en PDF (apuntes de clase) a partir de los .html de esta carpeta, con Microsoft Edge sin ventana.
 # Uso: powershell -ExecutionPolicy Bypass -File generar-apuntes.ps1 -Root <carpeta del sitio> [-Destino <carpeta para copiar los PDF>]
-# Los PDF quedan en <sitio>\matematicas-3\materiales\ (con el mismo nombre del .html, terminado en .pdf).
+# Los PDF quedan en Escritorio\IEMS\ (con el mismo nombre del .html, terminado en .pdf), FUERA del sitio:
+# Carmen pidio (2026-11-28) que en el sitio no haya documentos para descargar.
 param([string]$Root, [string]$Destino = '')
 $ErrorActionPreference = 'Stop'
 $edge = 'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
 if (-not (Test-Path -LiteralPath $edge)) { throw 'No encontre Microsoft Edge.' }
 $src = Join-Path $Root 'materiales-fuente\apuntes'
-$out = Join-Path $Root 'matematicas-3\materiales'
+$out = Join-Path ([Environment]::GetFolderPath('Desktop')) 'IEMS'
 New-Item -ItemType Directory -Force -Path $out | Out-Null
 foreach ($f in (Get-ChildItem -LiteralPath $src -Filter 'apunte-*.html')) {
   $pdf = Join-Path $out ($f.BaseName + '.pdf')
