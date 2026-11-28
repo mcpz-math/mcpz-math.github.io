@@ -2234,3 +2234,6 @@ Registro de lo que vamos haciendo, en orden cronológico.
 - Se agregaron dibujos de referencia: «¿dónde está a²?» (elipse acostada y elipse parada, con a y b marcados) y «¿qué pasa si a crece?» (b = 3 fijo y a = 3, 4, 5 y 7: de circunferencia a elipse muy alargada).
 - Se quitó el recuadro «¿De dónde sale?» (la deducción de la ecuación) y la ecuación vertical repetida que venía después. Pedido de Carmen.
 - Estilo nuevo `.case-grid.dos-por-dos` (tarjetas en dos columnas) en `assets/style.css`.
+
+## 2026-11-28 (Elipse: se quitó la tarjeta «Introducción» de los subtemas)
+- En `matematicas-3/tema-09-elipse.html` se quitó la tarjeta «Introducción» de la lista de subtemas (quedan Centro (0,0), Centro (h,k) y Ecuación general). La página `tema-09-elipse-introduccion.html` sigue existiendo y se llega a ella desde el enlace «Introducción a la elipse» de la página Centro (0,0). Pedido de Carmen.
