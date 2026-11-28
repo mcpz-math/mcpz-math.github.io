@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elipse con centro en (h,k) — Matemáticas 3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Karla:wght@400;700&family=IBM+Plex+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+  <nav class="site-nav">
+    <a class="brand" href="../index.html"><span class="mark"></span> DTI. Maria del Carmen Pérez Zarate</a>
+    <a class="back" href="tema-09-elipse.html">← Elipse</a>
+  </nav>
+
+  <div class="course-header">
+    <div class="k">Matemáticas 3 · Tema 9 · Subtema</div>
+    <h1>Elipse con centro en (h,k)</h1>
+  </div>
+
+  <!-- 1. Qué vamos a estudiar -->
+  <p class="section-label">¿Qué vamos a estudiar?</p>
+  <div class="prose">
+    <p>Ahora el centro de la elipse ya no tiene que ser el origen: puede ser <strong>cualquier punto C(h, k)</strong> del plano.
+       La elipse es la misma de antes, sólo que la <strong>movemos</strong> h unidades a los lados y k unidades hacia arriba o
+       abajo, igual que hicimos con la circunferencia y con la parábola. Seguimos con elipses cuyos ejes son horizontales o verticales.</p>
+  </div>
+
+  <!-- 2. La ecuación ordinaria -->
+  <p class="section-label">La ecuación ordinaria</p>
+  <div class="prose">
+    <p>Para mover la elipse, en la ecuación con centro en el origen se cambia x por <strong>(x − h)</strong> y y por
+       <strong>(y − k)</strong>:</p>
+  </div>
+  <div class="example-box">
+    <span class="eq"><span class="frac"><span class="num">(x − h)²</span><span class="den">a²</span></span> + <span class="frac"><span class="num">(y − k)²</span><span class="den">b²</span></span> = 1</span>
+    <span class="eq"><span class="frac"><span class="num">(x − h)²</span><span class="den">b²</span></span> + <span class="frac"><span class="num">(y − k)²</span><span class="den">a²</span></span> = 1</span>
+    <p style="margin-top:1rem;">La primera tiene el <strong>eje mayor horizontal</strong> y la segunda el <strong>eje mayor vertical</strong>.
+       Se llaman <strong>ecuaciones ordinarias</strong> de la elipse con <strong>centro (h, k)</strong>. Si h = 0 y k = 0 volvemos a las
+       del subtema anterior. Igual que antes, <strong>a² es el denominador más grande</strong> y a² = b² + c².</p>
+  </div>
+
+  <div class="callout">
+    <div class="k no-caps">Los signos del centro</div>
+    <p>Dentro de los paréntesis los signos son los <strong>contrarios</strong> a los de las coordenadas del centro, como en la
+       circunferencia. Por ejemplo, (x − 3)² y (y + 2)² dicen que h = 3 y k = −2, porque y + 2 = y − (−2). Si aparece sólo x²
+       (sin paréntesis), entonces h = 0; si aparece sólo y², k = 0.</p>
+  </div>
+
+  <p class="section-label no-caps">Sus elementos</p>
+  <div class="prose">
+    <p>Todos los elementos se encuentran <strong>a partir del centro</strong>: los vértices están a <strong>a</strong> unidades del
+       centro, los extremos del eje menor a <strong>b</strong> unidades y los focos a <strong>c</strong> unidades.</p>
+  </div>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr><th>Ecuación</th><th>Eje mayor</th><th>Vértices</th><th>Extremos del eje menor</th><th>Focos</th><th>Eje focal</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong><span class="frac frac-inline"><span class="num">(x − h)²</span><span class="den">a²</span></span> + <span class="frac frac-inline"><span class="num">(y − k)²</span><span class="den">b²</span></span> = 1</strong></td><td>horizontal</td><td>(h + a, k)<br>(h − a, k)</td><td>(h, k + b)<br>(h, k − b)</td><td>(h + c, k)<br>(h − c, k)</td><td>y = k</td></tr>
+        <tr><td><strong><span class="frac frac-inline"><span class="num">(x − h)²</span><span class="den">b²</span></span> + <span class="frac frac-inline"><span class="num">(y − k)²</span><span class="den">a²</span></span> = 1</strong></td><td>vertical</td><td>(h, k + a)<br>(h, k − a)</td><td>(h + b, k)<br>(h − b, k)</td><td>(h, k + c)<br>(h, k − c)</td><td>x = h</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose">
+    <p>Lo que miden las cosas no cambia al mover la elipse: eje mayor 2a, eje menor 2b, distancia focal 2c, lado recto
+       <span class="frac frac-inline"><span class="num">2b²</span><span class="den">a</span></span> y excentricidad e = <span class="frac frac-inline"><span class="num">c</span><span class="den">a</span></span>.</p>
+  </div>
+
+  <figure class="graph-figure">
+    <svg viewBox="0 0 348 234" width="348" height="234" role="img" aria-label="Gráfica de la elipse (x − 3) al cuadrado entre 25 más (y + 2) al cuadrado entre 9 igual a 1, con centro (3, −2), vértices (8, −2) y (−2, −2), extremos del eje menor (3, 1) y (3, −5) y focos (7, −2) y (−1, −2)">
+      <defs>
+        <pattern id="cuad-hk" x="20" y="16" width="22" height="22" patternUnits="userSpaceOnUse">
+          <path d="M0 0H22M0 0V22" fill="none" stroke="#dde2dc" stroke-width="1"/>
+        </pattern>
+      </defs>
+      <rect x="20" y="16" width="308" height="198" fill="url(#cuad-hk)" stroke="#dde2dc"/>
+      <g stroke="#56604f" stroke-width="1.6">
+        <line x1="12" y1="82" x2="336" y2="82"/>
+        <line x1="108" y1="222" x2="108" y2="8"/>
+      </g>
+      <!-- ejes de la elipse -->
+      <g stroke="#56604f" stroke-width="1.3" stroke-dasharray="4 4">
+        <line x1="20" y1="126" x2="328" y2="126"/>
+        <line x1="174" y1="16" x2="174" y2="214"/>
+      </g>
+      <!-- lados rectos -->
+      <g stroke="#2b6cb0" stroke-width="2.4">
+        <line x1="86" y1="86.4" x2="86" y2="165.6"/>
+        <line x1="262" y1="86.4" x2="262" y2="165.6"/>
+      </g>
+      <ellipse cx="174" cy="126" rx="110" ry="66" fill="rgba(196,232,107,0.25)" stroke="#14301f" stroke-width="3"/>
+      <g fill="#14301f">
+        <circle cx="174" cy="126" r="4.5"/>
+        <circle cx="64" cy="126" r="4.5"/><circle cx="284" cy="126" r="4.5"/>
+        <circle cx="174" cy="60" r="4.5"/><circle cx="174" cy="192" r="4.5"/>
+      </g>
+      <g fill="#c4e86b" stroke="#14301f" stroke-width="1.6">
+        <circle cx="86" cy="126" r="5"/><circle cx="262" cy="126" r="5"/>
+      </g>
+      <g font-family="'IBM Plex Mono', monospace" font-size="13" fill="#14301f">
+        <text x="338" y="96">x</text>
+        <text x="114" y="14">y</text>
+        <text x="180" y="144">C</text>
+        <text x="290" y="120">V</text>
+        <text x="40" y="120">V′</text>
+        <text x="180" y="54">B</text>
+        <text x="180" y="208">B′</text>
+        <text x="256" y="144">F</text>
+        <text x="90" y="144">F′</text>
+      </g>
+      <g font-family="'IBM Plex Mono', monospace" font-size="11" fill="#56604f">
+        <text x="64" y="96" text-anchor="middle">−2</text>
+        <text x="152" y="96" text-anchor="middle">2</text>
+        <text x="196" y="96" text-anchor="middle">4</text>
+        <text x="240" y="96" text-anchor="middle">6</text>
+        <text x="306" y="96" text-anchor="middle">9</text>
+        <text x="102" y="42" text-anchor="end">2</text>
+        <text x="102" y="174" text-anchor="end">−4</text>
+        <text x="102" y="218" text-anchor="end">−6</text>
+      </g>
+    </svg>
+    <figcaption><span class="frac frac-inline"><span class="num">(x − 3)²</span><span class="den">25</span></span> + <span class="frac frac-inline"><span class="num">(y + 2)²</span><span class="den">9</span></span> = 1: centro C(3, −2), vértices (8, −2) y (−2, −2), extremos del eje menor (3, 1) y
+      (3, −5), focos (7, −2) y (−1, −2), y en azul los lados rectos. Cada cuadrito mide 1 unidad.</figcaption>
+  </figure>
+
+  <!-- 3. Ejemplos: de la ecuación a los elementos -->
+  <p class="section-label no-caps">Ejemplos: de la ecuación a sus elementos</p>
+
+  <div class="example-box">
+    <h2>Ejemplo 1: eje mayor horizontal</h2>
+    <span class="eq"><span class="frac"><span class="num">(x − 3)²</span><span class="den">25</span></span> + <span class="frac"><span class="num">(y + 2)²</span><span class="den">9</span></span> = 1</span>
+    <ol class="steps">
+      <li><span>Centro: <strong>h = 3</strong> y <strong>k = −2</strong> (y + 2 = y − (−2)). <strong>C(3, −2)</strong>.</span></li>
+      <li><span>El denominador más grande (25) está debajo del paréntesis de x: eje mayor <strong>horizontal</strong>.</span></li>
+      <li><span>a² = 25, <strong>a = 5</strong>; b² = 9, <strong>b = 3</strong>; c² = 25 − 9 = 16, <strong>c = 4</strong>.</span></li>
+      <li><span>Vértices: (3 ± 5, −2) = <strong>(8, −2) y (−2, −2)</strong>.</span></li>
+      <li><span>Extremos del eje menor: (3, −2 ± 3) = <strong>(3, 1) y (3, −5)</strong>.</span></li>
+      <li><span>Focos: (3 ± 4, −2) = <strong>(7, −2) y (−1, −2)</strong>. Eje focal: <strong>y = −2</strong>.</span></li>
+      <li><span>Lado recto: <span class="frac"><span class="num">2(9)</span><span class="den">5</span></span> = <strong><span class="frac"><span class="num">18</span><span class="den">5</span></span></strong>. Excentricidad: e = <strong><span class="frac"><span class="num">4</span><span class="den">5</span></span></strong>.</span></li>
+    </ol>
+    <p>Es la elipse de la figura de arriba: la misma del Ejemplo 1 del subtema anterior, movida 3 a la derecha y 2 hacia abajo.</p>
+  </div>
+
+  <div class="example-box">
+    <h2>Ejemplo 2: eje mayor vertical</h2>
+    <span class="eq"><span class="frac"><span class="num">(x + 1)²</span><span class="den">16</span></span> + <span class="frac"><span class="num">(y − 3)²</span><span class="den">25</span></span> = 1</span>
+    <ol class="steps">
+      <li><span>Centro: <strong>h = −1</strong> y <strong>k = 3</strong>. <strong>C(−1, 3)</strong>.</span></li>
+      <li><span>El denominador más grande (25) está debajo del paréntesis de y: eje mayor <strong>vertical</strong>.</span></li>
+      <li><span>a² = 25, <strong>a = 5</strong>; b² = 16, <strong>b = 4</strong>; c² = 25 − 16 = 9, <strong>c = 3</strong>.</span></li>
+      <li><span>Vértices: (−1, 3 ± 5) = <strong>(−1, 8) y (−1, −2)</strong>.</span></li>
+      <li><span>Extremos del eje menor: (−1 ± 4, 3) = <strong>(3, 3) y (−5, 3)</strong>.</span></li>
+      <li><span>Focos: (−1, 3 ± 3) = <strong>(−1, 6) y (−1, 0)</strong>. Eje focal: <strong>x = −1</strong>.</span></li>
+      <li><span>Lado recto: <span class="frac"><span class="num">2(16)</span><span class="den">5</span></span> = <strong><span class="frac"><span class="num">32</span><span class="den">5</span></span></strong>. Excentricidad: e = <strong><span class="frac"><span class="num">3</span><span class="den">5</span></span></strong>.</span></li>
+    </ol>
+  </div>
+
+  <div class="example-box">
+    <h2>Ejemplo 3: el centro sobre un eje</h2>
+    <span class="eq"><span class="frac"><span class="num">x²</span><span class="den">9</span></span> + <span class="frac"><span class="num">(y + 4)²</span><span class="den">5</span></span> = 1</span>
+    <ol class="steps">
+      <li><span>x² no tiene paréntesis: es (x − 0)², así que <strong>h = 0</strong>. Y <strong>k = −4</strong>. <strong>C(0, −4)</strong>.</span></li>
+      <li><span>El denominador más grande (9) está debajo de x²: eje mayor <strong>horizontal</strong>.</span></li>
+      <li><span>a² = 9, <strong>a = 3</strong>; b² = 5, <strong>b = <span class="rad">√<span class="radicand">5</span></span></strong>; c² = 9 − 5 = 4, <strong>c = 2</strong>.</span></li>
+      <li><span>Vértices: <strong>(3, −4) y (−3, −4)</strong>. Focos: <strong>(2, −4) y (−2, −4)</strong>.</span></li>
+      <li><span>Extremos del eje menor: <strong>(0, −4 + <span class="rad">√<span class="radicand">5</span></span>) y (0, −4 − <span class="rad">√<span class="radicand">5</span></span>)</strong> (<span class="rad">√<span class="radicand">5</span></span> es más o menos 2.24).</span></li>
+      <li><span>Lado recto: <span class="frac"><span class="num">2(5)</span><span class="den">3</span></span> = <strong><span class="frac"><span class="num">10</span><span class="den">3</span></span></strong>. Excentricidad: e = <strong><span class="frac"><span class="num">2</span><span class="den">3</span></span></strong>.</span></li>
+    </ol>
+  </div>
+
+  <!-- 4. Ejemplos: de los elementos a la ecuación -->
+  <p class="section-label no-caps">Ejemplos: de los elementos a la ecuación</p>
+  <div class="prose">
+    <p>Para escribir la ecuación necesitas el <strong>centro (h, k)</strong>, saber si el eje mayor es <strong>horizontal o
+       vertical</strong>, y los valores de <strong>a²</strong> y <strong>b²</strong>. Un buen consejo: <strong>dibuja</strong> los
+       puntos que te dan en un plano; así ves de inmediato hacia dónde está el eje mayor.</p>
+  </div>
+
+  <div class="example-box">
+    <h2>Ejemplo 4: con el centro, un vértice y un foco</h2>
+    <p>Encuentra la ecuación de la elipse con centro (2, 1), un vértice en (7, 1) y un foco en (5, 1).</p>
+    <ol class="steps">
+      <li><span>El centro, el vértice y el foco tienen la misma y: están sobre una recta horizontal, así que el eje mayor es <strong>horizontal</strong>.</span></li>
+      <li><span>Del centro al vértice: a = 7 − 2 = <strong>5</strong>. Del centro al foco: c = 5 − 2 = <strong>3</strong>.</span></li>
+      <li><span>b² = a² − c² = 25 − 9 = <strong>16</strong>.</span></li>
+      <li><span>Sustituye h = 2, k = 1, a² = 25 y b² = 16 en la forma horizontal.</span></li>
+    </ol>
+    <p><strong>Ecuación: <span class="frac"><span class="num">(x − 2)²</span><span class="den">25</span></span> + <span class="frac"><span class="num">(y − 1)²</span><span class="den">16</span></span> = 1.</strong></p>
+  </div>
+
+  <div class="example-box">
+    <h2>Ejemplo 5: con los vértices y los focos</h2>
+    <p>Encuentra la ecuación de la elipse con vértices (−3, −1) y (−3, 9) y focos (−3, 0) y (−3, 8).</p>
+    <ol class="steps">
+      <li><span>Todos tienen la misma x: el eje mayor es <strong>vertical</strong>.</span></li>
+      <li><span>El centro es el punto medio de los vértices: (−3, <span class="frac"><span class="num">−1 + 9</span><span class="den">2</span></span>) = <strong>(−3, 4)</strong>.</span></li>
+      <li><span>Del centro a un vértice: a = 9 − 4 = <strong>5</strong>. Del centro a un foco: c = 8 − 4 = <strong>4</strong>.</span></li>
+      <li><span>b² = a² − c² = 25 − 16 = <strong>9</strong>.</span></li>
+    </ol>
+    <p><strong>Ecuación: <span class="frac"><span class="num">(x + 3)²</span><span class="den">9</span></span> + <span class="frac"><span class="num">(y − 4)²</span><span class="den">25</span></span> = 1.</strong> (El 25 va debajo de y porque el eje mayor es vertical.)</p>
+  </div>
+
+  <div class="example-box">
+    <h2>Ejemplo 6: con los focos y el eje menor</h2>
+    <p>Encuentra la ecuación de la elipse con focos (−2, 3) y (6, 3) cuyo eje menor mide 6.</p>
+    <ol class="steps">
+      <li><span>Los focos tienen la misma y: eje mayor <strong>horizontal</strong>.</span></li>
+      <li><span>El centro es el punto medio de los focos: (<span class="frac"><span class="num">−2 + 6</span><span class="den">2</span></span>, 3) = <strong>(2, 3)</strong>.</span></li>
+      <li><span>Del centro a un foco: c = 6 − 2 = <strong>4</strong>. El eje menor mide 2b = 6, así que <strong>b = 3</strong>.</span></li>
+      <li><span>a² = b² + c² = 9 + 16 = <strong>25</strong>.</span></li>
+    </ol>
+    <p><strong>Ecuación: <span class="frac"><span class="num">(x − 2)²</span><span class="den">25</span></span> + <span class="frac"><span class="num">(y − 3)²</span><span class="den">9</span></span> = 1.</strong> Sus vértices son (7, 3) y (−3, 3).</p>
+  </div>
+
+  <!-- 5. Graficar -->
+  <p class="section-label no-caps">Para graficarla</p>
+  <ol class="steps">
+    <li><span>Lee el <strong>centro</strong> (h, k) con los signos contrarios y márcalo.</span></li>
+    <li><span>Fíjate cuál denominador es el más grande para saber si el eje mayor es <strong>horizontal o vertical</strong>.</span></li>
+    <li><span>Desde el centro, cuenta <strong>a</strong> unidades hacia los dos lados del eje mayor y marca los vértices.</span></li>
+    <li><span>Desde el centro, cuenta <strong>b</strong> unidades en la otra dirección y marca los extremos del eje menor.</span></li>
+    <li><span>Marca los focos (a <strong>c</strong> unidades del centro) y, si quieres, los extremos de los lados rectos. Une los puntos con una curva suave y ovalada.</span></li>
+  </ol>
+
+  <p class="section-label">Resumen</p>
+  <div class="example-box">
+    <ul class="def-list">
+      <li><strong>Eje mayor horizontal:</strong> <span class="frac"><span class="num">(x − h)²</span><span class="den">a²</span></span> + <span class="frac"><span class="num">(y − k)²</span><span class="den">b²</span></span> = 1. <strong>Vertical:</strong> <span class="frac"><span class="num">(x − h)²</span><span class="den">b²</span></span> + <span class="frac"><span class="num">(y − k)²</span><span class="den">a²</span></span> = 1.</li>
+      <li>El centro es <strong>(h, k)</strong>, con los signos contrarios a los de los paréntesis.</li>
+      <li>Vértices a <strong>a</strong>, extremos del eje menor a <strong>b</strong> y focos a <strong>c</strong> unidades del centro; a² = b² + c².</li>
+      <li>Para encontrar la ecuación: centro, dirección del eje mayor, a² y b².</li>
+    </ul>
+  </div>
+
+  <div class="page-next">
+    <span class="lbl">Siguiente subtema</span>
+    <a href="tema-09-elipse-ecuacion-general.html">Elipse: ecuación general →</a>
+  </div>
+
+  <footer class="site-footer">
+    DTI. Maria del Carmen Pérez Zarate · Matemáticas · IEMS
+  </footer>
+
+</body>
+</html>

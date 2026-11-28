@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elipse: ecuación general — Matemáticas 3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Karla:wght@400;700&family=IBM+Plex+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+  <nav class="site-nav">
+    <a class="brand" href="../index.html"><span class="mark"></span> DTI. Maria del Carmen Pérez Zarate</a>
+    <a class="back" href="tema-09-elipse.html">← Elipse</a>
+  </nav>
+
+  <div class="course-header">
+    <div class="k">Matemáticas 3 · Tema 9 · Subtema</div>
+    <h1>Elipse: ecuación general</h1>
+  </div>
+
+  <!-- 1. Qué vamos a estudiar -->
+  <p class="section-label">¿Qué vamos a estudiar?</p>
+  <div class="prose">
+    <p>Si a la ecuación ordinaria de la elipse le quitas los denominadores y desarrollas los paréntesis, queda la
+       <strong>ecuación general</strong>. En este subtema vamos a ver cómo reconocerla, cómo regresar de ella a la ecuación
+       ordinaria (para encontrar el centro, los vértices y los focos) y cómo llegar a ella desde la ordinaria.</p>
+  </div>
+
+  <!-- 2. La ecuación general -->
+  <p class="section-label">La ecuación general</p>
+  <div class="example-box">
+    <span class="eq">Ax² + Cy² + Dx + Ey + F = 0</span>
+    <p style="margin-top:1rem;">Es la ecuación de segundo grado de la
+       <a href="tema-07-conicas-introduccion.html"><strong>Introducción a las cónicas</strong></a>. Es una
+       <strong>elipse</strong> cuando los coeficientes de x² y de y²:</p>
+    <ul class="def-list">
+      <li>tienen el <strong>mismo signo</strong> (los dos positivos o los dos negativos), y</li>
+      <li>son <strong>diferentes</strong> (A ≠ C). Si fueran iguales sería una circunferencia.</li>
+    </ul>
+  </div>
+
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr><th>Ecuación</th><th>A y C</th><th>¿Qué es?</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>4x² + 9y² − 16x + 18y − 11 = 0</td><td>4 y 9: mismo signo, diferentes</td><td><strong>Elipse</strong></td></tr>
+        <tr><td>−2x² − 5y² + 8x − 3 = 0</td><td>−2 y −5: mismo signo, diferentes</td><td><strong>Elipse</strong> (multiplica por −1 si quieres)</td></tr>
+        <tr><td>3x² + 3y² − 6x + 12y − 1 = 0</td><td>3 y 3: iguales</td><td>Circunferencia</td></tr>
+        <tr><td>x² − 4y² − 2x + 8y − 7 = 0</td><td>1 y −4: signos contrarios</td><td>Hipérbola</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="example-box">
+    <h2>¿De dónde sale?</h2>
+    <p>Toma la elipse <span class="frac"><span class="num">(x − 2)²</span><span class="den">9</span></span> + <span class="frac"><span class="num">(y + 1)²</span><span class="den">4</span></span> = 1. Multiplica todo por 36 (que es 9 × 4) para quitar los denominadores:</p>
+    <ol class="steps">
+      <li><span>4(x − 2)² + 9(y + 1)² = 36.</span></li>
+      <li><span>Desarrolla los binomios: 4(x² − 4x + 4) + 9(y² + 2y + 1) = 36.</span></li>
+      <li><span>Distribuye: 4x² − 16x + 16 + 9y² + 18y + 9 = 36.</span></li>
+      <li><span>Pasa el 36 a la izquierda y ordena: <strong>4x² + 9y² − 16x + 18y − 11 = 0</strong>.</span></li>
+    </ol>
+    <p>Los coeficientes de x² y y² (4 y 9) quedan positivos y diferentes: por eso la ecuación general de una elipse tiene A y C del
+       mismo signo y distintos. Para ir de regreso hay que <strong>completar cuadrados</strong>, como en la circunferencia.</p>
+  </div>
+
+  <!-- 3. Pasos -->
+  <p class="section-label no-caps">Pasos para pasar de la general a la ordinaria</p>
+  <ol class="steps">
+    <li><span>Revisa que A y C tengan el <strong>mismo signo</strong> y sean <strong>diferentes</strong>. Si los dos son negativos, multiplica toda la ecuación por −1.</span></li>
+    <li><span><strong>Agrupa</strong> los términos de x y los de y, y pasa el número F al lado derecho.</span></li>
+    <li><span><strong>Saca factor común</strong> A de los términos de x y C de los términos de y. Dentro de cada paréntesis, x² y y² deben quedar con coeficiente 1.</span></li>
+    <li><span><strong>Completa el cuadrado</strong> dentro de cada paréntesis: suma la mitad del coeficiente de la letra, elevada al cuadrado.</span></li>
+    <li><span>Al lado derecho suma lo que <strong>de verdad</strong> agregaste: lo que pusiste dentro del paréntesis <strong>multiplicado por el número de afuera</strong> (A o C).</span></li>
+    <li><span>Escribe cada paréntesis como <strong>binomio al cuadrado</strong>.</span></li>
+    <li><span><strong>Divide todo</strong> entre el número del lado derecho, para que quede igualada a 1. Lee el centro, a, b y c.</span></li>
+  </ol>
+
+  <div class="callout">
+    <div class="k no-caps">¡Cuidado con el paso 5!</div>
+    <p>En 4(x² − 4x + <strong>4</strong>) el 4 que agregaste dentro está multiplicado por el 4 de afuera, así que en realidad
+       agregaste 4 × 4 = <strong>16</strong>. Eso es lo que se suma al lado derecho, no 4. Es el error más común en este tema.</p>
+  </div>
+
+  <!-- 4. Ejemplos -->
+  <p class="section-label no-caps">Ejemplos: de la general a la ordinaria</p>
+
+  <div class="example-box">
+    <h2>Ejemplo 1: eje mayor horizontal</h2>
+    <span class="eq">4x² + 9y² − 16x + 18y − 11 = 0</span>
+    <ol class="steps">
+      <li><span>A = 4 y C = 9: mismo signo y diferentes, es una elipse.</span></li>
+      <li><span>Agrupa y pasa el número: (4x² − 16x) + (9y² + 18y) = 11.</span></li>
+      <li><span>Factor común: 4(x² − 4x) + 9(y² + 2y) = 11.</span></li>
+      <li><span>Completa cuadrados: la mitad de −4 es −2 y (−2)² = 4; la mitad de 2 es 1 y 1² = 1.
+          4(x² − 4x + 4) + 9(y² + 2y + 1) = 11 + 4(4) + 9(1) = 11 + 16 + 9 = 36.</span></li>
+      <li><span>Binomios: 4(x − 2)² + 9(y + 1)² = 36.</span></li>
+      <li><span>Divide entre 36: <span class="frac"><span class="num">4(x − 2)²</span><span class="den">36</span></span> + <span class="frac"><span class="num">9(y + 1)²</span><span class="den">36</span></span> = 1, es decir, <strong><span class="frac"><span class="num">(x − 2)²</span><span class="den">9</span></span> + <span class="frac"><span class="num">(y + 1)²</span><span class="den">4</span></span> = 1</strong>.</span></li>
+    </ol>
+    <p><strong>Centro (2, −1). Eje mayor horizontal: a = 3, b = 2, c = <span class="rad">√<span class="radicand">9 − 4</span></span> = <span class="rad">√<span class="radicand">5</span></span>.</strong>
+       Vértices (5, −1) y (−1, −1); extremos del eje menor (2, 1) y (2, −3); focos (2 + <span class="rad">√<span class="radicand">5</span></span>, −1) y (2 − <span class="rad">√<span class="radicand">5</span></span>, −1).
+       Lado recto <span class="frac frac-inline"><span class="num">8</span><span class="den">3</span></span> y excentricidad <span class="frac frac-inline"><span class="num"><span class="rad">√<span class="radicand">5</span></span></span><span class="den">3</span></span>.</p>
+  </div>
+
+  <div class="example-box">
+    <h2>Ejemplo 2: eje mayor vertical</h2>
+    <span class="eq">25x² + 16y² + 100x − 96y − 156 = 0</span>
+    <ol class="steps">
+      <li><span>A = 25 y C = 16: mismo signo y diferentes, es una elipse.</span></li>
+      <li><span>Agrupa, pasa el número y saca factor común: 25(x² + 4x) + 16(y² − 6y) = 156.</span></li>
+      <li><span>Completa cuadrados: la mitad de 4 es 2 y 2² = 4; la mitad de −6 es −3 y (−3)² = 9.
+          25(x² + 4x + 4) + 16(y² − 6y + 9) = 156 + 25(4) + 16(9) = 156 + 100 + 144 = 400.</span></li>
+      <li><span>Binomios: 25(x + 2)² + 16(y − 3)² = 400.</span></li>
+      <li><span>Divide entre 400: <span class="frac"><span class="num">25(x + 2)²</span><span class="den">400</span></span> + <span class="frac"><span class="num">16(y − 3)²</span><span class="den">400</span></span> = 1. Simplifica (<span class="frac"><span class="num">25</span><span class="den">400</span></span> = <span class="frac"><span class="num">1</span><span class="den">16</span></span> y <span class="frac"><span class="num">16</span><span class="den">400</span></span> = <span class="frac"><span class="num">1</span><span class="den">25</span></span>):
+          <strong><span class="frac"><span class="num">(x + 2)²</span><span class="den">16</span></span> + <span class="frac"><span class="num">(y − 3)²</span><span class="den">25</span></span> = 1</strong>.</span></li>
+    </ol>
+    <p><strong>Centro (−2, 3). El 25 está debajo de y: eje mayor vertical, a = 5, b = 4, c = 3.</strong>
+       Vértices (−2, 8) y (−2, −2); extremos del eje menor (2, 3) y (−6, 3); focos (−2, 6) y (−2, 0). Lado recto <span class="frac frac-inline"><span class="num">32</span><span class="den">5</span></span> y
+       excentricidad <span class="frac frac-inline"><span class="num">3</span><span class="den">5</span></span>. Es la elipse de la figura.</p>
+  </div>
+
+  <figure class="graph-figure">
+    <svg viewBox="0 0 260 300" width="260" height="300" role="img" aria-label="Gráfica de la elipse 25x² + 16y² + 100x − 96y − 156 = 0, que tiene centro (−2, 3), vértices (−2, 8) y (−2, −2), extremos del eje menor (2, 3) y (−6, 3) y focos (−2, 6) y (−2, 0)">
+      <defs>
+        <pattern id="cuad-g" x="20" y="16" width="22" height="22" patternUnits="userSpaceOnUse">
+          <path d="M0 0H22M0 0V22" fill="none" stroke="#dde2dc" stroke-width="1"/>
+        </pattern>
+      </defs>
+      <rect x="20" y="16" width="220" height="264" fill="url(#cuad-g)" stroke="#dde2dc"/>
+      <g stroke="#56604f" stroke-width="1.6">
+        <line x1="12" y1="214" x2="248" y2="214"/>
+        <line x1="174" y1="288" x2="174" y2="8"/>
+      </g>
+      <!-- ejes de la elipse -->
+      <g stroke="#56604f" stroke-width="1.3" stroke-dasharray="4 4">
+        <line x1="130" y1="16" x2="130" y2="280"/>
+        <line x1="20" y1="148" x2="240" y2="148"/>
+      </g>
+      <!-- lados rectos -->
+      <g stroke="#2b6cb0" stroke-width="2.4">
+        <line x1="59.6" y1="82" x2="200.4" y2="82"/>
+        <line x1="59.6" y1="214" x2="200.4" y2="214"/>
+      </g>
+      <ellipse cx="130" cy="148" rx="88" ry="110" fill="rgba(196,232,107,0.25)" stroke="#14301f" stroke-width="3"/>
+      <g fill="#14301f">
+        <circle cx="130" cy="148" r="4.5"/>
+        <circle cx="130" cy="38" r="4.5"/><circle cx="130" cy="258" r="4.5"/>
+        <circle cx="42" cy="148" r="4.5"/><circle cx="218" cy="148" r="4.5"/>
+      </g>
+      <g fill="#c4e86b" stroke="#14301f" stroke-width="1.6">
+        <circle cx="130" cy="82" r="5"/><circle cx="130" cy="214" r="5"/>
+      </g>
+      <g font-family="'IBM Plex Mono', monospace" font-size="13" fill="#14301f">
+        <text x="250" y="228">x</text>
+        <text x="180" y="14">y</text>
+        <text x="136" y="166">C</text>
+        <text x="138" y="32">V</text>
+        <text x="138" y="276">V′</text>
+        <text x="224" y="142">B</text>
+        <text x="22" y="142">B′</text>
+        <text x="114" y="76">F</text>
+        <text x="108" y="208">F′</text>
+      </g>
+      <g font-family="'IBM Plex Mono', monospace" font-size="11" fill="#56604f">
+        <text x="42" y="228" text-anchor="middle">−6</text>
+        <text x="86" y="228" text-anchor="middle">−4</text>
+        <text x="218" y="228" text-anchor="middle">2</text>
+        <text x="168" y="130" text-anchor="end">4</text>
+        <text x="168" y="86" text-anchor="end">6</text>
+        <text x="168" y="42" text-anchor="end">8</text>
+        <text x="168" y="262" text-anchor="end">−2</text>
+      </g>
+    </svg>
+    <figcaption>25x² + 16y² + 100x − 96y − 156 = 0, es decir, <span class="frac frac-inline"><span class="num">(x + 2)²</span><span class="den">16</span></span> + <span class="frac frac-inline"><span class="num">(y − 3)²</span><span class="den">25</span></span> = 1: centro (−2, 3), eje mayor
+      vertical y, en azul, los lados rectos. Cada cuadrito mide 1 unidad.</figcaption>
+  </figure>
+
+  <div class="example-box">
+    <h2>Ejemplo 3: cuando falta un término</h2>
+    <span class="eq">x² + 4y² − 6x − 7 = 0</span>
+    <ol class="steps">
+      <li><span>A = 1 y C = 4: es una elipse. No hay término en y (E = 0), así que y² se queda sola, sin completar nada.</span></li>
+      <li><span>Agrupa: (x² − 6x) + 4y² = 7.</span></li>
+      <li><span>Completa el cuadrado de x: la mitad de −6 es −3 y (−3)² = 9. (x² − 6x + 9) + 4y² = 7 + 9 = 16.</span></li>
+      <li><span>Binomio: (x − 3)² + 4y² = 16.</span></li>
+      <li><span>Divide entre 16: <span class="frac"><span class="num">(x − 3)²</span><span class="den">16</span></span> + <span class="frac"><span class="num">4y²</span><span class="den">16</span></span> = 1, es decir, <strong><span class="frac"><span class="num">(x − 3)²</span><span class="den">16</span></span> + <span class="frac"><span class="num">y²</span><span class="den">4</span></span> = 1</strong>.</span></li>
+    </ol>
+    <p><strong>Centro (3, 0). Eje mayor horizontal: a = 4, b = 2, c = <span class="rad">√<span class="radicand">16 − 4</span></span> = <span class="rad">√<span class="radicand">12</span></span></strong> (más o menos 3.46).
+       Vértices (7, 0) y (−1, 0); extremos del eje menor (3, 2) y (3, −2); focos (3 + <span class="rad">√<span class="radicand">12</span></span>, 0) y (3 − <span class="rad">√<span class="radicand">12</span></span>, 0).</p>
+  </div>
+
+  <div class="example-box">
+    <h2>Ejemplo 4: todos los coeficientes tienen un factor común</h2>
+    <span class="eq">3x² + 12y² − 6x + 48y + 39 = 0</span>
+    <ol class="steps">
+      <li><span>Todos los números se pueden dividir entre 3. Divide primero para trabajar con números más chicos: x² + 4y² − 2x + 16y + 13 = 0.</span></li>
+      <li><span>Agrupa, pasa el número y saca factor común: (x² − 2x) + 4(y² + 4y) = −13.</span></li>
+      <li><span>Completa cuadrados: la mitad de −2 es −1 y (−1)² = 1; la mitad de 4 es 2 y 2² = 4.
+          (x² − 2x + 1) + 4(y² + 4y + 4) = −13 + 1 + 4(4) = −13 + 1 + 16 = 4.</span></li>
+      <li><span>Binomios: (x − 1)² + 4(y + 2)² = 4.</span></li>
+      <li><span>Divide entre 4: <strong><span class="frac"><span class="num">(x − 1)²</span><span class="den">4</span></span> + <span class="frac"><span class="num">(y + 2)²</span><span class="den">1</span></span> = 1</strong>. (También se escribe <span class="frac"><span class="num">(x − 1)²</span><span class="den">4</span></span> + (y + 2)² = 1.)</span></li>
+    </ol>
+    <p><strong>Centro (1, −2). Eje mayor horizontal: a = 2, b = 1, c = <span class="rad">√<span class="radicand">4 − 1</span></span> = <span class="rad">√<span class="radicand">3</span></span>.</strong>
+       Vértices (3, −2) y (−1, −2); extremos del eje menor (1, −1) y (1, −3); focos (1 + <span class="rad">√<span class="radicand">3</span></span>, −2) y (1 − <span class="rad">√<span class="radicand">3</span></span>, −2).</p>
+  </div>
+
+  <div class="example-box">
+    <h2>Ejemplo 5: cuando no sale una elipse</h2>
+    <span class="eq">9x² + 4y² − 18x + 16y + 25 = 0</span>
+    <ol class="steps">
+      <li><span>A = 9 y C = 4: parece elipse. Agrupa y saca factor común: 9(x² − 2x) + 4(y² + 4y) = −25.</span></li>
+      <li><span>Completa cuadrados: 9(x² − 2x + 1) + 4(y² + 4y + 4) = −25 + 9(1) + 4(4) = −25 + 9 + 16 = 0.</span></li>
+      <li><span>Binomios: 9(x − 1)² + 4(y + 2)² = 0.</span></li>
+    </ol>
+    <p>Una suma de cuadrados sólo vale 0 cuando los dos valen 0: x = 1 y y = −2. La “elipse” es <strong>un solo punto, (1, −2)</strong>.
+       Si en lugar de + 25 la ecuación tuviera + 34, el lado derecho quedaría −9, y como una suma de cuadrados nunca es negativa,
+       <strong>ningún punto</strong> cumpliría la ecuación. Por eso, al pasar a la ordinaria, el número de la derecha debe ser <strong>positivo</strong>.</p>
+  </div>
+
+  <!-- 5. De la ordinaria a la general -->
+  <p class="section-label no-caps">Ejemplos: de la ordinaria a la general</p>
+  <div class="prose">
+    <p>Para ir al revés: multiplica toda la ecuación por el producto de los denominadores (para quitarlos), desarrolla los
+       binomios, distribuye y pasa todo al lado izquierdo, igualado a cero.</p>
+  </div>
+
+  <div class="example-box">
+    <h2>Ejemplo 6: de la ordinaria a la general</h2>
+    <span class="eq"><span class="frac"><span class="num">(x + 3)²</span><span class="den">25</span></span> + <span class="frac"><span class="num">(y − 1)²</span><span class="den">9</span></span> = 1</span>
+    <ol class="steps">
+      <li><span>Multiplica todo por 25 × 9 = 225: 9(x + 3)² + 25(y − 1)² = 225.</span></li>
+      <li><span>Desarrolla los binomios: 9(x² + 6x + 9) + 25(y² − 2y + 1) = 225.</span></li>
+      <li><span>Distribuye: 9x² + 54x + 81 + 25y² − 50y + 25 = 225.</span></li>
+      <li><span>Pasa el 225 a la izquierda y junta los números: 81 + 25 − 225 = −119.</span></li>
+    </ol>
+    <p><strong>Ecuación general: 9x² + 25y² + 54x − 50y − 119 = 0.</strong> (Puedes revisarla completando cuadrados: debes regresar a la ordinaria.)</p>
+  </div>
+
+  <div class="example-box">
+    <h2>Ejemplo 7: de los elementos a la general</h2>
+    <p>Encuentra la ecuación general de la elipse con vértices (−4, 1) y (6, 1) y focos (−3, 1) y (5, 1).</p>
+    <ol class="steps">
+      <li><span>Todos tienen la misma y: eje mayor <strong>horizontal</strong>. Centro: punto medio de los vértices, (<span class="frac"><span class="num">−4 + 6</span><span class="den">2</span></span>, 1) = <strong>(1, 1)</strong>.</span></li>
+      <li><span>a = 6 − 1 = <strong>5</strong>; c = 5 − 1 = <strong>4</strong>; b² = 25 − 16 = <strong>9</strong>.</span></li>
+      <li><span>Ecuación ordinaria: <span class="frac"><span class="num">(x − 1)²</span><span class="den">25</span></span> + <span class="frac"><span class="num">(y − 1)²</span><span class="den">9</span></span> = 1.</span></li>
+      <li><span>Multiplica por 225: 9(x − 1)² + 25(y − 1)² = 225, es decir, 9(x² − 2x + 1) + 25(y² − 2y + 1) = 225.</span></li>
+      <li><span>Distribuye: 9x² − 18x + 9 + 25y² − 50y + 25 = 225, y junta los números: 9 + 25 − 225 = −191.</span></li>
+    </ol>
+    <p><strong>Ecuación general: 9x² + 25y² − 18x − 50y − 191 = 0.</strong></p>
+  </div>
+
+  <p class="section-label">Resumen</p>
+  <div class="example-box">
+    <ul class="def-list">
+      <li>La ecuación general <strong>Ax² + Cy² + Dx + Ey + F = 0</strong> es una elipse cuando A y C tienen el <strong>mismo signo</strong> y son <strong>diferentes</strong>.</li>
+      <li>Para pasar a la ordinaria: agrupa, saca factor común A y C, <strong>completa cuadrados</strong> (sumando a la derecha lo que agregaste <strong>multiplicado</strong> por A o C) y divide entre el número de la derecha para igualar a 1.</li>
+      <li>Si el número de la derecha sale 0, es un solo punto; si sale negativo, no hay ningún punto.</li>
+      <li>Para pasar a la general: multiplica por los denominadores, desarrolla, distribuye e iguala a cero.</li>
+    </ul>
+  </div>
+
+  <div class="page-next">
+    <span class="lbl">Siguiente tema</span>
+    <a href="tema-10-hiperbola.html">Hipérbola →</a>
+  </div>
+
+  <footer class="site-footer">
+    DTI. Maria del Carmen Pérez Zarate · Matemáticas · IEMS
+  </footer>
+
+</body>
+</html>

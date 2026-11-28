@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Introducción a la elipse — Matemáticas 3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Karla:wght@400;700&family=IBM+Plex+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+  <nav class="site-nav">
+    <a class="brand" href="../index.html"><span class="mark"></span> DTI. Maria del Carmen Pérez Zarate</a>
+    <a class="back" href="tema-09-elipse.html">← Elipse</a>
+  </nav>
+
+  <div class="course-header">
+    <div class="k">Matemáticas 3 · Tema 9 · Subtema</div>
+    <h1>Introducción a la elipse</h1>
+  </div>
+
+  <!-- 1. Qué vamos a estudiar -->
+  <p class="section-label">¿Qué vamos a estudiar?</p>
+  <div class="prose">
+    <p>Antes de escribir ecuaciones vamos a conocer a la elipse: qué la define, de dónde sale, cómo se traza y cómo se llaman
+       sus partes. Todo lo que veas aquí lo vas a usar en los siguientes subtemas (centro en el origen, centro en (h, k) y
+       ecuación general).</p>
+  </div>
+
+  <!-- 2. Definición -->
+  <p class="section-label">¿Qué es una elipse?</p>
+  <div class="prose">
+    <p>Una <strong>elipse</strong> es el conjunto de todos los puntos del plano cuya <strong>suma de distancias</strong> a dos
+       puntos fijos, llamados <strong>focos</strong>, es <strong>constante</strong> (siempre da lo mismo).</p>
+    <p>A esa suma constante se le llama <strong>2a</strong>, y es exactamente lo que mide la elipse de un extremo al otro por su
+       parte más larga.</p>
+  </div>
+
+  <figure class="graph-figure">
+    <svg viewBox="0 0 400 256" width="400" height="256" role="img" aria-label="Elipse con focos F y F prima y un punto P sobre ella; las distancias d1 de P a F prima y d2 de P a F suman 2a, que es la longitud del eje mayor">
+      <ellipse cx="200" cy="125" rx="150" ry="90" fill="rgba(196,232,107,0.28)" stroke="#14301f" stroke-width="3"/>
+      <line x1="50" y1="125" x2="350" y2="125" stroke="#56604f" stroke-width="1.4" stroke-dasharray="5 4"/>
+      <!-- distancias de P a los focos -->
+      <line x1="275" y1="47" x2="80" y2="125" stroke="#3f6b4a" stroke-width="3" stroke-linecap="round"/>
+      <line x1="275" y1="47" x2="320" y2="125" stroke="#d9650b" stroke-width="3" stroke-linecap="round"/>
+      <!-- puntos -->
+      <circle cx="80" cy="125" r="5.5" fill="#c4e86b" stroke="#14301f" stroke-width="1.8"/>
+      <circle cx="320" cy="125" r="5.5" fill="#c4e86b" stroke="#14301f" stroke-width="1.8"/>
+      <circle cx="50" cy="125" r="4" fill="#14301f"/>
+      <circle cx="350" cy="125" r="4" fill="#14301f"/>
+      <circle cx="275" cy="47" r="5.5" fill="#d9650b" stroke="#14301f" stroke-width="1.5"/>
+      <!-- medida 2a -->
+      <g stroke="#14301f" stroke-width="1.6">
+        <line x1="50" y1="234" x2="350" y2="234"/>
+        <line x1="50" y1="227" x2="50" y2="241"/>
+        <line x1="350" y1="227" x2="350" y2="241"/>
+      </g>
+      <g font-family="'IBM Plex Mono', monospace" font-size="14" fill="#14301f">
+        <text x="270" y="36">P</text>
+        <text x="72" y="147">F′</text>
+        <text x="316" y="147">F</text>
+        <text x="28" y="121">V′</text>
+        <text x="356" y="121">V</text>
+        <text x="160" y="80" fill="#3f6b4a" font-weight="700">d₁</text>
+        <text x="304" y="86" fill="#d9650b" font-weight="700">d₂</text>
+        <text x="200" y="252" text-anchor="middle">2a</text>
+      </g>
+    </svg>
+    <figcaption>Para cualquier punto P de la elipse, d₁ + d₂ = 2a: la suma de sus distancias a los focos es igual a lo que mide
+      la elipse de V′ a V. Si P se mueve sobre la curva, d₁ y d₂ cambian, pero su suma no.</figcaption>
+  </figure>
+
+  <div class="callout">
+    <div class="k no-caps">Compárala con la circunferencia</div>
+    <p>En la circunferencia todos los puntos están a la misma distancia de <strong>un</strong> punto (el centro). En la elipse hay
+       <strong>dos</strong> puntos fijos y lo que no cambia es la <strong>suma</strong> de las dos distancias. Si los dos focos se
+       juntan en un solo punto, la elipse se vuelve una circunferencia.</p>
+  </div>
+
+  <!-- 3. Corte del cono -->
+  <p class="section-label">La elipse es una cónica</p>
+  <div class="prose">
+    <p>Si cortas un cono con un plano <strong>horizontal</strong> obtienes una circunferencia. Si <strong>inclinas un poco</strong>
+       el plano, de modo que siga cortando al cono todo alrededor (sin llegar a ser paralelo a uno de sus lados), la curva
+       que queda marcada se alarga y se vuelve una <strong>elipse</strong>. Puedes girar el dibujo en 3D de este corte en la
+       <a href="tema-07-conicas-introduccion.html"><strong>Introducción a las cónicas</strong></a>.</p>
+    <p>En la ecuación general de segundo grado
+       <span style="font-family:'IBM Plex Mono',monospace; color:var(--forest); white-space:nowrap;">Ax² + Cy² + Dx + Ey + F = 0</span>
+       la elipse es el caso en que <strong>A y C tienen el mismo signo pero son diferentes</strong>.</p>
+    <p>La elipse aparece en muchos lugares: los planetas giran alrededor del Sol en órbitas elípticas (con el Sol en uno de los
+       focos), la sombra de un balón sobre el piso es una elipse, y la boca de un vaso redondo se ve como elipse cuando lo
+       miras de lado.</p>
+  </div>
+
+  <!-- 4. Cómo trazarla -->
+  <p class="section-label">Cómo trazarla</p>
+  <div class="example-box">
+    <h2>Con un hilo (método del jardinero)</h2>
+    <p>Clava dos tachuelas en los focos y amarra en ellas los extremos de un hilo más largo que la distancia entre ellas.
+       Tensa el hilo con la punta del lápiz y mueve el lápiz alrededor, sin que el hilo se afloje. Como el hilo siempre mide
+       lo mismo, la suma de las distancias del lápiz a las dos tachuelas no cambia: el lápiz dibuja una elipse. Así trazan los
+       jardineros los prados de forma elíptica.</p>
+  </div>
+
+  <div class="example-box">
+    <h2>Con regla y compás, punto por punto</h2>
+    <p>Sólo se usa la regla para trazar rectas y el compás para trasladar distancias; no hace falta medir nada.</p>
+    <ol class="steps">
+      <li><span>Traza con la regla el segmento <strong>V′V</strong> (el eje mayor) y marca sobre él los focos <strong>F′</strong> y <strong>F</strong>.</span></li>
+      <li><span>Marca un punto <strong>M</strong> cualquiera sobre el segmento, entre F′ y F.</span></li>
+      <li><span>Abre el compás de <strong>V′ a M</strong>. Con esa abertura y la punta en <strong>F′</strong>, traza un arco arriba del eje y otro abajo.</span></li>
+      <li><span>Abre el compás de <strong>M a V</strong>. Con esa abertura y la punta en <strong>F</strong>, traza dos arcos que corten a los anteriores.
+          Los dos cruces son puntos de la elipse: sus distancias a los focos suman V′M + MV = V′V = 2a.</span></li>
+      <li><span>Con las mismas dos aberturas pero cambiando de foco (V′M desde F y MV desde F′) obtienes dos puntos más, del otro lado.</span></li>
+      <li><span>Repite con otros puntos M y une todos los puntos con una curva suave, pasando también por V′ y V.</span></li>
+    </ol>
+  </div>
+
+  <!-- 5. Elementos -->
+  <p class="section-label">Sus elementos</p>
+  <figure class="graph-figure">
+    <svg viewBox="0 0 460 300" width="460" height="300" role="img" aria-label="Elipse horizontal con su centro C, focos F y F prima, vértices V y V prima, extremos del eje menor B y B prima, el lado recto que pasa por F prima, y el triángulo rectángulo C, F, B cuyos catetos miden c y b y cuya hipotenusa mide a">
+      <ellipse cx="230" cy="150" rx="160" ry="96" fill="rgba(196,232,107,0.28)" stroke="#14301f" stroke-width="3"/>
+      <!-- ejes de la elipse -->
+      <line x1="70" y1="150" x2="390" y2="150" stroke="#56604f" stroke-width="1.6" stroke-dasharray="6 4"/>
+      <line x1="230" y1="54" x2="230" y2="246" stroke="#56604f" stroke-width="1.6" stroke-dasharray="6 4"/>
+      <!-- lado recto por F′ -->
+      <line x1="102" y1="92.4" x2="102" y2="207.6" stroke="#2b6cb0" stroke-width="2.6"/>
+      <!-- triángulo C, F, B -->
+      <line x1="230" y1="150" x2="358" y2="150" stroke="#3f6b4a" stroke-width="3.2"/>
+      <line x1="230" y1="150" x2="230" y2="54" stroke="#3f6b4a" stroke-width="3.2"/>
+      <line x1="230" y1="54" x2="358" y2="150" stroke="#d9650b" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M240 150 V140 H230" fill="none" stroke="#14301f" stroke-width="1.4"/>
+      <!-- puntos -->
+      <circle cx="230" cy="150" r="5" fill="#14301f"/>
+      <circle cx="102" cy="150" r="5.5" fill="#c4e86b" stroke="#14301f" stroke-width="1.8"/>
+      <circle cx="358" cy="150" r="5.5" fill="#c4e86b" stroke="#14301f" stroke-width="1.8"/>
+      <circle cx="70" cy="150" r="4.5" fill="#14301f"/>
+      <circle cx="390" cy="150" r="4.5" fill="#14301f"/>
+      <circle cx="230" cy="54" r="4.5" fill="#14301f"/>
+      <circle cx="230" cy="246" r="4.5" fill="#14301f"/>
+      <circle cx="102" cy="92.4" r="3.5" fill="#2b6cb0"/>
+      <circle cx="102" cy="207.6" r="3.5" fill="#2b6cb0"/>
+      <g font-family="'IBM Plex Mono', monospace" font-size="14" fill="#14301f">
+        <text x="212" y="170">C</text>
+        <text x="108" y="170">F′</text>
+        <text x="352" y="172">F</text>
+        <text x="46" y="146">V′</text>
+        <text x="396" y="146">V</text>
+        <text x="236" y="46">B</text>
+        <text x="236" y="266">B′</text>
+        <text x="300" y="96" fill="#d9650b" font-weight="700">a</text>
+        <text x="216" y="108" fill="#3f6b4a" font-weight="700">b</text>
+        <text x="290" y="170" fill="#3f6b4a" font-weight="700">c</text>
+        <text x="20" y="84" fill="#2b6cb0" font-size="12">lado recto</text>
+      </g>
+    </svg>
+    <figcaption>Los elementos de la elipse. El triángulo C, F, B es rectángulo: sus catetos miden c y b, y su hipotenusa mide a.</figcaption>
+  </figure>
+
+  <div class="example-box">
+    <ul class="def-list">
+      <li><strong>Focos (F y F′):</strong> los dos puntos fijos de la definición. Están dentro de la elipse, sobre su eje más largo.</li>
+      <li><strong>Centro (C):</strong> el punto medio entre los dos focos. Es el centro de simetría de la elipse.</li>
+      <li><strong>Vértices (V y V′):</strong> los extremos de la parte más larga de la elipse.</li>
+      <li><strong>Eje mayor (V′V):</strong> el segmento que une los vértices. Pasa por los focos y por el centro, y mide <strong>2a</strong>.
+          La recta que lo contiene se llama <strong>eje focal</strong>.</li>
+      <li><strong>Extremos del eje menor (B y B′):</strong> los puntos de la elipse más cercanos al centro, en la dirección perpendicular al eje mayor.</li>
+      <li><strong>Eje menor (B′B):</strong> el segmento que une B y B′. Es perpendicular al eje mayor, pasa por el centro y mide <strong>2b</strong>.</li>
+      <li><strong>Distancia focal (F′F):</strong> la distancia entre los focos. Mide <strong>2c</strong>.</li>
+      <li><strong>Lado recto:</strong> el segmento que pasa por un foco, es perpendicular al eje mayor y une dos puntos de la elipse.
+          Hay dos, uno por cada foco.</li>
+    </ul>
+  </div>
+
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr><th>Letra</th><th>Es la distancia del centro…</th><th>Lo que mide el segmento completo</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>a</strong></td><td>a cada vértice (V o V′)</td><td>eje mayor = 2a</td></tr>
+        <tr><td><strong>b</strong></td><td>a cada extremo del eje menor (B o B′)</td><td>eje menor = 2b</td></tr>
+        <tr><td><strong>c</strong></td><td>a cada foco (F o F′)</td><td>distancia focal = 2c</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 6. a² = b² + c² -->
+  <p class="section-label no-caps">La relación a² = b² + c²</p>
+  <div class="prose">
+    <p>Fíjate en el punto <strong>B</strong> de la figura. Como está en la elipse, sus distancias a los dos focos suman 2a. Además
+       está justo arriba del centro, así que está a la misma distancia de F que de F′. Entonces cada una de esas distancias es la
+       mitad de 2a: <strong>BF = a</strong>.</p>
+    <p>El triángulo C, F, B es rectángulo, con catetos <strong>c</strong> (del centro al foco) y <strong>b</strong> (del centro a B),
+       e hipotenusa <strong>a</strong>. Por el teorema de Pitágoras:</p>
+  </div>
+  <div class="example-box">
+    <span class="eq">a² = b² + c²</span>
+    <p style="margin-top:1rem;">Esta relación es la más importante de la elipse: si conoces dos de los tres números a, b y c, con
+       ella encuentras el tercero.</p>
+    <ul class="def-list">
+      <li>Para encontrar <strong>c</strong>: c² = a² − b².</li>
+      <li>Para encontrar <strong>b</strong>: b² = a² − c².</li>
+    </ul>
+    <p>Como a es la hipotenusa, <strong>a siempre es el mayor</strong> de los tres: a &gt; b y a &gt; c.</p>
+  </div>
+  <div class="callout">
+    <div class="k no-caps">¡Cuidado!</div>
+    <p>En la elipse la suma es a² = b² + c² (a es la hipotenusa). No la confundas con la de la hipérbola, que verás en el siguiente
+       tema, donde los papeles cambian.</p>
+  </div>
+
+  <!-- 7. Lado recto y excentricidad -->
+  <p class="section-label">Lado recto y excentricidad</p>
+  <div class="example-box">
+    <h2>Lado recto</h2>
+    <span class="eq">LR = <span class="frac"><span class="num">2b²</span><span class="den">a</span></span></span>
+    <p style="margin-top:1rem;">Es lo que mide cada uno de los dos lados rectos. Te dice qué tan “ancha” es la elipse a la altura de los
+       focos, y sus extremos son otros cuatro puntos que ayudan a graficarla.</p>
+  </div>
+
+  <div class="example-box">
+    <h2>Excentricidad</h2>
+    <span class="eq">e = <span class="frac"><span class="num">c</span><span class="den">a</span></span></span>
+    <p style="margin-top:1rem;">Mide qué tan <strong>alargada</strong> es la elipse. Como c es menor que a, la excentricidad
+       de una elipse siempre está entre 0 y 1:</p>
+    <ul class="def-list">
+      <li>Si e está <strong>cerca de 0</strong>, los focos están cerca del centro y la elipse es casi redonda (con e = 0 sería una circunferencia).</li>
+      <li>Si e está <strong>cerca de 1</strong>, los focos están cerca de los vértices y la elipse es muy alargada (aplastada).</li>
+    </ul>
+  </div>
+
+  <figure class="graph-figure">
+    <svg viewBox="0 0 450 160" width="450" height="160" role="img" aria-label="Tres elipses con el mismo eje mayor y excentricidades 0.3, 0.7 y 0.95: la primera casi redonda y la última muy aplastada">
+      <g fill="rgba(196,232,107,0.28)" stroke="#14301f" stroke-width="2.6">
+        <ellipse cx="75" cy="68" rx="60" ry="57.2"/>
+        <ellipse cx="225" cy="68" rx="60" ry="42.8"/>
+        <ellipse cx="375" cy="68" rx="60" ry="18.7"/>
+      </g>
+      <g fill="#c4e86b" stroke="#14301f" stroke-width="1.4">
+        <circle cx="57" cy="68" r="4"/><circle cx="93" cy="68" r="4"/>
+        <circle cx="183" cy="68" r="4"/><circle cx="267" cy="68" r="4"/>
+        <circle cx="318" cy="68" r="4"/><circle cx="432" cy="68" r="4"/>
+      </g>
+      <g font-family="'IBM Plex Mono', monospace" font-size="13" fill="#14301f" text-anchor="middle">
+        <text x="75" y="148">e = 0.3</text>
+        <text x="225" y="148">e = 0.7</text>
+        <text x="375" y="148">e = 0.95</text>
+      </g>
+    </svg>
+    <figcaption>Tres elipses con el mismo eje mayor. Mientras más se acercan los focos a los vértices, mayor es la excentricidad y
+      más aplastada es la elipse.</figcaption>
+  </figure>
+
+  <!-- 8. Ejemplos -->
+  <p class="section-label no-caps">Ejemplos con los elementos</p>
+
+  <div class="example-box">
+    <h2>Ejemplo 1: conociendo a y b</h2>
+    <p>Una elipse tiene a = 5 y b = 3. Encuentra c, lo que miden sus ejes, su lado recto y su excentricidad.</p>
+    <ol class="steps">
+      <li><span>c² = a² − b² = 25 − 9 = 16, así que <strong>c = 4</strong>.</span></li>
+      <li><span>Eje mayor: 2a = <strong>10</strong>. Eje menor: 2b = <strong>6</strong>. Distancia entre los focos: 2c = <strong>8</strong>.</span></li>
+      <li><span>Lado recto: <span class="frac"><span class="num">2b²</span><span class="den">a</span></span> = <span class="frac"><span class="num">2(9)</span><span class="den">5</span></span> = <strong><span class="frac"><span class="num">18</span><span class="den">5</span></span></strong>.</span></li>
+      <li><span>Excentricidad: e = <span class="frac"><span class="num">c</span><span class="den">a</span></span> = <strong><span class="frac"><span class="num">4</span><span class="den">5</span></span></strong>.</span></li>
+    </ol>
+  </div>
+
+  <div class="example-box">
+    <h2>Ejemplo 2: conociendo a y c</h2>
+    <p>Una elipse tiene a = 10 y c = 6. Encuentra b, lo que miden sus ejes, su lado recto y su excentricidad.</p>
+    <ol class="steps">
+      <li><span>b² = a² − c² = 100 − 36 = 64, así que <strong>b = 8</strong>.</span></li>
+      <li><span>Eje mayor: 2a = <strong>20</strong>. Eje menor: 2b = <strong>16</strong>. Distancia entre los focos: 2c = <strong>12</strong>.</span></li>
+      <li><span>Lado recto: <span class="frac"><span class="num">2b²</span><span class="den">a</span></span> = <span class="frac"><span class="num">2(64)</span><span class="den">10</span></span> = <span class="frac"><span class="num">128</span><span class="den">10</span></span> = <strong><span class="frac"><span class="num">64</span><span class="den">5</span></span></strong>.</span></li>
+      <li><span>Excentricidad: e = <span class="frac"><span class="num">6</span><span class="den">10</span></span> = <strong><span class="frac"><span class="num">3</span><span class="den">5</span></span></strong>.</span></li>
+    </ol>
+  </div>
+
+  <div class="example-box">
+    <h2>Ejemplo 3: conociendo los ejes</h2>
+    <p>El eje menor de una elipse mide 10 y la distancia entre sus focos es 24. Encuentra a, lo que mide el eje mayor y la excentricidad.</p>
+    <ol class="steps">
+      <li><span>El eje menor mide 2b = 10, así que <strong>b = 5</strong>. La distancia focal mide 2c = 24, así que <strong>c = 12</strong>.</span></li>
+      <li><span>a² = b² + c² = 25 + 144 = 169, así que <strong>a = 13</strong>.</span></li>
+      <li><span>Eje mayor: 2a = <strong>26</strong>. Excentricidad: e = <strong><span class="frac"><span class="num">12</span><span class="den">13</span></span></strong> (muy cerca de 1: es una elipse muy alargada).</span></li>
+    </ol>
+  </div>
+
+  <p class="section-label">Resumen</p>
+  <div class="example-box">
+    <ul class="def-list">
+      <li>Una elipse son los puntos cuya <strong>suma de distancias a los dos focos es constante</strong> e igual a 2a.</li>
+      <li>Sale al cortar un cono con un plano <strong>inclinado</strong> que lo corta todo alrededor.</li>
+      <li><strong>a</strong>: del centro a un vértice (eje mayor 2a). <strong>b</strong>: del centro a un extremo del eje menor (eje menor 2b).
+          <strong>c</strong>: del centro a un foco (distancia focal 2c).</li>
+      <li><strong>a² = b² + c²</strong>, y a es siempre el mayor.</li>
+      <li>Lado recto: <span class="frac"><span class="num">2b²</span><span class="den">a</span></span>. Excentricidad: e = <span class="frac"><span class="num">c</span><span class="den">a</span></span>, entre 0 (casi redonda) y 1 (muy alargada).</li>
+    </ul>
+  </div>
+
+  <div class="page-next">
+    <span class="lbl">Siguiente subtema</span>
+    <a href="tema-09-elipse-centro-origen.html">Elipse con centro en el origen →</a>
+  </div>
+
+  <footer class="site-footer">
+    DTI. Maria del Carmen Pérez Zarate · Matemáticas · IEMS
+  </footer>
+
+</body>
+</html>
