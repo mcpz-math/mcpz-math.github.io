@@ -2222,3 +2222,6 @@ Registro de lo que vamos haciendo, en orden cronológico.
 - A pedido de Carmen, en **Introducción a la elipse** (sección «¿Qué es una elipse?») la figura de la definición ahora es **interactiva**: una elipse con los focos **F₁** y **F₂**, un punto **P** sobre ella y los segmentos **d₁** (de P a F₁) y **d₂** (de P a F₂). P se puede arrastrar, mover con una barra o dejar que se mueva solo («▶ Que se mueva solo»); debajo se ven d₁, d₂ y **d₁ + d₂ = 10**, que nunca cambia. Se usa la elipse x²/25 + y²/9 = 1 (a = 5, b = 3, c = 4), así que d₁ + d₂ = 2a = 10.
 - Debajo de la figura se agregó el recuadro «Lo más importante»: d₁ + d₂ siempre es constante, sin importar qué punto P de la elipse tomes, y es igual a 2a.
 - Se revisó en la vista previa: con P en 8 posiciones distintas d₁ y d₂ cambian y la suma siempre da 10; las etiquetas se acomodan para no encimarse. Estilos nuevos `.elipse-demo` y `.ed-*` en `assets/style.css`.
+
+## 2026-11-28 (Elipse: la figura interactiva también en la página principal del tema)
+- En `matematicas-3/tema-09-elipse.html` (sección «¿Qué es una elipse?») se cambió la figura fija (C, F, F′, V, V′) por la figura interactiva de F₁, F₂, P, d₁ y d₂, con el recuadro «Lo más importante»: d₁ + d₂ siempre es constante (= 2a = 10). Pedido de Carmen.
