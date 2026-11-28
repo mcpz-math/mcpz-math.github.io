@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Figura: circunferencia con centro (h, k) en cuadrícula</title>
+<style>html, body { margin: 0; background: #fff; overflow: hidden; } svg { display: block; }</style>
+</head>
+<body>
+<!-- Dibuja la circunferencia de centro (h, k) y radio r en cuadrícula, para los apuntes en Word: ?h=3&k=-2&r=4
+     Se imprime con: msedge --headless --force-device-scale-factor=2 --screenshot=<archivo.png> --window-size=360,360 <esta página>?h=..&k=..&r=.. -->
+<svg id="g" viewBox="0 0 360 360" width="360" height="360"></svg>
+<script>
+  var q = new URLSearchParams(location.search), hc = +q.get('h'), kc = +q.get('k'), r = +q.get('r'), M = '−';
+  function sg(n) { return n < 0 ? M + Math.abs(n) : String(n); }
+  var x0 = Math.min(hc - r, 0) - 1, x1 = Math.max(hc + r, 0) + 1, y0 = Math.min(kc - r, 0) - 1, y1 = Math.max(kc + r, 0) + 1;
+  var span = Math.max(x1 - x0, y1 - y0), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, half = span / 2, sc = 160 / half;
+  function X(x) { return (180 + (x - cx) * sc).toFixed(1); }
+  function Y(y) { return (180 - (y - cy) * sc).toFixed(1); }
+  var i, g = '', lab = '', a = Math.ceil(cx - half), b = Math.floor(cx + half), c = Math.ceil(cy - half), d = Math.floor(cy + half);
+  for (i = a; i <= b; i++) g += '<line x1="' + X(i) + '" y1="16" x2="' + X(i) + '" y2="344"/>';
+  for (i = c; i <= d; i++) g += '<line x1="16" y1="' + Y(i) + '" x2="344" y2="' + Y(i) + '"/>';
+  for (i = a; i <= b; i++) if (i !== 0) lab += '<text x="' + X(i) + '" y="' + (+Y(0) + 13) + '" text-anchor="middle">' + sg(i) + '</text>';
+  for (i = c; i <= d; i++) if (i !== 0) lab += '<text x="' + (+X(0) - 4) + '" y="' + (+Y(i) + 4) + '" text-anchor="end">' + sg(i) + '</text>';
+  var s = '<g stroke="#e3e8df" stroke-width="1">' + g + '</g>' +
+    '<g stroke="#56604f" stroke-width="1.8"><line x1="10" y1="' + Y(0) + '" x2="350" y2="' + Y(0) + '"/><line x1="' + X(0) + '" y1="350" x2="' + X(0) + '" y2="10"/></g>' +
+    '<g font-family="Consolas, monospace" font-size="11" fill="#56604f" stroke="#fff" stroke-width="3" paint-order="stroke">' + lab + '</g>' +
+    '<circle cx="' + X(hc) + '" cy="' + Y(kc) + '" r="' + (r * sc).toFixed(1) + '" fill="rgba(196,232,107,0.35)" stroke="#14301f" stroke-width="3"/>' +
+    '<line x1="' + X(hc) + '" y1="' + Y(kc) + '" x2="' + X(hc + r) + '" y2="' + Y(kc) + '" stroke="#d9650b" stroke-width="3" stroke-linecap="round"/>' +
+    '<circle cx="' + X(hc) + '" cy="' + Y(kc) + '" r="5" fill="#14301f"/><circle cx="' + X(hc + r) + '" cy="' + Y(kc) + '" r="4.5" fill="#d9650b"/>' +
+    '<g font-family="Consolas, monospace" font-size="15" font-weight="700" stroke="#fff" stroke-width="4" paint-order="stroke">' +
+    '<text x="' + (+X(hc) - 6) + '" y="' + (+Y(kc) + 20) + '" text-anchor="end" fill="#14301f">C(' + sg(hc) + ', ' + sg(kc) + ')</text>' +
+    '<text x="' + ((+X(hc) + +X(hc + r)) / 2).toFixed(1) + '" y="' + (+Y(kc) - 8) + '" text-anchor="middle" fill="#d9650b">r = ' + r + '</text></g>';
+  document.getElementById('g').innerHTML = s;
+</script>
+</body>
+</html>
