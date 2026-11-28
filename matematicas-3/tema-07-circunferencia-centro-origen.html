@@ -140,11 +140,11 @@
     <h2>Ejemplo 1: del radio a la ecuación</h2>
     <p>Escribe la ecuación de la circunferencia con centro (0, 0) y radio 7.</p>
     <ol class="steps">
-      <li><span>Eleva el radio al cuadrado:
-        <span class="calc"><span>r² = 7²</span><span>r² = 7 · 7</span><span>r² = <strong>49</strong></span></span></span></li>
-      <li><span>Sustituye en x² + y² = r².</span></li>
+      <li><span>Sustituye r = 7 en la ecuación x² + y² = r²:
+        <span class="calc"><span>x² + y² = r²</span><span>x² + y² = 7²</span><span>x² + y² = <strong>49</strong></span></span></span></li>
     </ol>
     <span class="eq">x² + y² = 49</span>
+    <div class="circ-ej" data-r="7"></div>
   </div>
 
   <div class="example-box">
@@ -156,6 +156,7 @@
         <span class="calc"><span>r² = 36</span><span>r = √36</span><span><strong>r = 6</strong></span></span></span></li>
     </ol>
     <p><strong>Centro (0, 0) y radio 6.</strong></p>
+    <div class="circ-ej" data-r="6"></div>
   </div>
 
   <div class="example-box">
@@ -168,6 +169,7 @@
     </ol>
     <span class="eq">x² + y² = 25</span>
     <p style="margin-top:1rem;">El radio es 5. Fíjate que no hace falta calcular la raíz para escribir la ecuación.</p>
+    <div class="circ-ej" data-r="5" data-p="3,4"></div>
   </div>
 
   <div class="example-box">
@@ -181,6 +183,7 @@
         <span class="calc"><span>r² = 16</span><span>r = √16</span><span><strong>r = 4</strong></span></span></span></li>
     </ol>
     <p><strong>Centro (0, 0) y radio 4.</strong></p>
+    <div class="circ-ej" data-r="4"></div>
   </div>
 
   <!-- Ejercicios -->
@@ -273,6 +276,45 @@
     DTI. Maria del Carmen Pérez Zarate · Matemáticas · IEMS
   </footer>
 
+  <script>
+  // Gráfica de cada ejemplo: <div class="circ-ej" data-r="radio" data-p="x,y (punto opcional)">
+  (function () {
+    var M = '−';
+    function sg(n) { return n < 0 ? M + Math.abs(n) : String(n); }
+    document.querySelectorAll('.circ-ej').forEach(function (box) {
+      var r = +box.dataset.r, half = r + 1, sc = 135 / half, CX = 150, CY = 150;
+      function X(x) { return (CX + x * sc).toFixed(1); }
+      function Y(y) { return (CY - y * sc).toFixed(1); }
+      var i, g = '';
+      for (i = -half; i <= half; i++) {
+        g += '<line x1="' + X(i) + '" y1="' + Y(half) + '" x2="' + X(i) + '" y2="' + Y(-half) + '"/>';
+        g += '<line x1="' + X(-half) + '" y1="' + Y(i) + '" x2="' + X(half) + '" y2="' + Y(i) + '"/>';
+      }
+      var s = '<svg viewBox="0 0 300 300" width="300" height="300" style="max-width:100%; height:auto;" role="img" aria-label="Circunferencia con centro en el origen y radio ' + r + '">';
+      s += '<g stroke="#dde2dc" stroke-width="1">' + g + '</g>';
+      s += '<g stroke="#56604f" stroke-width="1.6"><line x1="' + (+X(-half) - 8) + '" y1="' + CY + '" x2="' + (+X(half) + 8) + '" y2="' + CY + '"/><line x1="' + CX + '" y1="' + (+Y(-half) + 8) + '" x2="' + CX + '" y2="' + (+Y(half) - 8) + '"/></g>';
+      s += '<circle cx="' + CX + '" cy="' + CY + '" r="' + (r * sc).toFixed(1) + '" fill="rgba(196,232,107,0.28)" stroke="#14301f" stroke-width="2.8"/>';
+      s += '<line x1="' + CX + '" y1="' + CY + '" x2="' + X(r) + '" y2="' + CY + '" stroke="#d9650b" stroke-width="2.6" stroke-linecap="round"/>';
+      s += '<g fill="#c4e86b" stroke="#14301f" stroke-width="1.6">' + [[r, 0], [-r, 0], [0, r], [0, -r]].map(function (p) { return '<circle cx="' + X(p[0]) + '" cy="' + Y(p[1]) + '" r="5"/>'; }).join('') + '</g>';
+      s += '<circle cx="' + CX + '" cy="' + CY + '" r="4" fill="#14301f"/>';
+      var t = '<text x="' + (+X(r) - 7) + '" y="' + (CY + 18) + '" text-anchor="end">(' + r + ', 0)</text>' +
+              '<text x="' + (+X(-r) + 7) + '" y="' + (CY + 18) + '">(' + M + r + ', 0)</text>' +
+              '<text x="' + (CX + 8) + '" y="' + (+Y(r) - 8) + '">(0, ' + r + ')</text>' +
+              '<text x="' + (CX + 8) + '" y="' + (+Y(-r) + 18) + '">(0, ' + M + r + ')</text>' +
+              '<text x="' + (CX - 6) + '" y="' + (CY - 7) + '" text-anchor="end">(0, 0)</text>' +
+              '<text x="' + ((CX + +X(r)) / 2).toFixed(1) + '" y="' + (CY - 7) + '" text-anchor="middle" fill="#d9650b" font-weight="700">r = ' + r + '</text>';
+      if (box.dataset.p) {   // el punto por el que pasa la circunferencia
+        var p = box.dataset.p.split(',').map(Number);
+        s += '<circle cx="' + X(p[0]) + '" cy="' + Y(p[1]) + '" r="5.5" fill="#d9650b" stroke="#14301f" stroke-width="1.6"/>';
+        t += '<text x="' + (+X(p[0]) + 8) + '" y="' + (+Y(p[1]) - 6) + '" fill="#d9650b" font-weight="700">(' + sg(p[0]) + ', ' + sg(p[1]) + ')</text>';
+      }
+      s += '<g font-family="\'IBM Plex Mono\', monospace" font-size="13" fill="#14301f" stroke="#fff" stroke-width="3" paint-order="stroke">' + t + '</g></svg>';
+      box.style.textAlign = 'center';
+      box.style.margin = '1.2rem 0 0';
+      box.innerHTML = s + '<div style="font-size:0.8rem; color:#56604f; margin-top:0.4rem;">x² + y² = ' + (r * r) + ': centro (0, 0) y radio ' + r + '. Cada cuadrito mide 1 unidad.</div>';
+    });
+  })();
+  </script>
   <script src="../assets/practica-tarjetas.js?v=20261030r"></script>
   <script>
   (function () {

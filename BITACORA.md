@@ -2253,3 +2253,7 @@ Registro de lo que vamos haciendo, en orden cronológico.
 ## 2026-11-28 (Elipse con centro en el origen: rúbrica de los ejercicios y botón «Ver la gráfica»)
 - Nueva rúbrica con la matriz de niveles para los ejercicios de la página (sección «Rúbrica · Elipse con centro en (0,0)», después del Resumen): Comunicación, Representación geométrica, Representación algebraica y Argumentación. Actividad `elipseorigen` en `materiales-fuente/rubricas-por-actividad.json`; se regeneró la guía en Word.
 - Cada uno de los 100 ejercicios tiene el botón «Ver la gráfica»: la elipse en cuadrícula con sus vértices (V, V′), focos (F, F′) y extremos del eje menor (B, B′). Pedido de Carmen.
+
+## 2026-11-28 (Circunferencia con centro en (0,0): ejemplos con su gráfica)
+- En `matematicas-3/tema-07-circunferencia-centro-origen.html`, el Ejemplo 1 ahora sólo sustituye r en la ecuación (x² + y² = r² / x² + y² = 7² / x² + y² = 49, un renglón cada uno).
+- Los cuatro ejemplos muestran la gráfica de su circunferencia (centro, radio marcado y los cuatro puntos donde corta a los ejes; en el Ejemplo 3 también el punto (3, 4)). Se dibujan con un pequeño script a partir de `<div class="circ-ej" data-r="…">`. Pedido de Carmen.
