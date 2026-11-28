@@ -241,10 +241,18 @@
        están bien y cuáles no. Hay ejercicios en los que te dan el centro y el radio, el centro y un punto de la circunferencia,
        o los extremos de un diámetro, y otros en los que te dan la ecuación ordinaria.</p>
     <p>Escribe la <strong>ecuación general</strong> completa, igualada a cero, por ejemplo <strong>x² + y² − 6x + 4y − 3 = 0</strong>. Puedes escribir el exponente con ^ (x^2) o usar los botones que están debajo de la casilla.
+       El centro se escribe con sus <strong>coordenadas</strong>, por ejemplo Centro: ( 3 , −2 ).
        Las demás casillas llevan <strong>números enteros</strong>; para el signo menos usa el guion <strong>-</strong> o el botón <strong>−</strong>.
        Al comprobar, la página te muestra <strong>cómo queda la circunferencia</strong> dibujada.</p>
     <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>100</strong>. Cuando termines, oprime
        <strong>Otros 10 ejercicios</strong> para volver a intentar con ejercicios diferentes.</p>
+  </div>
+  <div class="callout">
+    <div class="k no-caps">¿Necesitas repasar?</div>
+    <p>Para encontrar el radio con un punto de la circunferencia usas la <strong>distancia entre dos puntos</strong>, y para encontrar
+       el centro con los extremos de un diámetro usas el <strong>punto medio</strong>. Los viste en Matemáticas 2:</p>
+    <p><a href="../matematicas-2/tema-04-distancia-entre-dos-puntos.html"><strong>Distancia entre dos puntos</strong></a> &nbsp;·&nbsp;
+       <a href="../matematicas-2/tema-04-punto-medio.html"><strong>Punto medio</strong></a></p>
   </div>
 
   <div class="practice-grid" id="ch-grid"></div>
@@ -437,7 +445,13 @@
     // ---- tarjeta genérica: casillas numéricas y, si spec.gen existe, una casilla para escribir la ecuación general ----
     function card(e, n, spec) {
       var ids = spec.fields.map(function (f) { return f.f; });
-      var row = spec.fields.map(function (f) {
+      var conCentro = ids.indexOf('h') >= 0 && ids.indexOf('k') >= 0;
+      var row = conCentro   // el centro se pide como coordenadas: Centro: ( __ , __ )
+        ? '<span style="display:inline-flex; align-items:center; gap:0.3rem; white-space:nowrap;"><span class="eq">Centro: (</span>' +
+          h.inputHTML('h', 'Coordenada x del centro, ejercicio ' + n, 'width:3.6rem;') + '<span class="eq">,</span>' +
+          h.inputHTML('k', 'Coordenada y del centro, ejercicio ' + n, 'width:3.6rem;') + '<span class="eq">)</span></span>'
+        : '';
+      row += spec.fields.filter(function (f) { return !conCentro || (f.f !== 'h' && f.f !== 'k'); }).map(function (f) {
         return '<span style="display:inline-flex; align-items:center; gap:0.4rem; white-space:nowrap;"><span class="eq">' + f.label + '</span>' + h.inputHTML(f.f, f.aria + ', ejercicio ' + n, 'width:4.2rem;') + '</span>';
       }).join('');
       var numIds = ids.slice();
@@ -479,6 +493,11 @@
     }
     function F_(f, label, aria, ans, hint) { return { f: f, label: label, aria: aria, ans: ans, hint: hint }; }
     function G_(hc, kc, R) { return { D: -2 * hc, E: -2 * kc, F: hc * hc + kc * kc - R }; }
+    function centroHint(v, c) {
+      var coord = v === 'x' ? 'La coordenada x del centro' : 'La coordenada y del centro';
+      if (c === 0) return coord + ' no es correcta: como aparece sólo ' + v + '², es 0.';
+      return coord + ' no es correcta: tiene el signo contrario al que aparece en (' + v + (c > 0 ? ' − ' + c : ' + ' + (-c)) + ')².';
+    }
 
     Practica.setup({
       id: 'ch', bank: BANK, anchor: 'ejercicios-circ-hk',
@@ -508,9 +527,9 @@
           R = e.dx * e.dx + e.dy * e.dy; var rC = Math.round(Math.sqrt(R));
           return card(e, n, {
             head: 'Los extremos de un diámetro son (' + tn(x1) + ', ' + tn(y1) + ') y (' + tn(x2) + ', ' + tn(y2) + ')',
-            ask: 'Encuentra el centro (h, k) y el radio r, y escribe la ecuación general',
-            fields: [F_('h', 'h =', 'h', hc, 'h no es correcto: el centro es el punto medio del diámetro.'),
-                     F_('k', 'k =', 'k', kc, 'k no es correcto: el centro es el punto medio del diámetro.'),
+            ask: 'Escribe las coordenadas del centro y el radio r, y escribe la ecuación general',
+            fields: [F_('h', '', '', hc, 'La coordenada x del centro no es correcta: el centro es el punto medio del diámetro.'),
+                     F_('k', '', '', kc, 'La coordenada y del centro no es correcta: el centro es el punto medio del diámetro.'),
                      F_('r', 'r =', 'radio', rC, 'El radio no es correcto: es la distancia del centro a un extremo del diámetro.')],
             gen: G_(hc, kc, R), graf: [hc, kc, rC],
             sol: '<strong>Centro (el punto medio del diámetro):</strong><br>(' + fr(tn(x1) + ' + ' + par(x2), 2) + ', ' + fr(tn(y1) + ' + ' + par(y2), 2) + ')<br>(' + fr(tn(x1 + x2), 2) + ', ' + fr(tn(y1 + y2), 2) + ')<br>(' + tn(hc) + ', ' + tn(kc) + ')' +
@@ -522,9 +541,9 @@
           R = e.r * e.r;
           return card(e, n, {
             head: ord(hc, kc, R),
-            ask: 'Encuentra el centro (h, k) y el radio r',
-            fields: [F_('h', 'h =', 'h', hc, 'En (x − h)² el signo es el contrario al del centro: ' + (hc === 0 ? 'como aparece sólo x², h = 0.' : (hc > 0 ? '(x − ' + hc + ') → h = ' + hc + '.' : '(x + ' + (-hc) + ') = (x − (' + M + (-hc) + ')) → h = ' + tn(hc) + '.'))),
-                     F_('k', 'k =', 'k', kc, 'En (y − k)² el signo es el contrario al del centro: ' + (kc === 0 ? 'como aparece sólo y², k = 0.' : (kc > 0 ? '(y − ' + kc + ') → k = ' + kc + '.' : '(y + ' + (-kc) + ') = (y − (' + M + (-kc) + ')) → k = ' + tn(kc) + '.'))),
+            ask: 'Escribe las coordenadas del centro y el radio r',
+            fields: [F_('h', '', '', hc, centroHint('x', hc)),
+                     F_('k', '', '', kc, centroHint('y', kc)),
                      F_('r', 'r =', 'r', e.r, 'El radio no es correcto: es la raíz cuadrada del número de la derecha.')],
             sol: '<strong>Centro (signos contrarios a los de los paréntesis):</strong><br>(' + tn(hc) + ', ' + tn(kc) + ')<br><strong>Radio (la raíz cuadrada del número de la derecha):</strong><br>r = ' + raiz(String(R)) + '<br>r = <strong>' + e.r + '</strong>' + circleSVG(hc, kc, e.r),
             graf: [hc, kc, e.r]
@@ -534,8 +553,10 @@
         R = e.r * e.r;
         return card(e, n, {
           head: ord(hc, kc, R),
-          ask: 'Escribe la ecuación general (desarrolla los paréntesis)',
-          fields: [], gen: G_(hc, kc, R), sol: solGeneral(hc, kc, R), graf: [hc, kc, e.r]
+          ask: 'Escribe las coordenadas del centro y la ecuación general (desarrolla los paréntesis)',
+          fields: [F_('h', '', '', hc, centroHint('x', hc)), F_('k', '', '', kc, centroHint('y', kc))],
+          gen: G_(hc, kc, R), graf: [hc, kc, e.r],
+          sol: '<strong>Centro (signos contrarios a los de los paréntesis):</strong><br>(' + tn(hc) + ', ' + tn(kc) + ')<br>' + solGeneral(hc, kc, R)
         });
       }
     });

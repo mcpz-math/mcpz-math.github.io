@@ -351,10 +351,13 @@
              h.keysHTML(['(', ')', 'x', 'y', '²', '+', M, '='], 'o');
     }
     function numRow(n) {
-      var f = [['h', 'h ='], ['k', 'k ='], ['r', 'r =']];
-      return '<div class="practice-row">' + f.map(function (p) {
-        return '<span style="display:inline-flex; align-items:center; gap:0.4rem; white-space:nowrap;"><span class="eq">' + p[1] + '</span>' + h.inputHTML(p[0], p[0] + ', ejercicio ' + n, 'width:4.2rem;') + '</span>';
-      }).join('') + '</div>' + h.keysHTML([M], 'h,k,r');
+      // el centro se pide como coordenadas: Centro: ( __ , __ )
+      return '<div class="practice-row">' +
+        '<span style="display:inline-flex; align-items:center; gap:0.3rem; white-space:nowrap;"><span class="eq">Centro: (</span>' +
+        h.inputHTML('h', 'Coordenada x del centro, ejercicio ' + n, 'width:3.6rem;') + '<span class="eq">,</span>' +
+        h.inputHTML('k', 'Coordenada y del centro, ejercicio ' + n, 'width:3.6rem;') + '<span class="eq">)</span></span>' +
+        '<span style="display:inline-flex; align-items:center; gap:0.4rem; white-space:nowrap;"><span class="eq">r =</span>' + h.inputHTML('r', 'Radio, ejercicio ' + n, 'width:4.2rem;') + '</span>' +
+        '</div>' + h.keysHTML([M], 'h,k,r');
     }
 
     Practica.setup({
@@ -369,17 +372,18 @@
               var empty = ['o', 'h', 'k', 'r'].some(function (f) { return !ctx.inp[f].value.trim(); });
               if (empty) return { msg: 'Contesta <strong>todo</strong> antes de comprobar.' };
               var vh = parseInt2(ctx.inp.h.value), vk = parseInt2(ctx.inp.k.value), vr = parseInt2(ctx.inp.r.value);
-              if (vh == null || vk == null || vr == null) return { bad: true, msg: '<span class="no">h, k y r son números enteros,</span> por ejemplo <strong>-3</strong> o <strong>4</strong>.' };
+              if (vh == null || vk == null || vr == null) return { bad: true, msg: '<span class="no">Las coordenadas del centro y el radio son números enteros,</span> por ejemplo <strong>-3</strong> o <strong>4</strong>.' };
               var q = parseOrd(ctx.inp.o.value);
               if (!q) return { bad: true, msg: '<span class="no">No pude leer tu ecuación ordinaria.</span> Escríbela así: <strong>(x − 3)² + (y + 2)² = 16</strong> (con los botones, o con ^2 para el exponente).' };
               var wrong = [], msgs = [];
               if (q.h !== hc || q.k !== kc || q.N !== N) { wrong.push('o'); msgs.push((k1 !== 1 ? 'Primero divide entre ' + k1 + '. ' : '') + 'Completa cuadrados: la mitad del coeficiente de x es ' + tn(-hc) + ' y la de y es ' + tn(-kc) + '. La ecuación ordinaria es ' + ord(hc, kc, N) + '.'); }
-              if (vh !== hc) { wrong.push('h'); msgs.push('h es la coordenada x del centro: el signo es el contrario al que aparece dentro del paréntesis (x ' + (hc > 0 ? '− ' + hc : (hc < 0 ? '+ ' + (-hc) : '')) + ') → h = ' + tn(hc) + '.'); }
-              if (vk !== kc) { wrong.push('k'); msgs.push('k es la coordenada y del centro: el signo es el contrario al que aparece dentro del paréntesis (y ' + (kc > 0 ? '− ' + kc : (kc < 0 ? '+ ' + (-kc) : '')) + ') → k = ' + tn(kc) + '.'); }
-              if (vr !== e.r) { wrong.push('r'); msgs.push('El lado derecho es r² = ' + N + '; el radio es su raíz cuadrada positiva: r = √' + N + ' = ' + e.r + '.'); }
+              if (vh !== hc) { wrong.push('h'); msgs.push('La coordenada x del centro no es correcta: ' + (hc === 0 ? 'si aparece sólo x², es 0.' : 'tiene el signo contrario al que aparece en el paréntesis de x.')); }
+              if (vk !== kc) { wrong.push('k'); msgs.push('La coordenada y del centro no es correcta: ' + (kc === 0 ? 'si aparece sólo y², es 0.' : 'tiene el signo contrario al que aparece en el paréntesis de y.')); }
+              if (vr !== e.r) { wrong.push('r'); msgs.push('El radio no es correcto: es la raíz cuadrada del lado derecho de la ecuación ordinaria.'); }
               return { wrong: wrong, msgs: msgs, total: 4 };
             },
-            sol: pasos(k1, hc, kc, N) + '<br>Centro (' + tn(hc) + ', ' + tn(kc) + ') y radio <strong>' + e.r + '</strong>' + circleSVG(hc, kc, e.r)
+            sol: pasos(k1, hc, kc, N) + '<br><strong>Centro (signos contrarios a los de los paréntesis):</strong><br>(' + tn(hc) + ', ' + tn(kc) + ')' +
+                 '<br><strong>Radio (la raíz cuadrada del lado derecho):</strong><br>r = √' + N + '<br>r = <strong>' + e.r + '</strong>' + circleSVG(hc, kc, e.r)
           };
         }
         if (e.t === 'C') {   // ¿qué representa?

@@ -2211,3 +2211,9 @@ Registro de lo que vamos haciendo, en orden cronológico.
 - En los ejercicios de **centro (h,k)** se quitaron las pistas con fórmulas («E = −2k = …», «F = h² + k² − r² = …»), porque confundían: ahora sólo dice qué término no es correcto, y la respuesta correcta muestra todo el procedimiento.
 - También en **centro (h,k)**, el radio ahora se pide como **r** (no r²) y se calcula con **raíz cuadrada**: r = √[(x₂ − h)² + (y₂ − k)²], un renglón por paso, hasta r = 5; después la ordinaria se escribe con = 5² y = 25. Se cambiaron igual los ejemplos 6 y 7 y el resumen de la página.
 - Se revisó en la vista previa (soluciones de los tres tipos de tarjeta y la gráfica) sin errores.
+
+## 2026-11-28 (Circunferencia: el centro se pide como coordenadas y enlace a Matemáticas 2)
+- A pedido de Carmen, en los ejercicios de **Circunferencia con centro en (h,k)** ya no se piden «h =» y «k =»: se piden las **coordenadas del centro** con casillas **Centro: ( __ , __ )**, en todos los ejercicios donde hay que encontrarlo (de la ecuación ordinaria al centro y radio, extremos de un diámetro y, ahora también, de la ordinaria a la general). En los ejercicios en los que el enunciado ya da el centro no se pide. Las pistas al equivocarse son cortas («La coordenada x del centro no es correcta: tiene el signo contrario…»).
+- Lo mismo en los ejercicios de **Circunferencia: ecuación general** (Centro: ( __ , __ ) y r =), con pistas cortas y la solución con «Centro» y «Radio» en negritas, un renglón por paso.
+- En la sección de ejercicios de centro (h,k) se agregó el recuadro **«¿Necesitas repasar?»** con enlaces a **Distancia entre dos puntos** y **Punto medio** de Matemáticas 2 (Tema 4).
+- Se revisó en la vista previa (cada tipo de tarjeta, pistas y soluciones) sin errores.
