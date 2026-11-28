@@ -2262,6 +2262,7 @@ Registro de lo que vamos haciendo, en orden cronológico.
 - Se generó `Escritorio\IEMS\Matemàticas III\Apunte_Circunferencia dada la ecuacion general.docx` (reemplaza al apunte viejo `Apunte_Circunferencia ecuacion general.docx` del 22 de noviembre): ecuación general, cómo saber si es circunferencia, completar el cuadrado, pasos con nombre en negritas, 4 ejemplos con su gráfica en cuadrícula, tabla de número de la derecha positivo / cero / negativo, «Para practicar» con 4 ejercicios y respuestas, resumen y «Mis notas».
 - Sigue las reglas nuevas: un cálculo por renglón, el centro como coordenadas, el radio con raíz cuadrada; se quitó la sección de fórmulas h, k y r² con D, E y F.
 - Fuente: `materiales-fuente/apuntes/apunte-circunferencia-general-word.json`; gráficas `figuras/circ-general-ej1..4.png` hechas con `figura-circ-grafica.html`. No se sube al sitio (regla «Sin descargas»).
+
 ## 2026-11-28 (Parábola: cada subtema en su propia página)
 - `matematicas-3/tema-08-parabola.html` ahora sólo tiene «¿Qué es una parábola?» (con la figura de PF = PD y sus elementos) y los cuadros de los subtemas. El contenido que estaba abajo se movió, sin cambios, a tres páginas nuevas:
   - `tema-08-parabola-vertice-origen.html` (vértice en (0,0), las cuatro direcciones, ejemplos 1 a 5, para graficarla);
