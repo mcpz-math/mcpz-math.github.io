@@ -2257,3 +2257,8 @@ Registro de lo que vamos haciendo, en orden cronológico.
 ## 2026-11-28 (Circunferencia con centro en (0,0): ejemplos con su gráfica)
 - En `matematicas-3/tema-07-circunferencia-centro-origen.html`, el Ejemplo 1 ahora sólo sustituye r en la ecuación (x² + y² = r² / x² + y² = 7² / x² + y² = 49, un renglón cada uno).
 - Los cuatro ejemplos muestran la gráfica de su circunferencia (centro, radio marcado y los cuatro puntos donde corta a los ejes; en el Ejemplo 3 también el punto (3, 4)). Se dibujan con un pequeño script a partir de `<div class="circ-ej" data-r="…">`. Pedido de Carmen.
+
+## 2026-11-28 (Apunte en Word: circunferencia dada la ecuación general)
+- Se generó `Escritorio\IEMS\Matemàticas III\Apunte_Circunferencia dada la ecuacion general.docx` (reemplaza al apunte viejo `Apunte_Circunferencia ecuacion general.docx` del 22 de noviembre): ecuación general, cómo saber si es circunferencia, completar el cuadrado, pasos con nombre en negritas, 4 ejemplos con su gráfica en cuadrícula, tabla de número de la derecha positivo / cero / negativo, «Para practicar» con 4 ejercicios y respuestas, resumen y «Mis notas».
+- Sigue las reglas nuevas: un cálculo por renglón, el centro como coordenadas, el radio con raíz cuadrada; se quitó la sección de fórmulas h, k y r² con D, E y F.
+- Fuente: `materiales-fuente/apuntes/apunte-circunferencia-general-word.json`; gráficas `figuras/circ-general-ej1..4.png` hechas con `figura-circ-grafica.html`. No se sube al sitio (regla «Sin descargas»).
