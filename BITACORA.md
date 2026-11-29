@@ -2275,3 +2275,4 @@ Registro de lo que vamos haciendo, en orden cronológico.
 - Estilo nuevo `.elem-figura` en `assets/style.css` para poner una lista y su dibujo dentro del mismo cuadro.
 - El cuadro con las ecuaciones (x − h)² + (y − k)² = r² y x² + y² = r² ahora tiene el título «Ecuaciones de la circunferencia con centro en (h, k) y con centro en (0, 0)». Pedido de Carmen.
 - El dibujo de los elementos se hizo más pequeño (170 px de ancho, con letras más grandes dentro del dibujo) y queda a la derecha del texto desde 560 px de ancho; en celulares angostos va debajo. La página carga `style.css?v=20261129` para que el navegador no use la versión vieja guardada. Pedido de Carmen.
+- En `matematicas-3/tema-07-circunferencia-centro-hk.html` se quitó la sección «Para comprobar tu resultado» (fórmulas D = −2h, E = −2k, F = h² + k² − r² con el ejemplo 3). Pedido de Carmen.
