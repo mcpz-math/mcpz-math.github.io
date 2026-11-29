@@ -2288,3 +2288,10 @@ Registro de lo que vamos haciendo, en orden cronológico.
   - `tema-09-elipse-centro-origen.html`: se quitó el botón «Ver la gráfica»; la gráfica de la elipse (vértices, focos y extremos del eje menor) ahora sale al comprobar.
   - `tema-07-circunferencia-ecuacion-general.html`: la gráfica ya salía al comprobar, pero al final; ahora va arriba de la solución (sólo cuando la ecuación sí es una circunferencia).
 - `matematicas-3/tema-08-parabola-vertice-origen.html`, «Las cuatro direcciones»: debajo de la tabla se agregaron 4 dibujos (y² = 4px con p > 0 y p < 0; x² = 4py con p > 0 y p < 0), cada uno con el vértice V, el foco F, la directriz punteada en naranja y un ejemplo (y² = 8x, y² = −8x, x² = 8y, x² = −8y). En computadora van de dos en dos; en celular, uno debajo de otro. Pedido de Carmen.
+- `tema-08-parabola-vertice-origen.html`: los títulos de los 4 dibujos ahora dicen y² = 4px, y² = −4px, x² = 4py y x² = −4py (en vez de «con p > 0 / p < 0»). Pedido de Carmen.
+- Misma página: **ejercicios nuevos** «Ejercicios: parábola con vértice en (0,0)» (antes del Resumen). 10 al azar de un banco de 100, con revisión automática:
+  - A (20): de la ecuación, hacia dónde abre y cuánto vale p;
+  - B (20): de la ecuación, el foco y la directriz;
+  - C (15): de la ecuación, la longitud del lado recto y sus extremos;
+  - D (15): del foco, la ecuación; E (15): de la directriz, la ecuación; F (15): de hacia dónde abre y un punto, la ecuación.
+  - Al comprobar se muestra la gráfica (vértice, foco, directriz punteada, extremos del lado recto y, si hay, el punto dado) y la solución con un cálculo por renglón. Probado en 15 rondas resolviendo bien (10 de 10) y con respuestas equivocadas (salen las pistas). Todavía no tiene rúbrica. Pedido de Carmen.
