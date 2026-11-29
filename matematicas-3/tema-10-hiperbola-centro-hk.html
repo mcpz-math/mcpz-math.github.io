@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hipérbola con centro en (h,k) — Matemáticas 3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Karla:wght@400;700&family=IBM+Plex+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="../assets/style.css?v=20261129">
+</head>
+<body>
+
+  <nav class="site-nav">
+    <a class="brand" href="../index.html"><span class="mark"></span> DTI. Maria del Carmen Pérez Zarate</a>
+    <a class="back" href="tema-10-hiperbola.html">← Hipérbola</a>
+  </nav>
+
+  <div class="course-header">
+    <div class="k">Matemáticas 3 · Tema 10 · Subtema</div>
+    <h1>Hipérbola con centro en (h,k)</h1>
+  </div>
+
+  <p class="section-label">¿Qué vamos a estudiar?</p>
+  <div class="prose">
+    <p>Si el centro no está en el origen sino en el punto <strong>C(h, k)</strong>, la hipérbola se <strong>mueve</strong> h unidades a
+       los lados y k unidades hacia arriba o abajo, igual que pasó con la circunferencia, la parábola y la elipse. En la ecuación, x se
+       cambia por <strong>(x − h)</strong> y y se cambia por <strong>(y − k)</strong>. Si no recuerdas la hipérbola con centro en el
+       origen, repasa el <a href="tema-10-hiperbola-centro-origen.html"><strong>subtema anterior</strong></a>.</p>
+  </div>
+
+  <p class="section-label">La ecuación ordinaria</p>
+  <div class="example-box">
+    <span class="eq"><span class="frac"><span class="num">(x − h)²</span><span class="den">a²</span></span> − <span class="frac"><span class="num">(y − k)²</span><span class="den">b²</span></span> = 1</span>
+    <span class="eq"><span class="frac"><span class="num">(y − k)²</span><span class="den">a²</span></span> − <span class="frac"><span class="num">(x − h)²</span><span class="den">b²</span></span> = 1</span>
+    <p style="margin-top:1rem;">En la primera el término positivo es el de x: abre hacia la <strong>izquierda y la derecha</strong>. En la segunda el
+       positivo es el de y: abre hacia <strong>arriba y abajo</strong>. Igual que en la circunferencia, los signos dentro de los paréntesis son
+       los <strong>contrarios</strong> a los de las coordenadas del centro. Sigue valiendo <strong>c² = a² + b²</strong>.</p>
+  </div>
+
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr><th>Abre hacia</th><th>Vértices</th><th>Focos</th><th>Extremos del eje conjugado</th><th>Asíntotas</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>izquierda y derecha</td><td>(h ± a, k)</td><td>(h ± c, k)</td><td>(h, k ± b)</td><td>y − k = ±<span class="frac frac-inline"><span class="num">b</span><span class="den">a</span></span>(x − h)</td></tr>
+        <tr><td>arriba y abajo</td><td>(h, k ± a)</td><td>(h, k ± c)</td><td>(h ± b, k)</td><td>y − k = ±<span class="frac frac-inline"><span class="num">a</span><span class="den">b</span></span>(x − h)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose">
+    <p>El lado recto (<span class="frac frac-inline"><span class="num">2b²</span><span class="den">a</span></span>) y la excentricidad
+       (e = <span class="frac frac-inline"><span class="num">c</span><span class="den">a</span></span>) no cambian al mover el centro.</p>
+  </div>
+
+  <figure class="graph-figure">
+    <svg viewBox="0 0 360 280" width="360" height="280" role="img" aria-label="Gráfica de la hipérbola (x − 2) al cuadrado entre 16 menos (y + 1) al cuadrado entre 9 igual a 1: centro (2, −1), vértices (6, −1) y (−2, −1), focos (7, −1) y (−3, −1), con su rectángulo auxiliar y sus asíntotas"><defs><clipPath id="hp-e6"><rect x="4" y="4" width="352" height="272"/></clipPath></defs><g stroke="#e3e8df" stroke-width="1"><line x1="18" y1="4" x2="18" y2="276"/><line x1="36" y1="4" x2="36" y2="276"/><line x1="54" y1="4" x2="54" y2="276"/><line x1="72" y1="4" x2="72" y2="276"/><line x1="90" y1="4" x2="90" y2="276"/><line x1="108" y1="4" x2="108" y2="276"/><line x1="126" y1="4" x2="126" y2="276"/><line x1="144" y1="4" x2="144" y2="276"/><line x1="162" y1="4" x2="162" y2="276"/><line x1="180" y1="4" x2="180" y2="276"/><line x1="198" y1="4" x2="198" y2="276"/><line x1="216" y1="4" x2="216" y2="276"/><line x1="234" y1="4" x2="234" y2="276"/><line x1="252" y1="4" x2="252" y2="276"/><line x1="270" y1="4" x2="270" y2="276"/><line x1="288" y1="4" x2="288" y2="276"/><line x1="306" y1="4" x2="306" y2="276"/><line x1="324" y1="4" x2="324" y2="276"/><line x1="342" y1="4" x2="342" y2="276"/><line x1="4" y1="266" x2="356" y2="266"/><line x1="4" y1="248" x2="356" y2="248"/><line x1="4" y1="230" x2="356" y2="230"/><line x1="4" y1="212" x2="356" y2="212"/><line x1="4" y1="194" x2="356" y2="194"/><line x1="4" y1="176" x2="356" y2="176"/><line x1="4" y1="158" x2="356" y2="158"/><line x1="4" y1="140" x2="356" y2="140"/><line x1="4" y1="122" x2="356" y2="122"/><line x1="4" y1="104" x2="356" y2="104"/><line x1="4" y1="86" x2="356" y2="86"/><line x1="4" y1="68" x2="356" y2="68"/><line x1="4" y1="50" x2="356" y2="50"/><line x1="4" y1="32" x2="356" y2="32"/><line x1="4" y1="14" x2="356" y2="14"/></g><g stroke="#9aa596" stroke-width="1.3"><line x1="4" y1="122" x2="356" y2="122"/><line x1="126" y1="4" x2="126" y2="276"/></g><g font-family="'IBM Plex Mono', monospace" font-size="12" fill="#56604f"><text x="346" y="137">x</text><text x="132" y="16">y</text></g><g font-family="'IBM Plex Mono', monospace" font-size="10" fill="#56604f"><text x="54" y="135" text-anchor="middle">−4</text><text x="90" y="135" text-anchor="middle">−2</text><text x="162" y="135" text-anchor="middle">2</text><text x="198" y="135" text-anchor="middle">4</text><text x="234" y="135" text-anchor="middle">6</text><text x="270" y="135" text-anchor="middle">8</text><text x="306" y="135" text-anchor="middle">10</text><text x="122" y="198" text-anchor="end">−4</text><text x="122" y="162" text-anchor="end">−2</text><text x="122" y="90" text-anchor="end">2</text><text x="122" y="54" text-anchor="end">4</text></g><rect x="90" y="86" width="144" height="108" fill="none" stroke="#3f6b4a" stroke-width="1.2" stroke-dasharray="4 4"/><g stroke="#56604f" stroke-width="1.4" stroke-dasharray="7 5" clip-path="url(#hp-e6)"><line x1="-1998" y1="1760" x2="2322" y2="-1480"/><line x1="-1998" y1="-1480" x2="2322" y2="1760"/></g><line x1="90" y1="140" x2="234" y2="140" stroke="#d9650b" stroke-width="3" stroke-linecap="round"/><line x1="162" y1="194" x2="162" y2="86" stroke="#3f6b4a" stroke-width="3" stroke-linecap="round"/><path d="M331.4 255 L323.9 248.8 L316.9 242.8 L310.2 237.2 L303.9 231.7 L298 226.5 L292.4 221.5 L287.1 216.7 L282.1 212.1 L277.5 207.7 L273.1 203.5 L269 199.4 L265.2 195.4 L261.6 191.6 L258.3 188 L255.2 184.4 L252.4 181 L249.8 177.6 L247.4 174.4 L245.2 171.2 L243.2 168.1 L241.4 165.1 L239.8 162.2 L238.5 159.3 L237.3 156.4 L236.3 153.6 L235.4 150.9 L234.8 148.1 L234.4 145.4 L234.1 142.7 L234 140 L234.1 137.3 L234.4 134.6 L234.8 131.9 L235.4 129.1 L236.3 126.4 L237.3 123.6 L238.5 120.7 L239.8 117.8 L241.4 114.9 L243.2 111.9 L245.2 108.8 L247.4 105.6 L249.8 102.4 L252.4 99 L255.2 95.6 L258.3 92 L261.6 88.4 L265.2 84.6 L269 80.6 L273.1 76.5 L277.5 72.3 L282.1 67.9 L287.1 63.3 L292.4 58.5 L298 53.5 L303.9 48.3 L310.2 42.8 L316.9 37.2 L323.9 31.2 L331.4 25" fill="none" stroke="#14301f" stroke-width="2.8" clip-path="url(#hp-e6)"/><path d="M-7.4 255 L0.1 248.8 L7.1 242.8 L13.8 237.2 L20.1 231.7 L26 226.5 L31.6 221.5 L36.9 216.7 L41.9 212.1 L46.5 207.7 L50.9 203.5 L55 199.4 L58.8 195.4 L62.4 191.6 L65.7 188 L68.8 184.4 L71.6 181 L74.2 177.6 L76.6 174.4 L78.8 171.2 L80.8 168.1 L82.6 165.1 L84.2 162.2 L85.5 159.3 L86.7 156.4 L87.7 153.6 L88.6 150.9 L89.2 148.1 L89.6 145.4 L89.9 142.7 L90 140 L89.9 137.3 L89.6 134.6 L89.2 131.9 L88.6 129.1 L87.7 126.4 L86.7 123.6 L85.5 120.7 L84.2 117.8 L82.6 114.9 L80.8 111.9 L78.8 108.8 L76.6 105.6 L74.2 102.4 L71.6 99 L68.8 95.6 L65.7 92 L62.4 88.4 L58.8 84.6 L55 80.6 L50.9 76.5 L46.5 72.3 L41.9 67.9 L36.9 63.3 L31.6 58.5 L26 53.5 L20.1 48.3 L13.8 42.8 L7.1 37.2 L0.1 31.2 L-7.4 25" fill="none" stroke="#14301f" stroke-width="2.8" clip-path="url(#hp-e6)"/><circle cx="162" cy="86" r="3.6" fill="#3f6b4a"/><circle cx="162" cy="194" r="3.6" fill="#3f6b4a"/><circle cx="234" cy="140" r="4.2" fill="#14301f"/><circle cx="90" cy="140" r="4.2" fill="#14301f"/><circle cx="252" cy="140" r="5" fill="#c4e86b" stroke="#14301f" stroke-width="1.5"/><circle cx="72" cy="140" r="5" fill="#c4e86b" stroke="#14301f" stroke-width="1.5"/><circle cx="162" cy="140" r="3.4" fill="#14301f"/><g font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="700" fill="#14301f" stroke="#fff" stroke-width="3" paint-order="stroke"><text x="230" y="157" text-anchor="end">V</text><text x="94" y="157">V′</text><text x="252" y="131" text-anchor="middle">F</text><text x="72" y="131" text-anchor="middle">F′</text><text x="169" y="82" fill="#3f6b4a">B</text><text x="169" y="208" fill="#3f6b4a">B′</text><text x="156" y="155" text-anchor="end">C</text></g></svg>
+    <figcaption><span class="frac frac-inline"><span class="num">(x − 2)²</span><span class="den">16</span></span> − <span class="frac frac-inline"><span class="num">(y + 1)²</span><span class="den">9</span></span> = 1:
+      centro C(2, −1), vértices (6, −1) y (−2, −1), focos (7, −1) y (−3, −1). Cada cuadrito mide 1 unidad.</figcaption>
+  </figure>
+
+  <p class="section-label no-caps">Ejemplos: de la ecuación a sus elementos</p>
+
+  <div class="example-box">
+    <h2>Ejemplo 6: abre a la izquierda y a la derecha</h2>
+    <span class="eq"><span class="frac"><span class="num">(x − 2)²</span><span class="den">16</span></span> − <span class="frac"><span class="num">(y + 1)²</span><span class="den">9</span></span> = 1</span>
+    <ol class="steps">
+      <li><span>Centro: h = 2 y k = −1 (porque y + 1 = y − (−1)). <strong>C(2, −1)</strong>.</span></li>
+      <li><span>El término positivo es el de x: abre hacia la <strong>izquierda y la derecha</strong>. Lee a y b, y encuentra c:
+        <span class="calc"><span>a² = 16</span><span><strong>a = 4</strong></span><span>b² = 9</span><span><strong>b = 3</strong></span><span>c² = 16 + 9</span><span>c² = 25</span><span><strong>c = 5</strong></span></span></span></li>
+      <li><span>Vértices (h ± a, k):
+        <span class="calc"><span>(2 + 4, −1) y (2 − 4, −1)</span><span><strong>(6, −1) y (−2, −1)</strong></span></span></span></li>
+      <li><span>Focos (h ± c, k):
+        <span class="calc"><span>(2 + 5, −1) y (2 − 5, −1)</span><span><strong>(7, −1) y (−3, −1)</strong></span></span></span></li>
+      <li><span>Extremos del eje conjugado (h, k ± b):
+        <span class="calc"><span>(2, −1 + 3) y (2, −1 − 3)</span><span><strong>(2, 2) y (2, −4)</strong></span></span></span></li>
+      <li><span>Asíntotas: <strong>y + 1 = ±<span class="frac frac-inline"><span class="num">3</span><span class="den">4</span></span>(x − 2)</strong>.
+          Lado recto <span class="frac frac-inline"><span class="num">9</span><span class="den">2</span></span> y excentricidad <span class="frac frac-inline"><span class="num">5</span><span class="den">4</span></span>, igual que en el Ejemplo 1.</span></li>
+    </ol>
+    <p>Es la hipérbola del Ejemplo 1, pero movida 2 unidades a la derecha y 1 hacia abajo. Es la de la figura de arriba.</p>
+  </div>
+
+  <div class="example-box">
+    <h2>Ejemplo 7: abre hacia arriba y abajo</h2>
+    <span class="eq"><span class="frac"><span class="num">(y − 3)²</span><span class="den">4</span></span> − <span class="frac"><span class="num">(x + 1)²</span><span class="den">9</span></span> = 1</span>
+    <ol class="steps">
+      <li><span>Centro: h = −1 y k = 3. <strong>C(−1, 3)</strong>. El término positivo es el de y: abre hacia <strong>arriba y abajo</strong>.</span></li>
+      <li><span>Lee a y b, y encuentra c:
+        <span class="calc"><span>a² = 4</span><span><strong>a = 2</strong></span><span>b² = 9</span><span><strong>b = 3</strong></span><span>c² = 4 + 9</span><span>c² = 13</span><span><strong>c = √13</strong></span></span></span></li>
+      <li><span>Vértices (h, k ± a):
+        <span class="calc"><span>(−1, 3 + 2) y (−1, 3 − 2)</span><span><strong>(−1, 5) y (−1, 1)</strong></span></span></span></li>
+      <li><span>Focos (h, k ± c): <strong>(−1, 3 + √13) y (−1, 3 − √13)</strong>. Extremos del eje conjugado (h ± b, k): <strong>(2, 3) y (−4, 3)</strong>.</span></li>
+      <li><span>Asíntotas (en la vertical es a sobre b): <strong>y − 3 = ±<span class="frac frac-inline"><span class="num">2</span><span class="den">3</span></span>(x + 1)</strong>.</span></li>
+    </ol>
+  </div>
+
+  <p class="section-label no-caps">Ejemplos: de los elementos a la ecuación</p>
+
+  <div class="example-box">
+    <h2>Ejemplo 8: con el centro, un vértice y un foco</h2>
+    <p>Encuentra la ecuación de la hipérbola con centro C(1, −2), un vértice en (4, −2) y un foco en (6, −2).</p>
+    <ol class="steps">
+      <li><span>El centro, el vértice y el foco tienen la misma y: el eje transverso es <strong>horizontal</strong> y el término positivo es el de x.</span></li>
+      <li><span>a es la distancia del centro al vértice y c la del centro al foco:
+        <span class="calc"><span>a = 4 − 1</span><span><strong>a = 3</strong></span><span>c = 6 − 1</span><span><strong>c = 5</strong></span></span></span></li>
+      <li><span>Despeja b²:
+        <span class="calc"><span>b² = c² − a²</span><span>b² = 25 − 9</span><span><strong>b² = 16</strong></span></span></span></li>
+    </ol>
+    <p><strong>Ecuación: <span class="frac frac-inline"><span class="num">(x − 1)²</span><span class="den">9</span></span> − <span class="frac frac-inline"><span class="num">(y + 2)²</span><span class="den">16</span></span> = 1.</strong></p>
+  </div>
+
+  <div class="example-box">
+    <h2>Ejemplo 9: con los vértices y los focos</h2>
+    <p>Encuentra la ecuación de la hipérbola con vértices (−3, 1) y (−3, 7) y focos (−3, 0) y (−3, 8).</p>
+    <ol class="steps">
+      <li><span>Todos tienen la misma x: el eje transverso es <strong>vertical</strong> y el término positivo es el de y.</span></li>
+      <li><span>El centro es el <strong>punto medio</strong> de los vértices:
+        <span class="calc"><span>P<sub>m</sub> = ( <span class="frac frac-inline"><span class="num">−3 + (−3)</span><span class="den">2</span></span> , <span class="frac frac-inline"><span class="num">1 + 7</span><span class="den">2</span></span> )</span><span>P<sub>m</sub> = ( <span class="frac frac-inline"><span class="num">−6</span><span class="den">2</span></span> , <span class="frac frac-inline"><span class="num">8</span><span class="den">2</span></span> )</span><span><strong>C(−3, 4)</strong></span></span></span></li>
+      <li><span>a va del centro a un vértice y c del centro a un foco:
+        <span class="calc"><span>a = 7 − 4</span><span><strong>a = 3</strong></span><span>c = 8 − 4</span><span><strong>c = 4</strong></span><span>b² = c² − a²</span><span>b² = 16 − 9</span><span><strong>b² = 7</strong></span></span></span></li>
+    </ol>
+    <p><strong>Ecuación: <span class="frac frac-inline"><span class="num">(y − 4)²</span><span class="den">9</span></span> − <span class="frac frac-inline"><span class="num">(x + 3)²</span><span class="den">7</span></span> = 1.</strong></p>
+  </div>
+
+  <p class="section-label no-caps">Para graficarla</p>
+  <ol class="steps">
+    <li><span>Ubica el <strong>centro</strong> C(h, k) y decide hacia dónde abre (el término positivo).</span></li>
+    <li><span>Desde el centro, cuenta a unidades sobre el eje transverso para los <strong>vértices</strong> y b unidades sobre el otro eje para los extremos del <strong>eje conjugado</strong>.</span></li>
+    <li><span>Dibuja el <strong>rectángulo auxiliar</strong> y sus diagonales alargadas: son las <strong>asíntotas</strong>.</span></li>
+    <li><span>Dibuja las dos ramas desde los vértices, acercándose a las asíntotas. Marca los <strong>focos</strong> a c unidades del centro.</span></li>
+  </ol>
+
+  <p class="section-label">Resumen</p>
+  <div class="example-box">
+    <ul class="def-list">
+      <li><strong>Centro (h,k):</strong> <span class="frac"><span class="num">(x − h)²</span><span class="den">a²</span></span> − <span class="frac"><span class="num">(y − k)²</span><span class="den">b²</span></span> = 1 (izquierda y derecha) y
+          <span class="frac"><span class="num">(y − k)²</span><span class="den">a²</span></span> − <span class="frac"><span class="num">(x − h)²</span><span class="den">b²</span></span> = 1 (arriba y abajo).</li>
+      <li>El centro tiene los signos <strong>contrarios</strong> a los de los paréntesis. a² va con el término positivo y c² = a² + b².</li>
+      <li>Vértices, focos y extremos del eje conjugado se cuentan <strong>desde el centro</strong>: a, c y b unidades.</li>
+      <li>Asíntotas: y − k = ±<span class="frac frac-inline"><span class="num">b</span><span class="den">a</span></span>(x − h) si abre a los lados; y − k = ±<span class="frac frac-inline"><span class="num">a</span><span class="den">b</span></span>(x − h) si abre arriba y abajo.</li>
+    </ul>
+  </div>
+
+  <div class="page-next">
+    <span class="lbl">Siguiente subtema</span>
+    <a href="tema-10-hiperbola-ecuacion-general.html">Hipérbola: ecuación general →</a>
+  </div>
+
+  <footer class="site-footer">
+    DTI. Maria del Carmen Pérez Zarate · Matemáticas · IEMS
+  </footer>
+
+</body>
+</html>

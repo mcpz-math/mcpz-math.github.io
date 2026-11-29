@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hipérbola: ecuación general — Matemáticas 3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Karla:wght@400;700&family=IBM+Plex+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="../assets/style.css?v=20261129">
+</head>
+<body>
+
+  <nav class="site-nav">
+    <a class="brand" href="../index.html"><span class="mark"></span> DTI. Maria del Carmen Pérez Zarate</a>
+    <a class="back" href="tema-10-hiperbola.html">← Hipérbola</a>
+  </nav>
+
+  <div class="course-header">
+    <div class="k">Matemáticas 3 · Tema 10 · Subtema</div>
+    <h1>Hipérbola: ecuación general</h1>
+  </div>
+
+  <p class="section-label">¿Qué vamos a estudiar?</p>
+  <div class="prose">
+    <p>Si desarrollas los binomios de la ecuación ordinaria y pasas todo al lado izquierdo, llegas a la <strong>ecuación general</strong>.
+       Aquí veremos cómo reconocer que una ecuación general es una hipérbola, cómo regresar a la ecuación ordinaria
+       <strong>completando cuadrados</strong> para leer sus elementos, y cómo pasar de la ordinaria a la general. Si no recuerdas cómo se
+       completa un cuadrado, repasa <a href="tema-06-binomio-al-cuadrado-y-tcp.html"><strong>Binomio al cuadrado y TCP</strong></a>.</p>
+  </div>
+
+  <p class="section-label">La ecuación general</p>
+  <div class="example-box">
+    <span class="eq">Ax² + Cy² + Dx + Ey + F = 0</span>
+    <p style="margin-top:1rem;">Es una <strong>hipérbola</strong> cuando no hay término xy y los coeficientes <strong>A y C tienen signos contrarios</strong>
+       (uno positivo y otro negativo). Por ejemplo, en 9x² − 16y² − 36x − 32y − 124 = 0, A = 9 y C = −16.</p>
+  </div>
+
+  <p class="section-label no-caps">Pasos para pasar de la general a la ordinaria</p>
+  <ol class="steps">
+    <li><span><strong>Agrupa</strong> los términos de x y los de y, y pasa F al lado derecho.</span></li>
+    <li><span><strong>Factoriza</strong> A de los términos de x y C de los términos de y (C con su signo negativo, si lo tiene).</span></li>
+    <li><span><strong>Completa los cuadrados</strong> dentro de cada paréntesis. Lo que sumas adentro está multiplicado por A o por C: suma
+        al lado derecho <strong>A por ese número</strong> y <strong>C por ese número</strong> (si C es negativo, en realidad restas).</span></li>
+    <li><span>Escribe los <strong>binomios al cuadrado</strong> y junta los números del lado derecho.</span></li>
+    <li><span><strong>Divide</strong> todo entre el número del lado derecho para igualar a 1. El término que queda <strong>positivo</strong> dice hacia dónde abre.</span></li>
+  </ol>
+
+  <p class="section-label no-caps">Ejemplos: de la general a la ordinaria</p>
+
+  <div class="example-box">
+    <h2>Ejemplo 10: abre a la izquierda y a la derecha</h2>
+    <span class="eq">9x² − 16y² − 36x − 32y − 124 = 0</span>
+    <ol class="steps">
+      <li><span>A = 9 y C = −16 tienen signos contrarios: es una hipérbola. Agrupa y pasa −124 al otro lado:
+        <span class="calc"><span>(9x² − 36x) + (−16y² − 32y) = 124</span></span></span></li>
+      <li><span>Factoriza 9 y −16:
+        <span class="calc"><span>9(x² − 4x) − 16(y² + 2y) = 124</span></span></span></li>
+      <li><span>Completa los cuadrados: dentro sumas 4 y 1. Al lado derecho se suma 9(4) = 36 y −16(1) = −16:
+        <span class="calc"><span>9(x² − 4x + 4) − 16(y² + 2y + 1) = 124 + 36 − 16</span></span></span></li>
+      <li><span>Escribe los binomios y junta los números:
+        <span class="calc"><span>9(x − 2)² − 16(y + 1)² = 144</span></span></span></li>
+      <li><span>Divide entre 144:
+        <span class="calc"><span><span class="frac frac-inline"><span class="num">9(x − 2)²</span><span class="den">144</span></span> − <span class="frac frac-inline"><span class="num">16(y + 1)²</span><span class="den">144</span></span> = <span class="frac frac-inline"><span class="num">144</span><span class="den">144</span></span></span><span><strong><span class="frac frac-inline"><span class="num">(x − 2)²</span><span class="den">16</span></span> − <span class="frac frac-inline"><span class="num">(y + 1)²</span><span class="den">9</span></span> = 1</strong></span></span></span></li>
+    </ol>
+    <p>Es la hipérbola del <a href="tema-10-hiperbola-centro-hk.html"><strong>Ejemplo 6</strong></a>: centro (2, −1), a = 4, b = 3 y c = 5. Abre hacia la izquierda y la derecha.</p>
+  </div>
+
+  <div class="example-box">
+    <h2>Ejemplo 11: cuando el término de x² es el negativo</h2>
+    <span class="eq">−4x² + 9y² − 8x − 54y + 41 = 0</span>
+    <ol class="steps">
+      <li><span>A = −4 y C = 9: signos contrarios, es una hipérbola. Agrupa y pasa 41 al otro lado:
+        <span class="calc"><span>(−4x² − 8x) + (9y² − 54y) = −41</span></span></span></li>
+      <li><span>Factoriza −4 y 9:
+        <span class="calc"><span>−4(x² + 2x) + 9(y² − 6y) = −41</span></span></span></li>
+      <li><span>Completa los cuadrados: dentro sumas 1 y 9. Al lado derecho se suma −4(1) = −4 y 9(9) = 81:
+        <span class="calc"><span>−4(x² + 2x + 1) + 9(y² − 6y + 9) = −41 − 4 + 81</span></span></span></li>
+      <li><span>Escribe los binomios y junta los números:
+        <span class="calc"><span>−4(x + 1)² + 9(y − 3)² = 36</span></span></span></li>
+      <li><span>Divide entre 36 y escribe primero el término positivo:
+        <span class="calc"><span>−<span class="frac frac-inline"><span class="num">(x + 1)²</span><span class="den">9</span></span> + <span class="frac frac-inline"><span class="num">(y − 3)²</span><span class="den">4</span></span> = 1</span><span><strong><span class="frac frac-inline"><span class="num">(y − 3)²</span><span class="den">4</span></span> − <span class="frac frac-inline"><span class="num">(x + 1)²</span><span class="den">9</span></span> = 1</strong></span></span></span></li>
+    </ol>
+    <p>Es la hipérbola del <a href="tema-10-hiperbola-centro-hk.html"><strong>Ejemplo 7</strong></a>: centro (−1, 3), a = 2 y b = 3. Como el positivo es el de y, abre hacia arriba y abajo.</p>
+  </div>
+
+  <div class="callout">
+    <div class="k no-caps">Dos casos especiales</div>
+    <p>Si al completar cuadrados el lado derecho queda <strong>negativo</strong>, divide entre ese número negativo: los signos de los dos
+       términos se cambian y el que queda positivo dice hacia dónde abre. Por ejemplo, 9(x − 2)² − 16(y + 1)² = −144 queda
+       <span class="frac frac-inline"><span class="num">(y + 1)²</span><span class="den">9</span></span> − <span class="frac frac-inline"><span class="num">(x − 2)²</span><span class="den">16</span></span> = 1, que abre hacia arriba y abajo.</p>
+    <p>Si el lado derecho queda en <strong>0</strong>, no es una hipérbola: son <strong>dos rectas que se cruzan</strong> en el centro (las que serían sus asíntotas).</p>
+  </div>
+
+  <p class="section-label no-caps">Ejemplo: de la ordinaria a la general</p>
+
+  <div class="example-box">
+    <h2>Ejemplo 12: desarrolla y pasa todo a un lado</h2>
+    <span class="eq"><span class="frac"><span class="num">(x + 3)²</span><span class="den">9</span></span> − <span class="frac"><span class="num">(y − 2)²</span><span class="den">16</span></span> = 1</span>
+    <ol class="steps">
+      <li><span>Multiplica todo por 9 · 16 = 144 para quitar los denominadores:
+        <span class="calc"><span>16(x + 3)² − 9(y − 2)² = 144</span></span></span></li>
+      <li><span>Desarrolla los binomios:
+        <span class="calc"><span>16(x² + 6x + 9) − 9(y² − 4y + 4) = 144</span><span>16x² + 96x + 144 − 9y² + 36y − 36 = 144</span></span></span></li>
+      <li><span>Pasa el 144 al lado izquierdo y junta los números:
+        <span class="calc"><span>16x² − 9y² + 96x + 36y + 144 − 36 − 144 = 0</span><span>144 − 36 − 144</span><span>= −36</span></span></span></li>
+    </ol>
+    <p><strong>Ecuación general: 16x² − 9y² + 96x + 36y − 36 = 0.</strong> A = 16 y C = −9 tienen signos contrarios, como debe ser.</p>
+  </div>
+
+  <p class="section-label">Resumen</p>
+  <div class="example-box">
+    <ul class="def-list">
+      <li>Ax² + Cy² + Dx + Ey + F = 0 es una hipérbola cuando <strong>A y C tienen signos contrarios</strong> (y no hay término xy).</li>
+      <li>Para leer sus elementos: agrupa, factoriza A y C, <strong>completa cuadrados</strong> (sumando al otro lado A y C por lo que agregaste) y divide para igualar a 1.</li>
+      <li>El término que queda <strong>positivo</strong> dice hacia dónde abre. Si el lado derecho da 0, son dos rectas que se cruzan.</li>
+      <li>Para regresar a la general: multiplica por los denominadores, desarrolla los binomios y pasa todo al lado izquierdo.</li>
+    </ul>
+  </div>
+
+  <div class="page-next">
+    <span class="lbl">Fin del temario</span>
+    <a href="index.html">Volver al temario →</a>
+  </div>
+
+  <footer class="site-footer">
+    DTI. Maria del Carmen Pérez Zarate · Matemáticas · IEMS
+  </footer>
+
+</body>
+</html>

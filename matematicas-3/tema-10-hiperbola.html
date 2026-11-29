@@ -6,7 +6,7 @@
   <title>Hipérbola — Matemáticas 3</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Karla:wght@400;700&family=IBM+Plex+Mono:wght@500&display=swap">
-  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/style.css?v=20261129">
 </head>
 <body>
 
@@ -20,20 +20,151 @@
     <h1>Hipérbola</h1>
   </div>
 
+  <div class="callout">
+    <div class="k no-caps">Antes de empezar</div>
+    <p>En la <a href="tema-07-conicas-introduccion.html"><strong>Introducción a las cónicas</strong></a> viste que una ecuación
+       de segundo grado es una <strong>hipérbola</strong> cuando x² y y² tienen coeficientes de <strong>signos contrarios</strong>
+       (uno positivo y otro negativo). Te conviene tener a la mano la <a href="tema-09-elipse.html"><strong>Elipse</strong></a>:
+       la hipérbola se parece mucho, pero con una diferencia importante.</p>
+  </div>
+
+  <p class="section-label">¿Qué es una hipérbola?</p>
+  <div class="prose">
+    <p>Una <strong>hipérbola</strong> es una curva formada por <strong>dos ramas</strong> abiertas, una frente a la otra. Son todos
+       los puntos del plano cuya <strong>diferencia de distancias</strong> a dos puntos fijos, llamados <strong>focos</strong>, es
+       siempre la misma.</p>
+    <p>Aparece cuando un plano corta las <strong>dos hojas</strong> de un cono doble (el plano va casi de pie, paralelo al eje del cono).
+       La vemos en la sombra que hace una lámpara de pantalla redonda sobre la pared, en la forma de algunas torres de enfriamiento
+       y en la trayectoria de algunos cometas que pasan una sola vez cerca del Sol.</p>
+  </div>
+
+  <!-- Figura interactiva: P recorre la hipérbola x²/16 − y²/9 = 1 (focos en (−5, 0) y (5, 0)) y |d₁ − d₂| = 8 siempre -->
+  <figure class="graph-figure elipse-demo" id="hiperbola-demo">
+    <svg viewBox="0 0 420 280" width="420" height="280" role="img" aria-label="Hipérbola con focos F1 y F2 y un punto P sobre ella; d1 es la distancia de P a F1 y d2 la distancia de P a F2. Al mover P, d1 y d2 cambian pero su diferencia siempre es 8">
+      <defs><clipPath id="hd-clip"><rect x="4" y="4" width="412" height="272"/></clipPath></defs>
+      <line x1="4" y1="140" x2="416" y2="140" stroke="#56604f" stroke-width="1.3" stroke-dasharray="5 4"/>
+      <g stroke="#9aa596" stroke-width="1.2" stroke-dasharray="7 5" clip-path="url(#hd-clip)">
+        <line x1="-42" y1="329" x2="462" y2="-49"/><line x1="-42" y1="-49" x2="462" y2="329"/>
+      </g>
+      <path id="hd-r1" d="" fill="none" stroke="#14301f" stroke-width="3" clip-path="url(#hd-clip)"/>
+      <path id="hd-r2" d="" fill="none" stroke="#14301f" stroke-width="3" clip-path="url(#hd-clip)"/>
+      <line id="hd-l1" x1="0" y1="0" x2="105" y2="140" stroke="#3f6b4a" stroke-width="3.2" stroke-linecap="round"/>
+      <line id="hd-l2" x1="0" y1="0" x2="315" y2="140" stroke="#d9650b" stroke-width="3.2" stroke-linecap="round"/>
+      <circle cx="105" cy="140" r="6" fill="#14301f"/>
+      <circle cx="315" cy="140" r="6" fill="#14301f"/>
+      <circle cx="126" cy="140" r="3.5" fill="#56604f"/>
+      <circle cx="294" cy="140" r="3.5" fill="#56604f"/>
+      <g font-family="'IBM Plex Mono', monospace" font-size="15" fill="#14301f" font-weight="700">
+        <text id="hd-f1" x="105" y="164" text-anchor="middle">F₁</text>
+        <text id="hd-f2" x="315" y="164" text-anchor="middle">F₂</text>
+      </g>
+      <g font-family="'IBM Plex Mono', monospace" font-size="14" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">
+        <text id="hd-t1" x="0" y="0" fill="#3f6b4a">d₁</text>
+        <text id="hd-t2" x="0" y="0" fill="#d9650b">d₂</text>
+        <text id="hd-tp" x="0" y="0" fill="#14301f">P</text>
+      </g>
+      <circle id="hd-p" cx="0" cy="0" r="8" fill="#c4e86b" stroke="#14301f" stroke-width="2"/>
+    </svg>
+    <div class="ed-lecturas" aria-live="polite">
+      <span class="ed-d1">d₁ = <strong id="hd-v1">0</strong></span>
+      <span class="ed-d2">d₂ = <strong id="hd-v2">0</strong></span>
+      <span class="ed-suma">|d₁ − d₂| = <strong id="hd-vs">8</strong></span>
+    </div>
+    <div class="ed-controles">
+      <label for="hd-rango">Mueve el punto P:</label>
+      <input type="range" id="hd-rango" min="0" max="200" value="140" aria-label="Posición del punto P sobre la hipérbola">
+      <button type="button" class="pg-btn" id="hd-animar">▶ Que se mueva solo</button>
+    </div>
+    <figcaption>Mueve la barra: el punto <strong>P</strong> recorre las dos ramas. <strong>d₁</strong> (de P a F₁) y <strong>d₂</strong>
+      (de P a F₂) cambian, pero <strong>la diferencia |d₁ − d₂| siempre da 8</strong>, que es la distancia entre los dos vértices (2a).</figcaption>
+  </figure>
+
+  <div class="callout">
+    <div class="k no-caps">Lo más importante</div>
+    <p>En la elipse lo que no cambia es la <strong>suma</strong> d₁ + d₂. En la hipérbola lo que no cambia es la
+       <strong>diferencia |d₁ − d₂|</strong>, sin importar qué punto P tomes. Esa diferencia es igual a <strong>2a</strong>.</p>
+  </div>
+
+  <p class="section-label">Sus elementos</p>
+  <figure class="graph-figure">
+    <svg viewBox="0 0 420 280" width="420" height="280" role="img" aria-label="Hipérbola con centro C, vértices V y V′ sobre el eje transverso, focos F y F′ más afuera, extremos B y B′ del eje conjugado, el rectángulo auxiliar punteado y las dos asíntotas que pasan por sus esquinas"><defs><clipPath id="hp-el"><rect x="4" y="4" width="412" height="272"/></clipPath></defs><rect x="126" y="77" width="168" height="126" fill="none" stroke="#3f6b4a" stroke-width="1.2" stroke-dasharray="4 4"/><g stroke="#56604f" stroke-width="1.4" stroke-dasharray="7 5" clip-path="url(#hp-el)"><line x1="-2310" y1="2030" x2="2730" y2="-1750"/><line x1="-2310" y1="-1750" x2="2730" y2="2030"/></g><line x1="126" y1="140" x2="294" y2="140" stroke="#d9650b" stroke-width="3" stroke-linecap="round"/><line x1="210" y1="203" x2="210" y2="77" stroke="#3f6b4a" stroke-width="3" stroke-linecap="round"/><path d="M398.9 266.9 L390.9 260.2 L383.4 253.8 L376.3 247.6 L369.5 241.7 L363.2 236 L357.1 230.6 L351.5 225.4 L346.1 220.3 L341.1 215.5 L336.4 210.8 L332 206.3 L327.8 202 L324 197.8 L320.4 193.7 L317.1 189.8 L314 186 L311.1 182.2 L308.5 178.6 L306.2 175.1 L304 171.6 L302.1 168.3 L300.4 165 L298.9 161.7 L297.6 158.5 L296.5 155.4 L295.6 152.3 L294.9 149.2 L294.4 146.1 L294.1 143 L294 140 L294.1 137 L294.4 133.9 L294.9 130.8 L295.6 127.7 L296.5 124.6 L297.6 121.5 L298.9 118.3 L300.4 115 L302.1 111.7 L304 108.4 L306.2 104.9 L308.5 101.4 L311.1 97.8 L314 94 L317.1 90.2 L320.4 86.3 L324 82.2 L327.8 78 L332 73.7 L336.4 69.2 L341.1 64.5 L346.1 59.7 L351.5 54.6 L357.1 49.4 L363.2 44 L369.5 38.3 L376.3 32.4 L383.4 26.2 L390.9 19.8 L398.9 13.1" fill="none" stroke="#14301f" stroke-width="2.8" clip-path="url(#hp-el)"/><path d="M21.1 266.9 L29.1 260.2 L36.6 253.8 L43.7 247.6 L50.5 241.7 L56.8 236 L62.9 230.6 L68.5 225.4 L73.9 220.3 L78.9 215.5 L83.6 210.8 L88 206.3 L92.2 202 L96 197.8 L99.6 193.7 L102.9 189.8 L106 186 L108.9 182.2 L111.5 178.6 L113.8 175.1 L116 171.6 L117.9 168.3 L119.6 165 L121.1 161.7 L122.4 158.5 L123.5 155.4 L124.4 152.3 L125.1 149.2 L125.6 146.1 L125.9 143 L126 140 L125.9 137 L125.6 133.9 L125.1 130.8 L124.4 127.7 L123.5 124.6 L122.4 121.5 L121.1 118.3 L119.6 115 L117.9 111.7 L116 108.4 L113.8 104.9 L111.5 101.4 L108.9 97.8 L106 94 L102.9 90.2 L99.6 86.3 L96 82.2 L92.2 78 L88 73.7 L83.6 69.2 L78.9 64.5 L73.9 59.7 L68.5 54.6 L62.9 49.4 L56.8 44 L50.5 38.3 L43.7 32.4 L36.6 26.2 L29.1 19.8 L21.1 13.1" fill="none" stroke="#14301f" stroke-width="2.8" clip-path="url(#hp-el)"/><circle cx="210" cy="77" r="3.6" fill="#3f6b4a"/><circle cx="210" cy="203" r="3.6" fill="#3f6b4a"/><circle cx="294" cy="140" r="4.2" fill="#14301f"/><circle cx="126" cy="140" r="4.2" fill="#14301f"/><circle cx="315" cy="140" r="5" fill="#c4e86b" stroke="#14301f" stroke-width="1.5"/><circle cx="105" cy="140" r="5" fill="#c4e86b" stroke="#14301f" stroke-width="1.5"/><circle cx="210" cy="140" r="3.4" fill="#14301f"/><g font-family="'IBM Plex Mono', monospace" font-size="13" font-weight="700" fill="#14301f" stroke="#fff" stroke-width="3" paint-order="stroke"><text x="290" y="157" text-anchor="end">V</text><text x="130" y="157">V′</text><text x="315" y="131" text-anchor="middle">F</text><text x="105" y="131" text-anchor="middle">F′</text><text x="217" y="73" fill="#3f6b4a">B</text><text x="217" y="217" fill="#3f6b4a">B′</text><text x="204" y="155" text-anchor="end">C</text></g><g font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke"><text x="250" y="162" fill="#d9650b">2a</text><text x="216" y="110" fill="#3f6b4a">2b</text><text x="352" y="30" fill="#56604f">asíntota</text></g></svg>
+    <figcaption><span class="frac frac-inline"><span class="num">x²</span><span class="den">16</span></span> − <span class="frac frac-inline"><span class="num">y²</span><span class="den">9</span></span> = 1: el segmento <strong style="color:#d9650b;">naranja</strong> es el eje transverso (2a) y el
+      <strong style="color:#3f6b4a;">verde</strong> el eje conjugado (2b). Las asíntotas son las diagonales del rectángulo punteado.</figcaption>
+  </figure>
+  <div class="example-box">
+    <ul class="def-list">
+      <li><strong>Centro (C):</strong> el punto medio entre los dos focos. Ahí se cruzan los ejes y las asíntotas.</li>
+      <li><strong>Focos (F y F′):</strong> los dos puntos fijos. Están a una distancia <strong>c</strong> del centro, por dentro de cada rama.</li>
+      <li><strong>Vértices (V y V′):</strong> los puntos donde cada rama corta a la recta de los focos. Están a una distancia <strong>a</strong> del centro.</li>
+      <li><strong style="color:#d9650b;">Eje transverso (o focal):</strong> el segmento que une los vértices. Mide <strong>2a</strong>.</li>
+      <li><strong style="color:#3f6b4a;">Eje conjugado:</strong> el segmento perpendicular al transverso que pasa por el centro, con extremos B y B′. Mide <strong>2b</strong>.
+          La hipérbola no pasa por B ni por B′, pero sirven para dibujarla.</li>
+      <li><strong>Asíntotas:</strong> dos rectas que pasan por el centro y por las esquinas del rectángulo auxiliar (de lados 2a y 2b).
+          Las ramas se acercan cada vez más a ellas, pero nunca las tocan.</li>
+    </ul>
+  </div>
+
+  <p class="section-label">La relación c² = a² + b²</p>
+  <div class="prose">
+    <p>En la hipérbola los focos están <strong>más lejos</strong> del centro que los vértices, así que <strong>c es el mayor</strong> de
+       los tres números. Se cumple:</p>
+  </div>
+  <div class="example-box">
+    <span class="eq">c² = a² + b²</span>
+    <p style="margin-top:1rem;">Por ejemplo, si a = 4 y b = 3:</p>
+    <span class="calc"><span>c² = a² + b²</span><span>c² = 4² + 3²</span><span>c² = 16 + 9</span><span>c² = 25</span><span><strong>c = 5</strong></span></span>
+  </div>
+  <div class="callout">
+    <div class="k no-caps">¡Cuidado!</div>
+    <p>En la elipse era <strong>a² = b² + c²</strong> (ahí a es el mayor). En la hipérbola es <strong>c² = a² + b²</strong> (aquí c es el mayor).
+       Además, en la hipérbola <strong>a puede ser menor que b</strong>: a es la que va con el término <strong>positivo</strong> de la ecuación.</p>
+  </div>
+
+  <p class="section-label">Lado recto y excentricidad</p>
+  <div class="example-box">
+    <ul class="def-list">
+      <li><strong>Lado recto:</strong> el segmento que pasa por un foco, perpendicular al eje transverso, con sus extremos en la hipérbola. Hay dos (uno por foco) y cada uno mide
+          LR = <span class="frac frac-inline"><span class="num">2b²</span><span class="den">a</span></span>.</li>
+      <li><strong>Excentricidad:</strong> e = <span class="frac frac-inline"><span class="num">c</span><span class="den">a</span></span>.
+          Como c es mayor que a, en la hipérbola <strong>e es mayor que 1</strong>. Entre más grande es e, más abiertas son las ramas.</li>
+    </ul>
+  </div>
+
+  <p class="section-label no-caps">Elipse y hipérbola: en qué se parecen y en qué no</p>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr><th></th><th>Elipse</th><th>Hipérbola</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Lo que no cambia</strong></td><td>la suma d₁ + d₂ = 2a</td><td>la diferencia |d₁ − d₂| = 2a</td></tr>
+        <tr><td><strong>Forma</strong></td><td>una curva cerrada</td><td>dos ramas abiertas</td></tr>
+        <tr><td><strong>Ecuación (centro en el origen)</strong></td><td>dos términos con signo <strong>+</strong></td><td>un término <strong>+</strong> y otro <strong>−</strong></td></tr>
+        <tr><td><strong>Relación</strong></td><td>a² = b² + c² (a es el mayor)</td><td>c² = a² + b² (c es el mayor)</td></tr>
+        <tr><td><strong>Excentricidad</strong></td><td>entre 0 y 1</td><td>mayor que 1</td></tr>
+        <tr><td><strong>En la ecuación general</strong></td><td>A y C del mismo signo</td><td>A y C de signos contrarios</td></tr>
+      </tbody>
+    </table>
+  </div>
+
   <p class="section-label">Subtemas</p>
   <div class="blocks">
-    <div class="block">
+    <a class="block" href="tema-10-hiperbola-centro-origen.html" style="text-decoration:none; color:inherit; display:block;">
       <h2>Centro (0,0)</h2>
-      <p>Próximamente: contenido de este subtema.</p>
-    </div>
-    <div class="block">
+      <p>Las ecuaciones de la hipérbola horizontal y vertical con centro en el origen: de la ecuación a sus elementos, de los
+         elementos a la ecuación, las asíntotas y cómo graficarla.</p>
+      <p style="margin-top:0.6rem; font-weight:700; color:var(--forest);">Ver contenido completo →</p>
+    </a>
+    <a class="block" href="tema-10-hiperbola-centro-hk.html" style="text-decoration:none; color:inherit; display:block;">
       <h2>Centro (h,k)</h2>
-      <p>Próximamente: contenido de este subtema.</p>
-    </div>
-    <div class="block">
+      <p>La ecuación ordinaria con el centro en cualquier punto (h, k): tabla de elementos, asíntotas, ejemplos y gráfica.</p>
+      <p style="margin-top:0.6rem; font-weight:700; color:var(--forest);">Ver contenido completo →</p>
+    </a>
+    <a class="block" href="tema-10-hiperbola-ecuacion-general.html" style="text-decoration:none; color:inherit; display:block;">
       <h2>Ecuación general</h2>
-      <p>Próximamente: contenido de este subtema.</p>
-    </div>
+      <p>Ax² + Cy² + Dx + Ey + F = 0 con A y C de signos contrarios: cómo pasar a la ordinaria completando cuadrados y cómo regresar a la general.</p>
+      <p style="margin-top:0.6rem; font-weight:700; color:var(--forest);">Ver contenido completo →</p>
+    </a>
   </div>
 
   <div class="page-next">
@@ -44,6 +175,51 @@
   <footer class="site-footer">
     DTI. Maria del Carmen Pérez Zarate · Matemáticas · IEMS
   </footer>
+
+  <script>
+  // Figura de la definición: P recorre las dos ramas de x²/16 − y²/9 = 1 (focos en (−5, 0) y (5, 0)) y |d₁ − d₂| = 8 siempre
+  (function () {
+    var box = document.getElementById('hiperbola-demo'); if (!box) return;
+    function $(id) { return document.getElementById(id); }
+    var P = $('hd-p'), L1 = $('hd-l1'), L2 = $('hd-l2'), T1 = $('hd-t1'), T2 = $('hd-t2'), TP = $('hd-tp');
+    var V1 = $('hd-v1'), V2 = $('hd-v2'), VS = $('hd-vs'), rango = $('hd-rango'), btn = $('hd-animar');
+    var A = 4, B = 3, C = 5, S = 21, CX = 210, CY = 140, TMAX = 1.45, timer = null;
+    function X(x) { return CX + S * x; }
+    function Y(y) { return CY - S * y; }
+    // las dos ramas: x = ±a·cosh t, y = b·sinh t
+    ['hd-r1', 'hd-r2'].forEach(function (id, i) {
+      var sg = i ? 1 : -1, d = '';
+      for (var k = 0; k <= 60; k++) { var t = -TMAX - 0.2 + (2 * TMAX + 0.4) * k / 60; d += (k ? ' L' : 'M') + X(sg * A * Math.cosh(t)).toFixed(1) + ' ' + Y(B * Math.sinh(t)).toFixed(1); }
+      $(id).setAttribute('d', d);
+    });
+    function etiqueta(T, px, py, fx) {   // la etiqueta d₁ o d₂ junto a la mitad del segmento, del lado de afuera
+      var mx = (px + fx) / 2, my = (py + CY) / 2, dx = fx - px, dy = CY - py, L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L;
+      if (ny > 0) { nx = -nx; ny = -ny; }
+      T.setAttribute('x', (mx + nx * 14 - 8).toFixed(1)); T.setAttribute('y', (my + ny * 14 + 5).toFixed(1));
+    }
+    function dibuja() {
+      var v = +rango.value, rama = v < 100 ? -1 : 1, t = ((v % 100) - 50) / 50 * TMAX;   // 0–99: rama izquierda; 100–200: rama derecha
+      if (v === 200) t = TMAX;
+      var x = rama * A * Math.cosh(t), y = B * Math.sinh(t), px = X(x), py = Y(y);
+      var d1 = Math.hypot(x + C, y), d2 = Math.hypot(x - C, y);
+      P.setAttribute('cx', px); P.setAttribute('cy', py);
+      L1.setAttribute('x1', px); L1.setAttribute('y1', py); L2.setAttribute('x1', px); L2.setAttribute('y1', py);
+      etiqueta(T1, px, py, X(-C)); etiqueta(T2, px, py, X(C));
+      $('hd-f1').setAttribute('y', y >= 0 ? 164 : 126); $('hd-f2').setAttribute('y', y >= 0 ? 164 : 126);
+      TP.setAttribute('x', (px + (x >= 0 ? 12 : -24)).toFixed(1)); TP.setAttribute('y', (py + (y >= 0 ? -10 : 22)).toFixed(1));
+      var r1 = Math.round(d1 * 10) / 10, r2 = Math.round((r1 + (x > 0 ? -8 : 8)) * 10) / 10;   // d₂ = d₁ ∓ 8 (así los décimos restan exacto)
+      V1.textContent = r1.toFixed(1); V2.textContent = r2.toFixed(1); VS.textContent = String(Math.round(Math.abs(d1 - d2)));
+    }
+    function para() { if (timer) { clearInterval(timer); timer = null; btn.textContent = '▶ Que se mueva solo'; } }
+    rango.addEventListener('input', function () { para(); dibuja(); });
+    btn.addEventListener('click', function () {
+      if (timer) { para(); return; }
+      btn.textContent = '❚❚ Detener';
+      timer = setInterval(function () { rango.value = (+rango.value + 1) % 201; dibuja(); }, 45);
+    });
+    dibuja();
+  })();
+  </script>
 
 </body>
 </html>

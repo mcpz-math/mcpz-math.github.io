@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hipérbola con centro en el origen — Matemáticas 3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Karla:wght@400;700&family=IBM+Plex+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="../assets/style.css?v=20261129">
+</head>
+<body>
+
+  <nav class="site-nav">
+    <a class="brand" href="../index.html"><span class="mark"></span> DTI. Maria del Carmen Pérez Zarate</a>
+    <a class="back" href="tema-10-hiperbola.html">← Hipérbola</a>
+  </nav>
+
+  <div class="course-header">
+    <div class="k">Matemáticas 3 · Tema 10 · Subtema</div>
+    <h1>Hipérbola con centro en el origen</h1>
+  </div>
+
+  <!-- 1. Qué vamos a estudiar -->
+  <p class="section-label">¿Qué vamos a estudiar?</p>
+  <div class="prose">
+    <p>Empezamos con la hipérbola que tiene su <strong>centro en el origen</strong> (0, 0) y sus ejes sobre los ejes x y y. Vamos a ver
+       su ecuación, cómo leer en ella los vértices, los focos, las asíntotas y los demás elementos, cómo encontrar la ecuación a partir
+       de los elementos y cómo graficarla. Si no recuerdas qué son a, b y c, repasa la página de la
+       <a href="tema-10-hiperbola.html"><strong>Hipérbola</strong></a>.</p>
+  </div>
+
+  <!-- 2. La ecuación -->
+  <p class="section-label">La ecuación con centro en (0,0)</p>
+  <div class="example-box">
+    <span class="eq"><span class="frac"><span class="num">x²</span><span class="den">a²</span></span> − <span class="frac"><span class="num">y²</span><span class="den">b²</span></span> = 1</span>
+    <span class="eq"><span class="frac"><span class="num">y²</span><span class="den">a²</span></span> − <span class="frac"><span class="num">x²</span><span class="den">b²</span></span> = 1</span>
+    <p style="margin-top:1rem;">Son las ecuaciones de la hipérbola con <strong>centro (0, 0)</strong>. Fíjate en el signo <strong>menos</strong>:
+       es lo que la distingue de la elipse. <strong>a² siempre va debajo del término positivo</strong>. En la primera, el positivo es x²: el
+       <strong>eje transverso es horizontal</strong> y las ramas abren hacia la <strong>izquierda y la derecha</strong>. En la segunda, el positivo
+       es y²: el <strong>eje transverso es vertical</strong> y las ramas abren hacia <strong>arriba y abajo</strong>. Recuerda que
+       <strong>c² = a² + b²</strong>.</p>
+  </div>
+
+  <p class="section-label no-caps">Así se ven: ¿cuál término es positivo?</p>
+  <div class="case-grid">
+    <div class="case-card">
+    <svg viewBox="0 0 200 190" width="200" height="190" role="img" aria-label="Hipérbola x cuadrada entre 16 menos y cuadrada entre 9 igual a 1: sus ramas abren hacia la izquierda y hacia la derecha"><defs><clipPath id="hp-h"><rect x="4" y="4" width="192" height="182"/></clipPath></defs><g stroke="#9aa596" stroke-width="1.3"><line x1="4" y1="95" x2="196" y2="95"/><line x1="100" y1="4" x2="100" y2="186"/></g><g font-family="'IBM Plex Mono', monospace" font-size="12" fill="#56604f"><text x="186" y="110">x</text><text x="106" y="16">y</text></g><rect x="40" y="50" width="120" height="90" fill="none" stroke="#3f6b4a" stroke-width="1.2" stroke-dasharray="4 4"/><g stroke="#56604f" stroke-width="1.4" stroke-dasharray="7 5" clip-path="url(#hp-h)"><line x1="-1700" y1="1445" x2="1900" y2="-1255"/><line x1="-1700" y1="-1255" x2="1900" y2="1445"/></g><line x1="40" y1="95" x2="160" y2="95" stroke="#d9650b" stroke-width="3" stroke-linecap="round"/><line x1="100" y1="140" x2="100" y2="50" stroke="#3f6b4a" stroke-width="3" stroke-linecap="round"/><path d="M208.6 162.9 L205.1 159.7 L201.7 156.6 L198.5 153.6 L195.5 150.7 L192.6 147.9 L189.8 145.1 L187.2 142.5 L184.8 139.9 L182.4 137.4 L180.2 135 L178.2 132.6 L176.2 130.3 L174.4 128 L172.7 125.8 L171.1 123.6 L169.7 121.5 L168.3 119.5 L167 117.4 L165.9 115.4 L164.9 113.5 L163.9 111.6 L163.1 109.6 L162.4 107.8 L161.7 105.9 L161.2 104.1 L160.8 102.2 L160.4 100.4 L160.2 98.6 L160 96.8 L160 95 L160 93.2 L160.2 91.4 L160.4 89.6 L160.8 87.8 L161.2 85.9 L161.7 84.1 L162.4 82.2 L163.1 80.4 L163.9 78.4 L164.9 76.5 L165.9 74.6 L167 72.6 L168.3 70.5 L169.7 68.5 L171.1 66.4 L172.7 64.2 L174.4 62 L176.2 59.7 L178.2 57.4 L180.2 55 L182.4 52.6 L184.8 50.1 L187.2 47.5 L189.8 44.9 L192.6 42.1 L195.5 39.3 L198.5 36.4 L201.7 33.4 L205.1 30.3 L208.6 27.1" fill="none" stroke="#14301f" stroke-width="2.8" clip-path="url(#hp-h)"/><path d="M-8.6 162.9 L-5.1 159.7 L-1.7 156.6 L1.5 153.6 L4.5 150.7 L7.4 147.9 L10.2 145.1 L12.8 142.5 L15.2 139.9 L17.6 137.4 L19.8 135 L21.8 132.6 L23.8 130.3 L25.6 128 L27.3 125.8 L28.9 123.6 L30.3 121.5 L31.7 119.5 L33 117.4 L34.1 115.4 L35.1 113.5 L36.1 111.6 L36.9 109.6 L37.6 107.8 L38.3 105.9 L38.8 104.1 L39.2 102.2 L39.6 100.4 L39.8 98.6 L40 96.8 L40 95 L40 93.2 L39.8 91.4 L39.6 89.6 L39.2 87.8 L38.8 85.9 L38.3 84.1 L37.6 82.2 L36.9 80.4 L36.1 78.4 L35.1 76.5 L34.1 74.6 L33 72.6 L31.7 70.5 L30.3 68.5 L28.9 66.4 L27.3 64.2 L25.6 62 L23.8 59.7 L21.8 57.4 L19.8 55 L17.6 52.6 L15.2 50.1 L12.8 47.5 L10.2 44.9 L7.4 42.1 L4.5 39.3 L1.5 36.4 L-1.7 33.4 L-5.1 30.3 L-8.6 27.1" fill="none" stroke="#14301f" stroke-width="2.8" clip-path="url(#hp-h)"/><circle cx="100" cy="50" r="3.6" fill="#3f6b4a"/><circle cx="100" cy="140" r="3.6" fill="#3f6b4a"/><circle cx="160" cy="95" r="4.2" fill="#14301f"/><circle cx="40" cy="95" r="4.2" fill="#14301f"/><circle cx="175" cy="95" r="5" fill="#c4e86b" stroke="#14301f" stroke-width="1.5"/><circle cx="25" cy="95" r="5" fill="#c4e86b" stroke="#14301f" stroke-width="1.5"/><circle cx="100" cy="95" r="3.4" fill="#14301f"/></svg>
+      <h3>x² es el positivo</h3>
+      <p><span class="frac frac-inline"><span class="num">x²</span><span class="den">16</span></span> − <span class="frac frac-inline"><span class="num">y²</span><span class="den">9</span></span> = 1.
+         Las ramas abren hacia la <strong>izquierda y la derecha</strong> (eje transverso horizontal).</p>
+    </div>
+    <div class="case-card">
+    <svg viewBox="0 0 200 190" width="200" height="190" role="img" aria-label="Hipérbola y cuadrada entre 9 menos x cuadrada entre 16 igual a 1: sus ramas abren hacia arriba y hacia abajo"><defs><clipPath id="hp-v"><rect x="4" y="4" width="192" height="182"/></clipPath></defs><g stroke="#9aa596" stroke-width="1.3"><line x1="4" y1="95" x2="196" y2="95"/><line x1="100" y1="4" x2="100" y2="186"/></g><g font-family="'IBM Plex Mono', monospace" font-size="12" fill="#56604f"><text x="186" y="110">x</text><text x="106" y="16">y</text></g><rect x="40" y="50" width="120" height="90" fill="none" stroke="#3f6b4a" stroke-width="1.2" stroke-dasharray="4 4"/><g stroke="#56604f" stroke-width="1.4" stroke-dasharray="7 5" clip-path="url(#hp-v)"><line x1="-1700" y1="1445" x2="1900" y2="-1255"/><line x1="-1700" y1="-1255" x2="1900" y2="1445"/></g><line x1="100" y1="140" x2="100" y2="50" stroke="#d9650b" stroke-width="3" stroke-linecap="round"/><line x1="40" y1="95" x2="160" y2="95" stroke="#3f6b4a" stroke-width="3" stroke-linecap="round"/><path d="M9.4 13.5 L13.7 16.2 L17.8 18.7 L21.8 21.1 L25.7 23.4 L29.5 25.6 L33.1 27.6 L36.7 29.6 L40.1 31.4 L43.5 33.2 L46.7 34.8 L49.9 36.4 L53 37.8 L56 39.2 L58.9 40.5 L61.8 41.7 L64.6 42.8 L67.4 43.8 L70.1 44.7 L72.7 45.6 L75.4 46.4 L77.9 47.1 L80.5 47.7 L83 48.2 L85.5 48.7 L87.9 49.1 L90.4 49.4 L92.8 49.7 L95.2 49.9 L97.6 50 L100 50 L102.4 50 L104.8 49.9 L107.2 49.7 L109.6 49.4 L112.1 49.1 L114.5 48.7 L117 48.2 L119.5 47.7 L122.1 47.1 L124.6 46.4 L127.3 45.6 L129.9 44.7 L132.6 43.8 L135.4 42.8 L138.2 41.7 L141.1 40.5 L144 39.2 L147 37.8 L150.1 36.4 L153.3 34.8 L156.5 33.2 L159.9 31.4 L163.3 29.6 L166.9 27.6 L170.5 25.6 L174.3 23.4 L178.2 21.1 L182.2 18.7 L186.3 16.2 L190.6 13.5" fill="none" stroke="#14301f" stroke-width="2.8" clip-path="url(#hp-v)"/><path d="M9.4 176.5 L13.7 173.8 L17.8 171.3 L21.8 168.9 L25.7 166.6 L29.5 164.4 L33.1 162.4 L36.7 160.4 L40.1 158.6 L43.5 156.8 L46.7 155.2 L49.9 153.6 L53 152.2 L56 150.8 L58.9 149.5 L61.8 148.3 L64.6 147.2 L67.4 146.2 L70.1 145.3 L72.7 144.4 L75.4 143.6 L77.9 142.9 L80.5 142.3 L83 141.8 L85.5 141.3 L87.9 140.9 L90.4 140.6 L92.8 140.3 L95.2 140.1 L97.6 140 L100 140 L102.4 140 L104.8 140.1 L107.2 140.3 L109.6 140.6 L112.1 140.9 L114.5 141.3 L117 141.8 L119.5 142.3 L122.1 142.9 L124.6 143.6 L127.3 144.4 L129.9 145.3 L132.6 146.2 L135.4 147.2 L138.2 148.3 L141.1 149.5 L144 150.8 L147 152.2 L150.1 153.6 L153.3 155.2 L156.5 156.8 L159.9 158.6 L163.3 160.4 L166.9 162.4 L170.5 164.4 L174.3 166.6 L178.2 168.9 L182.2 171.3 L186.3 173.8 L190.6 176.5" fill="none" stroke="#14301f" stroke-width="2.8" clip-path="url(#hp-v)"/><circle cx="160" cy="95" r="3.6" fill="#3f6b4a"/><circle cx="40" cy="95" r="3.6" fill="#3f6b4a"/><circle cx="100" cy="50" r="4.2" fill="#14301f"/><circle cx="100" cy="140" r="4.2" fill="#14301f"/><circle cx="100" cy="20" r="5" fill="#c4e86b" stroke="#14301f" stroke-width="1.5"/><circle cx="100" cy="170" r="5" fill="#c4e86b" stroke="#14301f" stroke-width="1.5"/><circle cx="100" cy="95" r="3.4" fill="#14301f"/></svg>
+      <h3>y² es el positivo</h3>
+      <p><span class="frac frac-inline"><span class="num">y²</span><span class="den">9</span></span> − <span class="frac frac-inline"><span class="num">x²</span><span class="den">16</span></span> = 1.
+         Las ramas abren hacia <strong>arriba y abajo</strong> (eje transverso vertical).</p>
+    </div>
+  </div>
+  <div class="prose">
+    <p>En los dos dibujos, el segmento <strong style="color:#d9650b;">naranja</strong> es el eje transverso (mide 2a) y el
+       <strong style="color:#3f6b4a;">verde</strong> el eje conjugado (mide 2b). Los focos (en verde-lima) siempre quedan sobre el eje
+       transverso, por dentro de las ramas. Las líneas punteadas que cruzan por el centro son las <strong>asíntotas</strong>.</p>
+  </div>
+
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr><th>Ecuación</th><th>Abre hacia</th><th>Vértices</th><th>Focos</th><th>Extremos del eje conjugado</th><th>Asíntotas</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong><span class="frac frac-inline"><span class="num">x²</span><span class="den">a²</span></span> − <span class="frac frac-inline"><span class="num">y²</span><span class="den">b²</span></span> = 1</strong></td>
+            <td>izquierda y derecha</td><td>(±a, 0)</td><td>(±c, 0)</td><td>(0, ±b)</td><td>y = ±<span class="frac frac-inline"><span class="num">b</span><span class="den">a</span></span>x</td></tr>
+        <tr><td><strong><span class="frac frac-inline"><span class="num">y²</span><span class="den">a²</span></span> − <span class="frac frac-inline"><span class="num">x²</span><span class="den">b²</span></span> = 1</strong></td>
+            <td>arriba y abajo</td><td>(0, ±a)</td><td>(0, ±c)</td><td>(±b, 0)</td><td>y = ±<span class="frac frac-inline"><span class="num">a</span><span class="den">b</span></span>x</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose">
+    <p>En las dos: eje transverso 2a, eje conjugado 2b, distancia focal 2c, lado recto
+       <span class="frac frac-inline"><span class="num">2b²</span><span class="den">a</span></span> y excentricidad
+       e = <span class="frac frac-inline"><span class="num">c</span><span class="den">a</span></span>. El signo ± quiere decir que hay dos: uno con + y otro con −.</p>
+  </div>
+
+  <div class="callout">
+    <div class="k no-caps">¡Cuidado!</div>
+    <p>En la hipérbola <strong>a² no tiene que ser el denominador más grande</strong>: es el que está debajo del término <strong>positivo</strong>.
+       En <span class="frac frac-inline"><span class="num">y²</span><span class="den">9</span></span> − <span class="frac frac-inline"><span class="num">x²</span><span class="den">16</span></span> = 1,
+       a² = 9 y b² = 16. Y la ecuación tiene que estar <strong>igualada a 1</strong>: si te dan algo como 9x² − 4y² = 36, primero divide todo entre 36.</p>
+  </div>
+
+  <figure class="graph-figure">
+    <svg viewBox="0 0 340 260" width="340" height="260" role="img" aria-label="Gráfica de la hipérbola x cuadrada entre 16 menos y cuadrada entre 9 igual a 1, con vértices en (4, 0) y (−4, 0), focos en (5, 0) y (−5, 0), extremos del eje conjugado en (0, 3) y (0, −3), el rectángulo auxiliar y las asíntotas"><defs><clipPath id="hp-e1"><rect x="4" y="4" width="332" height="252"/></clipPath></defs><g stroke="#e3e8df" stroke-width="1"><line x1="10" y1="4" x2="10" y2="256"/><line x1="30" y1="4" x2="30" y2="256"/><line x1="50" y1="4" x2="50" y2="256"/><line x1="70" y1="4" x2="70" y2="256"/><line x1="90" y1="4" x2="90" y2="256"/><line x1="110" y1="4" x2="110" y2="256"/><line x1="130" y1="4" x2="130" y2="256"/><line x1="150" y1="4" x2="150" y2="256"/><line x1="170" y1="4" x2="170" y2="256"/><line x1="190" y1="4" x2="190" y2="256"/><line x1="210" y1="4" x2="210" y2="256"/><line x1="230" y1="4" x2="230" y2="256"/><line x1="250" y1="4" x2="250" y2="256"/><line x1="270" y1="4" x2="270" y2="256"/><line x1="290" y1="4" x2="290" y2="256"/><line x1="310" y1="4" x2="310" y2="256"/><line x1="330" y1="4" x2="330" y2="256"/><line x1="4" y1="250" x2="336" y2="250"/><line x1="4" y1="230" x2="336" y2="230"/><line x1="4" y1="210" x2="336" y2="210"/><line x1="4" y1="190" x2="336" y2="190"/><line x1="4" y1="170" x2="336" y2="170"/><line x1="4" y1="150" x2="336" y2="150"/><line x1="4" y1="130" x2="336" y2="130"/><line x1="4" y1="110" x2="336" y2="110"/><line x1="4" y1="90" x2="336" y2="90"/><line x1="4" y1="70" x2="336" y2="70"/><line x1="4" y1="50" x2="336" y2="50"/><line x1="4" y1="30" x2="336" y2="30"/><line x1="4" y1="10" x2="336" y2="10"/></g><g stroke="#9aa596" stroke-width="1.3"><line x1="4" y1="130" x2="336" y2="130"/><line x1="170" y1="4" x2="170" y2="256"/></g><g font-family="'IBM Plex Mono', monospace" font-size="12" fill="#56604f"><text x="326" y="145">x</text><text x="176" y="16">y</text></g><g font-family="'IBM Plex Mono', monospace" font-size="10" fill="#56604f"><text x="50" y="143" text-anchor="middle">−6</text><text x="90" y="143" text-anchor="middle">−4</text><text x="130" y="143" text-anchor="middle">−2</text><text x="210" y="143" text-anchor="middle">2</text><text x="250" y="143" text-anchor="middle">4</text><text x="290" y="143" text-anchor="middle">6</text><text x="166" y="214" text-anchor="end">−4</text><text x="166" y="174" text-anchor="end">−2</text><text x="166" y="94" text-anchor="end">2</text><text x="166" y="54" text-anchor="end">4</text></g><rect x="90" y="70" width="160" height="120" fill="none" stroke="#3f6b4a" stroke-width="1.2" stroke-dasharray="4 4"/><g stroke="#56604f" stroke-width="1.4" stroke-dasharray="7 5" clip-path="url(#hp-e1)"><line x1="-2230" y1="1930" x2="2570" y2="-1670"/><line x1="-2230" y1="-1670" x2="2570" y2="1930"/></g><line x1="90" y1="130" x2="250" y2="130" stroke="#d9650b" stroke-width="3" stroke-linecap="round"/><line x1="170" y1="190" x2="170" y2="70" stroke="#3f6b4a" stroke-width="3" stroke-linecap="round"/><path d="M358.2 257.8 L349.9 250.9 L342.1 244.3 L334.7 237.9 L327.7 231.9 L321.1 226.1 L314.9 220.6 L309 215.2 L303.5 210.1 L298.3 205.2 L293.4 200.5 L288.9 196 L284.6 191.6 L280.7 187.4 L277 183.3 L273.6 179.3 L270.4 175.5 L267.5 171.8 L264.8 168.2 L262.4 164.7 L260.2 161.3 L258.2 157.9 L256.5 154.6 L255 151.4 L253.6 148.3 L252.5 145.2 L251.6 142.1 L250.9 139 L250.4 136 L250.1 133 L250 130 L250.1 127 L250.4 124 L250.9 121 L251.6 117.9 L252.5 114.8 L253.6 111.7 L255 108.6 L256.5 105.4 L258.2 102.1 L260.2 98.7 L262.4 95.3 L264.8 91.8 L267.5 88.2 L270.4 84.5 L273.6 80.7 L277 76.7 L280.7 72.6 L284.6 68.4 L288.9 64 L293.4 59.5 L298.3 54.8 L303.5 49.9 L309 44.8 L314.9 39.4 L321.1 33.9 L327.7 28.1 L334.7 22.1 L342.1 15.7 L349.9 9.1 L358.2 2.2" fill="none" stroke="#14301f" stroke-width="2.8" clip-path="url(#hp-e1)"/><path d="M-18.2 257.8 L-9.9 250.9 L-2.1 244.3 L5.3 237.9 L12.3 231.9 L18.9 226.1 L25.1 220.6 L31 215.2 L36.5 210.1 L41.7 205.2 L46.6 200.5 L51.1 196 L55.4 191.6 L59.3 187.4 L63 183.3 L66.4 179.3 L69.6 175.5 L72.5 171.8 L75.2 168.2 L77.6 164.7 L79.8 161.3 L81.8 157.9 L83.5 154.6 L85 151.4 L86.4 148.3 L87.5 145.2 L88.4 142.1 L89.1 139 L89.6 136 L89.9 133 L90 130 L89.9 127 L89.6 124 L89.1 121 L88.4 117.9 L87.5 114.8 L86.4 111.7 L85 108.6 L83.5 105.4 L81.8 102.1 L79.8 98.7 L77.6 95.3 L75.2 91.8 L72.5 88.2 L69.6 84.5 L66.4 80.7 L63 76.7 L59.3 72.6 L55.4 68.4 L51.1 64 L46.6 59.5 L41.7 54.8 L36.5 49.9 L31 44.8 L25.1 39.4 L18.9 33.9 L12.3 28.1 L5.3 22.1 L-2.1 15.7 L-9.9 9.1 L-18.2 2.2" fill="none" stroke="#14301f" stroke-width="2.8" clip-path="url(#hp-e1)"/><circle cx="170" cy="70" r="3.6" fill="#3f6b4a"/><circle cx="170" cy="190" r="3.6" fill="#3f6b4a"/><circle cx="250" cy="130" r="4.2" fill="#14301f"/><circle cx="90" cy="130" r="4.2" fill="#14301f"/><circle cx="270" cy="130" r="5" fill="#c4e86b" stroke="#14301f" stroke-width="1.5"/><circle cx="70" cy="130" r="5" fill="#c4e86b" stroke="#14301f" stroke-width="1.5"/><circle cx="170" cy="130" r="3.4" fill="#14301f"/><g font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="700" fill="#14301f" stroke="#fff" stroke-width="3" paint-order="stroke"><text x="246" y="147" text-anchor="end">V</text><text x="94" y="147">V′</text><text x="270" y="121" text-anchor="middle">F</text><text x="70" y="121" text-anchor="middle">F′</text><text x="177" y="66" fill="#3f6b4a">B</text><text x="177" y="204" fill="#3f6b4a">B′</text></g></svg>
+    <figcaption><span class="frac frac-inline"><span class="num">x²</span><span class="den">16</span></span> − <span class="frac frac-inline"><span class="num">y²</span><span class="den">9</span></span> = 1:
+      vértices (±4, 0), focos (±5, 0) y extremos del eje conjugado (0, ±3). Las asíntotas son y = ±<span class="frac frac-inline"><span class="num">3</span><span class="den">4</span></span>x.
+      Cada cuadrito mide 1 unidad.</figcaption>
+  </figure>
+
+  <!-- 3. Ejemplos: de la ecuación a sus elementos -->
+  <p class="section-label no-caps">Ejemplos: de la ecuación a sus elementos</p>
+
+  <div class="example-box">
+    <h2>Ejemplo 1: eje transverso horizontal</h2>
+    <span class="eq"><span class="frac"><span class="num">x²</span><span class="den">16</span></span> − <span class="frac"><span class="num">y²</span><span class="den">9</span></span> = 1</span>
+    <ol class="steps">
+      <li><span>El término positivo es x²: el eje transverso es <strong>horizontal</strong> y las ramas abren hacia la izquierda y la derecha.</span></li>
+      <li><span>a² va con el término positivo y b² con el negativo:
+        <span class="calc"><span>a² = 16</span><span><strong>a = 4</strong></span><span>b² = 9</span><span><strong>b = 3</strong></span></span></span></li>
+      <li><span>Encuentra c:
+        <span class="calc"><span>c² = a² + b²</span><span>c² = 16 + 9</span><span>c² = 25</span><span><strong>c = 5</strong></span></span></span></li>
+      <li><span>Vértices <strong>(4, 0) y (−4, 0)</strong>. Focos <strong>(5, 0) y (−5, 0)</strong>. Extremos del eje conjugado <strong>(0, 3) y (0, −3)</strong>.
+          El eje transverso mide 2a = 8 y el conjugado 2b = 6.</span></li>
+      <li><span>Asíntotas:
+        <span class="calc"><span>y = ±<span class="frac frac-inline"><span class="num">b</span><span class="den">a</span></span>x</span><span><strong>y = ±<span class="frac frac-inline"><span class="num">3</span><span class="den">4</span></span>x</strong></span></span></span></li>
+      <li><span>Lado recto y excentricidad:
+        <span class="calc"><span>LR = <span class="frac frac-inline"><span class="num">2b²</span><span class="den">a</span></span></span><span>LR = <span class="frac frac-inline"><span class="num">2(9)</span><span class="den">4</span></span></span><span>LR = <span class="frac frac-inline"><span class="num">18</span><span class="den">4</span></span></span><span><strong>LR = <span class="frac frac-inline"><span class="num">9</span><span class="den">2</span></span></strong></span><span>e = <span class="frac frac-inline"><span class="num">c</span><span class="den">a</span></span></span><span><strong>e = <span class="frac frac-inline"><span class="num">5</span><span class="den">4</span></span></strong></span></span></span></li>
+    </ol>
+    <p>Es la hipérbola de la figura de arriba.</p>
+  </div>
+
+  <div class="example-box">
+    <h2>Ejemplo 2: eje transverso vertical</h2>
+    <span class="eq"><span class="frac"><span class="num">y²</span><span class="den">9</span></span> − <span class="frac"><span class="num">x²</span><span class="den">16</span></span> = 1</span>
+    <ol class="steps">
+      <li><span>El término positivo es y²: el eje transverso es <strong>vertical</strong> y las ramas abren hacia arriba y abajo.</span></li>
+      <li><span>Aquí a² = 9 aunque 16 sea más grande, porque 9 está debajo del término positivo:
+        <span class="calc"><span>a² = 9</span><span><strong>a = 3</strong></span><span>b² = 16</span><span><strong>b = 4</strong></span><span>c² = 9 + 16</span><span>c² = 25</span><span><strong>c = 5</strong></span></span></span></li>
+      <li><span>Vértices <strong>(0, 3) y (0, −3)</strong>. Focos <strong>(0, 5) y (0, −5)</strong>. Extremos del eje conjugado <strong>(4, 0) y (−4, 0)</strong>.</span></li>
+      <li><span>Asíntotas (en la vertical es a sobre b):
+        <span class="calc"><span>y = ±<span class="frac frac-inline"><span class="num">a</span><span class="den">b</span></span>x</span><span><strong>y = ±<span class="frac frac-inline"><span class="num">3</span><span class="den">4</span></span>x</strong></span></span></span></li>
+      <li><span>Lado recto y excentricidad:
+        <span class="calc"><span>LR = <span class="frac frac-inline"><span class="num">2(16)</span><span class="den">3</span></span></span><span><strong>LR = <span class="frac frac-inline"><span class="num">32</span><span class="den">3</span></span></strong></span><span><strong>e = <span class="frac frac-inline"><span class="num">5</span><span class="den">3</span></span></strong></span></span></span></li>
+    </ol>
+  </div>
+
+  <div class="example-box">
+    <h2>Ejemplo 3: primero hay que igualar a 1</h2>
+    <span class="eq">9x² − 4y² = 36</span>
+    <ol class="steps">
+      <li><span>Divide todo entre 36 para que el lado derecho sea 1:
+        <span class="calc"><span><span class="frac frac-inline"><span class="num">9x²</span><span class="den">36</span></span> − <span class="frac frac-inline"><span class="num">4y²</span><span class="den">36</span></span> = <span class="frac frac-inline"><span class="num">36</span><span class="den">36</span></span></span><span><strong><span class="frac frac-inline"><span class="num">x²</span><span class="den">4</span></span> − <span class="frac frac-inline"><span class="num">y²</span><span class="den">9</span></span> = 1</strong></span></span></span></li>
+      <li><span>El positivo es x²: horizontal. Lee a, b y encuentra c:
+        <span class="calc"><span>a² = 4</span><span><strong>a = 2</strong></span><span>b² = 9</span><span><strong>b = 3</strong></span><span>c² = 4 + 9</span><span>c² = 13</span><span><strong>c = √13</strong></span></span></span></li>
+      <li><span>Vértices <strong>(2, 0) y (−2, 0)</strong>. Focos <strong>(√13, 0) y (−√13, 0)</strong> (√13 es casi 3.6). Asíntotas
+          <strong>y = ±<span class="frac frac-inline"><span class="num">3</span><span class="den">2</span></span>x</strong>.</span></li>
+    </ol>
+  </div>
+
+  <!-- 4. Ejemplos: de los elementos a la ecuación -->
+  <p class="section-label no-caps">Ejemplos: de los elementos a la ecuación</p>
+
+  <div class="example-box">
+    <h2>Ejemplo 4: con los vértices y los focos</h2>
+    <p>Encuentra la ecuación de la hipérbola con vértices (±3, 0) y focos (±5, 0).</p>
+    <ol class="steps">
+      <li><span>Los vértices y los focos están sobre el eje x: el término positivo es x², así que la ecuación es
+          <span class="frac frac-inline"><span class="num">x²</span><span class="den">a²</span></span> − <span class="frac frac-inline"><span class="num">y²</span><span class="den">b²</span></span> = 1.</span></li>
+      <li><span>Del vértice, a = 3; del foco, c = 5. Despeja b² de c² = a² + b²:
+        <span class="calc"><span>b² = c² − a²</span><span>b² = 25 − 9</span><span><strong>b² = 16</strong></span></span></span></li>
+    </ol>
+    <p><strong>Ecuación: <span class="frac frac-inline"><span class="num">x²</span><span class="den">9</span></span> − <span class="frac frac-inline"><span class="num">y²</span><span class="den">16</span></span> = 1.</strong></p>
+  </div>
+
+  <div class="example-box">
+    <h2>Ejemplo 5: vertical, con los focos y los vértices</h2>
+    <p>Encuentra la ecuación de la hipérbola con focos (0, ±10) y vértices (0, ±6).</p>
+    <ol class="steps">
+      <li><span>Están sobre el eje y: el término positivo es y² y la ecuación es
+          <span class="frac frac-inline"><span class="num">y²</span><span class="den">a²</span></span> − <span class="frac frac-inline"><span class="num">x²</span><span class="den">b²</span></span> = 1.</span></li>
+      <li><span>a = 6 y c = 10:
+        <span class="calc"><span>b² = c² − a²</span><span>b² = 100 − 36</span><span><strong>b² = 64</strong></span></span></span></li>
+    </ol>
+    <p><strong>Ecuación: <span class="frac frac-inline"><span class="num">y²</span><span class="den">36</span></span> − <span class="frac frac-inline"><span class="num">x²</span><span class="den">64</span></span> = 1.</strong>
+       Sus asíntotas son y = ±<span class="frac frac-inline"><span class="num">6</span><span class="den">8</span></span>x, es decir, y = ±<span class="frac frac-inline"><span class="num">3</span><span class="den">4</span></span>x.</p>
+  </div>
+
+  <!-- 5. Cómo graficar -->
+  <p class="section-label no-caps">Para graficarla</p>
+  <ol class="steps">
+    <li><span>Decide hacia dónde abre: mira cuál término es el <strong>positivo</strong>.</span></li>
+    <li><span>Marca los <strong>vértices</strong> (a unidades del centro, sobre el eje transverso) y los extremos del <strong>eje conjugado</strong> (b unidades, sobre el otro eje).</span></li>
+    <li><span>Dibuja el <strong>rectángulo auxiliar</strong>: sus lados pasan por los vértices y por los extremos del eje conjugado.</span></li>
+    <li><span>Traza las <strong>asíntotas</strong>: las diagonales del rectángulo, alargadas hacia los dos lados.</span></li>
+    <li><span>Dibuja cada rama: empieza en un vértice, ábrela hacia afuera del rectángulo y acércala a las asíntotas sin tocarlas. Marca los <strong>focos</strong> (c unidades del centro).</span></li>
+  </ol>
+
+  <!-- Ejercicios -->
+  <p class="section-label" id="ejercicios-hiperbola-origen">Ejercicios: hipérbola con centro en (0,0)</p>
+  <div class="callout">
+    <div class="k">Instrucciones</div>
+    <p>Resuelve cada ejercicio en tu cuaderno, un cálculo en cada renglón, y escribe tu respuesta. Oprime <strong>Comprobar</strong>
+       (o la tecla Enter) y la página te dirá si es correcta. Hay ejercicios de decidir hacia dónde abre y encontrar a y b, de encontrar
+       c, los vértices, los focos y las asíntotas, de igualar la ecuación a 1, de escribir la ecuación a partir de sus elementos y de
+       calcular el lado recto y la excentricidad. Al comprobar, la página te muestra la <strong>gráfica</strong> de la hipérbola.
+       Recuerda: <strong>a² va con el término positivo</strong> y <strong>c² = a² + b²</strong>.</p>
+    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>100</strong>. Cuando termines, oprime
+       <strong>Otros 10 ejercicios</strong> para volver a intentar con ejercicios diferentes.</p>
+  </div>
+
+  <div class="practice-grid" id="ho-grid"></div>
+  <p class="practice-score" id="ho-score"></p>
+  <p style="text-align:center; margin:-1.6rem 0 2.5rem;">
+    <button type="button" class="pg-btn" id="ho-new">Otros 10 ejercicios (volver a intentar)</button>
+  </p>
+
+  <p class="section-label">Resumen</p>
+  <div class="example-box">
+    <ul class="def-list">
+      <li><strong>Abre a la izquierda y la derecha:</strong> <span class="frac"><span class="num">x²</span><span class="den">a²</span></span> − <span class="frac"><span class="num">y²</span><span class="den">b²</span></span> = 1, vértices (±a, 0), focos (±c, 0), asíntotas y = ±<span class="frac frac-inline"><span class="num">b</span><span class="den">a</span></span>x.</li>
+      <li><strong>Abre arriba y abajo:</strong> <span class="frac"><span class="num">y²</span><span class="den">a²</span></span> − <span class="frac"><span class="num">x²</span><span class="den">b²</span></span> = 1, vértices (0, ±a), focos (0, ±c), asíntotas y = ±<span class="frac frac-inline"><span class="num">a</span><span class="den">b</span></span>x.</li>
+      <li><strong>a² va debajo del término positivo</strong> (no tiene que ser el más grande). Siempre c² = a² + b².</li>
+      <li>La ecuación debe estar <strong>igualada a 1</strong>.</li>
+      <li>Lado recto <span class="frac frac-inline"><span class="num">2b²</span><span class="den">a</span></span>; excentricidad e = <span class="frac frac-inline"><span class="num">c</span><span class="den">a</span></span>, que en la hipérbola es mayor que 1.</li>
+    </ul>
+  </div>
+
+  <p class="section-label no-caps" id="rubrica-hiperbola-origen">Rúbrica · Hipérbola con centro en (0,0)</p>
+  <details class="rubric rubric-matriz">
+    <summary>Ver rúbrica por competencias</summary>
+    <div class="table-scroll">
+      <table class="matriz">
+        <thead>
+          <tr>
+            <th>Criterio</th>
+            <th>Nivel 1<small>Insuficiente</small></th>
+            <th>Nivel 2<small>En desarrollo</small></th>
+            <th>Nivel 3<small>En desarrollo · mínimo indispensable</small></th>
+            <th>Nivel 4<small>Suficiente</small></th>
+            <th>Nivel 5<small>Satisfactorio</small></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="crit"><strong>Comunicación</strong><span class="sub">Expresión escrita y oral</span><span class="crit-desc">Transmite sus ideas utilizando vocabulario matemático y con una variedad de representaciones (escrito, oral, visual, electrónico, etc.).</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Escribe en el cuaderno los cálculos que lo llevan a cada respuesta, uno en cada renglón (a² = …, a = …, c² = a² + b², la división entre el número de la derecha).</li><li>Usa el vocabulario adecuado (rama, vértice, foco, eje transverso, eje conjugado, asíntota, rectángulo auxiliar, excentricidad).</li><li>Rotula su gráfica: los vértices, los focos, el rectángulo auxiliar y las asíntotas.</li></ul></div></td>
+            <td>Escribe sólo los resultados en la página, sin cálculos en el cuaderno, y casi no usa vocabulario matemático; su gráfica no tiene rótulos o no se entiende.</td>
+            <td colspan="2">Escribe algunos cálculos pero omite otros (por ejemplo, no muestra cómo obtiene c o cómo iguala a 1) y usa el vocabulario de manera limitada; a su gráfica le faltan las asíntotas o los focos.</td>
+            <td>Escribe los cálculos renglón por renglón en casi todos los ejercicios, con el vocabulario adecuado, y explica con claridad hacia dónde abre la hipérbola. Su gráfica está rotulada; puede tener una omisión menor.</td>
+            <td>Expresa su trabajo por diferentes medios (ecuación, cálculos, gráfica y palabras) con notación correcta y explica de manera oral o escrita cómo obtendría los elementos o la ecuación de una hipérbola nueva.</td>
+          </tr>
+          <tr>
+            <td class="crit"><strong>Representación geométrica</strong><span class="crit-desc">Distingue, decodifica, selecciona e intercambia entre diferentes representaciones de objetos matemáticos.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Ubica los vértices a a unidades del centro sobre el eje transverso y los extremos del eje conjugado a b unidades.</li><li>Dibuja el rectángulo auxiliar y sus diagonales alargadas como asíntotas.</li><li>Dibuja las dos ramas desde los vértices, abiertas hacia afuera y acercándose a las asíntotas, y marca los focos por dentro de las ramas.</li></ul></div></td>
+            <td>Sabe que la hipérbola tiene dos ramas, pero las dibuja a mano libre sin vértices ni asíntotas, o abiertas hacia el lado equivocado.</td>
+            <td colspan="2">Describe la hipérbola (dos ramas, vértices, focos) y la dibuja en los casos sencillos, pero se equivoca con el rectángulo auxiliar o las asíntotas, o confunde la que abre a los lados con la que abre arriba y abajo.</td>
+            <td>Ubica correctamente los vértices, los extremos del eje conjugado, el rectángulo, las asíntotas y los focos, e interpreta en el dibujo hacia dónde abre la hipérbola.</td>
+            <td>Infiere e integra las relaciones: sin graficar anticipa hacia dónde abre, qué tan abiertas son las ramas (según b/a o la excentricidad) y dónde quedan los focos, y lo confirma con la gráfica.</td>
+          </tr>
+          <tr>
+            <td class="crit"><strong>Representación algebraica</strong><span class="crit-desc">Distingue, decodifica, selecciona e intercambia entre diferentes representaciones de objetos matemáticos.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Identifica a² como el denominador del término positivo y b² como el del negativo, y saca sus raíces.</li><li>Calcula c con c² = a² + b² y escribe los vértices, los focos y las asíntotas y = ±(b/a)x o y = ±(a/b)x.</li><li>Iguala la ecuación a 1 dividiendo entre el número de la derecha, y escribe la ecuación a partir de los elementos (b² = c² − a²).</li></ul></div></td>
+            <td>Aún no usa correctamente las expresiones algebraicas: toma los denominadores como a y b (sin raíz), usa a² = b² + c² o no sabe cómo igualar a 1.</td>
+            <td colspan="2">Hace uso de la sintaxis y la semántica del lenguaje algebraico en los casos directos (lee a y b cuando el positivo tiene el denominador más grande), pero se equivoca cuando a² es el menor, al calcular c o con la fracción de las asíntotas.</td>
+            <td>Comprende y maneja las propiedades del lenguaje algebraico: obtiene a, b, c, los vértices, los focos, las asíntotas, el lado recto y la excentricidad, iguala a 1 y escribe la ecuación desde los elementos sin errores.</td>
+            <td>Dota de significado y generaliza las propiedades: explica por qué en la hipérbola c es el mayor (c² = a² + b²), por qué la excentricidad es mayor que 1 y de dónde salen las pendientes de las asíntotas.</td>
+          </tr>
+          <tr>
+            <td class="crit"><strong>Modelación y resolución de problemas</strong><span class="crit-desc">Formulación del problema y sistematización · Matematización y análisis del sistema matemático · Interpretación, evaluación y validación.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Identifica qué le dan (la ecuación, los vértices y los focos, o los vértices y el eje conjugado) y qué le piden.</li><li>Decide qué término es el positivo a partir de dónde están los vértices, y obtiene a² y b² con un procedimiento correcto.</li><li>Revisa si su resultado es razonable: los focos quedan más lejos del centro que los vértices y la gráfica coincide con lo que calculó.</li></ul></div></td>
+            <td>Aplica fórmulas al azar: usa las de la elipse, mezcla a con b o copia los números sin decidir qué representan, y no revisa su resultado.</td>
+            <td colspan="2">Reconoce los datos y llega a la ecuación en los casos sencillos (vértices y extremos del eje conjugado), pero se equivoca cuando tiene que despejar b² de los focos o no revisa que c sea el mayor.</td>
+            <td colspan="2">Identifica los datos, decide qué término es el positivo, obtiene a², b² y la ecuación correctas en todos los casos y revisa su resultado (c mayor que a, posición de los focos, gráfica), corrigiendo sus errores.</td>
+          </tr>
+          <tr>
+            <td class="crit"><strong>Argumentación</strong><span class="sub">Pensamiento y razonamiento matemático</span><span class="crit-desc">Seguir y elaborar cadenas de argumentos.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Justifica hacia dónde abre la hipérbola señalando el término positivo, no el denominador más grande.</li><li>Explica la diferencia entre la elipse y la hipérbola (suma o diferencia de distancias, a² = b² + c² o c² = a² + b²).</li><li>Verifica su ecuación sustituyendo un vértice o comparando con la gráfica.</li></ul></div></td>
+            <td>Defiende su respuesta con frases como «así se ve» o «me salió», sin señalar el término positivo ni verificar.</td>
+            <td>Explica con sus palabras («la x tiene el signo más, por eso abre a los lados»), con pocos términos matemáticos.</td>
+            <td>Valida con ejemplos: sustituye un vértice en la ecuación, compara con la gráfica y da ejemplos de ecuaciones que sí y que no son hipérbolas.</td>
+            <td>Explica la estructura del argumento: como el término positivo es el de x (hipótesis), los vértices están sobre el eje x y las ramas abren a los lados (conclusión); distingue la hipérbola de la elipse por sus relaciones.</td>
+            <td>Elabora una cadena de argumentos que generaliza: relaciona la definición |d₁ − d₂| = 2a con la ecuación y con c² = a² + b², y distingue convencerse con un dibujo de demostrar.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="rubric-note"><strong>Nivel 0 · No hay elementos:</strong> no existen evidencias suficientes para evaluar (no se presentó o asistió a menos del 20% del curso).</p>
+  </details>
+
+  <div class="page-next">
+    <span class="lbl">Siguiente subtema</span>
+    <a href="tema-10-hiperbola-centro-hk.html">Hipérbola con centro en (h,k) →</a>
+  </div>
+
+  <footer class="site-footer">
+    DTI. Maria del Carmen Pérez Zarate · Matemáticas · IEMS
+  </footer>
+
+  <script src="../assets/practica-tarjetas.js?v=20261129"></script>
+  <script>
+  // Ejercicios de la hipérbola con centro en (0,0): 10 al azar de un banco de 100 (de menor a mayor dificultad)
+  (function () {
+    var h = Practica.h, M = '−', NUM = 'inputmode="numeric" ';
+    function fr(n, d) { return '<span class="frac frac-inline"><span class="num">' + n + '</span><span class="den">' + d + '</span></span>'; }
+    function eqOf(a, b, v) { return v ? fr('y²', a * a) + ' − ' + fr('x²', b * b) + ' = 1' : fr('x²', a * a) + ' − ' + fr('y²', b * b) + ' = 1'; }   // v = 1: abre arriba y abajo
+    function sg(n) { return n < 0 ? M + Math.abs(n) : String(n); }
+    function pt(x, y) { return '(' + sg(x) + ', ' + sg(y) + ')'; }
+    function coef(k) { return k === 1 ? '' : String(k); }
+    function raiz(n) { var r = Math.round(Math.sqrt(n)); return r * r === n ? String(r) : '√' + n; }
+    function red(p, q) { var g = h.gcd(p, q); return [p / g, q / g]; }
+    function num(f, label, w) { return h.inputHTML(f, label, 'flex:0 1 ' + (w || '4.5rem') + ';', NUM); }
+    function par(fx, fy, label) { return '<span class="eq">(</span>' + num(fx, label + ', primera coordenada', '3.6rem') + '<span class="eq">,</span>' + num(fy, label + ', segunda coordenada', '3.6rem') + '<span class="eq">)</span>'; }
+    function fracIn(fn, fd, label) {
+      return '<span class="frac frac-in"><span class="num">' + h.inputHTML(fn, label + ', numerador', '', NUM) + '</span><span class="den">' + h.inputHTML(fd, label + ', denominador', '', NUM) + '</span></span>';
+    }
+    function fila(html) { return '<div class="practice-row" style="margin-top:0.45rem;">' + html + '</div>'; }
+
+    // revisa una lista de respuestas: {fs: [casillas], ok: function (valores) → true/false, hint} o {opt: 'q', ans: 'v', hint, falta}
+    function revisa(ctx, items) {
+      var vals = {};
+      for (var i = 0; i < items.length; i++) {
+        var it = items[i];
+        if (it.opt) { if (!ctx.chosen[it.opt]) return { msg: it.falta }; continue; }
+        for (var k = 0; k < it.fs.length; k++) {
+          var raw = ctx.inp[it.fs[k]].value.trim();
+          if (!raw) return { msg: 'Completa todas las casillas antes de comprobar.' };
+          var v = h.parseNat(raw);
+          if (v == null) return { bad: true, msg: '<span class="no">Escribe sólo números enteros,</span> por ejemplo <strong>12</strong>.' };
+          vals[it.fs[k]] = v;
+        }
+      }
+      var wrong = [], msgs = [];
+      items.forEach(function (it, i) {
+        var bien = it.opt ? ctx.chosen[it.opt] === it.ans : it.ok(it.fs.map(function (f) { return vals[f]; }));
+        if (!bien) { wrong.push(i); if (it.hint && msgs.indexOf(it.hint) < 0) msgs.push(it.hint); }
+      });
+      return { wrong: wrong, msgs: msgs, total: items.length };
+    }
+    function igual(x) { return function (v) { return v[0] === x; }; }
+    function par2(x, y) { return function (v) { return v[0] === x && v[1] === y; }; }
+    function fracEq(p, q) { return function (v) { return v[1] > 0 && v[0] * q === p * v[1]; }; }   // acepta fracciones equivalentes
+
+    // ---- pasos que se repiten en las soluciones (un cálculo por renglón) ----
+    function solAbre(v) { return '<strong>El término positivo es ' + (v ? 'y²' : 'x²') + ':</strong><br>abre hacia <strong>' + (v ? 'arriba y abajo' : 'la izquierda y la derecha') + '</strong> (eje transverso ' + (v ? 'vertical' : 'horizontal') + ')'; }
+    function solAB(a, b) { return '<strong>a² va con el término positivo y b² con el negativo:</strong><br>a² = ' + (a * a) + '<br>a = √' + (a * a) + '<br>a = ' + a + '<br>b² = ' + (b * b) + '<br>b = √' + (b * b) + '<br>b = ' + b; }
+    function solC(a, b) { var c2 = a * a + b * b; return '<strong>Encuentra c:</strong><br>c² = a² + b²<br>c² = ' + (a * a) + ' + ' + (b * b) + '<br>c² = ' + c2 + '<br>c = ' + raiz(c2); }
+    function solAsint(a, b, v) {
+      var p = v ? a : b, q = v ? b : a, r = red(p, q), s = '<strong>Asíntotas:</strong><br>y = ±' + fr(v ? 'a' : 'b', v ? 'b' : 'a') + 'x<br>y = ±' + fr(p, q) + 'x';
+      if (r[0] !== p) s += '<br>y = ±' + (r[1] === 1 ? r[0] : fr(r[0], r[1])) + 'x';
+      return s;
+    }
+
+    // ---- banco de 100 ejercicios ----
+    var BANK = [];
+    var PARES = [[4, 3], [3, 4], [2, 5], [5, 2], [6, 4], [4, 6], [3, 3], [5, 3], [3, 5], [2, 3], [3, 2], [6, 5], [5, 6], [4, 1], [1, 4], [2, 2], [7, 3], [3, 7], [5, 4], [4, 5]];
+    var TERNAS = [[3, 4, 5], [4, 3, 5], [6, 8, 10], [8, 6, 10], [5, 12, 13], [12, 5, 13], [9, 12, 15], [12, 9, 15], [8, 15, 17], [15, 8, 17], [3, 4, 5], [4, 3, 5], [6, 8, 10], [8, 6, 10], [5, 12, 13]];
+    PARES.forEach(function (e, i) { BANK.push({ t: 'A', a: e[0], b: e[1], v: i % 2 }); });                       // A: hacia dónde abre, a y b (20)
+    TERNAS.forEach(function (e, i) { BANK.push({ t: 'B', a: e[0], b: e[1], c: e[2], v: (i >> 1) % 2 }); });      // B: c (15)
+    TERNAS.forEach(function (e, i) { BANK.push({ t: 'C', a: e[0], b: e[1], c: e[2], v: (i + 1) % 2 }); });       // C: vértice y foco (15)
+    PARES.slice(0, 15).forEach(function (e, i) { BANK.push({ t: 'D', a: e[0], b: e[1], v: (i >> 1) % 2 }); });   // D: asíntotas (15)
+    [[2, 3], [3, 2], [4, 3], [3, 4], [2, 5], [5, 2], [1, 2], [2, 1], [3, 5], [5, 3]]
+      .forEach(function (e, i) { BANK.push({ t: 'E', a: e[0], b: e[1], v: i % 2 }); });                       // E: igualar a 1 (10)
+    TERNAS.forEach(function (e, i) { BANK.push({ t: 'F', a: e[0], b: e[1], c: e[2], v: i % 2, k: (i >> 1) % 2 ? 'vb' : 'vf' }); }); // F: ecuación (15)
+    TERNAS.slice(0, 10).forEach(function (e, i) { BANK.push({ t: 'G', a: e[0], b: e[1], c: e[2], v: i % 2 }); }); // G: lado recto y excentricidad (10)
+
+    // ---- gráfica de la hipérbola (se muestra al comprobar, arriba de la solución) ----
+    var nSvg = 0;
+    function grafica(e) {
+      var a = e.a, b = e.b, v = e.v, c = Math.sqrt(a * a + b * b), W = c + 1.5, sc = 130 / W, id = 'ho-clip-' + (++nSvg);
+      function X(x) { return (150 + x * sc).toFixed(1); }
+      function Y(y) { return (150 - y * sc).toFixed(1); }
+      var step = W > 12 ? 5 : (W > 6 ? 2 : 1), i, g = '', lab = '', m = Math.floor(W);
+      for (i = -m; i <= m; i++) g += '<line x1="' + X(i) + '" y1="20" x2="' + X(i) + '" y2="280"/><line x1="20" y1="' + Y(i) + '" x2="280" y2="' + Y(i) + '"/>';
+      for (i = -m; i <= m; i++) if (i !== 0 && i % step === 0) {
+        lab += '<text x="' + X(i) + '" y="161" text-anchor="middle">' + sg(i) + '</text><text x="146" y="' + (+Y(i) + 3) + '" text-anchor="end">' + sg(i) + '</text>';
+      }
+      var rx = v ? b : a, ry = v ? a : b;
+      var s = '<svg viewBox="0 0 300 300" width="250" height="250" role="img" aria-label="Gráfica de la hipérbola con centro en el origen, a = ' + a + ' y b = ' + b + ', que abre hacia ' + (v ? 'arriba y abajo' : 'la izquierda y la derecha') + '" style="max-width:100%; height:auto; background:#fff; border:1px solid #c3dba3; border-radius:8px;">';
+      s += '<defs><clipPath id="' + id + '"><rect x="20" y="20" width="260" height="260"/></clipPath></defs>';
+      s += '<g stroke="#e3e8df" stroke-width="1">' + g + '</g>';
+      s += '<g stroke="#56604f" stroke-width="1.6"><line x1="14" y1="150" x2="286" y2="150"/><line x1="150" y1="286" x2="150" y2="14"/></g>';
+      s += '<g font-family="IBM Plex Mono, monospace" font-size="9" fill="#56604f">' + lab + '</g>';
+      s += '<rect x="' + X(-rx) + '" y="' + Y(ry) + '" width="' + (2 * rx * sc).toFixed(1) + '" height="' + (2 * ry * sc).toFixed(1) + '" fill="none" stroke="#3f6b4a" stroke-width="1.2" stroke-dasharray="4 4"/>';
+      s += '<g stroke="#56604f" stroke-width="1.3" stroke-dasharray="7 5" clip-path="url(#' + id + ')"><line x1="' + X(-30 * rx) + '" y1="' + Y(-30 * ry) + '" x2="' + X(30 * rx) + '" y2="' + Y(30 * ry) + '"/><line x1="' + X(-30 * rx) + '" y1="' + Y(30 * ry) + '" x2="' + X(30 * rx) + '" y2="' + Y(-30 * ry) + '"/></g>';
+      var tmax = Math.log(2 * W / Math.min(a, b) + Math.sqrt(4 * W * W / (Math.min(a, b) * Math.min(a, b)) + 1));   // suficiente para salir del recuadro
+      [1, -1].forEach(function (sg2) {
+        var d = '';
+        for (var k = 0; k <= 80; k++) { var t = -tmax + 2 * tmax * k / 80, x = v ? b * Math.sinh(t) : sg2 * a * Math.cosh(t), y = v ? sg2 * a * Math.cosh(t) : b * Math.sinh(t); d += (k ? ' L' : 'M') + X(x) + ' ' + Y(y); }
+        s += '<path d="' + d + '" fill="none" stroke="#14301f" stroke-width="2.6" clip-path="url(#' + id + ')"/>';
+      });
+      function punto(x, y, r, fill, stroke) { return '<circle cx="' + X(x) + '" cy="' + Y(y) + '" r="' + r + '" fill="' + fill + '"' + (stroke ? ' stroke="#14301f" stroke-width="1.4"' : '') + '/>'; }
+      s += v ? punto(b, 0, 3.5, '#3f6b4a') + punto(-b, 0, 3.5, '#3f6b4a') + punto(0, a, 4, '#14301f') + punto(0, -a, 4, '#14301f') + punto(0, c, 4.5, '#c4e86b', 1) + punto(0, -c, 4.5, '#c4e86b', 1)
+             : punto(0, b, 3.5, '#3f6b4a') + punto(0, -b, 3.5, '#3f6b4a') + punto(a, 0, 4, '#14301f') + punto(-a, 0, 4, '#14301f') + punto(c, 0, 4.5, '#c4e86b', 1) + punto(-c, 0, 4.5, '#c4e86b', 1);
+      var t = '';
+      if (v) {
+        t += '<text x="157" y="' + (+Y(a) + 14) + '">V</text><text x="157" y="' + (+Y(-a) - 5) + '">V′</text>';
+        t += '<text x="143" y="' + (+Y(c) + 4) + '" text-anchor="end">F</text><text x="143" y="' + (+Y(-c) + 4) + '" text-anchor="end">F′</text>';
+      } else {
+        t += '<text x="' + (+X(a) - 4) + '" y="166" text-anchor="end">V</text><text x="' + (+X(-a) + 4) + '" y="166">V′</text>';
+        t += '<text x="' + X(c) + '" y="141" text-anchor="middle">F</text><text x="' + X(-c) + '" y="141" text-anchor="middle">F′</text>';
+      }
+      s += '<g font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#14301f" stroke="#fff" stroke-width="3" paint-order="stroke">' + t + '</g></svg>';
+      return '<div style="text-align:center; margin:0.5rem 0 0.2rem;">' + s +
+             '<div style="font-size:0.78rem; color:#56604f;">V y V′: vértices · F y F′: focos · puntos verdes: extremos del eje conjugado · punteadas: rectángulo auxiliar y asíntotas (cada cuadrito mide 1 unidad)</div></div>';
+    }
+
+    function tarjeta(e, n) {
+      var a = e.a, b = e.b, c = e.c, v = e.v, items, body, sol;
+      if (e.t === 'A') {
+        body = '<div class="practice-ask">¿Hacia dónde abren las ramas?</div>' + h.optsHTML('o', [['h', 'Izquierda y derecha'], ['v', 'Arriba y abajo']], false) +
+               fila('<span class="eq">a =</span>' + num('a', 'a, ejercicio ' + n) + '<span class="eq">b =</span>' + num('b', 'b, ejercicio ' + n));
+        items = [{ opt: 'o', ans: v ? 'v' : 'h', falta: 'Elige hacia dónde abren las ramas.', hint: 'Fíjate cuál término es el positivo: si es x², abre a la izquierda y la derecha; si es y², arriba y abajo.' },
+                 { fs: ['a'], ok: igual(a), hint: 'a es la raíz del denominador que está debajo del término positivo (no del más grande).' },
+                 { fs: ['b'], ok: igual(b), hint: 'b es la raíz del denominador que está debajo del término negativo.' }];
+        sol = solAbre(v) + '<br>' + solAB(a, b);
+        return { head: eqOf(a, b, v), body: body, check: function (ctx) { return revisa(ctx, items); }, sol: sol };
+      }
+      if (e.t === 'B') {
+        body = '<div class="practice-ask">¿Cuánto vale c?</div>' + fila('<span class="eq">c =</span>' + num('c', 'c, ejercicio ' + n));
+        items = [{ fs: ['c'], ok: igual(c), hint: 'En la hipérbola se suman: c² = a² + b². Después saca la raíz.' }];
+        sol = solAB(a, b) + '<br>' + solC(a, b);
+        return { head: eqOf(a, b, v), body: body, check: function (ctx) { return revisa(ctx, items); }, sol: sol };
+      }
+      if (e.t === 'C') {
+        body = '<div class="practice-ask">Escribe el vértice V y el foco F que tienen coordenadas positivas (los otros son iguales, con signo −):</div>' +
+               fila('<span class="eq">V</span>' + par('vx', 'vy', 'Vértice, ejercicio ' + n)) + fila('<span class="eq">F</span>' + par('fx', 'fy', 'Foco, ejercicio ' + n));
+        items = [{ fs: ['vx', 'vy'], ok: v ? par2(0, a) : par2(a, 0), hint: 'Los vértices están sobre el eje del término positivo, a unidades del centro.' },
+                 { fs: ['fx', 'fy'], ok: v ? par2(0, c) : par2(c, 0), hint: 'Los focos están sobre el mismo eje que los vértices, a c unidades del centro (c² = a² + b²).' }];
+        sol = solAbre(v) + '<br>' + solAB(a, b) + '<br>' + solC(a, b) + '<br><strong>Vértices:</strong><br>' + (v ? pt(0, a) + ' y ' + pt(0, -a) : pt(a, 0) + ' y ' + pt(-a, 0)) +
+              '<br><strong>Focos:</strong><br>' + (v ? pt(0, c) + ' y ' + pt(0, -c) : pt(c, 0) + ' y ' + pt(-c, 0));
+        return { head: eqOf(a, b, v), body: body, check: function (ctx) { return revisa(ctx, items); }, sol: sol };
+      }
+      if (e.t === 'D') {
+        var p = v ? a : b, q = v ? b : a;
+        body = '<div class="practice-ask">Las asíntotas son y = ±m·x. Escribe m como fracción (se vale simplificada o sin simplificar):</div>' + fila('<span class="eq">m =</span>' + fracIn('mn', 'md', 'm, ejercicio ' + n));
+        items = [{ fs: ['mn', 'md'], ok: fracEq(p, q), hint: v ? 'Si abre arriba y abajo, las asíntotas son y = ±(a/b)x: a arriba y b abajo.' : 'Si abre a la izquierda y la derecha, las asíntotas son y = ±(b/a)x: b arriba y a abajo.' }];
+        sol = solAbre(v) + '<br>' + solAB(a, b) + '<br>' + solAsint(a, b, v);
+        return { head: eqOf(a, b, v), body: body, check: function (ctx) { return revisa(ctx, items); }, sol: sol };
+      }
+      if (e.t === 'E') {
+        var A2 = a * a, B2 = b * b, N = A2 * B2;
+        var head = v ? coef(B2) + 'y² − ' + coef(A2) + 'x² = ' + N : coef(B2) + 'x² − ' + coef(A2) + 'y² = ' + N;
+        var l1 = v ? 'y²' : 'x²', l2 = v ? 'x²' : 'y²';
+        body = '<div class="practice-ask">Iguala la ecuación a 1:</div>' + fila('<span class="frac frac-in"><span class="num">' + l1 + '</span><span class="den">' + h.inputHTML('p', 'Denominador de ' + l1 + ', ejercicio ' + n, '', NUM) + '</span></span><span class="eq">−</span>' +
+               '<span class="frac frac-in"><span class="num">' + l2 + '</span><span class="den">' + h.inputHTML('q', 'Denominador de ' + l2 + ', ejercicio ' + n, '', NUM) + '</span></span><span class="eq">= 1</span>');
+        items = [{ fs: ['p'], ok: igual(A2), hint: 'Divide cada término entre ' + N + ' y simplifica: ' + fr(coef(B2) + l1, N) + ' = ' + fr(l1, A2) + '.' },
+                 { fs: ['q'], ok: igual(B2), hint: 'Divide cada término entre ' + N + ' y simplifica el segundo término también.' }];
+        sol = '<strong>Divide todo entre ' + N + ':</strong><br>' + fr(coef(B2) + l1, N) + ' − ' + fr(coef(A2) + l2, N) + ' = ' + fr(N, N) + '<br><strong>Simplifica:</strong><br>' + fr(l1, A2) + ' − ' + fr(l2, B2) + ' = 1';
+        return { head: head, body: body, check: function (ctx) { return revisa(ctx, items); }, sol: sol };
+      }
+      if (e.t === 'F') {
+        var eje = v ? 'y' : 'x', headF = v ? (e.k === 'vf' ? 'Vértices (0, ±' + a + ') y focos (0, ±' + c + ')' : 'Vértices (0, ±' + a + ') y extremos del eje conjugado (±' + b + ', 0)')
+                                         : (e.k === 'vf' ? 'Vértices (±' + a + ', 0) y focos (±' + c + ', 0)' : 'Vértices (±' + a + ', 0) y extremos del eje conjugado (0, ±' + b + ')');
+        body = '<div class="practice-ask">Escribe la ecuación de la hipérbola con centro en (0, 0). Primero elige qué término es el positivo:</div>' +
+               h.optsHTML('o', [['x', 'x² es el positivo'], ['y', 'y² es el positivo']], false) +
+               fila('<span class="frac frac-in"><span class="num">(+)</span><span class="den">' + h.inputHTML('p', 'Denominador del término positivo, ejercicio ' + n, '', NUM) + '</span></span><span class="eq">−</span>' +
+                    '<span class="frac frac-in"><span class="num">(−)</span><span class="den">' + h.inputHTML('q', 'Denominador del término negativo, ejercicio ' + n, '', NUM) + '</span></span><span class="eq">= 1</span>');
+        items = [{ opt: 'o', ans: eje, falta: 'Elige qué término es el positivo (x² o y²).', hint: 'El término positivo es el de la letra del eje donde están los vértices.' },
+                 { fs: ['p'], ok: igual(a * a), hint: 'Debajo del término positivo va a² (a es la distancia del centro al vértice).' },
+                 { fs: ['q'], ok: igual(b * b), hint: e.k === 'vf' ? 'Debajo del término negativo va b², y b² = c² − a².' : 'Debajo del término negativo va b² (b es la distancia del centro al extremo del eje conjugado).' }];
+        sol = '<strong>Los vértices están sobre el eje ' + eje + ':</strong><br>el término positivo es ' + eje + '²<br><strong>Del vértice:</strong><br>a = ' + a + '<br>a² = ' + (a * a);
+        sol += e.k === 'vf' ? '<br><strong>Del foco, c = ' + c + '. Despeja b²:</strong><br>b² = c² − a²<br>b² = ' + (c * c) + ' − ' + (a * a) + '<br>b² = ' + (b * b)
+                           : '<br><strong>Del extremo del eje conjugado:</strong><br>b = ' + b + '<br>b² = ' + (b * b);
+        sol += '<br><strong>Ecuación:</strong><br>' + eqOf(a, b, v);
+        return { head: headF, body: body, check: function (ctx) { return revisa(ctx, items); }, sol: sol };
+      }
+      // G: lado recto y excentricidad
+      body = '<div class="practice-ask">Escribe tus respuestas como fracción (se vale simplificada o sin simplificar):</div>' +
+             fila('<span class="eq">LR =</span>' + fracIn('ln', 'ld', 'Lado recto, ejercicio ' + n) + '<span class="eq" style="margin-left:0.8rem;">e =</span>' + fracIn('en', 'ed', 'Excentricidad, ejercicio ' + n));
+      items = [{ fs: ['ln', 'ld'], ok: fracEq(2 * b * b, a), hint: 'El lado recto es LR = 2b²/a: dos veces b², entre a.' },
+               { fs: ['en', 'ed'], ok: fracEq(c, a), hint: 'La excentricidad es e = c/a, con c² = a² + b².' }];
+      var lr = red(2 * b * b, a), ee = red(c, a);
+      sol = solAB(a, b) + '<br>' + solC(a, b) + '<br><strong>Lado recto:</strong><br>LR = ' + fr('2b²', 'a') + '<br>LR = ' + fr('2(' + (b * b) + ')', a) + '<br>LR = ' + fr(2 * b * b, a) +
+            (lr[0] !== 2 * b * b ? '<br>LR = ' + (lr[1] === 1 ? lr[0] : fr(lr[0], lr[1])) : '') +
+            '<br><strong>Excentricidad:</strong><br>e = ' + fr('c', 'a') + '<br>e = ' + fr(c, a) + (ee[0] !== c ? '<br>e = ' + (ee[1] === 1 ? ee[0] : fr(ee[0], ee[1])) : '');
+      return { head: eqOf(a, b, v), body: body, check: function (ctx) { return revisa(ctx, items); }, sol: sol };
+    }
+
+    Practica.setup({
+      id: 'ho', bank: BANK, anchor: 'ejercicios-hiperbola-origen',
+      card: function (e, n) { var t = tarjeta(e, n); t.sol = grafica(e) + t.sol; return t; }   // la gráfica aparece al comprobar, arriba de la solución
+    });
+  })();
+  </script>
+
+</body>
+</html>

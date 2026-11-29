@@ -4057,6 +4057,78 @@
       ]
     },
     {
+      "id": "hiperbolaorigen",
+      "titulo": "Matemáticas 3 · Tema 10 · Hipérbola con centro en (0,0)",
+      "file": "matematicas-3/tema-10-hiperbola-centro-origen.html",
+      "ocurrencia": 0,
+      "evidencia": [
+        "Los ejercicios al azar de la página resueltos en el cuaderno, un cálculo por renglón: a, b, c² = a² + b², los vértices, los focos, las asíntotas, la ecuación igualada a 1, el lado recto y la excentricidad.",
+        "La gráfica de al menos una hipérbola hecha a mano en hoja cuadriculada: rectángulo auxiliar, asíntotas, vértices, focos y las dos ramas abiertas hacia el lado correcto.",
+        "La justificación de al menos tres ejercicios: por qué abre hacia ese lado, cuál denominador es a² y por qué c² = a² + b²."
+      ],
+      "errores": [
+        "Toma como a² el denominador más grande (como en la elipse) en lugar del que está debajo del término positivo.",
+        "Usa la relación de la elipse: calcula c² = a² − b² en lugar de c² = a² + b².",
+        "Decide hacia dónde abre por el denominador más grande en lugar de por el término positivo.",
+        "Pone los focos más cerca del centro que los vértices, o sobre el eje conjugado.",
+        "Escribe las asíntotas con la fracción al revés: y = ±(a/b)x cuando abre a los lados.",
+        "No iguala a 1 antes de leer a y b (en 9x² − 4y² = 36 toma a² = 9).",
+        "Dibuja las ramas cruzando las asíntotas o cerradas como una elipse."
+      ],
+      "rows": [
+        { "id": "COM",
+          "observar": [
+            "Escribe en el cuaderno los cálculos que lo llevan a cada respuesta, uno en cada renglón (a² = …, a = …, c² = a² + b², la división entre el número de la derecha).",
+            "Usa el vocabulario adecuado (rama, vértice, foco, eje transverso, eje conjugado, asíntota, rectángulo auxiliar, excentricidad).",
+            "Rotula su gráfica: los vértices, los focos, el rectángulo auxiliar y las asíntotas."
+          ],
+          "n1": "Escribe sólo los resultados en la página, sin cálculos en el cuaderno, y casi no usa vocabulario matemático; su gráfica no tiene rótulos o no se entiende.",
+          "n23": "Escribe algunos cálculos pero omite otros (por ejemplo, no muestra cómo obtiene c o cómo iguala a 1) y usa el vocabulario de manera limitada; a su gráfica le faltan las asíntotas o los focos.",
+          "n4": "Escribe los cálculos renglón por renglón en casi todos los ejercicios, con el vocabulario adecuado, y explica con claridad hacia dónde abre la hipérbola. Su gráfica está rotulada; puede tener una omisión menor.",
+          "n5": "Expresa su trabajo por diferentes medios (ecuación, cálculos, gráfica y palabras) con notación correcta y explica de manera oral o escrita cómo obtendría los elementos o la ecuación de una hipérbola nueva." },
+        { "id": "REP_GEO",
+          "observar": [
+            "Ubica los vértices a a unidades del centro sobre el eje transverso y los extremos del eje conjugado a b unidades.",
+            "Dibuja el rectángulo auxiliar y sus diagonales alargadas como asíntotas.",
+            "Dibuja las dos ramas desde los vértices, abiertas hacia afuera y acercándose a las asíntotas, y marca los focos por dentro de las ramas."
+          ],
+          "n1": "Sabe que la hipérbola tiene dos ramas, pero las dibuja a mano libre sin vértices ni asíntotas, o abiertas hacia el lado equivocado.",
+          "n23": "Describe la hipérbola (dos ramas, vértices, focos) y la dibuja en los casos sencillos, pero se equivoca con el rectángulo auxiliar o las asíntotas, o confunde la que abre a los lados con la que abre arriba y abajo.",
+          "n4": "Ubica correctamente los vértices, los extremos del eje conjugado, el rectángulo, las asíntotas y los focos, e interpreta en el dibujo hacia dónde abre la hipérbola.",
+          "n5": "Infiere e integra las relaciones: sin graficar anticipa hacia dónde abre, qué tan abiertas son las ramas (según b/a o la excentricidad) y dónde quedan los focos, y lo confirma con la gráfica." },
+        { "id": "REP_ALG",
+          "observar": [
+            "Identifica a² como el denominador del término positivo y b² como el del negativo, y saca sus raíces.",
+            "Calcula c con c² = a² + b² y escribe los vértices, los focos y las asíntotas y = ±(b/a)x o y = ±(a/b)x.",
+            "Iguala la ecuación a 1 dividiendo entre el número de la derecha, y escribe la ecuación a partir de los elementos (b² = c² − a²)."
+          ],
+          "n1": "Aún no usa correctamente las expresiones algebraicas: toma los denominadores como a y b (sin raíz), usa a² = b² + c² o no sabe cómo igualar a 1.",
+          "n23": "Hace uso de la sintaxis y la semántica del lenguaje algebraico en los casos directos (lee a y b cuando el positivo tiene el denominador más grande), pero se equivoca cuando a² es el menor, al calcular c o con la fracción de las asíntotas.",
+          "n4": "Comprende y maneja las propiedades del lenguaje algebraico: obtiene a, b, c, los vértices, los focos, las asíntotas, el lado recto y la excentricidad, iguala a 1 y escribe la ecuación desde los elementos sin errores.",
+          "n5": "Dota de significado y generaliza las propiedades: explica por qué en la hipérbola c es el mayor (c² = a² + b²), por qué la excentricidad es mayor que 1 y de dónde salen las pendientes de las asíntotas." },
+        { "id": "MOD",
+          "observar": [
+            "Identifica qué le dan (la ecuación, los vértices y los focos, o los vértices y el eje conjugado) y qué le piden.",
+            "Decide qué término es el positivo a partir de dónde están los vértices, y obtiene a² y b² con un procedimiento correcto.",
+            "Revisa si su resultado es razonable: los focos quedan más lejos del centro que los vértices y la gráfica coincide con lo que calculó."
+          ],
+          "n1": "Aplica fórmulas al azar: usa las de la elipse, mezcla a con b o copia los números sin decidir qué representan, y no revisa su resultado.",
+          "n23": "Reconoce los datos y llega a la ecuación en los casos sencillos (vértices y extremos del eje conjugado), pero se equivoca cuando tiene que despejar b² de los focos o no revisa que c sea el mayor.",
+          "n45": "Identifica los datos, decide qué término es el positivo, obtiene a², b² y la ecuación correctas en todos los casos y revisa su resultado (c mayor que a, posición de los focos, gráfica), corrigiendo sus errores." },
+        { "id": "ARG",
+          "observar": [
+            "Justifica hacia dónde abre la hipérbola señalando el término positivo, no el denominador más grande.",
+            "Explica la diferencia entre la elipse y la hipérbola (suma o diferencia de distancias, a² = b² + c² o c² = a² + b²).",
+            "Verifica su ecuación sustituyendo un vértice o comparando con la gráfica."
+          ],
+          "n1": "Defiende su respuesta con frases como «así se ve» o «me salió», sin señalar el término positivo ni verificar.",
+          "n2": "Explica con sus palabras («la x tiene el signo más, por eso abre a los lados»), con pocos términos matemáticos.",
+          "n3": "Valida con ejemplos: sustituye un vértice en la ecuación, compara con la gráfica y da ejemplos de ecuaciones que sí y que no son hipérbolas.",
+          "n4": "Explica la estructura del argumento: como el término positivo es el de x (hipótesis), los vértices están sobre el eje x y las ramas abren a los lados (conclusión); distingue la hipérbola de la elipse por sus relaciones.",
+          "n5": "Elabora una cadena de argumentos que generaliza: relaciona la definición |d₁ − d₂| = 2a con la ecuación y con c² = a² + b², y distingue convencerse con un dibujo de demostrar." }
+      ]
+    },
+    {
       "id": "parabolaorigen",
       "titulo": "Matemáticas 3 · Tema 8 · Parábola con vértice en (0,0)",
       "file": "matematicas-3/tema-08-parabola-vertice-origen.html",
