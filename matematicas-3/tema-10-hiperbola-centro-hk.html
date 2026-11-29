@@ -130,6 +130,26 @@
     <li><span>Dibuja las dos ramas desde los vértices, acercándose a las asíntotas. Marca los <strong>focos</strong> a c unidades del centro.</span></li>
   </ol>
 
+  <!-- Ejercicios -->
+  <p class="section-label" id="ejercicios-hiperbola-hk">Ejercicios: hipérbola con centro en (h,k)</p>
+  <div class="callout">
+    <div class="k">Instrucciones</div>
+    <p>Resuelve cada ejercicio en tu cuaderno, un cálculo en cada renglón, y escribe tu respuesta. Oprime <strong>Comprobar</strong>
+       (o la tecla Enter) y la página te dirá si es correcta. Hay ejercicios de encontrar el <strong>centro</strong>, hacia dónde abre,
+       a y b; los <strong>vértices y los focos</strong>; las <strong>asíntotas</strong>; los extremos del <strong>eje conjugado</strong>;
+       y de escribir la <strong>ecuación</strong> a partir del centro, un vértice y un foco, o de los vértices y los focos. Al comprobar,
+       la página te muestra la <strong>gráfica</strong> de la hipérbola.</p>
+    <p>Las casillas llevan <strong>números enteros</strong>; para el signo menos usa el guion <strong>-</strong> o el botón <strong>−</strong>.</p>
+    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>100</strong>. Cuando termines, oprime
+       <strong>Otros 10 ejercicios</strong> para volver a intentar con ejercicios diferentes.</p>
+  </div>
+
+  <div class="practice-grid" id="hk-grid"></div>
+  <p class="practice-score" id="hk-score"></p>
+  <p style="text-align:center; margin:-1.6rem 0 2.5rem;">
+    <button type="button" class="pg-btn" id="hk-new">Otros 10 ejercicios (volver a intentar)</button>
+  </p>
+
   <p class="section-label">Resumen</p>
   <div class="example-box">
     <ul class="def-list">
@@ -141,6 +161,63 @@
     </ul>
   </div>
 
+  <p class="section-label no-caps" id="rubrica-hiperbola-hk">Rúbrica · Hipérbola con centro en (h,k)</p>
+  <details class="rubric rubric-matriz">
+    <summary>Ver rúbrica por competencias</summary>
+    <div class="table-scroll">
+      <table class="matriz">
+        <thead>
+          <tr>
+            <th>Criterio</th>
+            <th>Nivel 1<small>Insuficiente</small></th>
+            <th>Nivel 2<small>En desarrollo</small></th>
+            <th>Nivel 3<small>En desarrollo · mínimo indispensable</small></th>
+            <th>Nivel 4<small>Suficiente</small></th>
+            <th>Nivel 5<small>Satisfactorio</small></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="crit"><strong>Comunicación</strong><span class="sub">Expresión escrita y oral</span><span class="crit-desc">Transmite sus ideas utilizando vocabulario matemático y con una variedad de representaciones (escrito, oral, visual, electrónico, etc.).</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Escribe en el cuaderno los cálculos de cada ejercicio, uno en cada renglón (h, k, a, b, c, los puntos contados desde el centro y el punto medio).</li><li>Usa el vocabulario adecuado (centro, vértice, foco, eje transverso, eje conjugado, asíntota, ecuación ordinaria).</li><li>Rotula su gráfica con el centro, los vértices, los focos, el rectángulo y las asíntotas.</li></ul></div></td>
+            <td>Escribe sólo los resultados en la página, sin cálculos en el cuaderno, y casi no usa vocabulario matemático; su gráfica no tiene rótulos.</td>
+            <td colspan="2">Escribe algunos cálculos pero omite otros (por ejemplo, no muestra cómo obtiene el centro o los focos) y usa el vocabulario de manera limitada; a su gráfica le faltan las asíntotas o los focos.</td>
+            <td>Escribe los cálculos renglón por renglón en casi todos los ejercicios, con el vocabulario adecuado, y su gráfica está rotulada con claridad; puede tener una omisión menor.</td>
+            <td>Expresa su trabajo por diferentes medios (ecuación, cálculos, gráfica y palabras) con notación correcta y explica cómo obtendría los elementos o la ecuación de una hipérbola nueva.</td>
+          </tr>
+          <tr>
+            <td class="crit"><strong>Representación geométrica</strong><span class="crit-desc">Distingue, decodifica, selecciona e intercambia entre diferentes representaciones de objetos matemáticos.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Ubica el centro (h, k) y desde él cuenta a, b y c sobre los ejes correctos.</li><li>Dibuja el rectángulo auxiliar alrededor del centro y las asíntotas por sus esquinas.</li><li>Dibuja las ramas desde los vértices, abiertas hacia el lado del término positivo.</li></ul></div></td>
+            <td>Sabe que la hipérbola tiene dos ramas, pero la dibuja con el centro en el origen o sin rectángulo ni asíntotas.</td>
+            <td colspan="2">Ubica el centro y dibuja la hipérbola en los casos sencillos, pero cuenta los vértices o los focos desde el origen, o confunde hacia dónde abre.</td>
+            <td>Ubica correctamente el centro, los vértices, los focos, el rectángulo y las asíntotas, e interpreta hacia dónde abre la hipérbola.</td>
+            <td>Explica que es la hipérbola con centro en el origen trasladada h y k, y anticipa dónde quedarán sus elementos antes de graficar.</td>
+          </tr>
+          <tr>
+            <td class="crit"><strong>Representación algebraica</strong><span class="crit-desc">Distingue, decodifica, selecciona e intercambia entre diferentes representaciones de objetos matemáticos.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Lee h y k con el signo contrario al de los paréntesis y a², b² según el término positivo.</li><li>Calcula c, los vértices (h ± a, k), los focos (h ± c, k), los extremos del eje conjugado y la pendiente de las asíntotas (o sus equivalentes verticales).</li><li>Escribe la ecuación a partir del centro, un vértice y un foco, o de los vértices y los focos (b² = c² − a²).</li></ul></div></td>
+            <td>Aún no usa correctamente las expresiones: copia los signos de los paréntesis como centro, usa c² = a² − b² o no sabe qué denominador es a².</td>
+            <td colspan="2">Lee el centro, a y b en los casos directos, pero se equivoca al sumar a o c al centro, con la pendiente de las asíntotas o al despejar b².</td>
+            <td>Comprende y maneja la ecuación ordinaria: obtiene todos los elementos y escribe la ecuación desde los datos, con los signos correctos.</td>
+            <td>Dota de significado y generaliza: explica por qué al cambiar x por x − h la hipérbola se mueve y deduce las fórmulas de los elementos desde las de centro en el origen.</td>
+          </tr>
+          <tr>
+            <td class="crit"><strong>Modelación y resolución de problemas</strong><span class="crit-desc">Formulación del problema y sistematización · Matematización y análisis del sistema matemático · Interpretación, evaluación y validación.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Identifica qué le dan (la ecuación, el centro con un vértice y un foco, o los vértices y los focos) y qué le piden.</li><li>Decide qué término es el positivo según dónde están los vértices y obtiene el centro, a² y b² con un procedimiento correcto.</li><li>Revisa si su resultado es razonable: c es mayor que a y los focos quedan más lejos del centro que los vértices.</li></ul></div></td>
+            <td>Aplica fórmulas al azar: copia los números de los datos sin decidir qué representan y no revisa su resultado.</td>
+            <td colspan="2">Reconoce los datos y llega a la ecuación cuando le dan el centro, pero se equivoca cuando debe sacar el centro con el punto medio o despejar b², y revisa poco.</td>
+            <td colspan="2">Identifica los datos, obtiene el centro (con el punto medio si hace falta), a² y b², escribe la ecuación en todos los casos y revisa que sea razonable (c mayor que a, posición de los focos, gráfica), corrigiendo sus errores.</td>
+          </tr>
+          <tr>
+            <td class="crit"><strong>Argumentación</strong><span class="sub">Pensamiento y razonamiento matemático</span><span class="crit-desc">Seguir y elaborar cadenas de argumentos.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Justifica por qué h y k tienen el signo contrario al de los paréntesis.</li><li>Explica por qué el centro es el punto medio de los vértices y de los focos.</li><li>Verifica su ecuación sustituyendo un vértice o comparando con la gráfica.</li></ul></div></td>
+            <td>Defiende su respuesta con frases como «así salió», sin explicar los signos ni verificar.</td>
+            <td>Explica con sus palabras («y + 1 es y menos menos 1, por eso k = −1»), con pocos términos matemáticos.</td>
+            <td>Valida con ejemplos: sustituye un vértice en su ecuación, compara con la gráfica y da ejemplos y no-ejemplos de puntos de la hipérbola.</td>
+            <td>Explica la estructura del argumento: como los vértices son simétricos respecto al centro (hipótesis), el centro es su punto medio y a es la mitad de la distancia entre ellos (conclusión).</td>
+            <td>Elabora una cadena de argumentos que generaliza: relaciona la ecuación con centro (h, k) con la de centro en el origen por traslación y distingue comprobar con un dibujo de demostrar.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="rubric-note"><strong>Nivel 0 · No hay elementos:</strong> no existen evidencias suficientes para evaluar (no se presentó o asistió a menos del 20% del curso).</p>
+  </details>
+
   <div class="page-next">
     <span class="lbl">Siguiente subtema</span>
     <a href="tema-10-hiperbola-ecuacion-general.html">Hipérbola: ecuación general →</a>
@@ -149,6 +226,116 @@
   <footer class="site-footer">
     DTI. Maria del Carmen Pérez Zarate · Matemáticas · IEMS
   </footer>
+
+  <script src="../assets/practica-tarjetas.js?v=20261129"></script>
+  <script src="../assets/hiperbola-comun.js?v=20261129b"></script>
+  <script>
+  // Ejercicios de la hipérbola con centro en (h,k): 10 al azar de un banco de 100 (de menor a mayor dificultad)
+  (function () {
+    var H = Hip, h = Practica.h, M = H.M, fr = H.fr, sg = H.sg, pr = H.pr, pt = H.pt;
+    var DIR = ['la izquierda y la derecha', 'arriba y abajo'];
+
+    // ---- pasos de las soluciones (un cálculo por renglón) ----
+    function solCentro(I) {
+      var s = '<strong>Compárala con la ecuación ordinaria:</strong>';
+      [['h', I.h, 'x'], ['k', I.k, 'y']].forEach(function (q) {
+        s += '<br>' + (q[1] < 0 ? q[2] + ' + ' + (-q[1]) + ' = ' + q[2] + ' − ' + pr(q[1]) + ', así que ' : '') + q[0] + ' = ' + sg(q[1]);
+      });
+      return s + '<br><strong>Centro:</strong><br>C' + pt(I.h, I.k);
+    }
+    function solAbre(I) { return '<strong>El término positivo es el de ' + (I.v ? 'y' : 'x') + ':</strong><br>abre hacia <strong>' + DIR[I.v] + '</strong>'; }
+    function solAB(I) { return '<strong>a² va con el término positivo y b² con el negativo:</strong><br>a² = ' + (I.a * I.a) + '<br>a = ' + I.a + '<br>b² = ' + (I.b * I.b) + '<br>b = ' + I.b; }
+    function solC(I) { return '<strong>Encuentra c:</strong><br>c² = a² + b²<br>c² = ' + (I.a * I.a) + ' + ' + (I.b * I.b) + '<br>c² = ' + I.c2 + '<br>c = ' + H.raiz(I.c2); }
+    function desde(nombre, letra, d, P1, P2) {   // puntos a d unidades del centro sobre un eje: (h ± d, k) o (h, k ± d)
+      var hor = P1[1] === P2[1];
+      var s = '<strong>' + nombre + ' (' + (hor ? 'h ± ' + letra + ', k' : 'h, k ± ' + letra) + '):</strong><br>';
+      s += hor ? '(' + sg(P1[0] - d) + ' + ' + d + ', ' + sg(P1[1]) + ') y (' + sg(P1[0] - d) + ' − ' + d + ', ' + sg(P1[1]) + ')'
+               : '(' + sg(P1[0]) + ', ' + sg(P1[1] - d) + ' + ' + d + ') y (' + sg(P1[0]) + ', ' + sg(P1[1] - d) + ' − ' + d + ')';
+      return s + '<br>' + pt(P1[0], P1[1]) + ' y ' + pt(P2[0], P2[1]);
+    }
+    function solAsint(I) {
+      var r = H.red(I.m[0], I.m[1]);
+      var s = '<strong>Asíntotas:</strong><br>y − k = ±' + fr(I.v ? 'a' : 'b', I.v ? 'b' : 'a') + '(x − h)<br>m = ' + fr(I.m[0], I.m[1]);
+      if (r[0] !== I.m[0]) s += '<br>m = ' + (r[1] === 1 ? r[0] : fr(r[0], r[1]));
+      return s + '<br>' + H.bin('y', I.k).replace(/[()]/g, '') + ' = ±' + (r[1] === 1 ? (r[0] === 1 ? '' : r[0]) : fr(r[0], r[1])) + H.bin('x', I.h);
+    }
+    function solEc(I) { return '<strong>Ecuación:</strong><br>' + H.ecuOrd(I); }
+
+    // ---- banco de 100 ejercicios ----
+    var BANK = [];
+    var PARES = [[4, 3], [3, 4], [2, 5], [5, 2], [6, 4], [4, 6], [3, 3], [5, 3], [3, 5], [2, 3], [3, 2], [6, 5], [5, 6], [4, 1], [1, 4], [2, 2], [7, 3], [3, 7], [5, 4], [4, 5]];
+    var TERNAS = [[3, 4], [4, 3], [6, 8], [8, 6], [5, 12], [12, 5], [3, 4], [4, 3], [6, 8], [8, 6], [9, 12], [12, 9], [3, 4], [4, 3], [6, 8], [8, 6], [5, 12], [12, 5], [3, 4], [4, 3]];
+    function nuevo(t, e, i) { return H.info({ t: t, a: e[0], b: e[1], v: i % 2, h: H.riNo0(-5, 5), k: H.riNo0(-5, 5), lado: H.ri(0, 1) }); }
+    PARES.forEach(function (e, i) { BANK.push(nuevo('A', e, i)); });                       // A: centro, hacia dónde abre, a y b (20)
+    TERNAS.forEach(function (e, i) { BANK.push(nuevo('B', e, i + 1)); });                  // B: vértice y foco (20)
+    PARES.slice(0, 15).forEach(function (e, i) { BANK.push(nuevo('C', e, i >> 1)); });     // C: asíntotas (15)
+    PARES.slice(5, 20).forEach(function (e, i) { BANK.push(nuevo('D', e, i)); });          // D: extremos del eje conjugado (15)
+    TERNAS.slice(0, 15).forEach(function (e, i) { BANK.push(nuevo('E', e, i)); });         // E: centro, vértice y foco → ecuación (15)
+    TERNAS.slice(5, 20).forEach(function (e, i) { BANK.push(nuevo('F', e, i + 1)); });    // F: vértices y focos → ecuación (15)
+
+    function plantilla(n) {   // la ecuación se pide por partes: qué término es positivo, el centro, a² y b²
+      return H.ask('Escribe la ecuación ordinaria: elige qué término es el positivo y escribe el centro, a² y b²') +
+             h.optsHTML('o', [['x', 'El de x es el positivo'], ['y', 'El de y es el positivo']], false) +
+             H.fila('<span class="eq">Centro: C</span>' + H.par('cx', 'cy', 'Centro, ejercicio ' + n)) +
+             H.fila('<span class="eq">a² =</span>' + H.inp('a2', 'a cuadrada, ejercicio ' + n) + '<span class="eq">b² =</span>' + H.inp('b2', 'b cuadrada, ejercicio ' + n)) + h.keysHTML([M], 'cx,cy');
+    }
+    function itemsEc(I) {
+      return [{ opt: 'o', ans: I.v ? 'y' : 'x', falta: 'Elige qué término es el positivo.', hint: 'El término positivo es el de la letra que cambia entre el centro, los vértices y los focos (el eje transverso).' },
+              { fs: ['cx', 'cy'], ok: H.par2(I.h, I.k), hint: 'El centro es el punto medio de los vértices (y también de los focos).' },
+              { fs: ['a2'], ok: H.igual(I.a * I.a), hint: 'a es la distancia del centro a un vértice; escribe a².' },
+              { fs: ['b2'], ok: H.igual(I.b * I.b), hint: 'b² = c² − a², donde c es la distancia del centro a un foco.' }];
+    }
+
+    Practica.setup({
+      id: 'hk', bank: BANK, anchor: 'ejercicios-hiperbola-hk',
+      card: function (I, n) {
+        var items, body, sol, head = H.ecuOrd(I), kb = h.keysHTML([M], '');
+        if (I.t === 'A') {
+          body = H.ask('Encuentra el centro, hacia dónde abre y los valores de a y b') + H.fila('<span class="eq">C</span>' + H.par('cx', 'cy', 'Centro, ejercicio ' + n)) +
+                 h.optsHTML('o', [['h', 'Izquierda y derecha'], ['v', 'Arriba y abajo']], false) +
+                 H.fila('<span class="eq">a =</span>' + H.inp('a', 'a, ejercicio ' + n) + '<span class="eq">b =</span>' + H.inp('b', 'b, ejercicio ' + n)) + h.keysHTML([M], 'cx,cy');
+          items = [{ fs: ['cx', 'cy'], ok: H.par2(I.h, I.k), hint: 'El centro es (h, k): los números de los paréntesis con el signo contrario.' },
+                   { opt: 'o', ans: I.v ? 'v' : 'h', falta: 'Elige hacia dónde abren las ramas.', hint: 'Fíjate cuál término es el positivo: el de x abre a los lados; el de y, arriba y abajo.' },
+                   { fs: ['a'], ok: H.igual(I.a), hint: 'a es la raíz del denominador del término positivo (no del más grande).' },
+                   { fs: ['b'], ok: H.igual(I.b), hint: 'b es la raíz del denominador del término negativo.' }];
+          sol = solCentro(I) + '<br>' + solAbre(I) + '<br>' + solAB(I);
+        } else if (I.t === 'B') {
+          var lado = I.v ? 'arriba' : 'a la derecha';
+          body = H.ask('Escribe el vértice y el foco que están ' + lado + ' del centro') + H.fila('<span class="eq">V</span>' + H.par('vx', 'vy', 'Vértice, ejercicio ' + n)) +
+                 H.fila('<span class="eq">F</span>' + H.par('fx', 'fy', 'Foco, ejercicio ' + n)) + h.keysHTML([M], 'vx,vy,fx,fy');
+          items = [{ fs: ['vx', 'vy'], ok: H.par2(I.V1[0], I.V1[1]), hint: 'El vértice está a a unidades del centro, sobre el eje transverso: ' + (I.v ? '(h, k + a)' : '(h + a, k)') + '.' },
+                   { fs: ['fx', 'fy'], ok: H.par2(I.F1[0], I.F1[1]), hint: 'El foco está a c unidades del centro (c² = a² + b²): ' + (I.v ? '(h, k + c)' : '(h + c, k)') + '.' }];
+          sol = solCentro(I) + '<br>' + solAbre(I) + '<br>' + solAB(I) + '<br>' + solC(I) + '<br>' + desde('Vértices', 'a', I.a, I.V1, I.V2) + '<br>' + desde('Focos', 'c', I.c, I.F1, I.F2);
+        } else if (I.t === 'C') {
+          body = H.ask('Las asíntotas son y − k = ±m(x − h). Escribe m como fracción (se vale sin simplificar)') + H.fila('<span class="eq">m =</span>' + H.fracIn('mn', 'md', 'm, ejercicio ' + n));
+          items = [{ fs: ['mn', 'md'], ok: H.fracEq(I.m[0], I.m[1]), hint: I.v ? 'Si abre arriba y abajo, m = a/b: a arriba y b abajo.' : 'Si abre a la izquierda y la derecha, m = b/a: b arriba y a abajo.' }];
+          sol = solAbre(I) + '<br>' + solAB(I) + '<br>' + solAsint(I);
+        } else if (I.t === 'D') {
+          body = H.ask('Escribe los extremos del eje conjugado (en cualquier orden)') + H.fila(H.par('b1', 'b2', 'Primer extremo, ejercicio ' + n) + '<span class="eq">y</span>' + H.par('b3', 'b4', 'Segundo extremo, ejercicio ' + n)) + h.keysHTML([M], 'b1,b2,b3,b4');
+          items = [{ fs: ['b1', 'b2', 'b3', 'b4'], ok: H.dosPuntos(I.B1, I.B2), hint: 'El eje conjugado es perpendicular al transverso: sus extremos están a b unidades del centro, ' + (I.v ? '(h ± b, k)' : '(h, k ± b)') + '.' }];
+          sol = solCentro(I) + '<br>' + solAbre(I) + '<br>' + solAB(I) + '<br>' + desde('Extremos del eje conjugado', 'b', I.b, I.B1, I.B2);
+        } else if (I.t === 'E') {
+          var V = I.lado ? I.V1 : I.V2, F = I.lado ? I.F1 : I.F2;
+          head = 'Centro C' + pt(I.h, I.k) + ', un vértice en ' + pt(V[0], V[1]) + ' y un foco en ' + pt(F[0], F[1]);
+          body = plantilla(n); items = itemsEc(I);
+          var q = I.v ? 1 : 0;
+          sol = '<strong>El centro, el vértice y el foco tienen la misma ' + (I.v ? 'x' : 'y') + ':</strong><br>el eje transverso es ' + (I.v ? 'vertical' : 'horizontal') + ' y el positivo es el de ' + (I.v ? 'y' : 'x') +
+                '<br><strong>a va del centro al vértice:</strong><br>a = |' + sg(V[q]) + ' − ' + pr(q ? I.k : I.h) + '|<br>a = ' + I.a + '<br>a² = ' + (I.a * I.a) +
+                '<br><strong>c va del centro al foco:</strong><br>c = |' + sg(F[q]) + ' − ' + pr(q ? I.k : I.h) + '|<br>c = ' + I.c + '<br><strong>Despeja b²:</strong><br>b² = c² − a²<br>b² = ' + I.c2 + ' − ' + (I.a * I.a) + '<br>b² = ' + (I.b * I.b) + '<br>' + solEc(I);
+        } else {
+          head = 'Vértices ' + pt(I.V1[0], I.V1[1]) + ' y ' + pt(I.V2[0], I.V2[1]) + '; focos ' + pt(I.F1[0], I.F1[1]) + ' y ' + pt(I.F2[0], I.F2[1]);
+          body = plantilla(n); items = itemsEc(I);
+          var qq = I.v ? 1 : 0;
+          sol = '<strong>Los vértices tienen la misma ' + (I.v ? 'x' : 'y') + ':</strong><br>el eje transverso es ' + (I.v ? 'vertical' : 'horizontal') + ' y el positivo es el de ' + (I.v ? 'y' : 'x') +
+                '<br><strong>El centro es el punto medio de los vértices:</strong><br>P<sub>m</sub> = (' + fr(sg(I.V1[0]) + ' + ' + pr(I.V2[0]), 2) + ', ' + fr(sg(I.V1[1]) + ' + ' + pr(I.V2[1]), 2) + ')<br>P<sub>m</sub> = (' + fr(sg(I.V1[0] + I.V2[0]), 2) + ', ' + fr(sg(I.V1[1] + I.V2[1]), 2) + ')<br>C' + pt(I.h, I.k) +
+                '<br><strong>a y c (del centro a un vértice y a un foco):</strong><br>a = ' + sg(I.V1[qq]) + ' − ' + pr(qq ? I.k : I.h) + '<br>a = ' + I.a + '<br>c = ' + sg(I.F1[qq]) + ' − ' + pr(qq ? I.k : I.h) + '<br>c = ' + I.c +
+                '<br><strong>Despeja b²:</strong><br>b² = c² − a²<br>b² = ' + I.c2 + ' − ' + (I.a * I.a) + '<br>b² = ' + (I.b * I.b) + '<br>' + solEc(I);
+        }
+        return { head: head, body: body, check: function (ctx) { return H.revisa(ctx, items); }, sol: H.grafica(I) + sol };
+      }
+    });
+  })();
+  </script>
 
 </body>
 </html>

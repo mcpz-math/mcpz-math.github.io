@@ -4129,6 +4129,138 @@
       ]
     },
     {
+      "id": "hiperbolahk",
+      "titulo": "Matemáticas 3 · Tema 10 · Hipérbola con centro en (h,k)",
+      "file": "matematicas-3/tema-10-hiperbola-centro-hk.html",
+      "ocurrencia": 0,
+      "evidencia": [
+        "Los ejercicios al azar de la página resueltos en el cuaderno, un cálculo por renglón: el centro, a, b, c² = a² + b², los vértices, los focos, los extremos del eje conjugado, las asíntotas y la ecuación.",
+        "La gráfica de al menos una hipérbola en hoja cuadriculada: centro, rectángulo auxiliar, asíntotas, vértices, focos y las dos ramas.",
+        "La justificación de al menos tres ejercicios: de dónde salen h y k, cuál término es el positivo y cómo obtuvo el centro con el punto medio."
+      ],
+      "errores": [
+        "Toma el centro con los mismos signos de los paréntesis: de (x − 2)² … (y + 1)² dice C(−2, 1).",
+        "Cuenta los vértices o los focos desde el origen en lugar de desde el centro.",
+        "Usa c² = a² − b² (la relación de la elipse).",
+        "Toma a² como el denominador más grande en lugar del que está debajo del término positivo.",
+        "Escribe las asíntotas sin el centro (y = ±(b/a)x) o con la fracción al revés.",
+        "Con los vértices y los focos no saca el punto medio para el centro, o mide a desde un vértice hasta el otro (2a)."
+      ],
+      "rows": [
+        { "id": "COM",
+          "observar": [
+            "Escribe en el cuaderno los cálculos de cada ejercicio, uno en cada renglón (h, k, a, b, c, los puntos contados desde el centro y el punto medio).",
+            "Usa el vocabulario adecuado (centro, vértice, foco, eje transverso, eje conjugado, asíntota, ecuación ordinaria).",
+            "Rotula su gráfica con el centro, los vértices, los focos, el rectángulo y las asíntotas."
+          ],
+          "n1": "Escribe sólo los resultados en la página, sin cálculos en el cuaderno, y casi no usa vocabulario matemático; su gráfica no tiene rótulos.",
+          "n23": "Escribe algunos cálculos pero omite otros (por ejemplo, no muestra cómo obtiene el centro o los focos) y usa el vocabulario de manera limitada; a su gráfica le faltan las asíntotas o los focos.",
+          "n4": "Escribe los cálculos renglón por renglón en casi todos los ejercicios, con el vocabulario adecuado, y su gráfica está rotulada con claridad; puede tener una omisión menor.",
+          "n5": "Expresa su trabajo por diferentes medios (ecuación, cálculos, gráfica y palabras) con notación correcta y explica cómo obtendría los elementos o la ecuación de una hipérbola nueva." },
+        { "id": "REP_GEO",
+          "observar": [
+            "Ubica el centro (h, k) y desde él cuenta a, b y c sobre los ejes correctos.",
+            "Dibuja el rectángulo auxiliar alrededor del centro y las asíntotas por sus esquinas.",
+            "Dibuja las ramas desde los vértices, abiertas hacia el lado del término positivo."
+          ],
+          "n1": "Sabe que la hipérbola tiene dos ramas, pero la dibuja con el centro en el origen o sin rectángulo ni asíntotas.",
+          "n23": "Ubica el centro y dibuja la hipérbola en los casos sencillos, pero cuenta los vértices o los focos desde el origen, o confunde hacia dónde abre.",
+          "n4": "Ubica correctamente el centro, los vértices, los focos, el rectángulo y las asíntotas, e interpreta hacia dónde abre la hipérbola.",
+          "n5": "Explica que es la hipérbola con centro en el origen trasladada h y k, y anticipa dónde quedarán sus elementos antes de graficar." },
+        { "id": "REP_ALG",
+          "observar": [
+            "Lee h y k con el signo contrario al de los paréntesis y a², b² según el término positivo.",
+            "Calcula c, los vértices (h ± a, k), los focos (h ± c, k), los extremos del eje conjugado y la pendiente de las asíntotas (o sus equivalentes verticales).",
+            "Escribe la ecuación a partir del centro, un vértice y un foco, o de los vértices y los focos (b² = c² − a²)."
+          ],
+          "n1": "Aún no usa correctamente las expresiones: copia los signos de los paréntesis como centro, usa c² = a² − b² o no sabe qué denominador es a².",
+          "n23": "Lee el centro, a y b en los casos directos, pero se equivoca al sumar a o c al centro, con la pendiente de las asíntotas o al despejar b².",
+          "n4": "Comprende y maneja la ecuación ordinaria: obtiene todos los elementos y escribe la ecuación desde los datos, con los signos correctos.",
+          "n5": "Dota de significado y generaliza: explica por qué al cambiar x por x − h la hipérbola se mueve y deduce las fórmulas de los elementos desde las de centro en el origen." },
+        { "id": "MOD",
+          "observar": [
+            "Identifica qué le dan (la ecuación, el centro con un vértice y un foco, o los vértices y los focos) y qué le piden.",
+            "Decide qué término es el positivo según dónde están los vértices y obtiene el centro, a² y b² con un procedimiento correcto.",
+            "Revisa si su resultado es razonable: c es mayor que a y los focos quedan más lejos del centro que los vértices."
+          ],
+          "n1": "Aplica fórmulas al azar: copia los números de los datos sin decidir qué representan y no revisa su resultado.",
+          "n23": "Reconoce los datos y llega a la ecuación cuando le dan el centro, pero se equivoca cuando debe sacar el centro con el punto medio o despejar b², y revisa poco.",
+          "n45": "Identifica los datos, obtiene el centro (con el punto medio si hace falta), a² y b², escribe la ecuación en todos los casos y revisa que sea razonable (c mayor que a, posición de los focos, gráfica), corrigiendo sus errores." },
+        { "id": "ARG",
+          "observar": [
+            "Justifica por qué h y k tienen el signo contrario al de los paréntesis.",
+            "Explica por qué el centro es el punto medio de los vértices y de los focos.",
+            "Verifica su ecuación sustituyendo un vértice o comparando con la gráfica."
+          ],
+          "n1": "Defiende su respuesta con frases como «así salió», sin explicar los signos ni verificar.",
+          "n2": "Explica con sus palabras («y + 1 es y menos menos 1, por eso k = −1»), con pocos términos matemáticos.",
+          "n3": "Valida con ejemplos: sustituye un vértice en su ecuación, compara con la gráfica y da ejemplos y no-ejemplos de puntos de la hipérbola.",
+          "n4": "Explica la estructura del argumento: como los vértices son simétricos respecto al centro (hipótesis), el centro es su punto medio y a es la mitad de la distancia entre ellos (conclusión).",
+          "n5": "Elabora una cadena de argumentos que generaliza: relaciona la ecuación con centro (h, k) con la de centro en el origen por traslación y distingue comprobar con un dibujo de demostrar." }
+      ]
+    },
+    {
+      "id": "hiperbolageneral",
+      "titulo": "Matemáticas 3 · Tema 10 · Hipérbola: ecuación general",
+      "file": "matematicas-3/tema-10-hiperbola-ecuacion-general.html",
+      "ocurrencia": 0,
+      "evidencia": [
+        "Los ejercicios al azar de la página resueltos en el cuaderno, un cálculo por renglón: agrupar, factorizar A y C, completar cuadrados, juntar números, dividir para igualar a 1, o desarrollar los binomios.",
+        "La gráfica de al menos una hipérbola obtenida de su ecuación general, en hoja cuadriculada.",
+        "La justificación de qué cónica es cada ecuación (comparando A y C) y de hacia dónde abre después de igualar a 1."
+      ],
+      "errores": [
+        "Clasifica por el tamaño de A y C en lugar de por sus signos (dice elipse cuando A y C tienen signos contrarios).",
+        "Al completar cuadrados no multiplica por A o por C lo que suma al otro lado, o no le pone el signo negativo de C.",
+        "Factoriza A sólo del término x² y no del término en x.",
+        "Escribe el centro con los mismos signos de los binomios.",
+        "Al dividir para igualar a 1 decide hacia dónde abre por el denominador más grande en lugar de por el término positivo.",
+        "De la ordinaria a la general olvida el doble producto, no multiplica por a²b² todo, o deja el número de la derecha sin pasar."
+      ],
+      "rows": [
+        { "id": "COM",
+          "observar": [
+            "Escribe cada paso de completar cuadrados en su propio renglón (agrupar, factorizar, completar, binomios, dividir).",
+            "Usa el vocabulario adecuado (coeficiente, completar cuadrados, binomio, ecuación general, ecuación ordinaria, signos contrarios).",
+            "Explica con sus palabras qué cónica es y hacia dónde abre."
+          ],
+          "n1": "Escribe sólo el resultado, sin pasos, y casi no usa vocabulario matemático.",
+          "n23": "Escribe algunos pasos pero se salta otros (por ejemplo, no muestra lo que suma al otro lado) y usa el vocabulario de manera limitada.",
+          "n4": "Escribe todos los pasos renglón por renglón en casi todos los ejercicios, con notación correcta y el vocabulario adecuado; puede tener una omisión menor.",
+          "n5": "Expresa su trabajo por diferentes medios (ecuación general, ordinaria, gráfica y palabras) y explica cómo pasaría cualquier ecuación nueva de una forma a la otra." },
+        { "id": "REP_ALG",
+          "observar": [
+            "Agrupa, factoriza A y C (con su signo) y completa cuadrados sumando al otro lado A y C por lo que agregó.",
+            "Escribe los binomios, junta los números, divide para igualar a 1 y lee el centro, a, b y c.",
+            "De la ordinaria a la general multiplica por a²b², desarrolla los binomios y pasa todo al lado izquierdo."
+          ],
+          "n1": "Aún no usa correctamente las expresiones algebraicas: completa cuadrados sin factorizar, suma sólo de un lado o pierde los signos.",
+          "n23": "Hace uso correcto de la sintaxis en los pasos directos (agrupar y factorizar), pero se equivoca con lo que suma al otro lado cuando C es negativo, al dividir o al desarrollar.",
+          "n4": "Comprende y maneja las propiedades del lenguaje algebraico: pasa de la general a la ordinaria y de la ordinaria a la general sin errores en casi todos los ejercicios.",
+          "n5": "Dota de significado y generaliza: explica por qué se suma A por el número que completa el cuadrado y por qué la general se puede multiplicar o dividir entre un mismo número." },
+        { "id": "MOD",
+          "observar": [
+            "Decide primero qué cónica es comparando los signos de A y C.",
+            "Elige el procedimiento según lo que le piden (completar cuadrados o desarrollar).",
+            "Revisa su resultado: desarrolla la ordinaria que obtuvo para ver si regresa a la general, o compara con la gráfica."
+          ],
+          "n1": "Aplica procedimientos al azar sin decidir antes qué cónica es, y no revisa su resultado.",
+          "n23": "Identifica que es una hipérbola y aplica el procedimiento en los casos con A positivo, pero se confunde cuando A es negativo o no revisa su resultado.",
+          "n45": "Decide qué cónica es, elige el procedimiento adecuado, obtiene los elementos correctos en todos los casos y revisa su resultado (regresa a la general o compara con la gráfica), corrigiendo sus errores." },
+        { "id": "ARG",
+          "observar": [
+            "Justifica qué cónica es cada ecuación por los signos de A y C.",
+            "Explica por qué lo que suma de un lado lo suma también del otro.",
+            "Explica por qué el término que queda positivo dice hacia dónde abre."
+          ],
+          "n1": "Defiende su respuesta con frases como «así se ve», sin comparar A y C.",
+          "n2": "Explica con sus palabras («uno es positivo y el otro negativo, por eso es hipérbola»), con pocos términos matemáticos.",
+          "n3": "Valida con ejemplos: da ecuaciones que sí y que no son hipérbolas y comprueba su ordinaria desarrollándola.",
+          "n4": "Explica la estructura del argumento: como A y C tienen signos contrarios (hipótesis), al completar cuadrados queda una diferencia de cuadrados igual a un número y es una hipérbola (conclusión); distingue el caso en que el número es 0.",
+          "n5": "Elabora una cadena de argumentos que generaliza: explica para cualquier Ax² + Cy² + Dx + Ey + F = 0 cuándo es hipérbola, cuándo son dos rectas y cómo se relaciona con las otras cónicas." }
+      ]
+    },
+    {
       "id": "parabolaorigen",
       "titulo": "Matemáticas 3 · Tema 8 · Parábola con vértice en (0,0)",
       "file": "matematicas-3/tema-08-parabola-vertice-origen.html",

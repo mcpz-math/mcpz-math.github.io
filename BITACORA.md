@@ -2328,3 +2328,11 @@ Registro de lo que vamos haciendo, en orden cronológico.
   - `tema-10-hiperbola-ecuacion-general.html`: A y C de signos contrarios, pasos para completar cuadrados, Ejemplos 10 y 11 (de la general a la ordinaria), casos especiales (lado derecho negativo o cero), Ejemplo 12 (de la ordinaria a la general) y Resumen.
 - Los dibujos fijos se generaron con un script de PowerShell (curvas con cosh y senh); fracciones apiladas y un cálculo por renglón en todos los ejemplos. Probado: la figura que se mueve, 20 rondas de ejercicios resueltos bien (10 de 10 con gráfica), enlaces y vista de celular.
 - Se regeneró la guía en Word `Escritorio\IEMS\Guia_para_evaluar_con_la_matriz.docx` con todas las rúbricas nuevas.
+
+## 2026-11-29 (Hipérbola: ejercicios en todos los subtemas)
+- A pedido de Carmen, los subtemas de la hipérbola que faltaban ya tienen **ejercicios** (10 al azar de un banco de 100, revisión automática, gráfica al comprobar y solución con un cálculo por renglón) y **rúbrica** con la matriz:
+  - `tema-10-hiperbola-centro-hk.html`: centro, hacia dónde abre, a y b; vértice y foco; pendiente de las asíntotas; extremos del eje conjugado; ecuación a partir del centro, un vértice y un foco, o de los vértices y los focos (el centro con el punto medio). Rúbrica `hiperbolahk`.
+  - `tema-10-hiperbola-ecuacion-general.html`: qué cónica es por los signos de A y C; de la general a la ordinaria completando cuadrados (centro y hacia dónde abre; centro, a y b; centro y c); de la ordinaria a la general (se acepta multiplicada o dividida entre un mismo número). Rúbrica `hiperbolageneral`.
+- Las piezas comunes (gráfica, revisión, escritura de las ecuaciones) están en `assets/hiperbola-comun.js`.
+- Probado: 20 rondas en (h,k) y 25 en ecuación general resolviendo bien (10 de 10, con gráfica en todos los que son hipérbola). En la prueba apareció y se corrigió un error en las hipérbolas que abren arriba y abajo (la general salía con A y C intercambiados).
+- Guía en Word regenerada con las dos rúbricas nuevas.

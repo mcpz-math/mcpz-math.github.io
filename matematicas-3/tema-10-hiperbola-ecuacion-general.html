@@ -107,6 +107,26 @@
     <p><strong>Ecuación general: 16x² − 9y² + 96x + 36y − 36 = 0.</strong> A = 16 y C = −9 tienen signos contrarios, como debe ser.</p>
   </div>
 
+  <!-- Ejercicios -->
+  <p class="section-label" id="ejercicios-hiperbola-general">Ejercicios: hipérbola, ecuación general</p>
+  <div class="callout">
+    <div class="k">Instrucciones</div>
+    <p>Resuelve cada ejercicio en tu cuaderno, un cálculo en cada renglón, y escribe tu respuesta. Oprime <strong>Comprobar</strong>
+       (o la tecla Enter) y la página te dirá si es correcta. Hay ejercicios de decidir <strong>qué cónica es</strong> por sus coeficientes,
+       de pasar de la general a la ordinaria <strong>completando cuadrados</strong> para encontrar el centro, hacia dónde abre, a, b y c,
+       y de pasar de la ordinaria a la <strong>general</strong>. Al comprobar, la página te muestra la <strong>gráfica</strong> cuando es una hipérbola.</p>
+    <p>Las casillas llevan <strong>números enteros</strong>; para el signo menos usa el guion <strong>-</strong> o el botón <strong>−</strong>.
+       En la ecuación general se vale escribirla multiplicada o dividida entre un mismo número.</p>
+    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>100</strong>. Cuando termines, oprime
+       <strong>Otros 10 ejercicios</strong> para volver a intentar con ejercicios diferentes.</p>
+  </div>
+
+  <div class="practice-grid" id="hg-grid"></div>
+  <p class="practice-score" id="hg-score"></p>
+  <p style="text-align:center; margin:-1.6rem 0 2.5rem;">
+    <button type="button" class="pg-btn" id="hg-new">Otros 10 ejercicios (volver a intentar)</button>
+  </p>
+
   <p class="section-label">Resumen</p>
   <div class="example-box">
     <ul class="def-list">
@@ -117,6 +137,56 @@
     </ul>
   </div>
 
+  <p class="section-label no-caps" id="rubrica-hiperbola-general">Rúbrica · Hipérbola: ecuación general</p>
+  <details class="rubric rubric-matriz">
+    <summary>Ver rúbrica por competencias</summary>
+    <div class="table-scroll">
+      <table class="matriz">
+        <thead>
+          <tr>
+            <th>Criterio</th>
+            <th>Nivel 1<small>Insuficiente</small></th>
+            <th>Nivel 2<small>En desarrollo</small></th>
+            <th>Nivel 3<small>En desarrollo · mínimo indispensable</small></th>
+            <th>Nivel 4<small>Suficiente</small></th>
+            <th>Nivel 5<small>Satisfactorio</small></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="crit"><strong>Comunicación</strong><span class="sub">Expresión escrita y oral</span><span class="crit-desc">Transmite sus ideas utilizando vocabulario matemático y con una variedad de representaciones (escrito, oral, visual, electrónico, etc.).</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Escribe cada paso de completar cuadrados en su propio renglón (agrupar, factorizar, completar, binomios, dividir).</li><li>Usa el vocabulario adecuado (coeficiente, completar cuadrados, binomio, ecuación general, ecuación ordinaria, signos contrarios).</li><li>Explica con sus palabras qué cónica es y hacia dónde abre.</li></ul></div></td>
+            <td>Escribe sólo el resultado, sin pasos, y casi no usa vocabulario matemático.</td>
+            <td colspan="2">Escribe algunos pasos pero se salta otros (por ejemplo, no muestra lo que suma al otro lado) y usa el vocabulario de manera limitada.</td>
+            <td>Escribe todos los pasos renglón por renglón en casi todos los ejercicios, con notación correcta y el vocabulario adecuado; puede tener una omisión menor.</td>
+            <td>Expresa su trabajo por diferentes medios (ecuación general, ordinaria, gráfica y palabras) y explica cómo pasaría cualquier ecuación nueva de una forma a la otra.</td>
+          </tr>
+          <tr>
+            <td class="crit"><strong>Representación algebraica</strong><span class="crit-desc">Distingue, decodifica, selecciona e intercambia entre diferentes representaciones de objetos matemáticos.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Agrupa, factoriza A y C (con su signo) y completa cuadrados sumando al otro lado A y C por lo que agregó.</li><li>Escribe los binomios, junta los números, divide para igualar a 1 y lee el centro, a, b y c.</li><li>De la ordinaria a la general multiplica por a²b², desarrolla los binomios y pasa todo al lado izquierdo.</li></ul></div></td>
+            <td>Aún no usa correctamente las expresiones algebraicas: completa cuadrados sin factorizar, suma sólo de un lado o pierde los signos.</td>
+            <td colspan="2">Hace uso correcto de la sintaxis en los pasos directos (agrupar y factorizar), pero se equivoca con lo que suma al otro lado cuando C es negativo, al dividir o al desarrollar.</td>
+            <td>Comprende y maneja las propiedades del lenguaje algebraico: pasa de la general a la ordinaria y de la ordinaria a la general sin errores en casi todos los ejercicios.</td>
+            <td>Dota de significado y generaliza: explica por qué se suma A por el número que completa el cuadrado y por qué la general se puede multiplicar o dividir entre un mismo número.</td>
+          </tr>
+          <tr>
+            <td class="crit"><strong>Modelación y resolución de problemas</strong><span class="crit-desc">Formulación del problema y sistematización · Matematización y análisis del sistema matemático · Interpretación, evaluación y validación.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Decide primero qué cónica es comparando los signos de A y C.</li><li>Elige el procedimiento según lo que le piden (completar cuadrados o desarrollar).</li><li>Revisa su resultado: desarrolla la ordinaria que obtuvo para ver si regresa a la general, o compara con la gráfica.</li></ul></div></td>
+            <td>Aplica procedimientos al azar sin decidir antes qué cónica es, y no revisa su resultado.</td>
+            <td colspan="2">Identifica que es una hipérbola y aplica el procedimiento en los casos con A positivo, pero se confunde cuando A es negativo o no revisa su resultado.</td>
+            <td colspan="2">Decide qué cónica es, elige el procedimiento adecuado, obtiene los elementos correctos en todos los casos y revisa su resultado (regresa a la general o compara con la gráfica), corrigiendo sus errores.</td>
+          </tr>
+          <tr>
+            <td class="crit"><strong>Argumentación</strong><span class="sub">Pensamiento y razonamiento matemático</span><span class="crit-desc">Seguir y elaborar cadenas de argumentos.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Justifica qué cónica es cada ecuación por los signos de A y C.</li><li>Explica por qué lo que suma de un lado lo suma también del otro.</li><li>Explica por qué el término que queda positivo dice hacia dónde abre.</li></ul></div></td>
+            <td>Defiende su respuesta con frases como «así se ve», sin comparar A y C.</td>
+            <td>Explica con sus palabras («uno es positivo y el otro negativo, por eso es hipérbola»), con pocos términos matemáticos.</td>
+            <td>Valida con ejemplos: da ecuaciones que sí y que no son hipérbolas y comprueba su ordinaria desarrollándola.</td>
+            <td>Explica la estructura del argumento: como A y C tienen signos contrarios (hipótesis), al completar cuadrados queda una diferencia de cuadrados igual a un número y es una hipérbola (conclusión); distingue el caso en que el número es 0.</td>
+            <td>Elabora una cadena de argumentos que generaliza: explica para cualquier Ax² + Cy² + Dx + Ey + F = 0 cuándo es hipérbola, cuándo son dos rectas y cómo se relaciona con las otras cónicas.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="rubric-note"><strong>Nivel 0 · No hay elementos:</strong> no existen evidencias suficientes para evaluar (no se presentó o asistió a menos del 20% del curso).</p>
+  </details>
+
   <div class="page-next">
     <span class="lbl">Fin del temario</span>
     <a href="index.html">Volver al temario →</a>
@@ -125,6 +195,113 @@
   <footer class="site-footer">
     DTI. Maria del Carmen Pérez Zarate · Matemáticas · IEMS
   </footer>
+
+  <script src="../assets/practica-tarjetas.js?v=20261129"></script>
+  <script src="../assets/hiperbola-comun.js?v=20261129b"></script>
+  <script>
+  // Ejercicios de la ecuación general de la hipérbola: 10 al azar de un banco de 100 (de menor a mayor dificultad)
+  (function () {
+    var H = Hip, h = Practica.h, M = H.M, fr = H.fr, sg = H.sg, pr = H.pr, pt = H.pt;
+    var DIR = ['la izquierda y la derecha', 'arriba y abajo'];
+    function termino(c, v) { return c === 0 ? '' : (c < 0 ? ' − ' : ' + ') + (Math.abs(c) === 1 ? '' : Math.abs(c)) + v; }   // « − 4x»
+    function sumaNum(n) { return n === 0 ? '' : (n < 0 ? ' − ' : ' + ') + Math.abs(n); }
+    function cf(n) { return n === 1 ? '' : (n === -1 ? M : sg(n)); }                          // coeficiente delante de un paréntesis
+    function cf2(n) { return (n < 0 ? ' − ' : ' + ') + (Math.abs(n) === 1 ? '' : Math.abs(n)); } // « − 4» delante del segundo paréntesis
+
+    // ---- de la general a la ordinaria, un cálculo por renglón ----
+    function solCompleta(I, K) {
+      var A = K.A, C = K.C, d = K.D / A, e = K.E / C;   // x² + dx y y² + ey (d = −2h, e = −2k)
+      var s = '<strong>A = ' + sg(A) + ' y C = ' + sg(C) + ' tienen signos contrarios: es una hipérbola.</strong>';
+      s += '<br><strong>Agrupa y pasa F al otro lado:</strong><br>(' + cf(A) + 'x²' + termino(K.D, 'x') + ') + (' + cf(C) + 'y²' + termino(K.E, 'y') + ') = ' + sg(-K.F);
+      s += '<br><strong>Factoriza A y C:</strong><br>' + cf(A) + '(x²' + termino(d, 'x') + ')' + cf2(C) + '(y²' + termino(e, 'y') + ') = ' + sg(-K.F);
+      var hx = I.h * I.h, ky = I.k * I.k, R = -K.F + A * hx + C * ky;
+      s += '<br><strong>Completa los cuadrados (al otro lado suma ' + sg(A) + '·' + hx + ' y ' + sg(C) + '·' + ky + '):</strong><br>' +
+           cf(A) + '(x²' + termino(d, 'x') + (hx ? ' + ' + hx : '') + ')' + cf2(C) + '(y²' + termino(e, 'y') + (ky ? ' + ' + ky : '') + ') = ' + sg(-K.F) + sumaNum(A * hx) + sumaNum(C * ky);
+      s += '<br><strong>Escribe los binomios y junta los números:</strong><br>' + cf(A) + H.bin('x', I.h) + '²' + cf2(C) + H.bin('y', I.k) + '² = ' + R;
+      s += '<br><strong>Divide entre ' + R + ' y escribe primero el positivo:</strong><br>' + H.ecuOrd(I);
+      return s;
+    }
+
+    // ---- banco de 100 ejercicios ----
+    var BANK = [];
+    var PARES = [[4, 3], [3, 4], [2, 3], [3, 2], [2, 1], [1, 2], [3, 5], [5, 3], [4, 2], [2, 4], [3, 1], [1, 3], [5, 4], [4, 5], [2, 5], [5, 2], [6, 4], [4, 6], [3, 3], [2, 2]];
+    var TERNAS = [[3, 4], [4, 3], [6, 8], [8, 6], [3, 4], [4, 3], [5, 12], [12, 5], [3, 4], [4, 3], [6, 8], [8, 6], [3, 4], [4, 3], [6, 8], [8, 6], [9, 12], [12, 9], [3, 4], [4, 3], [6, 8], [8, 6], [3, 4], [4, 3], [5, 12]];
+    function nuevo(t, e, i) { return H.info({ t: t, a: e[0], b: e[1], v: i % 2, h: H.ri(-4, 4), k: H.ri(-4, 4) }); }
+    // A: ¿qué cónica es? (15): 6 hipérbolas, 3 circunferencias, 3 parábolas y 3 elipses
+    var CON = [];
+    for (var i = 0; i < 6; i++) CON.push({ t: 'A', tipo: 'hip', A: (i % 2 ? -1 : 1) * H.ri(1, 9), C: 0 });
+    for (i = 0; i < 3; i++) CON.push({ t: 'A', tipo: 'cir', A: H.ri(1, 5) });
+    for (i = 0; i < 3; i++) CON.push({ t: 'A', tipo: 'par', A: H.ri(1, 6) });
+    for (i = 0; i < 3; i++) CON.push({ t: 'A', tipo: 'eli', A: H.ri(1, 4) });
+    CON.forEach(function (e, j) {
+      var A = e.A, C;
+      if (e.tipo === 'hip') C = (A > 0 ? -1 : 1) * H.ri(1, 9);
+      else if (e.tipo === 'cir') C = A;
+      else if (e.tipo === 'par') { C = 0; if (j % 2) { C = A; A = 0; } }
+      else C = A + H.ri(1, 5);
+      e.A = A; e.C = C; e.D = H.ri(-9, 9); e.E = H.ri(-9, 9); e.F = H.ri(-20, 20);
+      if (e.tipo === 'par') { if (A === 0) e.D = H.riNo0(-9, 9); else e.E = H.riNo0(-9, 9); }
+      BANK.push(e);
+    });
+    PARES.forEach(function (e, j) { BANK.push(nuevo('B', e, j)); });                       // B: centro, hacia dónde abre (20)
+    PARES.slice(0, 15).forEach(function (e, j) { BANK.push(nuevo('C', e, j + 1)); });      // C: centro, a y b (15)
+    TERNAS.forEach(function (e, j) { BANK.push(nuevo('D', e, j)); });                      // D: centro y c (25)
+    TERNAS.forEach(function (e, j) { BANK.push(nuevo('E', e, j + 1)); });                  // E: de la ordinaria a la general (25)
+
+    Practica.setup({
+      id: 'hg', bank: BANK, anchor: 'ejercicios-hiperbola-general',
+      card: function (I, n) {
+        var items, body, sol, head;
+        if (I.t === 'A') {
+          head = H.gen(I.A, I.C, I.D, I.E, I.F);
+          var resp = { hip: 'h', cir: 'c', par: 'p', eli: 'e' }[I.tipo];
+          body = H.ask('¿Qué cónica es? Compara A (el coeficiente de x²) con C (el de y²)') + h.optsHTML('o', [['c', 'Circunferencia'], ['p', 'Parábola'], ['e', 'Elipse'], ['h', 'Hipérbola']], false);
+          items = [{ opt: 'o', ans: resp, falta: 'Elige qué cónica es.', hint: 'A = C: circunferencia. Uno de los dos es 0: parábola. Mismo signo y distintos: elipse. Signos contrarios: hipérbola.' }];
+          var expl = { hip: 'tienen signos contrarios: es una <strong>hipérbola</strong>', cir: 'son iguales: es una <strong>circunferencia</strong>', par: 'uno de los dos es 0: es una <strong>parábola</strong>', eli: 'tienen el mismo signo y son distintos: es una <strong>elipse</strong>' }[I.tipo];
+          sol = '<strong>A = ' + sg(I.A) + ' y C = ' + sg(I.C) + ':</strong><br>' + expl;
+          return { head: head, body: body, check: function (ctx) { return H.revisa(ctx, items); }, sol: sol };
+        }
+        var K = H.coefs(I);
+        if (I.t === 'E') {
+          head = H.ecuOrd(I);
+          body = H.ask('Escribe la ecuación general: los coeficientes de Ax² + Cy² + Dx + Ey + F = 0 (se vale multiplicada o dividida entre un mismo número)') +
+                 H.fila('<span class="eq">A =</span>' + H.inp('A', 'A, ejercicio ' + n, '3.8rem') + '<span class="eq">C =</span>' + H.inp('C', 'C, ejercicio ' + n, '3.8rem') + '<span class="eq">D =</span>' + H.inp('D', 'D, ejercicio ' + n, '3.8rem')) +
+                 H.fila('<span class="eq">E =</span>' + H.inp('E', 'E, ejercicio ' + n, '3.8rem') + '<span class="eq">F =</span>' + H.inp('F', 'F, ejercicio ' + n, '3.8rem')) + h.keysHTML([M], 'A,C,D,E,F');
+          items = [{ fs: ['A', 'C'], ok: H.proporcional([K.A, K.C]), hint: 'Multiplica por a²·b² = ' + (I.a * I.a * I.b * I.b) + ': A y C deben quedar con signos contrarios.' },
+                   { fs: ['A', 'C', 'D', 'E', 'F'], ok: H.proporcional([K.A, K.C, K.D, K.E, K.F]), hint: 'Desarrolla los binomios con cuidado (el doble producto y el cuadrado) y pasa todo al lado izquierdo, también el número de la derecha.' }];
+          var a2 = I.a * I.a, b2 = I.b * I.b, N = a2 * b2, Q = b2, P = a2;   // al multiplicar por a²b², el término positivo queda por b² y el negativo por a²
+          var Xp = I.v ? H.bin('y', I.k) : H.bin('x', I.h), Xn = I.v ? H.bin('x', I.h) : H.bin('y', I.k);
+          function des(v, c) { return c === 0 ? v + '²' : '(' + v + '²' + termino(-2 * c, v) + ' + ' + c * c + ')'; }
+          sol = '<strong>Multiplica todo por ' + a2 + ' · ' + b2 + ' = ' + N + ':</strong><br>' + Q + Xp + '² − ' + P + Xn + '² = ' + N +
+                '<br><strong>Desarrolla los binomios:</strong><br>' + Q + des(I.v ? 'y' : 'x', I.v ? I.k : I.h) + ' − ' + P + des(I.v ? 'x' : 'y', I.v ? I.h : I.k) + ' = ' + N +
+                '<br><strong>Pasa todo al lado izquierdo y ordena:</strong><br>' + H.gen.apply(null, K.full) + (K.g > 1 ? '<br><strong>Divide entre ' + K.g + ' (todos los coeficientes lo tienen):</strong><br>' + H.gen(K.A, K.C, K.D, K.E, K.F) : '');
+          return { head: head, body: body, check: function (ctx) { return H.revisa(ctx, items); }, sol: H.grafica(I) + sol };
+        }
+        head = H.gen(K.A, K.C, K.D, K.E, K.F);
+        if (I.t === 'B') {
+          body = H.ask('Completa cuadrados. Escribe el centro y elige hacia dónde abre') + H.fila('<span class="eq">C</span>' + H.par('cx', 'cy', 'Centro, ejercicio ' + n)) +
+                 h.optsHTML('o', [['h', 'Izquierda y derecha'], ['v', 'Arriba y abajo']], false) + h.keysHTML([M], 'cx,cy');
+          items = [{ fs: ['cx', 'cy'], ok: H.par2(I.h, I.k), hint: 'Al completar cuadrados quedan (x − h)² y (y − k)²: el centro tiene los signos contrarios.' },
+                   { opt: 'o', ans: I.v ? 'v' : 'h', falta: 'Elige hacia dónde abren las ramas.', hint: 'Después de dividir para igualar a 1, el término que queda positivo dice hacia dónde abre.' }];
+        } else if (I.t === 'C') {
+          body = H.ask('Completa cuadrados. Escribe el centro y los valores de a y b') + H.fila('<span class="eq">C</span>' + H.par('cx', 'cy', 'Centro, ejercicio ' + n)) +
+                 H.fila('<span class="eq">a =</span>' + H.inp('a', 'a, ejercicio ' + n) + '<span class="eq">b =</span>' + H.inp('b', 'b, ejercicio ' + n)) + h.keysHTML([M], 'cx,cy');
+          items = [{ fs: ['cx', 'cy'], ok: H.par2(I.h, I.k), hint: 'Al completar cuadrados quedan (x − h)² y (y − k)²: el centro tiene los signos contrarios.' },
+                   { fs: ['a'], ok: H.igual(I.a), hint: 'Iguala a 1: a² es el denominador del término positivo.' },
+                   { fs: ['b'], ok: H.igual(I.b), hint: 'b² es el denominador del término negativo.' }];
+        } else {
+          body = H.ask('Completa cuadrados. Escribe el centro y el valor de c') + H.fila('<span class="eq">C</span>' + H.par('cx', 'cy', 'Centro, ejercicio ' + n)) +
+                 H.fila('<span class="eq">c =</span>' + H.inp('c', 'c, ejercicio ' + n)) + h.keysHTML([M], 'cx,cy');
+          items = [{ fs: ['cx', 'cy'], ok: H.par2(I.h, I.k), hint: 'Al completar cuadrados quedan (x − h)² y (y − k)²: el centro tiene los signos contrarios.' },
+                   { fs: ['c'], ok: H.igual(I.c), hint: 'En la hipérbola c² = a² + b², con a² y b² de la ecuación igualada a 1.' }];
+        }
+        sol = solCompleta(I, K) + '<br><strong>Centro:</strong><br>C' + pt(I.h, I.k) + '<br><strong>El término positivo es el de ' + (I.v ? 'y' : 'x') + ':</strong><br>abre hacia ' + DIR[I.v] +
+              '<br>a² = ' + (I.a * I.a) + '<br>a = ' + I.a + '<br>b² = ' + (I.b * I.b) + '<br>b = ' + I.b + (I.t === 'D' ? '<br>c² = a² + b²<br>c² = ' + (I.a * I.a) + ' + ' + (I.b * I.b) + '<br>c² = ' + I.c2 + '<br>c = ' + H.raiz(I.c2) : '');
+        return { head: head, body: body, check: function (ctx) { return H.revisa(ctx, items); }, sol: H.grafica(I) + sol };
+      }
+    });
+  })();
+  </script>
 
 </body>
 </html>
