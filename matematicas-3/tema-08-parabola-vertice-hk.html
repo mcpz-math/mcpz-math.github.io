@@ -146,6 +146,28 @@
     <p><strong>Ecuación: (y − 3)² = −8(x − 1).</strong></p>
   </div>
 
+  <!-- Ejercicios -->
+  <p class="section-label" id="ejercicios-parabola-hk">Ejercicios: parábola con vértice en (h,k)</p>
+  <div class="callout">
+    <div class="k">Instrucciones</div>
+    <p>Resuelve cada ejercicio en tu cuaderno, un cálculo en cada renglón, y escribe tu respuesta. Oprime <strong>Comprobar</strong>
+       (o la tecla Enter) y la página te dirá si es correcta. Hay ejercicios de encontrar el <strong>vértice</strong>, hacia dónde
+       abre y cuánto vale <strong>p</strong>; de encontrar el <strong>foco y la directriz</strong>; de encontrar el <strong>eje de simetría</strong>
+       y el <strong>lado recto</strong> con sus extremos; y de escribir la <strong>ecuación</strong> a partir del vértice y el foco, del foco y la
+       directriz, o del vértice y la directriz. Al comprobar, la página te muestra la <strong>gráfica</strong> de la parábola.</p>
+    <p>Las casillas llevan <strong>números enteros</strong>; para el signo menos usa el guion <strong>-</strong> o el botón <strong>−</strong>.
+       La ecuación se escribe así: <strong>(y − 2)² = 8(x + 1)</strong> o <strong>(x + 3)² = −16(y − 1)</strong> (usa los botones que están
+       debajo de la casilla, o ^2 para el exponente).</p>
+    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>100</strong>. Cuando termines, oprime
+       <strong>Otros 10 ejercicios</strong> para volver a intentar con ejercicios diferentes.</p>
+  </div>
+
+  <div class="practice-grid" id="ph-grid"></div>
+  <p class="practice-score" id="ph-score"></p>
+  <p style="text-align:center; margin:-1.6rem 0 2.5rem;">
+    <button type="button" class="pg-btn" id="ph-new">Otros 10 ejercicios (volver a intentar)</button>
+  </p>
+
   <p class="section-label">Resumen</p>
   <div class="example-box">
     <ul class="def-list">
@@ -163,6 +185,258 @@
   <footer class="site-footer">
     DTI. Maria del Carmen Pérez Zarate · Matemáticas · IEMS
   </footer>
+
+  <script src="../assets/practica-tarjetas.js?v=20261129"></script>
+  <script>
+  // Ejercicios de la parábola con vértice en (h,k): 10 al azar de un banco de 100 (de menor a mayor dificultad)
+  (function () {
+    var h = Practica.h, M = '−';
+    function ri(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+    function riNo0(a, b) { var v; do { v = ri(a, b); } while (v === 0); return v; }
+    function fr(n, d) { return '<span class="frac frac-inline"><span class="num">' + n + '</span><span class="den">' + d + '</span></span>'; }
+    function sg(n) { return n < 0 ? M + Math.abs(n) : String(n); }              // número con signo menos «bonito»
+    function pr(n) { return n < 0 ? '(' + sg(n) + ')' : String(n); }            // entre paréntesis si es negativo
+    function pt(x, y) { return '(' + sg(x) + ', ' + sg(y) + ')'; }
+    function entero(s) { s = String(s).replace(/[−–—]/g, '-').replace(/\s+/g, ''); return /^[+-]?\d+$/.test(s) ? parseInt(s, 10) : null; }
+    function bin(v, c) { return c === 0 ? v : '(' + v + (c > 0 ? ' − ' + c : ' + ' + (-c)) + ')'; }   // (x − c)
+    var DIRS = ['la derecha', 'la izquierda', 'arriba', 'abajo'];
+
+    // datos de la parábola: horiz = true para (y − k)² = 4p(x − h) (eje horizontal); false para (x − h)² = 4p(y − k)
+    function info(hh, kk, p, horiz) {
+      var a = Math.abs(p);
+      return { h: hh, k: kk, p: p, a: a, horiz: horiz, sq: horiz ? 'y' : 'x', lin: horiz ? 'x' : 'y', dir: horiz ? (p > 0 ? 0 : 1) : (p > 0 ? 2 : 3),
+               cSq: horiz ? kk : hh, cLin: horiz ? hh : kk,                          // lo que va dentro de cada paréntesis
+               F: horiz ? [hh + p, kk] : [hh, kk + p], dv: horiz ? 'x' : 'y', d: horiz ? hh - p : kk - p,
+               ev: horiz ? 'y' : 'x', e: horiz ? kk : hh,
+               E1: horiz ? [hh + p, kk + 2 * a] : [hh + 2 * a, kk + p], E2: horiz ? [hh + p, kk - 2 * a] : [hh - 2 * a, kk + p],
+               forma: horiz ? '(y − k)² = 4p(x − h)' : '(x − h)² = 4p(y − k)' };
+    }
+    function ecu(I) { return bin(I.sq, I.cSq) + '² = ' + sg(4 * I.p) + bin(I.lin, I.cLin); }
+
+    // lector de la ecuación del alumno: «(y-2)^2=8(x+1)», «(x+3)²=-16(y-1)», también «y^2=…» o «…=8x», o con los lados al revés
+    function lado2(t) { var m = t.match(/^\(([xy])([+-]\d+)\)\^2$/); if (m) return { v: m[1], c: -parseInt(m[2], 10) }; m = t.match(/^([xy])\^2$/); return m ? { v: m[1], c: 0 } : null; }
+    function lado1(t) {
+      var m = t.match(/^([+-]?\d*)\*?\(([xy])([+-]\d+)\)$/), n;
+      if (m) { n = m[1]; return { k: n === '' || n === '+' ? 1 : (n === '-' ? -1 : parseInt(n, 10)), v: m[2], c: -parseInt(m[3], 10) }; }
+      m = t.match(/^([+-]?\d*)([xy])$/);
+      if (m) { n = m[1]; return { k: n === '' || n === '+' ? 1 : (n === '-' ? -1 : parseInt(n, 10)), v: m[2], c: 0 }; }
+      return null;
+    }
+    function leeEc(s) {
+      s = String(s).replace(/[−–—]/g, '-').replace(/²/g, '^2').replace(/[·\s]/g, '').toLowerCase();
+      var parts = s.split('=');
+      if (parts.length !== 2) return null;
+      var A = lado2(parts[0]), B = lado1(parts[1]);
+      if (!A || !B) { A = lado2(parts[1]); B = lado1(parts[0]); }
+      if (!A || !B) return null;
+      return { sq: A.v, cSq: A.c, lin: B.v, cLin: B.c, k: B.k };
+    }
+
+    // ---- gráfica de la parábola (se muestra al comprobar, arriba de la solución) ----
+    var nSvg = 0;
+    function grafica(I) {
+      var p = I.p, xs = [0, I.h, I.F[0], I.E1[0], I.E2[0]], ys = [0, I.k, I.F[1], I.E1[1], I.E2[1]];
+      if (I.horiz) xs.push(I.d); else ys.push(I.d);
+      var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
+      var cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, W = Math.max(x1 - x0, y1 - y0) / 2 + 2;
+      var sc = 130 / W, id = 'ph-clip-' + (++nSvg);
+      function X(x) { return (150 + (x - cx) * sc).toFixed(1); }
+      function Y(y) { return (150 - (y - cy) * sc).toFixed(1); }
+      var step = W > 12 ? 5 : (W > 6 ? 2 : 1), i, g = '', lab = '';
+      var ix0 = Math.ceil(cx - W), ix1 = Math.floor(cx + W), iy0 = Math.ceil(cy - W), iy1 = Math.floor(cy + W);
+      for (i = ix0; i <= ix1; i++) g += '<line x1="' + X(i) + '" y1="20" x2="' + X(i) + '" y2="280"/>';
+      for (i = iy0; i <= iy1; i++) g += '<line x1="20" y1="' + Y(i) + '" x2="280" y2="' + Y(i) + '"/>';
+      for (i = ix0; i <= ix1; i++) if (i !== 0 && i % step === 0) lab += '<text x="' + X(i) + '" y="' + (+Y(0) + 11) + '" text-anchor="middle">' + sg(i) + '</text>';
+      for (i = iy0; i <= iy1; i++) if (i !== 0 && i % step === 0) lab += '<text x="' + (+X(0) - 4) + '" y="' + (+Y(i) + 3) + '" text-anchor="end">' + sg(i) + '</text>';
+      var s = '<svg viewBox="0 0 300 300" width="250" height="250" role="img" aria-label="Gráfica de la parábola ' + ecu(I) + ', con vértice ' + pt(I.h, I.k) + ', foco ' + pt(I.F[0], I.F[1]) + ' y directriz ' + I.dv + ' = ' + sg(I.d) + '" style="max-width:100%; height:auto; background:#fff; border:1px solid #c3dba3; border-radius:8px;">';
+      s += '<defs><clipPath id="' + id + '"><rect x="20" y="20" width="260" height="260"/></clipPath></defs>';
+      s += '<g stroke="#e3e8df" stroke-width="1">' + g + '</g>';
+      s += '<g stroke="#56604f" stroke-width="1.6"><line x1="14" y1="' + Y(0) + '" x2="286" y2="' + Y(0) + '"/><line x1="' + X(0) + '" y1="286" x2="' + X(0) + '" y2="14"/></g>';
+      s += '<g font-family="IBM Plex Mono, monospace" font-size="9" fill="#56604f">' + lab + '</g>';
+      // eje de simetría (gris punteado) y directriz (naranja punteada)
+      s += I.horiz ? '<line x1="20" y1="' + Y(I.k) + '" x2="280" y2="' + Y(I.k) + '" stroke="#56604f" stroke-width="1.2" stroke-dasharray="3 4"/>' +
+                     '<line x1="' + X(I.d) + '" y1="20" x2="' + X(I.d) + '" y2="280" stroke="#d9650b" stroke-width="2" stroke-dasharray="6 4"/>'
+                   : '<line x1="' + X(I.h) + '" y1="20" x2="' + X(I.h) + '" y2="280" stroke="#56604f" stroke-width="1.2" stroke-dasharray="3 4"/>' +
+                     '<line x1="20" y1="' + Y(I.d) + '" x2="280" y2="' + Y(I.d) + '" stroke="#d9650b" stroke-width="2" stroke-dasharray="6 4"/>';
+      // la curva
+      var d = '', k, t, x, y;
+      for (k = 0; k <= 80; k++) {
+        if (I.horiz) { t = cy - W - 1 + (2 * W + 2) * k / 80; y = t; x = I.h + (t - I.k) * (t - I.k) / (4 * p); }
+        else { t = cx - W - 1 + (2 * W + 2) * k / 80; x = t; y = I.k + (t - I.h) * (t - I.h) / (4 * p); }
+        d += (k ? ' L' : 'M') + X(x) + ' ' + Y(y);
+      }
+      s += '<path d="' + d + '" fill="none" stroke="#14301f" stroke-width="2.6" clip-path="url(#' + id + ')"/>';
+      // lado recto, vértice y foco
+      s += '<line x1="' + X(I.E1[0]) + '" y1="' + Y(I.E1[1]) + '" x2="' + X(I.E2[0]) + '" y2="' + Y(I.E2[1]) + '" stroke="#3f6b4a" stroke-width="2"/>';
+      s += '<circle cx="' + X(I.E1[0]) + '" cy="' + Y(I.E1[1]) + '" r="3.5" fill="#3f6b4a"/><circle cx="' + X(I.E2[0]) + '" cy="' + Y(I.E2[1]) + '" r="3.5" fill="#3f6b4a"/>';
+      s += '<circle cx="' + X(I.h) + '" cy="' + Y(I.k) + '" r="4" fill="#14301f"/>';
+      s += '<circle cx="' + X(I.F[0]) + '" cy="' + Y(I.F[1]) + '" r="5" fill="#c4e86b" stroke="#14301f" stroke-width="1.5"/>';
+      var tx = '';
+      if (I.horiz) {
+        tx += '<text x="' + X(I.F[0]) + '" y="' + (+Y(I.k) - 9) + '" text-anchor="middle">F</text>';
+        tx += '<text x="' + (p > 0 ? +X(I.h) - 6 : +X(I.h) + 6) + '" y="' + (+Y(I.k) + 15) + '" text-anchor="' + (p > 0 ? 'end' : 'start') + '">V</text>';
+        tx += '<text x="' + (p > 0 ? +X(I.d) - 4 : +X(I.d) + 4) + '" y="34" text-anchor="' + (p > 0 ? 'end' : 'start') + '" fill="#d9650b">directriz</text>';
+      } else {
+        tx += '<text x="' + (+X(I.h) + 8) + '" y="' + (+Y(I.F[1]) + 4) + '">F</text>';
+        tx += '<text x="' + (+X(I.h) + 6) + '" y="' + (p > 0 ? +Y(I.k) + 15 : +Y(I.k) - 7) + '">V</text>';
+        var ly = p > 0 ? +Y(I.d) + 14 : +Y(I.d) - 6;
+        if (Math.abs(ly - (+Y(0) + 8)) < 12) ly = p > 0 ? +Y(I.d) - 6 : +Y(I.d) + 14;   // que no se encime con los números del eje x
+        tx += '<text x="276" y="' + ly + '" text-anchor="end" fill="#d9650b">directriz</text>';
+      }
+      s += '<g font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#14301f" stroke="#fff" stroke-width="3" paint-order="stroke">' + tx + '</g></svg>';
+      return '<div style="text-align:center; margin:0.5rem 0 0.2rem;">' + s +
+             '<div style="font-size:0.78rem; color:#56604f;">V: vértice · F: foco · naranja punteada: directriz · gris punteada: eje de simetría · puntos verdes: extremos del lado recto (cada cuadrito mide 1 unidad)</div></div>';
+    }
+
+    // ---- pasos de las soluciones (un cálculo por renglón) ----
+    function solVert(I) {
+      var s = '<strong>Compárala con ' + I.forma + ':</strong>';
+      [['h', I.h, I.horiz ? I.lin : I.sq], ['k', I.k, I.horiz ? I.sq : I.lin]].forEach(function (q) {
+        s += '<br>' + (q[1] < 0 ? q[2] + ' + ' + (-q[1]) + ' = ' + q[2] + ' − ' + pr(q[1]) + ', así que ' : '') + q[0] + ' = ' + sg(q[1]);
+      });
+      return s + '<br><strong>Vértice:</strong><br>V' + pt(I.h, I.k);
+    }
+    function solAbre(I) {
+      return '<strong>La letra al cuadrado es ' + I.sq + ':</strong><br>abre hacia ' + (I.horiz ? 'la derecha o la izquierda' : 'arriba o abajo') +
+             '<br><strong>4p = ' + sg(4 * I.p) + ' es ' + (I.p > 0 ? 'positivo' : 'negativo') + ':</strong><br>abre hacia <strong>' + DIRS[I.dir] + '</strong>';
+    }
+    function solP(I) { return '<strong>Encuentra p:</strong><br>4p = ' + sg(4 * I.p) + '<br>p = ' + fr(sg(4 * I.p), 4) + '<br>p = <strong>' + sg(I.p) + '</strong>'; }
+    function solFoco(I) {
+      var s = '<strong>Foco:</strong><br>';
+      s += I.horiz ? 'F(h + p, k)<br>F(' + sg(I.h) + ' + ' + pr(I.p) + ', ' + sg(I.k) + ')' : 'F(h, k + p)<br>F(' + sg(I.h) + ', ' + sg(I.k) + ' + ' + pr(I.p) + ')';
+      s += '<br>F' + pt(I.F[0], I.F[1]);
+      var c = I.horiz ? I.h : I.k;
+      return s + '<br><strong>Directriz:</strong><br>' + I.dv + ' = ' + (I.horiz ? 'h' : 'k') + ' − p<br>' + I.dv + ' = ' + sg(c) + ' − ' + pr(I.p) + '<br><strong>' + I.dv + ' = ' + sg(I.d) + '</strong>';
+    }
+    function solLR(I) {
+      var s = '<strong>Eje de simetría (pasa por el vértice y el foco):</strong><br>' + I.ev + ' = ' + (I.horiz ? 'k' : 'h') + '<br><strong>' + I.ev + ' = ' + sg(I.e) + '</strong>';
+      s += '<br><strong>Lado recto:</strong><br>LR = |4p|<br>LR = |' + sg(4 * I.p) + '|<br>LR = <strong>' + (4 * I.a) + '</strong>';
+      s += '<br><strong>Extremos (a la altura del foco ' + pt(I.F[0], I.F[1]) + ' y a 2|p| = ' + (2 * I.a) + ' del eje):</strong><br>';
+      s += I.horiz ? '(' + sg(I.F[0]) + ', ' + sg(I.k) + ' + ' + (2 * I.a) + ') y (' + sg(I.F[0]) + ', ' + sg(I.k) + ' − ' + (2 * I.a) + ')'
+                   : '(' + sg(I.h) + ' + ' + (2 * I.a) + ', ' + sg(I.F[1]) + ') y (' + sg(I.h) + ' − ' + (2 * I.a) + ', ' + sg(I.F[1]) + ')';
+      return s + '<br>' + pt(I.E1[0], I.E1[1]) + ' y ' + pt(I.E2[0], I.E2[1]);
+    }
+    function solSust(I) { return '<strong>Sustituye h = ' + sg(I.h) + ', k = ' + sg(I.k) + ' y 4p = ' + sg(4 * I.p) + ':</strong><br><strong>' + ecu(I) + '</strong>'; }
+
+    // ---- banco de 100 ejercicios (cada tipo reparte las cuatro direcciones) ----
+    var BANK = [], i;
+    function nuevo(t, i) { var d = i % 4, a = ri(1, 4); return { t: t, horiz: d < 2, p: d % 2 ? -a : a, h: riNo0(-5, 5), k: riNo0(-5, 5) }; }
+    [['A', 20], ['B', 20], ['C', 15], ['D', 15], ['E', 15], ['F', 15]].forEach(function (q) { for (i = 0; i < q[1]; i++) BANK.push(nuevo(q[0], i)); });
+    // A: ecuación → vértice, hacia dónde abre y p · B: ecuación → foco y directriz · C: ecuación → eje y lado recto
+    // D: vértice y foco → ecuación · E: foco y directriz → ecuación · F: vértice y directriz → ecuación
+
+    // ---- revisión ----
+    function revisa(ctx, items) {
+      var vals = {}, i, k, it, raw;
+      for (i = 0; i < items.length; i++) {
+        it = items[i];
+        if (it.opt) { if (!ctx.chosen[it.opt]) return { msg: it.falta }; continue; }
+        if (it.eq) {
+          raw = ctx.inp[it.eq].value.trim();
+          if (!raw) return { msg: 'Escribe la ecuación antes de comprobar.' };
+          vals[it.eq] = leeEc(raw);
+          if (!vals[it.eq]) return { bad: true, msg: '<span class="no">No pude leer tu ecuación.</span> Escríbela así: <strong>(y − 2)² = 8(x + 1)</strong> o <strong>(x + 3)² = −16(y − 1)</strong> (puedes usar los botones de abajo, o ^2 para el exponente).' };
+          continue;
+        }
+        for (k = 0; k < it.fs.length; k++) {
+          raw = ctx.inp[it.fs[k]].value.trim();
+          if (!raw) return { msg: 'Completa todas las casillas antes de comprobar.' };
+          vals[it.fs[k]] = entero(raw);
+          if (vals[it.fs[k]] == null) return { bad: true, msg: '<span class="no">Escribe números enteros,</span> por ejemplo <strong>-3</strong> o <strong>4</strong>.' };
+        }
+      }
+      var wrong = [], msgs = [];
+      items.forEach(function (it, i) {
+        var bien, hint = it.hint;
+        if (it.opt) bien = ctx.chosen[it.opt] === it.ans;
+        else if (it.eq) {
+          var q = vals[it.eq], I = it.I;
+          if (q.sq !== I.sq || q.lin !== I.lin) { bien = false; hint = 'La letra que va al cuadrado no es correcta: si el eje es horizontal va (y − k)² = 4p(x − h); si es vertical va (x − h)² = 4p(y − k).'; }
+          else if (q.cSq !== I.cSq || q.cLin !== I.cLin) { bien = false; hint = 'Revisa el vértice: dentro de los paréntesis van h y k con el signo contrario.'; }
+          else if (q.k !== 4 * I.p) { bien = false; hint = 'El número que multiplica al paréntesis no es correcto: es 4p, con su signo.'; }
+          else bien = true;
+        }
+        else bien = it.ok(it.fs.map(function (f) { return vals[f]; }));
+        if (!bien) { wrong.push(i); if (hint && msgs.indexOf(hint) < 0) msgs.push(hint); }
+      });
+      return { wrong: wrong, msgs: msgs, total: items.length };
+    }
+    function igual(x) { return function (v) { return v[0] === x; }; }
+    function par2(x, y) { return function (v) { return v[0] === x && v[1] === y; }; }
+    function dosPuntos(A, B) { return function (v) { return (v[0] === A[0] && v[1] === A[1] && v[2] === B[0] && v[3] === B[1]) || (v[0] === B[0] && v[1] === B[1] && v[2] === A[0] && v[3] === A[1]); }; }
+
+    Practica.setup({
+      id: 'ph', bank: BANK, anchor: 'ejercicios-parabola-hk',
+      card: function (e, n) {
+        var I = info(e.h, e.k, e.p, e.horiz), items, body, sol, head;
+        function inp(f, label, w) { return h.inputHTML(f, label + ', ejercicio ' + n, 'flex:0 1 ' + (w || '4.5rem') + ';'); }
+        function par(fx, fy, label) { return '<span class="eq">(</span>' + inp(fx, label + ', primera coordenada', '3.6rem') + '<span class="eq">,</span>' + inp(fy, label + ', segunda coordenada', '3.6rem') + '<span class="eq">)</span>'; }
+        function fila(html) { return '<div class="practice-row" style="margin-top:0.45rem;">' + html + '</div>'; }
+        function ask(t) { return '<div class="practice-ask">' + t + '</div>'; }
+        var ecBox = fila('<span class="eq">Ecuación:</span>' + h.inputHTML('g', 'Ecuación de la parábola, ejercicio ' + n, 'flex:1 1 11rem; min-width:0;')) +
+                    h.keysHTML(['(', ')', 'x', 'y', '²', '+', M, '='], 'g');
+        var horizTxt = I.horiz ? 'horizontal' : 'vertical';
+
+        if (e.t === 'A') {
+          head = ecu(I);
+          body = ask('Encuentra el vértice, hacia dónde abre y el valor de p') + fila('<span class="eq">V</span>' + par('vx', 'vy', 'Vértice')) +
+                 h.optsHTML('o', [['0', 'Derecha'], ['1', 'Izquierda'], ['2', 'Arriba'], ['3', 'Abajo']], false) +
+                 fila('<span class="eq">p =</span>' + inp('p', 'p')) + h.keysHTML([M], 'vx,vy,p');
+          items = [{ fs: ['vx', 'vy'], ok: par2(I.h, I.k), hint: 'El vértice es (h, k): los números de los paréntesis con el signo contrario.' },
+                   { opt: 'o', ans: String(I.dir), falta: 'Elige hacia dónde abre la parábola.', hint: 'La letra al cuadrado dice el eje (y²: derecha o izquierda; x²: arriba o abajo) y el signo de 4p dice hacia cuál.' },
+                   { fs: ['p'], ok: igual(I.p), hint: 'p es el número que multiplica al paréntesis dividido entre 4, con su signo.' }];
+          sol = solVert(I) + '<br>' + solAbre(I) + '<br>' + solP(I);
+        } else if (e.t === 'B') {
+          head = ecu(I);
+          body = ask('Escribe el foco y la directriz') + fila('<span class="eq">F</span>' + par('fx', 'fy', 'Foco')) +
+                 fila('<span class="eq">Directriz:</span>' + h.optsHTML('d', [['x', 'x ='], ['y', 'y =']], false) + inp('dn', 'Número de la directriz')) +
+                 h.keysHTML([M], 'fx,fy,dn');
+          items = [{ fs: ['fx', 'fy'], ok: par2(I.F[0], I.F[1]), hint: 'El foco está a p unidades del vértice, hacia donde abre: (h + p, k) si y está al cuadrado; (h, k + p) si x está al cuadrado.' },
+                   { opt: 'd', ans: I.dv, falta: 'Elige si la directriz es x = … o y = …', hint: 'Si y está al cuadrado la directriz es vertical (x = h − p); si x está al cuadrado es horizontal (y = k − p).' },
+                   { fs: ['dn'], ok: igual(I.d), hint: 'La directriz está a p unidades del vértice, del lado contrario al foco.' }];
+          sol = solVert(I) + '<br>' + solP(I) + '<br>' + solFoco(I);
+        } else if (e.t === 'C') {
+          head = ecu(I);
+          body = ask('Encuentra el eje de simetría, la longitud del lado recto y sus extremos') +
+                 fila('<span class="eq">Eje:</span>' + h.optsHTML('ej', [['x', 'x ='], ['y', 'y =']], false) + inp('en', 'Número del eje de simetría')) +
+                 fila('<span class="eq">LR =</span>' + inp('lr', 'Longitud del lado recto')) +
+                 fila('<span class="eq">Extremos:</span>' + par('a1', 'a2', 'Primer extremo') + '<span class="eq">y</span>' + par('b1', 'b2', 'Segundo extremo')) +
+                 h.keysHTML([M], 'en,a1,a2,b1,b2');
+          items = [{ opt: 'ej', ans: I.ev, falta: 'Elige si el eje de simetría es x = … o y = …', hint: 'Si y está al cuadrado el eje es horizontal (y = k); si x está al cuadrado es vertical (x = h).' },
+                   { fs: ['en'], ok: igual(I.e), hint: 'El eje de simetría pasa por el vértice: y = k o x = h.' },
+                   { fs: ['lr'], ok: igual(4 * I.a), hint: 'El lado recto mide |4p|: el número que multiplica al paréntesis, sin su signo.' },
+                   { fs: ['a1', 'a2', 'b1', 'b2'], ok: dosPuntos(I.E1, I.E2), hint: 'Los extremos están a la altura del foco y a 2|p| del eje, uno de cada lado.' }];
+          sol = solVert(I) + '<br>' + solP(I) + '<br>' + solLR(I);
+        } else if (e.t === 'D') {
+          head = 'Vértice V' + pt(I.h, I.k) + ' y foco F' + pt(I.F[0], I.F[1]);
+          body = ask('Escribe la ecuación de la parábola') + ecBox;
+          items = [{ eq: 'g', I: I }];
+          var q1 = I.horiz ? 'y' : 'x', fC = I.horiz ? I.F[0] : I.F[1], vC = I.horiz ? I.h : I.k;
+          sol = '<strong>El vértice y el foco tienen la misma ' + q1 + ':</strong><br>el eje es ' + horizTxt + ' y la ecuación es ' + I.forma +
+                '<br><strong>p va del vértice al foco:</strong><br>p = ' + sg(fC) + ' − ' + pr(vC) + '<br>p = ' + sg(I.p) + ' (abre hacia ' + DIRS[I.dir] + ')<br>4p = ' + sg(4 * I.p) + '<br>' + solSust(I);
+        } else if (e.t === 'E') {
+          head = 'Foco F' + pt(I.F[0], I.F[1]) + ' y directriz ' + I.dv + ' = ' + sg(I.d);
+          body = ask('Escribe la ecuación de la parábola') + ecBox;
+          items = [{ eq: 'g', I: I }];
+          var fc = I.horiz ? I.F[0] : I.F[1], vc = I.horiz ? I.h : I.k, otra = I.horiz ? 'k' : 'h', otraV = I.horiz ? I.k : I.h, mitad = I.horiz ? 'h' : 'k';
+          sol = '<strong>La directriz es ' + (I.horiz ? 'vertical' : 'horizontal') + ':</strong><br>el eje es ' + horizTxt + ' y la ecuación es ' + I.forma +
+                '<br><strong>El vértice está a la mitad entre el foco y la directriz:</strong><br>' + mitad + ' = ' + fr(sg(fc) + ' + ' + pr(I.d), 2) + '<br>' + mitad + ' = ' + fr(sg(fc + I.d), 2) + '<br>' + mitad + ' = ' + sg(vc) +
+                '<br>' + otra + ' = ' + sg(otraV) + ' (la del foco)<br>V' + pt(I.h, I.k) +
+                '<br><strong>p va del vértice al foco:</strong><br>p = ' + sg(fc) + ' − ' + pr(vc) + '<br>p = ' + sg(I.p) + '<br>4p = ' + sg(4 * I.p) + '<br>' + solSust(I);
+        } else {
+          head = 'Vértice V' + pt(I.h, I.k) + ' y directriz ' + I.dv + ' = ' + sg(I.d);
+          body = ask('Escribe la ecuación de la parábola') + ecBox;
+          items = [{ eq: 'g', I: I }];
+          var vC2 = I.horiz ? I.h : I.k;
+          sol = '<strong>La directriz es ' + (I.horiz ? 'vertical' : 'horizontal') + ':</strong><br>el eje es ' + horizTxt + ' y la ecuación es ' + I.forma +
+                '<br><strong>La directriz es ' + I.dv + ' = ' + (I.horiz ? 'h' : 'k') + ' − p:</strong><br>' + sg(vC2) + ' − p = ' + sg(I.d) + '<br>−p = ' + sg(I.d) + ' − ' + pr(vC2) + '<br>−p = ' + sg(I.d - vC2) + '<br>p = ' + sg(I.p) +
+                ' (abre hacia ' + DIRS[I.dir] + ')<br>4p = ' + sg(4 * I.p) + '<br>' + solSust(I);
+        }
+        return { head: head, body: body, check: function (ctx) { return revisa(ctx, items); }, sol: grafica(I) + sol };
+      }
+    });
+  })();
+  </script>
 
 </body>
 </html>
