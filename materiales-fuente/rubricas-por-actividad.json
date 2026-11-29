@@ -769,6 +769,92 @@
         "clave": ["A = 3 y C = 2", "No es una circunferencia. Porque los coeficientes de x² y de y² son distintos (A ≠ C): no se puede dividir entre un número para que los dos queden en 1, y no se llega a la forma (x − h)² + (y − k)² = r²."] }
     ]
   },
+  "examenglobal3": {
+    "titulo": "Examen global · Matemáticas 3",
+    "claveTitulo": "Examen global · Matemáticas 3 · Clave de respuestas (sólo para la profesora)",
+    "proposito": "Evaluar los aprendizajes del curso de Matemáticas 3: sistemas de ecuaciones (método gráfico y Cramer), desigualdades, inecuaciones y valor absoluto, funciones, funciones cuadráticas, productos notables y factorización, y las cónicas (circunferencia, parábola y elipse), resolviendo cada ejercicio con su procedimiento, representándolo con gráficas cuando se pide y justificando las respuestas.",
+    "pasos": [
+      "Lee cada ejercicio y resuélvelo en esta hoja. Si te falta espacio, usa hojas aparte con el número del ejercicio.",
+      "Escribe el procedimiento completo, un cálculo en cada renglón. Una respuesta sin procedimiento no cuenta completa.",
+      "Las gráficas (ejercicios 1, 6, 8, 9, 11, 18 y 20) van en hoja cuadriculada aparte, con ejes, escala y los puntos importantes marcados.",
+      "Escribe las fracciones con raya horizontal, nunca con diagonal, y los intervalos con corchete si incluyen el extremo o con paréntesis si no lo incluyen.",
+      "En los ejercicios que dicen «Porque» explica con tus palabras por qué tu respuesta es correcta.",
+      "Comprueba tus resultados cuando se pueda: sustituye la solución en el sistema, en la inecuación o en la ecuación."
+    ],
+    "partes": [
+      { "titulo": "Parte 1 · Sistemas de ecuaciones (ejercicios 1 y 2)", "n": 2 },
+      { "titulo": "Parte 2 · Desigualdades, inecuaciones y valor absoluto (ejercicios 3 a 6)", "n": 4 },
+      { "titulo": "Parte 3 · Funciones (ejercicios 7 y 8)", "n": 2 },
+      { "titulo": "Parte 4 · Funciones cuadráticas (ejercicios 9 a 11)", "n": 3 },
+      { "titulo": "Parte 5 · Productos notables y factorización (ejercicios 12 a 14)", "n": 3 },
+      { "titulo": "Parte 6 · Cónicas: circunferencia, parábola y elipse (ejercicios 15 a 20)", "n": 6 }
+    ],
+    "sdf": ["Circunferencia", "Parábola", "Elipse", "Hipérbola"],
+    "sdf2": ["Función", "Relación"],
+    "claveNota": "Las ecuaciones pueden escribirse con los términos en otro orden y los factores en cualquier orden. Las gráficas (ejercicios 1, 6, 8, 9, 11, 18 y 20) van en hoja cuadriculada aparte: revisa ejes, escala y que estén marcados los puntos importantes (punto de cruce, vértice, foco y directriz, vértices y focos de la elipse). En los ejercicios con «Porque» vale cualquier justificación correcta con las palabras del alumno. Para evaluar usa la rúbrica con la matriz de niveles que viene al final del examen.",
+    "ejercicios": [
+      { "enunciado": "Resuelve por el método gráfico:   $x+y=5$     $x-y=1$",
+        "lineas": ["Tabla de valores de cada recta y gráfica en hoja aparte.", "Solución:   x = ________     y = ________", "Comprobación: ______________________________"],
+        "clave": ["Ecuación 1: $x+y=5$ pasa por (0, 5) y (5, 0)", "Ecuación 2: $x-y=1$ pasa por (0, −1) y (1, 0)", "Las rectas se cruzan en (3, 2): x = 3, y = 2", "Comprobación: 3 + 2 = 5 y 3 − 2 = 1"] },
+      { "enunciado": "Resuelve por el método de Cramer:   $3x+2y=12$     $x-y=-1$",
+        "lineas": ["Δ = ________     Δx = ________     Δy = ________", "x = ________     y = ________", "@proc"],
+        "clave": ["Δ = (3)(−1) − (2)(1)", "Δ = −3 − 2", "Δ = −5", "Δx = (12)(−1) − (2)(−1)", "Δx = −12 + 2", "Δx = −10", "Δy = (3)(−1) − (12)(1)", "Δy = −3 − 12", "Δy = −15", "$x={-10|-5}$", "x = 2", "$y={-15|-5}$", "y = 3", "Comprobación: 3(2) + 2(3) = 12 y 2 − 3 = −1"] },
+      { "enunciado": "Escribe como desigualdad y como intervalo: «La temperatura del refrigerador debe estar entre 2 °C y 8 °C, incluyendo los dos valores».",
+        "lineas": ["Desigualdad: __________________", "Intervalo: __________________"],
+        "clave": ["Desigualdad: 2 ≤ t ≤ 8   (t = temperatura en °C)", "Intervalo cerrado [2, 8], porque incluye los dos extremos"] },
+      { "enunciado": "Resuelve la inecuación y escribe la solución como intervalo:   $-2x+5≤11$",
+        "lineas": ["Solución: __________________     Intervalo: __________________", "@proc"],
+        "clave": ["$-2x+5≤11$", "$-2x≤11-5$", "$-2x≤6$", "Se divide entre −2, que es negativo: se invierte el signo", "$x≥{6|-2}$", "$x≥-3$", "Intervalo: [−3, ∞)"] },
+      { "enunciado": "Encuentra los valores de x:   $|2x-3|=7$",
+        "lineas": ["x = ________     y     x = ________", "@proc"],
+        "clave": ["Primer caso: $2x-3=7$", "$2x=10$", "$x=5$", "Segundo caso: $2x-3=-7$", "$2x=-4$", "$x=-2$", "Comprobación con x = 5: |10 − 3| = 7", "Comprobación con x = −2: |−4 − 3| = 7"] },
+      { "enunciado": "Resuelve con el método gráfico:   $|x-2|<3$",
+        "lineas": ["Gráfica de y = |x − 2| y de la recta y = 3 en hoja aparte.", "Solución: __________________     Intervalo: __________________", "@proc"],
+        "clave": ["Se traza la recta y = x − 2 (corta al eje x en x = 2)", "Se vuelve positiva la parte de abajo: queda una «V» con vértice en (2, 0)", "Se traza la recta horizontal y = 3 y se toma la parte de la «V» que queda abajo (menor que 3)", "La «V» corta a y = 3 en x = −1 y en x = 5", "Solución: −1 < x < 5", "Intervalo abierto (−1, 5), porque el signo es < y no incluye los extremos"] },
+      { "enunciado": "¿Es función o relación?   A = {(1, 3), (2, 5), (2, 7), (4, 8)}",
+        "lineas": ["Diagrama sagital en hoja aparte.", "Es: @sdf2", "@por"],
+        "clave": ["Es una relación", "Porque al 2 le corresponden dos valores (5 y 7): en una función, a cada valor del dominio le corresponde uno solo", "En el diagrama sagital, del 2 salen dos flechas"] },
+      { "enunciado": "Para la función constante   $f(x)=-3$:",
+        "lineas": ["f(0) = ______     f(5) = ______     f(−2) = ______", "Dominio: __________________     Rango: __________________", "Gráfica en hoja aparte."],
+        "clave": ["f(0) = −3, f(5) = −3 y f(−2) = −3: para cualquier x el valor es −3", "Dominio: todos los números reales, (−∞, ∞)", "Rango: {−3}", "Gráfica: recta horizontal que pasa por (0, −3); sí es función porque cualquier recta vertical la corta una sola vez"] },
+      { "enunciado": "Para   $f(x)=-2x^2$   haz una tabla con x = −2, −1, 0, 1, 2 y su gráfica.",
+        "lineas": ["Abre hacia: ____________     Vértice: ( ____ , ____ )", "f(−2) = ____   f(−1) = ____   f(0) = ____   f(1) = ____   f(2) = ____", "¿Es más angosta o más ancha que y = x²? ____________", "Gráfica en hoja aparte."],
+        "clave": ["a = −2 es negativo: abre hacia abajo", "Vértice (0, 0)", "f(−2) = −2(−2)²", "f(−2) = −2(4)", "f(−2) = −8", "Igual: f(−1) = −2, f(0) = 0, f(1) = −2, f(2) = −8", "Es más angosta que y = x², porque |a| = 2 es mayor que 1"] },
+      { "enunciado": "Encuentra el vértice y las raíces de   $f(x)=x^2-9$",
+        "lineas": ["Vértice: ( ____ , ____ )     Raíces:  x = ______   y   x = ______", "@proc"],
+        "clave": ["Es de la forma ax² + b con b = −9: el vértice es (0, −9)", "Raíces: $x^2-9=0$", "$x^2=9$", "$x=±√9$", "x = 3 y x = −3"] },
+      { "enunciado": "Para   $f(x)=2(x+1)^2$:",
+        "lineas": ["Vértice: ( ____ , ____ )     Eje de simetría: ____________", "Abre hacia: ____________     Se movió hacia la: ____________", "Gráfica en hoja aparte."],
+        "clave": ["(x + 1) = (x − (−1)): h = −1", "Vértice (−1, 0) y eje de simetría x = −1", "a = 2 es positivo: abre hacia arriba", "Se movió 1 unidad hacia la izquierda, porque h es negativo", "Otros puntos para graficar: (0, 2) y (−2, 2)"] },
+      { "enunciado": "Desarrolla los productos notables:",
+        "lineas": ["a)   $(3x-5)^2$ = ______________________", "b)   $(2x+7)(2x-7)$ = ______________________", "@proc"],
+        "clave": ["a) Binomio al cuadrado: $(3x)^2-2(3x)(5)+5^2$", "$9x^2-30x+25$", "b) Binomios conjugados: $(2x)^2-7^2$", "$4x^2-49$"] },
+      { "enunciado": "Factoriza:",
+        "lineas": ["a)   $x^2-64$ = ______________________", "b)   $x^2+10x+25$ = ______________________", "@proc"],
+        "clave": ["a) Diferencia de cuadrados: la raíz de x² es x y la de 64 es 8", "$(x+8)(x-8)$", "b) Trinomio cuadrado perfecto: la raíz de x² es x, la de 25 es 5 y 2(x)(5) = 10x", "$(x+5)^2$"] },
+      { "enunciado": "Factoriza los trinomios:",
+        "lineas": ["a)   $x^2-x-12$ = ______________________", "b)   $x^2+7x+10$ = ______________________", "@proc"],
+        "clave": ["a) Dos números que multiplicados den −12 y sumados den −1: −4 y 3", "$(x-4)(x+3)$", "b) Dos números que multiplicados den 10 y sumados den 7: 5 y 2", "$(x+5)(x+2)$"] },
+      { "enunciado": "¿Qué cónica es? Compara los coeficientes A (de x²) y C (de y²).",
+        "lineas": ["a)   $x^2-6x-8y+1=0$", "@sdf", "b)   $4x^2+9y^2-16x+18y-11=0$", "@sdf", "@por"],
+        "clave": ["a) A = 1 y C = 0 (no hay y²): parábola", "b) A = 4 y C = 9 tienen el mismo signo y son distintos: elipse"] },
+      { "enunciado": "Escribe la ecuación ordinaria y la ecuación general de la circunferencia con centro (−2, 5) y radio 4.",
+        "lineas": ["Ecuación ordinaria: ______________________", "Ecuación general: ______________________", "@proc"],
+        "clave": ["Ordinaria: $(x+2)^2+(y-5)^2=4^2$", "$(x+2)^2+(y-5)^2=16$", "Desarrolla: $(x^2+4x+4)+(y^2-10y+25)=16$", "$x^2+4x+4+y^2-10y+25-16=0$", "Junta los números: 4 + 25 − 16 = 13", "General: $x^2+y^2+4x-10y+13=0$"] },
+      { "enunciado": "Encuentra el centro y el radio:   $x^2+y^2+2x-4y-20=0$",
+        "lineas": ["Ecuación ordinaria: ______________________", "Centro: ( ____ , ____ )        Radio: ________", "@proc"],
+        "clave": ["$(x^2+2x+1)+(y^2-4y+4)=20+1+4$", "Ordinaria: $(x+1)^2+(y-2)^2=25$", "Centro (−1, 2) y radio 5"] },
+      { "enunciado": "Para la parábola   $y^2=-12x$:",
+        "lineas": ["Abre hacia: ____________     p = ______", "Foco: ( ____ , ____ )     Directriz: ____________     Lado recto: ______", "Gráfica en hoja aparte."],
+        "clave": ["y está al cuadrado y el número es negativo: abre hacia la izquierda", "4p = −12", "$p={-12|4}$", "p = −3", "Foco (p, 0): (−3, 0)", "Directriz x = −p: x = 3", "Lado recto |4p| = 12; sus extremos son (−3, 6) y (−3, −6)"] },
+      { "enunciado": "Escribe la ecuación de la parábola con vértice (2, −1) y foco (2, 3), y su directriz.",
+        "lineas": ["Ecuación: ______________________     Directriz: ____________", "@proc"],
+        "clave": ["El vértice y el foco tienen la misma x: el eje es vertical y la ecuación es $(x-h)^2=4p(y-k)$", "p es la distancia del vértice al foco: p = 3 − (−1)", "p = 4 (positivo: abre hacia arriba)", "$(x-2)^2=4(4)(y+1)$", "$(x-2)^2=16(y+1)$", "Directriz y = k − p: y = −1 − 4", "y = −5"] },
+      { "enunciado": "Para la elipse   ${x^2|25}+{y^2|9}=1$:",
+        "lineas": ["Eje mayor: ____________     a = ____     b = ____     c = ____", "Vértices: __________________     Focos: __________________", "Gráfica en hoja aparte."],
+        "clave": ["El denominador más grande (25) está debajo de x²: el eje mayor es horizontal", "a² = 25", "a = 5", "b² = 9", "b = 3", "c² = a² − b²", "c² = 25 − 9", "c² = 16", "c = 4", "Vértices (5, 0) y (−5, 0); focos (4, 0) y (−4, 0); extremos del eje menor (0, 3) y (0, −3)"] }
+    ]
+  },
   "serie18elipseorigen": {
     "titulo": "Serie 18. Elipse con centro en (0,0)",
     "claveTitulo": "Serie 18 · Clave de respuestas (sólo para la profesora)",
@@ -3085,6 +3171,79 @@
           "n4": "Explica la estructura del argumento: la circunferencia son los puntos a distancia r del centro (hipótesis); de ahí la ecuación ordinaria, su desarrollo y la ecuación general (conclusión). Distingue entre lo que supone y lo que comprueba al sustituir el punto.",
           "n5": "Elabora una cadena de argumentos que generaliza: desarrolla con letras y deduce D, E y F para cualquier centro y radio, relaciona el resultado con el caso h = 0 y k = 0 y distingue convencerse con un ejemplo de demostrar para todos los valores."
         }
+      ]
+    },
+    {
+      "id": "examenglobal3",
+      "titulo": "Matemáticas 3 · Examen global: temas 1 a 9 (Word)",
+      "file": "",
+      "ocurrencia": 0,
+      "evidencia": [
+        "Las 20 respuestas del examen con su procedimiento escrito, un cálculo por renglón.",
+        "Las gráficas en hoja cuadriculada aparte (ejercicios 1, 6, 8, 9, 11, 18 y 20) y el diagrama sagital del ejercicio 7.",
+        "Las justificaciones («Porque») de los ejercicios 7 y 15, y las comprobaciones de los ejercicios 1, 2, 4 y 5."
+      ],
+      "errores": [
+        "En Cramer cambia el orden de los productos del determinante o reemplaza la columna equivocada al calcular Δx o Δy.",
+        "Al dividir la inecuación entre −2 no invierte el signo de la desigualdad, o escribe el intervalo con paréntesis donde va corchete.",
+        "En |2x − 3| = 7 sólo resuelve el caso positivo; en |x − 2| < 3 toma la parte de la «V» que queda arriba de la recta.",
+        "Dice que A = {(1, 3), (2, 5), (2, 7), (4, 8)} es función sin fijarse en que el 2 tiene dos imágenes.",
+        "En f(x) = −2x² calcula (−2)² como −4, o en f(x) = 2(x + 1)² pone el vértice en (1, 0).",
+        "Desarrolla (3x − 5)² como 9x² − 25 (olvida el doble producto) o factoriza x² − x − 12 con signos equivocados.",
+        "Confunde p con 4p en la parábola, o toma el signo de la directriz igual que el del foco.",
+        "En la elipse toma a² debajo de y² aunque 25 esté debajo de x², o calcula c² = a² + b²."
+      ],
+      "rows": [
+        { "id": "COM",
+          "observar": [
+            "Escribe el procedimiento de cada ejercicio, un cálculo por renglón, con notación correcta: signos, paréntesis, exponentes, fracciones con raya horizontal e intervalos con corchetes o paréntesis.",
+            "Usa el vocabulario de cada tema (determinante, intervalo, valor absoluto, función, relación, vértice, raíces, binomio, trinomio, centro, radio, foco, directriz, eje mayor).",
+            "Rotula sus gráficas: ejes, escala y los puntos importantes."
+          ],
+          "n1": "Escribe sólo resultados sueltos, sin procedimiento, y casi no usa vocabulario matemático; sus gráficas no tienen ejes, escala ni rótulos.",
+          "n23": "Escribe el procedimiento en algunos ejercicios y en otros sólo el resultado; usa el vocabulario de manera limitada y hay omisiones de signos, paréntesis o notación (por ejemplo, intervalos sin corchetes o fracciones con diagonal).",
+          "n4": "Escribe el procedimiento completo, un cálculo por renglón, en casi todos los ejercicios, con notación correcta y el vocabulario de cada tema; sus gráficas tienen ejes, escala y rótulos. Puede tener una omisión menor.",
+          "n5": "Expresa su trabajo por diferentes medios (procedimiento algebraico, tablas, gráficas, diagrama sagital y palabras) con notación correcta en todos los temas, y explica de manera oral o escrita cómo resolvería un ejercicio nuevo de cualquiera de ellos." },
+        { "id": "REP_GEO",
+          "observar": [
+            "Traza las dos rectas del sistema y lee el punto donde se cruzan (ejercicio 1); grafica y = |x − 2| y la recta y = 3 y lee el intervalo (ejercicio 6).",
+            "Grafica la función constante y las parábolas f(x) = −2x² y f(x) = 2(x + 1)² con su vértice y su eje de simetría (ejercicios 8, 9 y 11).",
+            "Grafica la parábola y² = −12x con su foco, directriz y lado recto, y la elipse con sus vértices, focos y extremos del eje menor (ejercicios 18 y 20)."
+          ],
+          "n1": "Reconoce las formas básicas (recta, «V», parábola, elipse) pero no las traza a partir de la ecuación: puntos mal ubicados, sin ejes ni escala, y no lee de ellas ninguna solución.",
+          "n23": "Describe y traza algunas gráficas con sus puntos bien ubicados, pero otras quedan incompletas o con errores (la «V» sin reflejar, la parábola abriendo hacia el lado contrario, el foco fuera de lugar) y lee la solución sólo en los casos sencillos.",
+          "n4": "Traza casi todas las gráficas correctamente, con escala adecuada y sus elementos marcados (punto de cruce, vértice, eje, foco, directriz, vértices y focos de la elipse), e interpreta en ellas la solución del sistema y el intervalo del valor absoluto.",
+          "n5": "Integra las gráficas con lo algebraico: relaciona el punto de cruce con la solución, explica cómo cambia la parábola con a y con h, y anticipa la forma y la posición de una cónica antes de graficarla." },
+        { "id": "REP_ALG",
+          "observar": [
+            "Calcula los determinantes de Cramer, despeja la inecuación (invirtiendo el signo al dividir entre un negativo) y plantea los dos casos del valor absoluto.",
+            "Evalúa funciones, encuentra raíces y vértices, desarrolla productos notables y factoriza (diferencia de cuadrados, trinomio cuadrado perfecto y x² + bx + c).",
+            "Escribe y transforma las ecuaciones de las cónicas: de ordinaria a general y al revés (completar cuadrados), 4p = coeficiente y c² = a² − b²."
+          ],
+          "n1": "Aún no usa correctamente las expresiones algebraicas: opera los términos sin respetar signos ni exponentes y no llega a los resultados en la mayoría de los temas.",
+          "n23": "Hace uso de la sintaxis y la semántica del lenguaje algebraico: resuelve los ejercicios directos (desarrollar, evaluar, el primer caso del valor absoluto), pero se equivoca con los signos negativos, al invertir la desigualdad, en el doble producto o al completar cuadrados.",
+          "n4": "Comprende y maneja las propiedades del lenguaje algebraico: resuelve correctamente casi todos los ejercicios (Cramer, inecuación, los dos casos del valor absoluto, factorizaciones y las ecuaciones de las cónicas), con algún error menor.",
+          "n5": "Dota de significado y generaliza las propiedades: explica por qué funciona cada procedimiento (por qué se invierte la desigualdad, de dónde sale el doble producto, por qué se suma lo mismo a los dos lados al completar cuadrados) y lo aplica a casos nuevos." },
+        { "id": "MOD",
+          "observar": [
+            "Traduce la situación del refrigerador a una desigualdad, identificando la variable y los extremos que se incluyen (ejercicio 3).",
+            "Identifica en cada ejercicio qué es incógnita, qué es variable y qué es constante, y elige el método que corresponde (gráfico o Cramer, completar cuadrados, comparar A y C, datos de la parábola o de la elipse).",
+            "Revisa si sus resultados son razonables: sustituye la solución del sistema, de la inecuación y del valor absoluto, y verifica que la gráfica coincide con lo que calculó."
+          ],
+          "n1": "Usa los datos y los procedimientos al azar: no distingue la variable de la constante, mezcla métodos de un tema con otro y no relaciona la situación del ejercicio 3 con una desigualdad.",
+          "n23": "Identifica las literales como incógnitas o variables y usa algún método para obtener resultados en la mayoría de los ejercicios, pero no siempre elige el adecuado ni comprueba si sus resultados son razonables.",
+          "n45": "Identifica variables, incógnitas y constantes, escribe la desigualdad del ejercicio 3 como modelo de la situación, elige el método adecuado en cada tema y revisa que sus resultados sean razonables (sustituye y compara con la gráfica), corrigiendo sus errores." },
+        { "id": "ARG",
+          "observar": [
+            "Justifica por qué A es una relación y no una función (ejercicio 7) y por qué cada ecuación del ejercicio 15 es esa cónica.",
+            "Explica por qué se invierte la desigualdad al dividir entre un negativo y por qué el valor absoluto tiene dos casos.",
+            "Usa las comprobaciones como argumento de que su resultado es correcto."
+          ],
+          "n1": "Defiende sus respuestas con frases como «así se hace» o «me salió», sin justificar.",
+          "n2": "Explica con sus palabras por qué decidió así («el 2 se repite», «tiene x² y y² distintos»), con pocos términos matemáticos.",
+          "n3": "Valida con ejemplos: sustituye sus soluciones para comprobarlas y da ejemplos que sí y que no cumplen (un conjunto que sí es función, una ecuación que sí es circunferencia).",
+          "n4": "Explica la estructura del argumento: parte de la definición (de función, de valor absoluto, de cada cónica por sus coeficientes) y llega a la conclusión paso a paso, distinguiendo los casos.",
+          "n5": "Elabora cadenas de argumentos que generalizan: explica por qué un procedimiento sirve para cualquier caso del mismo tipo y distingue convencerse con ejemplos de demostrar para todos los valores." }
       ]
     },
     {
