@@ -725,6 +725,50 @@
         "clave": ["A = 1 y C = 4", "No es una circunferencia. Porque los coeficientes de x² y de y² son distintos (A ≠ C): no se puede dividir entre un número para que los dos queden en 1, y no se llega a la forma (x − h)² + (y − k)² = r²."] }
     ]
   },
+  "serie19evalgeneral": {
+    "titulo": "Serie 19. Evaluación: circunferencia, de la ecuación general al centro y al radio",
+    "claveTitulo": "Serie 19 · Clave de respuestas (sólo para la profesora)",
+    "pasos": [
+      "Haz tus cálculos en el cuaderno y escribe tus respuestas en la hoja. En «Procedimiento» escribe los pasos de completar cuadrados, un cálculo en cada renglón.",
+      "Una ecuación es una circunferencia cuando los coeficientes de x² y de y² son iguales (A = C) y no hay término xy. Si A = C ≠ 1, divide toda la ecuación entre A antes de empezar.",
+      "Agrupa los términos en x y los términos en y, pasa F al lado derecho y completa cada cuadrado: suma la mitad del coeficiente elevada al cuadrado, a los dos lados de la igualdad. Escribe la ecuación ordinaria (x − h)² + (y − k)² = r².",
+      "El centro (h, k) tiene los signos contrarios a los de los paréntesis y el radio es la raíz positiva de r².",
+      "En los ejercicios 3, 5 y 7 traza la circunferencia con regla y compás en una hoja aparte, cuadriculada y con el número del ejercicio: ubica el centro, pon la punta del compás en él y ábrelo la longitud del radio (no hace falta medir: cuenta los cuadritos). Marca el centro y el radio.",
+      "En los ejercicios 8, 9 y 10 fíjate primero si A = C y, después de completar cuadrados, en el signo del lado derecho: marca lo que representa la ecuación y explica por qué en «Porque». Si no representa ningún punto, concluye que no hay lugar geométrico."
+    ],
+    "ejercicios": [
+      { "enunciado": "$x^2+y^2-8x+6y=0$",
+        "lineas": ["Ecuación ordinaria: ________________________", "Centro: ( ____ , ____ )        Radio: ________", "@proc"],
+        "clave": ["No hay número solo (F = 0): $(x^2-8x+16)+(y^2+6y+9)=0+16+9$", "Ordinaria: $(x-4)^2+(y+3)^2=25$", "Centro (4, −3) y radio 5"] },
+      { "enunciado": "$x^2+y^2+8x-2y-19=0$",
+        "lineas": ["Ecuación ordinaria: ________________________", "Centro: ( ____ , ____ )        Radio: ________", "@proc"],
+        "clave": ["$(x^2+8x+16)+(y^2-2y+1)=19+16+1$", "Ordinaria: $(x+4)^2+(y-1)^2=36$", "Centro (−4, 1) y radio 6"] },
+      { "enunciado": "$x^2+y^2-6x-4y+4=0$",
+        "lineas": ["Ecuación ordinaria: ________________________", "Centro: ( ____ , ____ )        Radio: ________", "Gráfica con compás en hoja aparte.", "@proc"],
+        "clave": ["$(x^2-6x+9)+(y^2-4y+4)=-4+9+4$", "Ordinaria: $(x-3)^2+(y-2)^2=9$", "Centro (3, 2) y radio 3"] },
+      { "enunciado": "$x^2+y^2-4y-12=0$",
+        "lineas": ["Ecuación ordinaria: ________________________", "Centro: ( ____ , ____ )        Radio: ________", "@proc"],
+        "clave": ["No hay término en x (D = 0): $x^2+(y^2-4y+4)=12+4$", "Ordinaria: $x^2+(y-2)^2=16$", "Centro (0, 2) y radio 4"] },
+      { "enunciado": "$x^2+y^2+12x+11=0$",
+        "lineas": ["Ecuación ordinaria: ________________________", "Centro: ( ____ , ____ )        Radio: ________", "Gráfica con compás en hoja aparte.", "@proc"],
+        "clave": ["No hay término en y (E = 0): $(x^2+12x+36)+y^2=-11+36$", "Ordinaria: $(x+6)^2+y^2=25$", "Centro (−6, 0) y radio 5"] },
+      { "enunciado": "$2x^2+2y^2+4x-12y-12=0$",
+        "lineas": ["Dividida entre A: ________________________ = 0", "Ecuación ordinaria: ________________________", "Centro: ( ____ , ____ )        Radio: ________", "@proc"],
+        "clave": ["A = C = 2: dividida entre 2 queda $x^2+y^2+2x-6y-6=0$", "$(x^2+2x+1)+(y^2-6y+9)=6+1+9$", "Ordinaria: $(x+1)^2+(y-3)^2=16$", "Centro (−1, 3) y radio 4"] },
+      { "enunciado": "$4x^2+4y^2-8x+16y+4=0$",
+        "lineas": ["Dividida entre A: ________________________ = 0", "Ecuación ordinaria: ________________________", "Centro: ( ____ , ____ )        Radio: ________", "Gráfica con compás en hoja aparte.", "@proc"],
+        "clave": ["A = C = 4: dividida entre 4 queda $x^2+y^2-2x+4y+1=0$", "$(x^2-2x+1)+(y^2+4y+4)=-1+1+4$", "Ordinaria: $(x-1)^2+(y+2)^2=4$", "Centro (1, −2) y radio 2"] },
+      { "enunciado": "$x^2+y^2+4x-10y+29=0$",
+        "lineas": ["Ecuación ordinaria: ________________________", "@proc", "Representa: @sdf", "@por"],
+        "clave": ["$(x^2+4x+4)+(y^2-10y+25)=-29+4+25$", "Ordinaria: $(x+2)^2+(y-5)^2=0$", "Representa un solo punto: el centro (−2, 5). Porque r² = 0 y una suma de cuadrados es 0 sólo si los dos son 0, es decir, x = −2 y y = 5."] },
+      { "enunciado": "$x^2+y^2-6x+2y+16=0$",
+        "lineas": ["Ecuación ordinaria: ________________________", "@proc", "Representa: @sdf", "@por"],
+        "clave": ["$(x^2-6x+9)+(y^2+2y+1)=-16+9+1$", "Ordinaria: $(x-3)^2+(y+1)^2=-6$", "No representa ningún punto. Porque un cuadrado nunca es negativo, así que la suma de dos cuadrados no puede ser −6. Concluimos que no hay lugar geométrico."] },
+      { "enunciado": "$3x^2+2y^2-12x+4y-1=0$",
+        "lineas": ["A = ________        C = ________", "Representa: @sdf", "@por"],
+        "clave": ["A = 3 y C = 2", "No es una circunferencia. Porque los coeficientes de x² y de y² son distintos (A ≠ C): no se puede dividir entre un número para que los dos queden en 1, y no se llega a la forma (x − h)² + (y − k)² = r²."] }
+    ]
+  },
   "serie18elipseorigen": {
     "titulo": "Serie 18. Elipse con centro en (0,0)",
     "claveTitulo": "Serie 18 · Clave de respuestas (sólo para la profesora)",
