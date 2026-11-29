@@ -68,6 +68,7 @@
       scoreEl.innerHTML = 'Llevas <strong>' + n + ' de ' + N + '</strong> correctas' + (n === N ? ' — ¡excelente trabajo! 🎉' : '');
     }
     function pick() { // 10 al azar, ordenados como en el banco (de menor a mayor dificultad)
+      if (cfg.pick) return cfg.pick(BANK, N);   // la página puede decidir cómo elegir (por ejemplo, asegurar cierto tipo de ejercicio)
       var idx = BANK.map(function (e, i) { return i; });
       for (var i = idx.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = idx[i]; idx[i] = idx[j]; idx[j] = t; }
       return idx.slice(0, N).sort(function (p, q) { return p - q; }).map(function (i) { return BANK[i]; });

@@ -138,6 +138,15 @@
   <!-- 5. Ejemplos de la general -->
   <p class="section-label">Ejemplos: encuentra la ecuación general</p>
 
+  <div class="callout">
+    <div class="k no-caps">Antes de empezar: repasa</div>
+    <p>En algunos ejemplos y ejercicios te dan un punto de la circunferencia (para el radio usas la
+       <strong>distancia entre dos puntos</strong>) o los extremos de un diámetro (para el centro usas el
+       <strong>punto medio</strong>). Los viste en Matemáticas 2:</p>
+    <p><a href="../matematicas-2/tema-04-distancia-entre-dos-puntos.html"><strong>Distancia entre dos puntos</strong></a> &nbsp;·&nbsp;
+       <a href="../matematicas-2/tema-04-punto-medio.html"><strong>Punto medio</strong></a></p>
+  </div>
+
   <div class="example-box">
     <h2>Ejemplo 3: centro (3, −2) y radio 4</h2>
     <p>Continuamos con el ejemplo 1.</p>
@@ -202,8 +211,10 @@
   <div class="example-box">
     <h2>Ejemplo 7: los extremos de un diámetro son (−1, 2) y (5, −6)</h2>
     <ol class="steps">
-      <li><span>El centro es el <strong>punto medio</strong> del diámetro:
-        <span class="calc"><span>h = <span class="frac frac-inline"><span class="num">−1 + 5</span><span class="den">2</span></span></span><span>h = <span class="frac frac-inline"><span class="num">4</span><span class="den">2</span></span></span><span>h = 2</span></span>
+      <li><span>El centro es el <strong>punto medio</strong> del diámetro. Usa la fórmula del punto medio:
+        <span class="calc"><span>P<sub>m</sub> = ( <span class="frac frac-inline"><span class="num">x<sub>1</sub> + x<sub>2</sub></span><span class="den">2</span></span> , <span class="frac frac-inline"><span class="num">y<sub>1</sub> + y<sub>2</sub></span><span class="den">2</span></span> )</span></span>
+        Con (x<sub>1</sub>, y<sub>1</sub>) = (−1, 2) y (x<sub>2</sub>, y<sub>2</sub>) = (5, −6):
+        <span class="calc"><span>h =<span class="frac frac-inline"><span class="num">−1 + 5</span><span class="den">2</span></span></span><span>h = <span class="frac frac-inline"><span class="num">4</span><span class="den">2</span></span></span><span>h = 2</span></span>
         <span class="calc"><span>k = <span class="frac frac-inline"><span class="num">2 + (−6)</span><span class="den">2</span></span></span><span>k = <span class="frac frac-inline"><span class="num">−4</span><span class="den">2</span></span></span><span>k = −2</span></span>
         El centro es <strong>(2, −2)</strong>.</span></li>
       <li><span>El radio es la distancia del centro a un extremo, por ejemplo (5, −6):
@@ -230,7 +241,8 @@
        El centro se escribe con sus <strong>coordenadas</strong>, por ejemplo Centro: ( 3 , −2 ).
        Las demás casillas llevan <strong>números enteros</strong>; para el signo menos usa el guion <strong>-</strong> o el botón <strong>−</strong>.
        Al comprobar, la página te muestra <strong>cómo queda la circunferencia</strong> dibujada.</p>
-    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>100</strong>. Cuando termines, oprime
+    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>100</strong>; en cada ronda siempre hay
+       <strong>3 en los que te dan los extremos de un diámetro</strong>. Cuando termines, oprime
        <strong>Otros 10 ejercicios</strong> para volver a intentar con ejercicios diferentes.</p>
   </div>
   <div class="callout">
@@ -319,7 +331,7 @@
     DTI. Maria del Carmen Pérez Zarate · Matemáticas · IEMS
   </footer>
 
-  <script src="../assets/practica-tarjetas.js?v=20261030r"></script>
+  <script src="../assets/practica-tarjetas.js?v=20261129"></script>
   <script>
   (function () {
     var h = Practica.h, M = '−';
@@ -388,7 +400,7 @@
 
     // ---- banco de 100 ejercicios ----
     var BANK = [], i, hc, kc, r, a, b, dx, dy;
-    for (i = 0; i < 35; i++) {      // A: centro y radio → ecuación general (35)
+    for (i = 0; i < 25; i++) {      // A: centro y radio → ecuación general (25)
       hc = ri(-6, 6); kc = ri(-6, 6); r = ri(1, 9);
       if (i % 5 === 0) hc = 0; if (i % 7 === 0) kc = 0; if (hc === 0 && kc === 0) kc = 3;
       BANK.push({ t: 'A', h: hc, k: kc, r: r });
@@ -401,7 +413,7 @@
       hc = ri(-5, 5); kc = ri(-5, 5); var v = conSigno(TERNAS[ri(0, TERNAS.length - 1)]);
       BANK.push({ t: 'B', h: hc, k: kc, a: hc + v[0], b: kc + v[1] });
     }
-    for (i = 0; i < 10; i++) {      // C: extremos de un diámetro → centro, r² y ecuación general (10)
+    for (i = 0; i < 20; i++) {      // C: extremos de un diámetro → centro, radio y ecuación general (20)
       hc = ri(-4, 4); kc = ri(-4, 4); var w = conSigno(MEDIAS[ri(0, MEDIAS.length - 1)]);
       BANK.push({ t: 'C', h: hc, k: kc, dx: w[0], dy: w[1] });
     }
@@ -485,8 +497,16 @@
       return coord + ' no es correcta: tiene el signo contrario al que aparece en (' + v + (c > 0 ? ' − ' + c : ' + ' + (-c)) + ')².';
     }
 
+    // Cada ronda de 10 trae siempre 3 ejercicios con los extremos de un diámetro (tipo C) y 7 de los demás, revueltos
+    function elegir(bank, N) {
+      function revolver(a) { for (var x = a.length - 1; x > 0; x--) { var y = ri(0, x), t = a[x]; a[x] = a[y]; a[y] = t; } return a; }
+      var diam = revolver(bank.filter(function (e) { return e.t === 'C'; })).slice(0, 3);
+      var otros = revolver(bank.filter(function (e) { return e.t !== 'C'; })).slice(0, N - diam.length);
+      return revolver(diam.concat(otros));
+    }
+
     Practica.setup({
-      id: 'ch', bank: BANK, anchor: 'ejercicios-circ-hk',
+      id: 'ch', bank: BANK, anchor: 'ejercicios-circ-hk', pick: elegir,
       card: function (e, n) {
         var hc = e.h, kc = e.k, R;
         if (e.t === 'A') {
@@ -509,6 +529,7 @@
           });
         }
         if (e.t === 'C') {
+          var PM = 'P<sub>m</sub> = ';
           var x1 = hc - e.dx, y1 = kc - e.dy, x2 = hc + e.dx, y2 = kc + e.dy;
           R = e.dx * e.dx + e.dy * e.dy; var rC = Math.round(Math.sqrt(R));
           return card(e, n, {
@@ -518,7 +539,7 @@
                      F_('k', '', '', kc, 'La coordenada y del centro no es correcta: el centro es el punto medio del diámetro.'),
                      F_('r', 'r =', 'radio', rC, 'El radio no es correcto: es la distancia del centro a un extremo del diámetro.')],
             gen: G_(hc, kc, R), graf: [hc, kc, rC],
-            sol: '<strong>Centro (el punto medio del diámetro):</strong><br>(' + fr(tn(x1) + ' + ' + par(x2), 2) + ', ' + fr(tn(y1) + ' + ' + par(y2), 2) + ')<br>(' + fr(tn(x1 + x2), 2) + ', ' + fr(tn(y1 + y2), 2) + ')<br>(' + tn(hc) + ', ' + tn(kc) + ')' +
+            sol: '<strong>Centro (el punto medio del diámetro):</strong><br>' + PM + '(' + fr('x<sub>1</sub> + x<sub>2</sub>', 2) + ', ' + fr('y<sub>1</sub> + y<sub>2</sub>', 2) + ')<br>' + PM + '(' + fr(tn(x1) + ' + ' + par(x2), 2) + ', ' + fr(tn(y1) + ' + ' + par(y2), 2) + ')<br>' + PM + '(' + fr(tn(x1 + x2), 2) + ', ' + fr(tn(y1 + y2), 2) + ')<br>' + PM + '(' + tn(hc) + ', ' + tn(kc) + ')' +
                  '<br><strong>Calcula el radio (la distancia del centro al extremo (' + tn(x2) + ', ' + tn(y2) + ')):</strong><br>r = ' + raiz('(' + tn(x2) + ' − ' + par(hc) + ')² + (' + tn(y2) + ' − ' + par(kc) + ')²') +
                  '<br>r = ' + raiz(sq(e.dx) + ' + ' + sq(e.dy)) + '<br>r = ' + raiz((e.dx * e.dx) + ' + ' + (e.dy * e.dy)) + '<br>r = ' + raiz(String(R)) + '<br>r = <strong>' + rC + '</strong><br>' + solGeneral(hc, kc, R, true)
           });
