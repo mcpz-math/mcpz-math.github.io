@@ -2279,3 +2279,7 @@ Registro de lo que vamos haciendo, en orden cronológico.
 - `tema-07-circunferencia-centro-hk.html`, ejercicios: el banco de 100 ahora tiene 20 ejercicios con los extremos de un diámetro (antes 10; los de centro y radio bajaron de 35 a 25) y **cada ronda de 10 trae siempre 3 de diámetro**. Para eso `assets/practica-tarjetas.js` acepta una opción `pick` con la que la página decide cómo elegir los ejercicios (las demás páginas no cambian). Las instrucciones lo dicen.
 - Fórmula del punto medio P<sub>m</sub> = ((x₁ + x₂)/2, (y₁ + y₂)/2) al inicio del cálculo del centro en el Ejemplo 7 y en la solución de los ejercicios de diámetro; en la solución cada renglón empieza con «Pₘ =».
 - Al inicio de «Ejemplos: encuentra la ecuación general» se agregó el recuadro «Antes de empezar: repasa» con enlaces a Distancia entre dos puntos y Punto medio de Matemáticas 2. Pedidos de Carmen.
+- `matematicas-3/tema-07-circunferencia-ecuacion-general.html`:
+  - En «Completar cuadrados» se quitó el cuadro del binomio (x + a)² = x² + 2ax + a² con sus dos ejemplos; en su lugar, el recuadro «Antes de seguir: repasa» manda al tema 6 de este curso, Binomio al cuadrado y TCP.
+  - Ejemplo 6 (ningún punto): termina con «Concluimos que no hay lugar geométrico.» Los Ejemplos 5 y 6 ahora tienen un cálculo por renglón.
+  - Se quitó la sección «Un atajo con fórmulas» (h = −D/2, k = −E/2, r² = h² + k² − F). Pedidos de Carmen.

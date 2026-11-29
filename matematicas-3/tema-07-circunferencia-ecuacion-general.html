@@ -46,16 +46,14 @@
   <!-- 3. Completar cuadrados -->
   <p class="section-label">Completar cuadrados</p>
   <div class="prose">
-    <p>La idea es convertir x² + Dx en un <strong>binomio al cuadrado</strong>. Fíjate en cómo se desarrolla un binomio:</p>
+    <p>La idea es convertir x² + Dx en un <strong>binomio al cuadrado</strong>, es decir, completar un
+       <strong>trinomio cuadrado perfecto (TCP)</strong>.</p>
   </div>
-  <div class="example-box">
-    <span class="eq">(x + a)² = x² + 2ax + a²</span>
-    <p style="margin-top:1rem;">El coeficiente de x es <strong>2a</strong>, el doble de a. Entonces, para completar el cuadrado de x² + Dx,
-       <strong>a es la mitad del coeficiente de x</strong> y hay que sumar <strong>a²</strong>.</p>
-    <ul class="def-list">
-      <li>x² − 6x: la mitad de −6 es −3 y (−3)² = 9, así que <strong>x² − 6x + 9 = (x − 3)²</strong>.</li>
-      <li>y² + 4y: la mitad de 4 es 2 y 2² = 4, así que <strong>y² + 4y + 4 = (y + 2)²</strong>.</li>
-    </ul>
+  <div class="callout">
+    <div class="k no-caps">Antes de seguir: repasa</div>
+    <p>Para completar cuadrados necesitas saber cómo se desarrolla un binomio al cuadrado y cómo se factoriza un trinomio
+       cuadrado perfecto. Lo estudiaste en el Tema 6 de este curso:</p>
+    <p><a href="tema-06-binomio-al-cuadrado-y-tcp.html"><strong>Binomio al cuadrado y TCP</strong></a></p>
   </div>
   <div class="callout">
     <div class="k no-caps">Para no equivocarte</div>
@@ -141,30 +139,15 @@
   <div class="example-box">
     <h2>Ejemplo 5: un punto</h2>
     <span class="eq">x² + y² − 2x + 4y + 5 = 0</span>
-    <p>(x² − 2x + 1) + (y² + 4y + 4) = −5 + 1 + 4 → (x − 1)² + (y + 2)² = <strong>0</strong>.
-       Sólo cumple la ecuación el punto (1, −2).</p>
+    <span class="calc"><span>(x² − 2x + 1) + (y² + 4y + 4) = −5 + 1 + 4</span><span>(x − 1)² + (y + 2)² = <strong>0</strong></span></span>
+    <p>Sólo cumple la ecuación el punto (1, −2).</p>
   </div>
   <div class="example-box">
     <h2>Ejemplo 6: ningún punto</h2>
     <span class="eq">x² + y² + 2x + 2y + 5 = 0</span>
-    <p>(x² + 2x + 1) + (y² + 2y + 1) = −5 + 1 + 1 → (x + 1)² + (y + 1)² = <strong>−3</strong>.
-       Un cuadrado nunca es negativo, así que ningún punto cumple la ecuación.</p>
-  </div>
-
-  <!-- 6. Atajo -->
-  <p class="section-label">Un atajo con fórmulas</p>
-  <div class="example-box">
-    <p>Si completas cuadrados con letras en x² + y² + Dx + Ey + F = 0, siempre se obtiene:</p>
-    <span class="eq">h = −<span class="frac frac-inline"><span class="num">D</span><span class="den">2</span></span> &nbsp;&nbsp;
-      k = −<span class="frac frac-inline"><span class="num">E</span><span class="den">2</span></span> &nbsp;&nbsp;
-      r² = h² + k² − F</span>
-    <p style="margin-top:1rem;">Con el ejemplo 1 (D = −6, E = 4, F = −3):</p>
-    <ul class="def-list">
-      <li>h = −<span class="frac frac-inline"><span class="num">−6</span><span class="den">2</span></span> = <strong>3</strong></li>
-      <li>k = −<span class="frac frac-inline"><span class="num">4</span><span class="den">2</span></span> = <strong>−2</strong></li>
-      <li>r² = 3² + (−2)² − (−3) = 9 + 4 + 3 = <strong>16</strong>, entonces r = 4</li>
-    </ul>
-    <p>Úsalo para <strong>revisar</strong> tu resultado; el procedimiento de completar cuadrados es el que debes escribir.</p>
+    <span class="calc"><span>(x² + 2x + 1) + (y² + 2y + 1) = −5 + 1 + 1</span><span>(x + 1)² + (y + 1)² = <strong>−3</strong></span></span>
+    <p>Un cuadrado nunca es negativo, así que ningún punto cumple la ecuación.
+       <strong>Concluimos que no hay lugar geométrico.</strong></p>
   </div>
 
   <!-- Ejercicios -->
