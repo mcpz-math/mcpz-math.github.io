@@ -365,8 +365,8 @@
               if (vr !== e.r) { wrong.push('r'); msgs.push('El radio no es correcto: es la raíz cuadrada del lado derecho de la ecuación ordinaria.'); }
               return { wrong: wrong, msgs: msgs, total: 4 };
             },
-            sol: pasos(k1, hc, kc, N) + '<br><strong>Centro (signos contrarios a los de los paréntesis):</strong><br>(' + tn(hc) + ', ' + tn(kc) + ')' +
-                 '<br><strong>Radio (la raíz cuadrada del lado derecho):</strong><br>r = √' + N + '<br>r = <strong>' + e.r + '</strong>' + circleSVG(hc, kc, e.r)
+            sol: circleSVG(hc, kc, e.r) + pasos(k1, hc, kc, N) + '<br><strong>Centro (signos contrarios a los de los paréntesis):</strong><br>(' + tn(hc) + ', ' + tn(kc) + ')' +
+                 '<br><strong>Radio (la raíz cuadrada del lado derecho):</strong><br>r = √' + N + '<br>r = <strong>' + e.r + '</strong>'
           };
         }
         if (e.t === 'C') {   // ¿qué representa?
@@ -382,7 +382,7 @@
               if (ctx.chosen.t === key) return { wrong: [], total: 1 };
               return { wrong: ['t'], msgs: ['Completa cuadrados hasta llegar a (x − h)² + (y − k)² = r² y mira el número de la derecha: si es positivo, es una circunferencia; si es 0, un solo punto; si es negativo, ningún punto.'], total: 1 };
             },
-            sol: pasos(1, hc2, kc2, N2) + '<br>' + interp + (key === 'circ' ? circleSVG(hc2, kc2, Math.round(Math.sqrt(N2))) : '')
+            sol: (key === 'circ' ? circleSVG(hc2, kc2, Math.round(Math.sqrt(N2))) : '') + pasos(1, hc2, kc2, N2) + '<br>' + interp
           };
         }
         // D: ¿es una circunferencia?

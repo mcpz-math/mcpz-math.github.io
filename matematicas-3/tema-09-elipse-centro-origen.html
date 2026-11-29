@@ -511,11 +511,11 @@
 
     Practica.setup({
       id: 'eo', bank: BANK, anchor: 'ejercicios-elipse-origen',
-      card: function (e, n) { var t = tarjeta(e, n); t.body += verGrafica(e); return t; }
+      card: function (e, n) { var t = tarjeta(e, n); t.sol = grafica(e) + t.sol; return t; }   // la gráfica aparece al comprobar, arriba de la solución
     });
 
-    // gráfica de la elipse del ejercicio (se abre con «Ver la gráfica»): vértices, extremos del eje menor y focos
-    function verGrafica(e) {
+    // gráfica de la elipse del ejercicio (se muestra al oprimir Comprobar): vértices, extremos del eje menor y focos
+    function grafica(e) {
       var a, b, v = e.v;
       if (e.t === 'E') { v = e.B > e.A ? 1 : 0; a = Math.sqrt(Math.max(e.A, e.B)); b = Math.sqrt(Math.min(e.A, e.B)); }
       else if (e.t === 'F') { if (e.k === 'fb') { b = e.b; a = Math.sqrt(b * b + e.c * e.c); } else { a = e.a; b = Math.sqrt(a * a - e.c * e.c); } }
@@ -551,8 +551,8 @@
         t += '<text x="157" y="' + (+Y(b) - 5) + '" fill="#3f6b4a">B</text><text x="157" y="' + (+Y(-b) + 13) + '" fill="#3f6b4a">B′</text>';
       }
       s += '<g font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#14301f" stroke="#fff" stroke-width="3" paint-order="stroke">' + t + '</g></svg>';
-      return '<details class="ver-grafica"><summary>Ver la gráfica</summary><div style="text-align:center; margin:0.5rem 0 0.2rem;">' + s +
-             '<div style="font-size:0.78rem; color:#56604f;">V y V′: vértices · F y F′: focos · B y B′: extremos del eje menor (cada cuadrito mide 1 unidad)</div></div></details>';
+      return '<div style="text-align:center; margin:0.5rem 0 0.2rem;">' + s +
+             '<div style="font-size:0.78rem; color:#56604f;">V y V′: vértices · F y F′: focos · B y B′: extremos del eje menor (cada cuadrito mide 1 unidad)</div></div>';
     }
 
     function tarjeta(e, n) {

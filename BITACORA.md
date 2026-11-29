@@ -2284,3 +2284,6 @@ Registro de lo que vamos haciendo, en orden cronológico.
   - Ejemplo 6 (ningún punto): termina con «Concluimos que no hay lugar geométrico.» Los Ejemplos 5 y 6 ahora tienen un cálculo por renglón.
   - Se quitó la sección «Un atajo con fórmulas» (h = −D/2, k = −E/2, r² = h² + k² − F). Pedidos de Carmen.
 - `tema-07-circunferencia-centro-hk.html`, ejercicios: se quitó el botón «Ver la gráfica» (enseñaba la circunferencia antes de resolver). Ahora la gráfica aparece **al oprimir Comprobar**, arriba de la solución paso a paso (antes salía hasta el final). Pedido de Carmen.
+- Regla para todo el sitio: **las gráficas de los ejercicios se muestran al oprimir Comprobar** (arriba de la solución), nunca antes. Pedido de Carmen.
+  - `tema-09-elipse-centro-origen.html`: se quitó el botón «Ver la gráfica»; la gráfica de la elipse (vértices, focos y extremos del eje menor) ahora sale al comprobar.
+  - `tema-07-circunferencia-ecuacion-general.html`: la gráfica ya salía al comprobar, pero al final; ahora va arriba de la solución (sólo cuando la ecuación sí es una circunferencia).
