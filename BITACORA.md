@@ -2287,3 +2287,4 @@ Registro de lo que vamos haciendo, en orden cronológico.
 - Regla para todo el sitio: **las gráficas de los ejercicios se muestran al oprimir Comprobar** (arriba de la solución), nunca antes. Pedido de Carmen.
   - `tema-09-elipse-centro-origen.html`: se quitó el botón «Ver la gráfica»; la gráfica de la elipse (vértices, focos y extremos del eje menor) ahora sale al comprobar.
   - `tema-07-circunferencia-ecuacion-general.html`: la gráfica ya salía al comprobar, pero al final; ahora va arriba de la solución (sólo cuando la ecuación sí es una circunferencia).
+- `matematicas-3/tema-08-parabola-vertice-origen.html`, «Las cuatro direcciones»: debajo de la tabla se agregaron 4 dibujos (y² = 4px con p > 0 y p < 0; x² = 4py con p > 0 y p < 0), cada uno con el vértice V, el foco F, la directriz punteada en naranja y un ejemplo (y² = 8x, y² = −8x, x² = 8y, x² = −8y). En computadora van de dos en dos; en celular, uno debajo de otro. Pedido de Carmen.
