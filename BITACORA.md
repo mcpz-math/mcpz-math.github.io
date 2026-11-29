@@ -2283,3 +2283,4 @@ Registro de lo que vamos haciendo, en orden cronológico.
   - En «Completar cuadrados» se quitó el cuadro del binomio (x + a)² = x² + 2ax + a² con sus dos ejemplos; en su lugar, el recuadro «Antes de seguir: repasa» manda al tema 6 de este curso, Binomio al cuadrado y TCP.
   - Ejemplo 6 (ningún punto): termina con «Concluimos que no hay lugar geométrico.» Los Ejemplos 5 y 6 ahora tienen un cálculo por renglón.
   - Se quitó la sección «Un atajo con fórmulas» (h = −D/2, k = −E/2, r² = h² + k² − F). Pedidos de Carmen.
+- `tema-07-circunferencia-centro-hk.html`, ejercicios: se quitó el botón «Ver la gráfica» (enseñaba la circunferencia antes de resolver). Ahora la gráfica aparece **al oprimir Comprobar**, arriba de la solución paso a paso (antes salía hasta el final). Pedido de Carmen.

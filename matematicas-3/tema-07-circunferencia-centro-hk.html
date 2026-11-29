@@ -437,7 +437,7 @@
       return '<strong>Ecuación ordinaria:</strong><br>' + (conR ? binom('x', hc) + ' + ' + binom('y', kc) + ' = ' + r + '²<br>' : '') + ord(hc, kc, R) + '<br>' +
              '<strong>Desarrolla los binomios:</strong><br>' + expand('x', hc) + ' + ' + expand('y', kc) + ' = ' + R + '<br>' +
              '<strong>Junta los números:</strong><br>' + (hc * hc) + ' + ' + (kc * kc) + ' − ' + R + ' = ' + tn(F) + '<br>' +
-             '<strong>Ecuación general:</strong><br><strong>' + gen(D, E, F) + '</strong>' + circleSVG(hc, kc, Math.round(Math.sqrt(R)));
+             '<strong>Ecuación general:</strong><br><strong>' + gen(D, E, F) + '</strong>';
     }
 
     // ---- tarjeta genérica: casillas numéricas y, si spec.gen existe, una casilla para escribir la ecuación general ----
@@ -460,9 +460,8 @@
                 h.keysHTML(['x²', 'y²', '+', M, '=', '0'], 'g');
         ids.push('g');
       }
-      if (spec.graf) {   // botón para ver la gráfica de la circunferencia del ejercicio
-        body += '<details class="ver-grafica"><summary>Ver la gráfica</summary>' + circleSVG(spec.graf[0], spec.graf[1], spec.graf[2]) + '</details>';
-      }
+      // la gráfica de la circunferencia aparece al oprimir Comprobar, arriba de la solución paso a paso
+      var sol = (spec.graf ? circleSVG(spec.graf[0], spec.graf[1], spec.graf[2]) : '') + spec.sol;
       return {
         head: spec.head,
         body: body,
@@ -486,7 +485,7 @@
           }
           return { wrong: wrong, msgs: msgs, total: total };
         },
-        sol: spec.sol
+        sol: sol
       };
     }
     function F_(f, label, aria, ans, hint) { return { f: f, label: label, aria: aria, ans: ans, hint: hint }; }
@@ -552,7 +551,7 @@
             fields: [F_('h', '', '', hc, centroHint('x', hc)),
                      F_('k', '', '', kc, centroHint('y', kc)),
                      F_('r', 'r =', 'r', e.r, 'El radio no es correcto: es la raíz cuadrada del número de la derecha.')],
-            sol: '<strong>Centro (signos contrarios a los de los paréntesis):</strong><br>(' + tn(hc) + ', ' + tn(kc) + ')<br><strong>Radio (la raíz cuadrada del número de la derecha):</strong><br>r = ' + raiz(String(R)) + '<br>r = <strong>' + e.r + '</strong>' + circleSVG(hc, kc, e.r),
+            sol: '<strong>Centro (signos contrarios a los de los paréntesis):</strong><br>(' + tn(hc) + ', ' + tn(kc) + ')<br><strong>Radio (la raíz cuadrada del número de la derecha):</strong><br>r = ' + raiz(String(R)) + '<br>r = <strong>' + e.r + '</strong>',
             graf: [hc, kc, e.r]
           });
         }
