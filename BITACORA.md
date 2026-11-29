@@ -2313,3 +2313,9 @@ Registro de lo que vamos haciendo, en orden cronológico.
   - D (15): del vértice y el foco, la ecuación; E (15): del foco y la directriz, la ecuación (el vértice a la mitad); F (15): del vértice y la directriz, la ecuación.
   - La ecuación se escribe como (y − 2)² = 8(x + 1) (se acepta con los lados al revés, con ^2 o ²); las pistas dicen si falla la letra al cuadrado, el vértice o el 4p.
   - Al comprobar se muestra la gráfica (vértice, foco, directriz, eje de simetría y extremos del lado recto) y la solución con un cálculo por renglón. Probado en 20 rondas resolviendo bien (10 de 10) y con respuestas equivocadas. Todavía no tiene rúbrica.
+
+## 2026-11-29 (Rúbricas que faltaban en Matemáticas 3)
+- A pedido de Carmen se agregaron rúbricas con la **matriz de niveles** (concretas para las actividades de cada página) en las 7 páginas que tenían actividades y no tenían rúbrica:
+  `tema-02-intervalos-y-desigualdades` (actividad `intervalos`), `tema-03-valor-absoluto` (`valorabsoluto`), `tema-04-definicion` (`funcdefinicion`), `tema-04-constante` (`funcconstante`), `tema-05-x-cuadrada` (`xcuadrada`), `tema-05-ax-cuadrada` (`axcuadrada`) y `tema-08-parabola-vertice-hk` (`parabolahk`). Cada una va al final de la página, antes del botón al siguiente tema.
+- Datos en `materiales-fuente/rubricas-por-actividad.json`; se generaron con `generar-rubricas.ps1` (las rúbricas que ya existían no cambiaron).
+- Siguen sin rúbrica las páginas que todavía no tienen actividades ni ejercicios: inecuaciones lineales (sólo ejemplos en video), parábola: ecuación general, y elipse: introducción, centro (h,k) y ecuación general.

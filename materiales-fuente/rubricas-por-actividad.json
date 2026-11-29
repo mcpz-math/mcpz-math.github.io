@@ -3601,6 +3601,462 @@
       ]
     },
     {
+      "id": "intervalos",
+      "titulo": "Matemáticas 3 · Tema 2 · Intervalos y desigualdades",
+      "file": "matematicas-3/tema-02-intervalos-y-desigualdades.html",
+      "ocurrencia": 0,
+      "evidencia": [
+        "La tabla de la Actividad 1: cada expresión verbal escrita como desigualdad y como intervalo, con su variable dicha.",
+        "Las 15 desigualdades de la Actividad 3 en el cuaderno: el intervalo y su gráfica en la recta numérica, con círculo relleno o vacío en cada extremo.",
+        "La explicación de por qué en ∞ y −∞ siempre va paréntesis y por qué un extremo lleva corchete o paréntesis."
+      ],
+      "errores": [
+        "Usa corchete donde va paréntesis (o al revés): escribe [1.60, ∞) para «más de 1.60 m».",
+        "Pone corchete en ∞ o −∞.",
+        "En −3 > x escribe (−3, ∞) porque no lee la desigualdad al revés (x < −3).",
+        "Dibuja círculo relleno en un extremo que no se incluye, o sombrea hacia el lado contrario en la recta.",
+        "En la situación verbal no dice qué representa la variable o pone el signo contrario («velocidad máxima de 80» como v > 80)."
+      ],
+      "rows": [
+        { "id": "COM",
+          "observar": [
+            "Escribe cada desigualdad y su intervalo con la notación correcta: <, >, ≤, ≥, corchetes, paréntesis e ∞.",
+            "Usa el vocabulario adecuado (desigualdad, intervalo abierto, cerrado, semiabierto, extremo, incluye, no incluye).",
+            "Dibuja la recta numérica con los extremos marcados, círculo relleno o vacío, y la parte sombreada."
+          ],
+          "n1": "Escribe intervalos con símbolos inventados o incompletos y sus rectas no se entienden (sin extremos ni sombreado); casi no usa vocabulario matemático.",
+          "n23": "Escribe la mayoría de los intervalos y rectas, pero con omisiones en la notación (corchete en ∞, círculos que no corresponden) y usa el vocabulario de manera limitada.",
+          "n4": "Escribe con notación correcta casi todas las desigualdades, intervalos y rectas numéricas, y usa el vocabulario adecuado; puede tener una omisión menor.",
+          "n5": "Expresa cada conjunto de tres maneras (desigualdad, intervalo y recta numérica) con notación correcta y explica oralmente o por escrito cómo pasar de una a otra en un caso nuevo." },
+        { "id": "REP_GEO",
+          "observar": [
+            "Ubica los extremos en la recta numérica en el orden correcto (también fracciones y negativos).",
+            "Distingue con círculo relleno el extremo que se incluye y con círculo vacío el que no.",
+            "Sombrea el tramo correcto: entre los extremos, o hacia ∞ o −∞."
+          ],
+          "n1": "Reconoce la recta numérica, pero ubica los extremos en desorden o sin escala y no distingue círculo relleno de vacío.",
+          "n23": "Describe el intervalo en la recta (dónde empieza y dónde termina) y lo dibuja en los casos sencillos, pero se equivoca con los negativos, las fracciones o el sentido del sombreado.",
+          "n4": "Clasifica los intervalos (abierto, cerrado, semiabierto, infinito) y los representa correctamente en la recta, interpretando qué números quedan dentro.",
+          "n5": "Infiere e integra: lee un intervalo en la recta y escribe su desigualdad, y relaciona el intervalo con la situación (por qué en la velocidad empieza en 0)." },
+        { "id": "REP_ALG",
+          "observar": [
+            "Lee y escribe desigualdades en los dos sentidos: −3 > x es lo mismo que x < −3.",
+            "Pasa de la desigualdad al intervalo con el símbolo correcto en cada extremo.",
+            "Trabaja con letras como extremos (a < x ≤ b, x ≥ a)."
+          ],
+          "n1": "Aún no usa correctamente los símbolos de desigualdad: confunde < con > o no sabe qué significa ≤.",
+          "n23": "Hace uso correcto de los símbolos en los casos directos (x > 1, 2 < x < 10), pero se equivoca cuando la desigualdad está escrita al revés o tiene letras.",
+          "n4": "Comprende y maneja las propiedades de las desigualdades: las lee en los dos sentidos y escribe bien todos los intervalos, también con letras y fracciones.",
+          "n5": "Dota de significado y generaliza: explica por qué −3 > x y x < −3 son el mismo conjunto y escribe la regla general para pasar de cualquier desigualdad a su intervalo." },
+        { "id": "MOD",
+          "observar": [
+            "En cada situación de la Actividad 1 identifica la variable (estatura, velocidad, hora, monto) y qué la limita.",
+            "Decide si el extremo se incluye («más de», «máximo», «como límite») y escribe la desigualdad.",
+            "Revisa si su intervalo tiene sentido en la situación (la velocidad no es negativa)."
+          ],
+          "n1": "Usa los números de la situación al azar: no dice cuál es la variable y escribe desigualdades que no corresponden al enunciado.",
+          "n23": "Identifica la variable y el número límite y escribe una desigualdad, pero no siempre distingue si el extremo se incluye ni revisa si el resultado tiene sentido.",
+          "n45": "Identifica la variable y sus límites, escribe la desigualdad y el intervalo que modelan cada situación y revisa que sean razonables (por ejemplo, que la velocidad empiece en 0), corrigiendo lo necesario." },
+        { "id": "ARG",
+          "observar": [
+            "Justifica por qué usa corchete o paréntesis en cada extremo.",
+            "Explica por qué en ∞ y −∞ siempre va paréntesis.",
+            "Comprueba su intervalo con un número de adentro y uno de afuera."
+          ],
+          "n1": "Defiende su respuesta con «así va» o «así lo vi», sin explicar los símbolos.",
+          "n2": "Explica con sus palabras («es más de 1.60, no 1.60 exacto, por eso es paréntesis»), con pocos términos matemáticos.",
+          "n3": "Valida con ejemplos: prueba un número que sí cumple y otro que no para decidir si el extremo va incluido.",
+          "n4": "Explica la estructura del argumento: como la desigualdad es estricta (hipótesis), el extremo no pertenece al conjunto y va paréntesis (conclusión); distingue el caso de ∞.",
+          "n5": "Generaliza: explica la regla para cualquier desigualdad (estricta o no, acotada o no) y por qué ∞ no es un número que se pueda incluir." }
+      ]
+    },
+    {
+      "id": "valorabsoluto",
+      "titulo": "Matemáticas 3 · Tema 3 · Valor absoluto",
+      "file": "matematicas-3/tema-03-valor-absoluto.html",
+      "ocurrencia": 0,
+      "evidencia": [
+        "Las 10 ecuaciones del Ejercicio en clase resueltas en el cuaderno, con los dos casos y los que no tienen solución.",
+        "Las desigualdades con valor absoluto resueltas con el método gráfico: la recta, la «V», la horizontal y el intervalo solución, con la escala indicada.",
+        "La explicación de por qué |x| = −2 no tiene solución y por qué < da un intervalo y > da dos."
+      ],
+      "errores": [
+        "Resuelve sólo el caso positivo: en |5x + 9| = 34 da sólo x = 5.",
+        "Da una solución para |x| = −2 o |x + 3| = −1, en lugar de decir que no tiene.",
+        "No vuelve positiva la parte de abajo de la recta (no hace la «V»).",
+        "Toma la parte de arriba de la horizontal cuando la desigualdad es < (o la de abajo cuando es ≥).",
+        "Usa paréntesis o corchetes al revés en los extremos, o no une con ∪ los dos intervalos.",
+        "No respeta la escala (el número que acompaña a la x) y lee mal los puntos de corte."
+      ],
+      "rows": [
+        { "id": "COM",
+          "observar": [
+            "Escribe los dos casos de cada ecuación, un cálculo por renglón, y la conclusión cuando no hay solución.",
+            "En las desigualdades describe los pasos del método gráfico y escribe la solución como intervalo.",
+            "Rotula su gráfica: ejes, escala, la recta y = …, la «V», la horizontal y los puntos de corte."
+          ],
+          "n1": "Escribe sólo números sueltos como respuesta, sin casos ni procedimiento; su gráfica no tiene escala ni rótulos.",
+          "n23": "Escribe los casos en algunas ecuaciones y en otras sólo el resultado; su gráfica tiene la «V» pero le faltan la escala o los puntos de corte; usa el vocabulario de manera limitada.",
+          "n4": "Escribe los dos casos y el procedimiento en casi todas las ecuaciones, y su gráfica está rotulada con claridad; escribe la solución como intervalo con notación correcta.",
+          "n5": "Expresa su trabajo por diferentes medios (casos algebraicos, gráfica, intervalo y palabras) y explica cómo resolvería una desigualdad nueva con el método gráfico." },
+        { "id": "REP_GEO",
+          "observar": [
+            "Traza la recta de adentro del valor absoluto con la escala indicada y vuelve positiva la parte negativa (la «V»).",
+            "Traza la horizontal y = número y localiza los puntos de corte con la «V».",
+            "Elige la parte de la «V» de abajo (< o ≤) o de arriba (> o ≥) y la proyecta al eje x."
+          ],
+          "n1": "Reconoce la forma de «V» de y = |x|, pero no la obtiene a partir de la recta ni traza la horizontal.",
+          "n23": "Describe y traza la «V» en los casos sencillos, pero se equivoca con la escala, con los puntos de corte o con la parte que debe tomar.",
+          "n4": "Traza correctamente la «V» y la horizontal, interpreta qué parte cumple la desigualdad y lee los puntos de corte en el eje x.",
+          "n5": "Infiere sin graficar cuántos intervalos tendrá la solución y dónde quedan, y lo confirma con la gráfica." },
+        { "id": "REP_ALG",
+          "observar": [
+            "Plantea los dos casos de |ax + b| = c (ax + b = c y ax + b = −c) y los despeja.",
+            "Reconoce que |…| = número negativo no tiene solución y que |…| = 0 tiene una sola.",
+            "Escribe la solución como intervalo o unión de intervalos con el símbolo correcto en cada extremo."
+          ],
+          "n1": "Aún no usa correctamente el valor absoluto: lo quita como si fueran paréntesis y obtiene un solo valor, o da soluciones a ecuaciones que no tienen.",
+          "n23": "Plantea y despeja los dos casos en las ecuaciones sencillas (|x| = 5), pero se equivoca cuando hay coeficientes, cuando el resultado es negativo o al escribir el intervalo.",
+          "n4": "Comprende y maneja las propiedades del valor absoluto: resuelve los dos casos en todas las ecuaciones, identifica las que no tienen solución y escribe bien los intervalos.",
+          "n5": "Dota de significado y generaliza: explica la definición por partes de |x|, por qué hay dos casos y escribe la regla general de |x| < a y |x| > a." },
+        { "id": "ARG",
+          "observar": [
+            "Justifica por qué |x| nunca es negativo y por eso |x| = −2 no tiene solución.",
+            "Explica por qué la solución de < es un intervalo y la de > son dos.",
+            "Comprueba sus resultados sustituyéndolos en la ecuación o desigualdad."
+          ],
+          "n1": "Defiende su respuesta con «así salió», sin relacionarla con la definición de valor absoluto.",
+          "n2": "Explica con sus palabras («el valor absoluto es una distancia y no puede ser negativa»), con pocos términos matemáticos.",
+          "n3": "Valida con ejemplos: sustituye sus soluciones y prueba un número de adentro y otro de afuera del intervalo.",
+          "n4": "Explica la estructura del argumento: como |x| es la distancia al cero (hipótesis), |x| = 5 tiene dos números a esa distancia y |x| = −2 ninguno (conclusión).",
+          "n5": "Generaliza: explica para cualquier |ax + b| comparado con c cuántas soluciones hay según el signo de c y el tipo de desigualdad, y distingue comprobar con ejemplos de demostrar." }
+      ]
+    },
+    {
+      "id": "funcdefinicion",
+      "titulo": "Matemáticas 3 · Tema 4 · Funciones: definición y prueba de la recta vertical",
+      "file": "matematicas-3/tema-04-definicion.html",
+      "ocurrencia": 0,
+      "evidencia": [
+        "La tabla de la Actividad 1: cada situación clasificada como función o relación, con su «porque».",
+        "Los diagramas sagitales de las Actividades 2 y 3 en el cuaderno, con la decisión de si es función o relación.",
+        "La prueba de la recta vertical de la Actividad 4, trazada sobre cada gráfica, y su conclusión."
+      ],
+      "errores": [
+        "Dice que es relación porque dos elementos del dominio llegan al mismo valor (eso sí puede ser función).",
+        "Dice que es función aunque un elemento del dominio tenga dos flechas o dos parejas, como (2, 5) y (2, 9).",
+        "En el diagrama sagital pone dos veces el mismo elemento del dominio en lugar de dos flechas que salen de él.",
+        "En la prueba de la recta vertical usa una recta horizontal, o no prueba en toda la gráfica.",
+        "Clasifica las situaciones sin decir cuál es la entrada y cuál la salida."
+      ],
+      "rows": [
+        { "id": "COM",
+          "observar": [
+            "Escribe para cada caso si es función o relación y el «porque» con sus palabras.",
+            "Dibuja los diagramas sagitales con el dominio, el contradominio y las flechas claras.",
+            "Usa el vocabulario adecuado (función, relación, dominio, contradominio, imagen, recta vertical)."
+          ],
+          "n1": "Escribe sólo «función» o «relación» sin explicar, y sus diagramas no se entienden; casi no usa vocabulario matemático.",
+          "n23": "Explica algunos casos y otros no; sus diagramas sagitales tienen omisiones (falta un elemento o una flecha) y usa el vocabulario de manera limitada.",
+          "n4": "Explica casi todos los casos con claridad, dibuja diagramas sagitales completos y usa el vocabulario adecuado; puede tener una omisión menor.",
+          "n5": "Expresa la misma relación por diferentes medios (situación, pares, diagrama sagital y gráfica) y explica cómo decidir si cualquier relación nueva es función." },
+        { "id": "REP_GEO",
+          "observar": [
+            "Traduce cada conjunto de pares a un diagrama sagital correcto.",
+            "Traza rectas verticales sobre cada gráfica de la Actividad 4 y cuenta los cortes.",
+            "Relaciona «más de un corte» con «un valor de x con dos valores de y»."
+          ],
+          "n1": "Reconoce los diagramas y las gráficas, pero no sabe cómo usarlos para decidir.",
+          "n23": "Describe los diagramas y hace la prueba de la recta vertical en los casos claros, pero se equivoca en las gráficas que se cortan en pocos puntos o en los diagramas con flechas repetidas.",
+          "n4": "Clasifica correctamente todos los diagramas y gráficas usando la flecha única y la prueba de la recta vertical, e interpreta qué significa un corte doble.",
+          "n5": "Integra las representaciones: explica por qué la prueba de la recta vertical es la misma idea que «una sola flecha por elemento» y dibuja ejemplos propios de función y de relación." },
+        { "id": "MOD",
+          "observar": [
+            "En cada situación de la Actividad 1 identifica la entrada (por ejemplo, el número de copias) y la salida (el precio).",
+            "Decide si a cada entrada le corresponde una sola salida.",
+            "Revisa su respuesta pensando en un ejemplo concreto de la situación."
+          ],
+          "n1": "Clasifica las situaciones al azar, sin identificar qué es la entrada y qué es la salida.",
+          "n23": "Identifica la entrada y la salida en las situaciones sencillas (copias y precio), pero se confunde en las que dependen de cómo se lea (persona y teléfono, maestro y asignatura).",
+          "n45": "Identifica en todas las situaciones la entrada y la salida, decide si a cada entrada le toca una sola salida y revisa su decisión con ejemplos concretos, cambiando su respuesta si encuentra un contraejemplo." },
+        { "id": "ARG",
+          "observar": [
+            "Justifica cada «función» o «relación» con la definición (a cada elemento del dominio, uno y sólo uno).",
+            "Da un contraejemplo cuando dice que es relación (el elemento que tiene dos imágenes).",
+            "Explica por qué que dos elementos lleguen al mismo valor no impide que sea función."
+          ],
+          "n1": "Defiende su decisión con «porque sí» o «se ve», sin usar la definición.",
+          "n2": "Explica con sus palabras («el 2 tiene dos flechas»), con pocos términos matemáticos.",
+          "n3": "Valida con ejemplos y no-ejemplos: señala el elemento con dos imágenes o muestra que todos tienen una sola.",
+          "n4": "Explica la estructura del argumento: parte de la definición (hipótesis), revisa cada elemento del dominio y concluye; distingue «dos flechas que salen» de «dos flechas que llegan».",
+          "n5": "Generaliza: explica por qué la prueba de la recta vertical funciona para cualquier gráfica y distingue convencerse con algunos puntos de revisar todo el dominio." }
+      ]
+    },
+    {
+      "id": "funcconstante",
+      "titulo": "Matemáticas 3 · Tema 4 · Función constante",
+      "file": "matematicas-3/tema-04-constante.html",
+      "ocurrencia": 0,
+      "evidencia": [
+        "La tabla de la Actividad 1 completa y la gráfica de f(x) = 3 en el cuaderno.",
+        "Las evaluaciones de la Actividad 2, las decisiones con su porqué de la Actividad 3 y las funciones de la Actividad 4.",
+        "La situación inventada de la Actividad 5 con su función y su gráfica."
+      ],
+      "errores": [
+        "En la tabla de f(x) = 3 escribe valores distintos (sustituye x en algún lado) en lugar de 3 siempre.",
+        "Grafica f(x) = c como recta vertical, o como una recta que pasa por el origen.",
+        "Dice que y = 2x o x = 5 son funciones constantes.",
+        "En la Actividad 4 toma la x del punto en lugar de la y.",
+        "En la Actividad 5 propone una situación en la que la cantidad sí cambia."
+      ],
+      "rows": [
+        { "id": "COM",
+          "observar": [
+            "Completa la tabla y escribe las evaluaciones con notación de función: f(5) = −4.",
+            "Rotula su gráfica (ejes, escala y la recta y = c).",
+            "Explica con sus palabras por qué cada expresión es o no es constante."
+          ],
+          "n1": "Escribe valores sueltos sin la notación f(x) y su gráfica no tiene ejes ni escala; casi no explica.",
+          "n23": "Completa la tabla y algunas evaluaciones con notación correcta, pero explica poco y su gráfica tiene omisiones (sin escala o sin rótulo).",
+          "n4": "Escribe la tabla, las evaluaciones y las funciones con notación correcta, explica con claridad cada decisión y su gráfica está rotulada.",
+          "n5": "Expresa la función constante por diferentes medios (situación, tabla, expresión y gráfica) y explica cómo reconocerla en cualquiera de ellos." },
+        { "id": "REP_GEO",
+          "observar": [
+            "Grafica f(x) = c como recta horizontal que corta al eje y en c.",
+            "Relaciona la gráfica con la prueba de la recta vertical (sí es función).",
+            "Lee de la gráfica el valor constante y la ubica a la altura correcta."
+          ],
+          "n1": "Reconoce una recta, pero la dibuja inclinada o vertical.",
+          "n23": "Describe la gráfica como recta horizontal y la dibuja en los casos positivos, pero se equivoca con los valores negativos o la escala.",
+          "n4": "Grafica correctamente cualquier función constante e interpreta por qué es horizontal y por qué sí pasa la prueba de la recta vertical.",
+          "n5": "Distingue y = c (función) de x = c (no es función) en la gráfica y explica la diferencia con la prueba de la recta vertical." },
+        { "id": "REP_ALG",
+          "observar": [
+            "Evalúa f(x) = c para cualquier valor de x y obtiene siempre c.",
+            "Decide si una expresión es constante (y = 7 sí; y = 2x no).",
+            "Escribe la función constante a partir de un punto, usando la y del punto."
+          ],
+          "n1": "Aún no usa correctamente la notación: sustituye x en un lugar donde no aparece o cambia el valor de c.",
+          "n23": "Evalúa correctamente la función, pero se confunde al decidir si una expresión es constante o al escribirla a partir de un punto.",
+          "n4": "Comprende y maneja la función constante: evalúa, decide y escribe la función a partir de un punto sin errores.",
+          "n5": "Dota de significado: explica por qué en f(x) = c la x no aparece y por eso el resultado no cambia, y lo relaciona con la recta horizontal." },
+        { "id": "MOD",
+          "observar": [
+            "En la Actividad 5 propone una situación real en la que una cantidad no cambia.",
+            "Identifica la variable de entrada y el valor constante y escribe la función.",
+            "Revisa que su gráfica tenga sentido en la situación (por ejemplo, sólo valores positivos)."
+          ],
+          "n1": "Propone una situación sin relación con la función constante o no la propone.",
+          "n23": "Propone una situación correcta y escribe la función, pero no identifica bien la variable o no revisa su gráfica.",
+          "n45": "Propone una situación real, identifica la variable y el valor constante, escribe la función, hace su gráfica y revisa que todo sea razonable en el contexto." },
+        { "id": "ARG",
+          "observar": [
+            "Justifica en la Actividad 3 por qué cada expresión es o no es constante.",
+            "Explica por qué la función constante sí es función.",
+            "Da ejemplos y no-ejemplos de funciones constantes."
+          ],
+          "n1": "Defiende su respuesta con «porque sí» o «así se ve».",
+          "n2": "Explica con sus palabras («siempre da 7»), con pocos términos matemáticos.",
+          "n3": "Valida con ejemplos: evalúa varias x para mostrar que el resultado no cambia, y da no-ejemplos como y = 2x.",
+          "n4": "Explica la estructura del argumento: como la expresión no depende de x (hipótesis), todas las x dan el mismo valor y la gráfica es horizontal (conclusión).",
+          "n5": "Generaliza: explica para cualquier c por qué f(x) = c es función y x = c no lo es, y distingue probar con algunos valores de justificar para todos." }
+      ]
+    },
+    {
+      "id": "xcuadrada",
+      "titulo": "Matemáticas 3 · Tema 5 · La función f(x) = x²",
+      "file": "matematicas-3/tema-05-x-cuadrada.html",
+      "ocurrencia": 0,
+      "evidencia": [
+        "Las evaluaciones de la Actividad 1 en el cuaderno, también con negativos y fracciones.",
+        "La decisión con su cálculo de la Actividad 2 (si cada punto está en la parábola).",
+        "Los dos valores de x de la Actividad 3 y la gráfica de f(x) = x² con su tabla."
+      ],
+      "errores": [
+        "Calcula (−3)² = −9, o −3² cuando debe elevar el número negativo.",
+        "Eleva al cuadrado una fracción multiplicando sólo el numerador.",
+        "En la Actividad 2 compara el valor de x con y en lugar de x² con y.",
+        "En x² = 16 da sólo x = 4 y olvida x = −4.",
+        "Dibuja la gráfica con picos (en forma de «V») o sin simetría."
+      ],
+      "rows": [
+        { "id": "COM",
+          "observar": [
+            "Escribe cada evaluación con su cálculo: f(−3) = (−3)², f(−3) = 9.",
+            "Explica en la Actividad 2 si el punto está o no en la parábola, con el cálculo.",
+            "Hace la tabla y rotula su gráfica (ejes, escala y el vértice)."
+          ],
+          "n1": "Escribe sólo resultados, sin cálculos ni notación de función, y su gráfica no tiene tabla ni rótulos.",
+          "n23": "Escribe algunos cálculos y otros no; su tabla y su gráfica tienen omisiones y usa el vocabulario (vértice, simetría, mínimo) de manera limitada.",
+          "n4": "Escribe todos los cálculos con notación correcta, explica sus decisiones y su gráfica está hecha a partir de la tabla y rotulada.",
+          "n5": "Expresa f(x) = x² por diferentes medios (tabla, gráfica, expresión y palabras) y explica cómo usar cada uno para responder una pregunta nueva." },
+        { "id": "REP_GEO",
+          "observar": [
+            "Ubica los puntos de la tabla y los une con una curva suave (parábola).",
+            "Reconoce el vértice (0, 0), el eje de simetría x = 0 y que abre hacia arriba.",
+            "Usa la simetría para ubicar puntos con x negativa."
+          ],
+          "n1": "Conoce la forma de la parábola, pero la dibuja sin tabla o uniendo los puntos con rectas.",
+          "n23": "Describe la parábola (vértice, simetría) y la dibuja con algunos puntos bien ubicados, pero con errores en los puntos de x negativa o en la escala.",
+          "n4": "Grafica correctamente la parábola a partir de la tabla e interpreta su vértice, su eje de simetría y su valor mínimo.",
+          "n5": "Usa la gráfica para anticipar respuestas: sabe sin calcular que dos x opuestas dan el mismo valor y explica por qué no hay x con x² negativo." },
+        { "id": "REP_ARI",
+          "observar": [
+            "Eleva al cuadrado enteros, negativos, fracciones y decimales correctamente.",
+            "Compara x² con el valor de y para decidir si el punto está en la parábola.",
+            "Encuentra los dos números cuyo cuadrado da un resultado (raíz positiva y negativa)."
+          ],
+          "n1": "Eleva al cuadrado de manera mecánica sólo los enteros positivos; con negativos o fracciones se equivoca.",
+          "n23": "Comprende el cuadrado de enteros y negativos, pero se equivoca con las fracciones o al regresar del resultado a los dos valores de x.",
+          "n4": "Maneja el cuadrado de enteros, negativos y fracciones, y asocia cada resultado con sus dos valores de x (positivo y negativo).",
+          "n5": "Combina representaciones (decimal, fracción, raíz) y elige la más adecuada para cada cálculo, justificando su elección." },
+        { "id": "ARG",
+          "observar": [
+            "Justifica por qué (−3)² y 3² dan lo mismo.",
+            "Explica por qué x² = 16 tiene dos soluciones y x² = −4 no tiene.",
+            "Comprueba en la Actividad 2 sustituyendo el punto."
+          ],
+          "n1": "Defiende sus resultados con «así sale», sin explicar.",
+          "n2": "Explica con sus palabras («menos por menos da más»), con pocos términos matemáticos.",
+          "n3": "Valida con ejemplos: prueba con varios pares de x opuestas y muestra puntos que sí y que no están en la parábola.",
+          "n4": "Explica la estructura del argumento: como el cuadrado de cualquier número es positivo o cero (hipótesis), la parábola nunca baja del eje x y es simétrica (conclusión).",
+          "n5": "Generaliza: explica para cualquier x por qué f(−x) = f(x) y relaciona esa propiedad con la simetría de la gráfica." }
+      ]
+    },
+    {
+      "id": "axcuadrada",
+      "titulo": "Matemáticas 3 · Tema 5 · La función f(x) = ax²",
+      "file": "matematicas-3/tema-05-ax-cuadrada.html",
+      "ocurrencia": 0,
+      "evidencia": [
+        "La tabla comparativa de la Actividad 1 completa en el cuaderno.",
+        "Las gráficas de los Ejercicios con hacia dónde abre, si tiene mínimo o máximo y si es más cerrada o más abierta que x².",
+        "Las evaluaciones de la Actividad 2 y el valor de a de la Actividad 3, con su cálculo."
+      ],
+      "errores": [
+        "Multiplica antes de elevar al cuadrado: en f(−2) = 3(−2)² calcula (−6)² = 36.",
+        "Dice que a negativo hace la parábola más abierta (confunde el signo con el tamaño de a).",
+        "Dice que con a = 1/2 la parábola es más cerrada que x².",
+        "Para encontrar a divide x entre y, o y entre x sin elevar al cuadrado.",
+        "Dibuja la parábola con a negativo abriendo hacia arriba."
+      ],
+      "rows": [
+        { "id": "COM",
+          "observar": [
+            "Completa las tablas y escribe cada evaluación con su cálculo, primero el cuadrado y después la multiplicación.",
+            "Escribe para cada gráfica hacia dónde abre, si tiene mínimo o máximo y si es más cerrada o más abierta que x².",
+            "Rotula sus gráficas (ejes, escala, la función de referencia x²)."
+          ],
+          "n1": "Escribe sólo resultados, sin cálculos, y sus gráficas no tienen tabla ni rótulos.",
+          "n23": "Escribe algunos cálculos y descripciones y otros no; sus gráficas tienen omisiones y usa el vocabulario de manera limitada.",
+          "n4": "Escribe los cálculos con notación correcta y describe con claridad cada gráfica con el vocabulario adecuado (abre, máximo, mínimo, más cerrada, más abierta).",
+          "n5": "Expresa el efecto de a por diferentes medios (tabla, gráfica y palabras) y explica cómo cambiaría la gráfica para un valor de a nuevo." },
+        { "id": "REP_GEO",
+          "observar": [
+            "Grafica f(x) = ax² junto a x² y compara la abertura.",
+            "Reconoce que con a negativo abre hacia abajo y tiene máximo.",
+            "Reconoce que con |a| > 1 es más cerrada y con |a| < 1 es más abierta."
+          ],
+          "n1": "Dibuja todas las parábolas iguales, sin relación con el valor de a.",
+          "n23": "Describe el efecto del signo de a, pero se equivoca con la abertura (sobre todo con fracciones) o en la escala de la gráfica.",
+          "n4": "Clasifica las parábolas por el signo y el tamaño de a e interpreta cómo se ve cada una respecto a x².",
+          "n5": "Infiere la forma de la parábola sólo con ver a y la confirma con la gráfica, explicando por qué el vértice sigue en (0, 0)." },
+        { "id": "REP_ALG",
+          "observar": [
+            "Evalúa ax² respetando el orden: primero el cuadrado, después por a (también con a negativo o fracción).",
+            "Despeja a de y = ax² con un punto: a = y ÷ x².",
+            "Comprueba el valor de a sustituyendo el punto."
+          ],
+          "n1": "Aún no usa correctamente la expresión: multiplica antes de elevar o pierde el signo de a.",
+          "n23": "Evalúa correctamente en los casos con a entero positivo, pero se equivoca con a negativo, con fracciones o al despejar a.",
+          "n4": "Comprende y maneja la expresión ax²: evalúa en todos los casos y encuentra a a partir de un punto sin errores.",
+          "n5": "Dota de significado: explica por qué a cambia la abertura (multiplica todas las alturas de x²) y su signo la voltea." },
+        { "id": "ARG",
+          "observar": [
+            "Justifica por qué la parábola es más cerrada o más abierta usando las tablas.",
+            "Explica por qué con a negativo hay un máximo.",
+            "Comprueba su valor de a con el punto dado."
+          ],
+          "n1": "Defiende su descripción con «así se ve», sin usar las tablas ni el valor de a.",
+          "n2": "Explica con sus palabras («el 3 hace que suba más rápido»), con pocos términos matemáticos.",
+          "n3": "Valida con ejemplos: compara los valores de la tabla de x² y de ax² para varios x.",
+          "n4": "Explica la estructura del argumento: como cada valor de x² se multiplica por a (hipótesis), con |a| > 1 los puntos suben más rápido y la parábola es más cerrada (conclusión).",
+          "n5": "Generaliza para cualquier a (positivo, negativo, mayor o menor que 1) y distingue comprobar con algunos puntos de explicar para todos." }
+      ]
+    },
+    {
+      "id": "parabolahk",
+      "titulo": "Matemáticas 3 · Tema 8 · Parábola con vértice en (h,k)",
+      "file": "matematicas-3/tema-08-parabola-vertice-hk.html",
+      "ocurrencia": 0,
+      "evidencia": [
+        "Los ejercicios al azar de la página resueltos en el cuaderno, un cálculo por renglón: el vértice, 4p = …, p = …, el foco, la directriz, el eje, el lado recto y la ecuación.",
+        "La gráfica de al menos una parábola en hoja cuadriculada: vértice, foco, directriz, eje de simetría y extremos del lado recto bien ubicados.",
+        "La justificación de al menos tres ejercicios: de dónde salen h y k, hacia dónde abre y cómo obtuvo p a partir del foco o de la directriz."
+      ],
+      "errores": [
+        "Toma el vértice con los mismos signos de los paréntesis: de (y − 2)² = 8(x + 1) dice V(1, −2).",
+        "Confunde p con 4p, o escribe la ecuación con p en lugar de 4p.",
+        "Escribe el foco como (p, 0) sin sumar h, o suma p a la coordenada equivocada.",
+        "Escribe la directriz con h + p en lugar de h − p.",
+        "Confunde el eje de simetría con la directriz, o escribe x = k cuando es y = k.",
+        "Con el foco y la directriz no ubica el vértice a la mitad, o mide p desde la directriz.",
+        "Toma el signo de p sin fijarse hacia dónde queda el foco respecto al vértice."
+      ],
+      "rows": [
+        { "id": "COM",
+          "observar": [
+            "Escribe en el cuaderno los cálculos de cada ejercicio, uno en cada renglón (h, k, 4p, p, el foco, la directriz y la sustitución en la ecuación).",
+            "Usa el vocabulario adecuado (vértice, foco, directriz, eje de simetría, lado recto, ecuación ordinaria).",
+            "Rotula su gráfica con el vértice, el foco, la directriz, el eje y los extremos del lado recto."
+          ],
+          "n1": "Escribe sólo los resultados en la página, sin cálculos en el cuaderno, y casi no usa vocabulario matemático; su gráfica no tiene rótulos.",
+          "n23": "Escribe algunos cálculos pero omite otros (por ejemplo, no muestra cómo obtiene h y k o el foco) y usa el vocabulario de manera limitada; a su gráfica le faltan la directriz o el eje.",
+          "n4": "Escribe los cálculos renglón por renglón en casi todos los ejercicios, con el vocabulario adecuado, y su gráfica está rotulada con claridad; puede tener una omisión menor.",
+          "n5": "Expresa su trabajo por diferentes medios (ecuación, cálculos, gráfica y palabras) con notación correcta y explica cómo obtendría los elementos o la ecuación de una parábola nueva." },
+        { "id": "REP_GEO",
+          "observar": [
+            "Ubica el vértice (h, k) y, desde él, el foco a p unidades hacia donde abre y la directriz a p unidades del otro lado.",
+            "Traza el eje de simetría por el vértice y el foco, y los extremos del lado recto a 2|p| del eje.",
+            "Dibuja la curva por el vértice y los extremos del lado recto, abierta hacia el foco."
+          ],
+          "n1": "Sabe que la parábola tiene forma de U, pero la dibuja con el vértice en el origen o sin ubicar el foco y la directriz.",
+          "n23": "Ubica el vértice y dibuja la parábola en los casos sencillos, pero se equivoca al ubicar el foco o la directriz (los mide desde el origen) o con los extremos del lado recto.",
+          "n4": "Ubica correctamente el vértice, el foco, la directriz, el eje y los extremos del lado recto, e interpreta hacia dónde abre la parábola.",
+          "n5": "Infiere e integra: explica que la parábola es la de vértice en el origen trasladada h y k, y anticipa dónde quedarán sus elementos antes de graficar." },
+        { "id": "REP_ALG",
+          "observar": [
+            "Lee h y k con el signo contrario al de los paréntesis y obtiene p dividiendo el coeficiente entre 4.",
+            "Calcula el foco (h + p, k) o (h, k + p), la directriz x = h − p o y = k − p y el eje y = k o x = h.",
+            "Escribe la ecuación a partir del vértice y el foco, del foco y la directriz o del vértice y la directriz."
+          ],
+          "n1": "Aún no usa correctamente las expresiones: copia los signos de los paréntesis como vértice, toma el coeficiente como p o no sabe qué forma usar.",
+          "n23": "Hace uso correcto de la ecuación en los casos directos (de la ecuación al vértice y a p), pero se equivoca al sumar p para el foco, con el signo de la directriz o al escribir la ecuación.",
+          "n4": "Comprende y maneja la ecuación ordinaria: obtiene todos los elementos y escribe la ecuación desde cualquiera de los datos, con los signos correctos.",
+          "n5": "Dota de significado y generaliza: explica por qué al cambiar x por x − h la parábola se mueve h unidades y deduce las fórmulas del foco y la directriz desde las de vértice en el origen." },
+        { "id": "MOD",
+          "observar": [
+            "Identifica qué le dan (la ecuación, el vértice y el foco, el foco y la directriz, o el vértice y la directriz) y qué le piden.",
+            "Decide si el eje es horizontal o vertical a partir de los datos y obtiene p con su signo.",
+            "Revisa si su resultado es razonable: el foco queda hacia donde abre y la directriz del otro lado, a la misma distancia del vértice."
+          ],
+          "n1": "Aplica fórmulas al azar: usa la forma equivocada o copia los números de los datos sin decidir qué representan, y no revisa su resultado.",
+          "n23": "Reconoce los datos y llega a la ecuación en los casos sencillos (vértice y foco), pero se equivoca cuando le dan la directriz o no revisa la posición del foco.",
+          "n45": "Identifica los datos, decide la forma de la ecuación, obtiene el vértice y p en todos los casos y revisa su resultado (compara la posición del foco y la directriz con el vértice), corrigiendo sus errores." },
+        { "id": "ARG",
+          "observar": [
+            "Justifica por qué h y k tienen el signo contrario al de los paréntesis.",
+            "Explica por qué el vértice está a la mitad entre el foco y la directriz.",
+            "Verifica su ecuación con la gráfica o sustituyendo un extremo del lado recto."
+          ],
+          "n1": "Defiende su respuesta con frases como «así salió», sin explicar los signos ni verificar.",
+          "n2": "Explica con sus palabras («x + 1 es x menos menos 1, por eso h = −1»), con pocos términos matemáticos.",
+          "n3": "Valida con ejemplos: sustituye un extremo del lado recto o compara con la gráfica, y da ejemplos y no-ejemplos de puntos de la parábola.",
+          "n4": "Explica la estructura del argumento: como el foco y la directriz están a la misma distancia del vértice (hipótesis), el vértice está a la mitad y p es esa distancia con signo (conclusión).",
+          "n5": "Elabora una cadena de argumentos que generaliza: relaciona la ecuación con vértice (h, k) con la de vértice en el origen por traslación y distingue comprobar con un dibujo de demostrar." }
+      ]
+    },
+    {
       "id": "parabolaorigen",
       "titulo": "Matemáticas 3 · Tema 8 · Parábola con vértice en (0,0)",
       "file": "matematicas-3/tema-08-parabola-vertice-origen.html",
