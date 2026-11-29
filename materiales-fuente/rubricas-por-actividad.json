@@ -3440,6 +3440,88 @@
           "n5": "Elabora una cadena de argumentos que generaliza: relaciona la suma constante 2a de la definición con a² = b² + c² y con la ecuación, y explica qué pasa cuando a = b (circunferencia). Distingue convencerse con un dibujo de demostrar."
         }
       ]
+    },
+    {
+      "id": "parabolaorigen",
+      "titulo": "Matemáticas 3 · Tema 8 · Parábola con vértice en (0,0)",
+      "file": "matematicas-3/tema-08-parabola-vertice-origen.html",
+      "ocurrencia": 0,
+      "evidencia": [
+        "Los ejercicios al azar de la página resueltos en el cuaderno, un cálculo por renglón: 4p = …, p = …, el foco, la directriz, el lado recto y la ecuación.",
+        "La gráfica de al menos una parábola hecha a mano en hoja cuadriculada: vértice en el origen, foco, directriz y extremos del lado recto bien ubicados, y una curva abierta hacia el lado correcto.",
+        "La justificación de al menos tres ejercicios: por qué abre hacia ese lado, de dónde sale el signo de la directriz y, en los de un punto, cómo despejó p."
+      ],
+      "errores": [
+        "Confunde p con 4p: en y² = 12x dice que p = 12 (no divide entre 4), o escribe la ecuación con p en lugar de 4p (x² = 5y cuando el foco es (0, 5)).",
+        "Decide hacia dónde abre por la letra que no está al cuadrado: en y² = 8x dice que abre hacia arriba.",
+        "Pone el foco sobre el eje equivocado: en x² = 4py escribe (p, 0) en lugar de (0, p).",
+        "Escribe la directriz con el mismo signo que el foco (x = p en lugar de x = −p), o como recta horizontal cuando debe ser vertical.",
+        "Toma el lado recto como p o como 2p, o le deja el signo negativo (LR = −12).",
+        "Ubica los extremos del lado recto a p del eje en lugar de 2|p|, o no los pone a la altura del foco.",
+        "En los ejercicios de un punto sustituye x en lugar de y (o al revés), o se equivoca al elevar al cuadrado un número negativo."
+      ],
+      "rows": [
+        {
+          "id": "COM",
+          "observar": [
+            "Escribe en el cuaderno los cálculos que lo llevan a cada respuesta, uno en cada renglón (4p = …, p = …, la directriz, LR = |4p| y la sustitución del punto).",
+            "Usa el vocabulario adecuado (vértice, foco, directriz, eje, lado recto, abre hacia la derecha, izquierda, arriba o abajo).",
+            "Rotula su gráfica: el vértice, el foco, la directriz y los extremos del lado recto."
+          ],
+          "n1": "Escribe sólo los resultados en la página, sin cálculos en el cuaderno, y casi no usa vocabulario matemático; su gráfica no tiene rótulos o no se entiende. No usa ningún apoyo, como un dibujo o una tabla.",
+          "n23": "Escribe algunos cálculos pero omite otros (por ejemplo, no muestra cómo obtiene p o la directriz) y usa el vocabulario de manera limitada; su gráfica tiene el vértice y el foco pero le falta la directriz o el lado recto.",
+          "n4": "Escribe los cálculos renglón por renglón en casi todos los ejercicios, con el vocabulario adecuado, y explica con claridad hacia dónde abre la parábola. Su gráfica está rotulada con claridad; puede tener una omisión menor.",
+          "n5": "Expresa su trabajo por diferentes medios (ecuación, cálculos, gráfica y palabras) con notación correcta, y explica de manera oral o escrita cómo obtendría los elementos o la ecuación de una parábola nueva."
+        },
+        {
+          "id": "REP_GEO",
+          "observar": [
+            "Ubica el foco sobre el eje de la parábola, p unidades del vértice, y traza la directriz del otro lado, a la misma distancia.",
+            "Ubica los extremos del lado recto a la altura del foco y a 2|p| del eje, uno de cada lado.",
+            "Une los puntos con una curva suave que pasa por el vértice y abre hacia el lado del foco, sin tocar la directriz."
+          ],
+          "n1": "Sabe que la parábola es una curva en forma de U, pero la dibuja a mano libre sin ubicar el foco ni la directriz, o abierta hacia el lado equivocado.",
+          "n23": "Describe la parábola (vértice en el origen, foco y directriz) y la dibuja en los casos sencillos, pero se equivoca al ubicar la directriz o los extremos del lado recto, o confunde las parábolas que abren a los lados con las que abren arriba o abajo.",
+          "n4": "Ubica correctamente el vértice, el foco, la directriz y los extremos del lado recto, e interpreta en el dibujo hacia dónde abre la parábola. La curva es suave y pasa por esos puntos.",
+          "n5": "Infiere e integra las relaciones: sin graficar anticipa cómo se verá la parábola (hacia dónde abre, qué tan abierta según |4p|, dónde quedan el foco y la directriz) y lo confirma con la gráfica."
+        },
+        {
+          "id": "REP_ALG",
+          "observar": [
+            "Reconoce la forma y² = 4px o x² = 4py y obtiene p dividiendo el coeficiente entre 4, con su signo.",
+            "Escribe el foco (p, 0) o (0, p) y la directriz x = −p o y = −p según la letra al cuadrado.",
+            "Escribe la ecuación a partir del foco, de la directriz o de un punto: sustituye, despeja p y pone 4p como coeficiente."
+          ],
+          "n1": "Aún no usa correctamente las expresiones algebraicas: toma el coeficiente como p, no reconoce qué letra va al cuadrado o no sabe cómo escribir la ecuación desde el foco o la directriz.",
+          "n23": "Hace uso de la sintaxis y la semántica del lenguaje algebraico en los casos directos (de la ecuación a p y al foco), pero se equivoca con el signo de la directriz, al escribir la ecuación con p en lugar de 4p o al despejar p con un punto.",
+          "n4": "Comprende y maneja las propiedades del lenguaje algebraico: obtiene p, el foco, la directriz, el lado recto y sus extremos; escribe la ecuación desde el foco, desde la directriz o desde un punto, con el signo correcto.",
+          "n5": "Dota de significado y generaliza las propiedades: explica por qué el coeficiente es 4p (de la definición PF = PD), por qué la directriz tiene el signo contrario al foco y por qué el lado recto mide |4p|."
+        },
+        {
+          "id": "MOD",
+          "observar": [
+            "Identifica qué le dan (la ecuación, el foco, la directriz o un punto) y qué le piden antes de empezar.",
+            "Decide la forma de la ecuación (y² = 4px o x² = 4py) a partir del dato y de hacia dónde abre, y obtiene p con un procedimiento correcto.",
+            "Revisa si su resultado es razonable: el foco queda del lado hacia donde abre, la directriz del otro lado y el punto dado cumple la ecuación."
+          ],
+          "n1": "Aplica fórmulas al azar: usa y² = 4px cuando la parábola abre hacia arriba o copia el número del foco sin decidir qué forma usar, y no revisa su resultado.",
+          "n23": "Reconoce qué datos tiene y llega a la ecuación en los casos sencillos (a partir del foco), pero se equivoca cuando le dan la directriz o un punto, o no revisa si el foco y la directriz quedan del lado correcto.",
+          "n45": "Identifica los datos, decide la forma de la ecuación, obtiene p y la ecuación correctas en todos los casos y revisa su resultado (sustituye el punto, compara la posición del foco y la directriz). Detecta y corrige sus errores y resuelve una situación nueva con el mismo método."
+        },
+        {
+          "id": "ARG",
+          "observar": [
+            "Justifica hacia dónde abre la parábola señalando la letra al cuadrado y el signo del coeficiente, no sólo dice la respuesta.",
+            "Verifica su ecuación sustituyendo un extremo del lado recto o el punto dado.",
+            "Explica por qué el vértice queda a la mitad entre el foco y la directriz."
+          ],
+          "n1": "Defiende su respuesta con frases como «así se ve» o «me salió», sin señalar la letra al cuadrado ni el signo, y sin verificar.",
+          "n2": "Explica con sus palabras («la y está al cuadrado y el número es negativo, por eso abre a la izquierda») por qué decidió así, con pocos términos matemáticos.",
+          "n3": "Valida con ejemplos: sustituye los extremos del lado recto o el punto dado para comprobar que cumplen su ecuación y da ejemplos y no-ejemplos de puntos de la parábola.",
+          "n4": "Explica la estructura del argumento: como la letra al cuadrado es y y p es negativo (hipótesis), el foco está a la izquierda del vértice y la parábola abre hacia la izquierda (conclusión). Verifica su conclusión sustituyendo un punto.",
+          "n5": "Elabora una cadena de argumentos que generaliza: deduce y² = 4px a partir de PF = PD, explica por qué el lado recto mide |4p| y qué cambia al intercambiar x con y. Distingue convencerse con un dibujo de demostrar."
+        }
+      ]
     }
   ]
 }
