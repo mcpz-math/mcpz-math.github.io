@@ -50,6 +50,10 @@ y Karla (texto). Estilos compartidos en `assets/style.css`.
   Pedido de Carmen (2026-11-28). En los ejemplos se usa `<span class="calc">` con un `<span>` por renglón
   (estilo en `assets/style.css`); en las soluciones de los ejercicios generados con JS, un `<br>` por renglón.
 
+## Gráficas de los ejercicios
+- **La gráfica de un ejercicio se muestra al oprimir Comprobar**, arriba de la solución paso a paso; nunca
+  antes (no poner botones tipo «Ver la gráfica» que la enseñen antes de resolver). Pedido de Carmen (2026-11-29).
+
 ## Geometría plana
 - Todas las construcciones se hacen **con regla y compás, sin medir**: la regla sólo sirve para
   trazar rectas. No se dan medidas de los lados (no hace falta conocerlas). Por ejemplo, el punto
