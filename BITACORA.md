@@ -2269,3 +2269,7 @@ Registro de lo que vamos haciendo, en orden cronológico.
   - `tema-08-parabola-vertice-hk.html` (ecuación ordinaria, figura y ejemplos 6 a 9);
   - `tema-08-parabola-ecuacion-general.html` (pasos y ejemplos 10 a 14).
 - Cada página tiene su parte del Resumen y el botón al siguiente subtema (la última lleva a Elipse). Los cuadros dicen «Ver contenido completo →». Pedido de Carmen.
+
+## 2026-11-29 (Circunferencia: dibujo de sus elementos)
+- En `matematicas-3/tema-07-circunferencia.html`, dentro del cuadro «Sus elementos», se agregó un dibujo de la circunferencia con el centro C, un radio r (naranja), un diámetro (verde) y una cuerda (azul). Los nombres de la lista tienen el mismo color que en el dibujo. En computadora el dibujo queda a la derecha de la lista; en celular, debajo. Pedido de Carmen.
+- Estilo nuevo `.elem-figura` en `assets/style.css` para poner una lista y su dibujo dentro del mismo cuadro.
