@@ -761,8 +761,8 @@ footer.site-footer {
 .def-list, .class-tree { margin: 0; padding-left: 1.2rem; font-size: 0.92rem; line-height: 1.8; }
 /* Lista de elementos con su dibujo al lado (dentro del mismo .example-box); en celular el dibujo va abajo */
 .elem-figura { display: grid; gap: 1rem; align-items: center; }
-.elem-figura svg { display: block; width: 100%; max-width: 250px; height: auto; margin: 0 auto; }
-@media (min-width: 640px) { .elem-figura { grid-template-columns: 1fr 230px; } }
+.elem-figura svg { display: block; width: 100%; max-width: 170px; height: auto; margin: 0 auto; }
+@media (min-width: 560px) { .elem-figura { grid-template-columns: 1fr 170px; } }
 .class-tree ul { padding-left: 1.3rem; }
 .class-tree mark { background: var(--lime); color: var(--forest); border-radius: 4px; padding: 0 0.3rem; font-weight: 700; }
 
