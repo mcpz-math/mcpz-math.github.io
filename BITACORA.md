@@ -2336,3 +2336,10 @@ Registro de lo que vamos haciendo, en orden cronológico.
 - Las piezas comunes (gráfica, revisión, escritura de las ecuaciones) están en `assets/hiperbola-comun.js`.
 - Probado: 20 rondas en (h,k) y 25 en ecuación general resolviendo bien (10 de 10, con gráfica en todos los que son hipérbola). En la prueba apareció y se corrigió un error en las hipérbolas que abren arriba y abajo (la general salía con A y C intercambiados).
 - Guía en Word regenerada con las dos rúbricas nuevas.
+
+## 2026-12-02 (Series 20, 21 y 22 en Word: circunferencia, un tema por serie)
+- A pedido de Carmen, tres series nuevas de 10 ejercicios, **cada tema por separado**, con su clave y su rúbrica con la matriz de niveles. Están en `Escritorio\IEMS\Matemàticas III\` (no se suben al sitio, regla «Sin descargas»):
+  - **Serie 20. Circunferencia con centro en (0,0)**: de los datos a la ecuación, de la ecuación al radio, diámetro, cortes con los ejes y gráfica, circunferencia que pasa por un punto, y ¿sobre, dentro o fuera?
+  - **Serie 21. Circunferencia con centro en (h,k)**: de centro y radio a la ordinaria y la general, centro y un punto, extremos de un diámetro, y casos con una coordenada 0.
+  - **Serie 22. De la ecuación general al centro y al radio**: completar cuadrados, cuando falta un término, cuando A = C ≠ 1, y ¿siempre es circunferencia? (un punto, ningún punto, A ≠ C).
+- Los datos están en `materiales-fuente/rubricas-por-actividad.json` (bloques `serie20circorigen`, `serie21circhk`, `serie22circgeneral`) y se generaron con `generar-serie-circunferencia.ps1` (rúbrica de las series 8, 10 y 12 respectivamente). La clave va un cálculo por renglón.
