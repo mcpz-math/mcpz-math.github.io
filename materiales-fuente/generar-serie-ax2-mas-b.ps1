@@ -4,13 +4,17 @@
 # Usa como base (estilos, fuentes, tema) cualquier otra Serie en Word de Carmen: parametro -Base.
 # Uso: powershell -ExecutionPolicy Bypass -File generar-serie-ax2-mas-b.ps1 -Root <sitio> -Base <Serie.docx> -Out <salida.docx> [-Serie serie2]
 # Script solo ASCII: el texto con acentos viene de los JSON (UTF-8).
-param([string]$Root, [string]$Base, [string]$Out, [string]$Serie = 'serie1')
+# Una serie nueva (p. ej. serie24, con -Serie serie24 -Rubrica serie2ax2b) solo trae titulo, ejercicios (y, si quiere, proposito):
+# lo demas (autor, instrucciones, pasos, titulo de la rubrica) se toma de la serie de -Plantilla (por defecto serie2).
+param([string]$Root, [string]$Base, [string]$Out, [string]$Serie = 'serie1', [string]$Rubrica = '', [string]$Plantilla = 'serie2')
 $ErrorActionPreference = 'Stop'
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 $matriz = [IO.File]::ReadAllText((Join-Path $Root 'materiales-fuente\matriz-niveles-evaluacion.json'), $utf8) | ConvertFrom-Json
 $act = [IO.File]::ReadAllText((Join-Path $Root 'materiales-fuente\rubricas-por-actividad.json'), $utf8) | ConvertFrom-Json
 $s = $act.$Serie
-$ru = $act.actividades | Where-Object { $_.id -eq ($Serie + 'ax2b') }
+foreach ($p in $act.$Plantilla.PSObject.Properties) { if (-not $s.PSObject.Properties[$p.Name]) { $s | Add-Member -NotePropertyName $p.Name -NotePropertyValue $p.Value } }
+if ($Rubrica -eq '') { $Rubrica = $Serie + 'ax2b' }
+$ru = $act.actividades | Where-Object { $_.id -eq $Rubrica }
 $et = $act.etiquetas
 $bul = [string][char]0x2022
 $dot = [char]0x00B7

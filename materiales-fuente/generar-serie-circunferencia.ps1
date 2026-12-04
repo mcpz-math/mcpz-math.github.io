@@ -97,6 +97,8 @@ function Rico([string]$t, [int]$size = 18, [bool]$bold = $false) {
       foreach ($o in $opts) { $r += (Run $boxOff $size $false $false 'Segoe UI Symbol') + (Run (' ' + $o + '     ') $size) }
     } elseif ($txt -ne '') { $r += (Run $txt $size $bold) }
   }
+  # una linea que es solo una ecuacion se mostraria centrada: un espacio al inicio la deja alineada a la izquierda, como el resto
+  if ($r.StartsWith('<m:oMath>')) { $r = (Run ' ' $size) + $r }
   return $r
 }
 

@@ -2336,3 +2336,11 @@ Registro de lo que vamos haciendo, en orden cronológico.
 - Las piezas comunes (gráfica, revisión, escritura de las ecuaciones) están en `assets/hiperbola-comun.js`.
 - Probado: 20 rondas en (h,k) y 25 en ecuación general resolviendo bien (10 de 10, con gráfica en todos los que son hipérbola). En la prueba apareció y se corrigió un error en las hipérbolas que abren arriba y abajo (la general salía con A y C intercambiados).
 - Guía en Word regenerada con las dos rúbricas nuevas.
+
+## 2026-12-04 (Series 23, 24 y 25 en Word y PDF)
+- A pedido de Carmen, tres series nuevas de 10 ejercicios, cada una en Word y en PDF, en `Escritorio\IEMS\Matemàticas III\` (no se suben al sitio: regla «Sin descargas»):
+  - **Serie 23. Evaluación: circunferencia con centro en el origen, fuera del origen y ecuación general** (con `_CLAVE`): Parte 1 (1 a 3) x² + y² = r² con radio, con la ecuación y con un punto, (−5, 12); Parte 2 (4 a 6) centro (5, −2) con radio 3, extremos de un diámetro (−2, 1) y (6, 7) y (x + 2)² + (y − 6)² = 49, con ordinaria y general; Parte 3 (7 a 10) completar cuadrados (x² + y² − 6x + 8y − 11 = 0), dividir entre A (2x² + 2y² − 4x + 12y − 30 = 0), ningún punto (x² + y² + 2x − 4y + 10 = 0) y un solo punto (x² + y² − 6x + 4y + 13 = 0). Gráficas con compás: 2, 5 y 7. Rúbrica nueva `serie23evalcirc` (matriz de niveles).
+  - **Serie 24. Funciones cuadráticas f(x) = ax² + b: raíces reales e imaginarias**: 5 con raíces reales (2x² − 8, −x² + 9, ½x² − 8, −¼x² + 4, −5x² + 20) y 5 con raíces imaginarias (3x² + 12, −2x² − 8, 4x² + 1, −3x² − 3, ⅓x² + 6). Rúbrica `serie2ax2b`.
+  - **Serie 25. Bosquejo de f(x) = a(x − h)² y de f(x) = ax² + bx + c (TCP)** (con `_CLAVE` con bosquejos): 5 con binomio al cuadrado y 5 con trinomio cuadrado perfecto. Rúbrica `serie3bosquejo`.
+- Los datos están en `materiales-fuente/rubricas-por-actividad.json` (bloques `serie23evalcirc`, `serie24`, `serie25bosquejo`). `generar-serie-ax2-mas-b.ps1` ahora acepta `-Rubrica` y `-Plantilla`; `generar-serie-circunferencia.ps1` ya no centra las líneas que son sólo una ecuación.
+- Los PDF se hicieron exportando desde Word (automatizar Word por COM sí funciona en esta PC).
