@@ -2342,3 +2342,4 @@ Registro de lo que vamos haciendo, en orden cronológico.
 - `matematicas-4/index.html` ahora muestra los 9 temas en el orden de la hoja: definición de funciones; dominio y rango; f(x) = k; f(x) = ax + b; f(x) = a(x + h)² + b; f(x) = a sobre (x − h)², más b; f(x) = p(x) sobre q(x); raíz de ax + b; raíz de ax² + bx + c.
 - Los temas todavía no tienen página: salen como «Próximamente», sin enlace. De la hoja no se publicaron las fechas (2022) ni los campos del estudiante.
 - En la página de inicio, la descripción de Matemáticas 4 cambió para coincidir con el temario (antes mencionaba límites y derivadas). La tarjeta sigue con «Próximamente».
+- Después, a pedido de Carmen, se agregaron al temario de Matemáticas 4 el tema 10 **Límites** (directos, indeterminados, al infinito y en infinito) y el tema 11 **Continuidad**. La descripción del curso en la página de inicio ahora los menciona.
