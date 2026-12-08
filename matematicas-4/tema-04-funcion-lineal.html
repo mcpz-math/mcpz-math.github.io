@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Función lineal — Matemáticas 4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Karla:wght@400;700&family=IBM+Plex+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+  <nav class="site-nav">
+    <a class="brand" href="../index.html"><span class="mark"></span> DTI. Maria del Carmen Pérez Zarate</a>
+    <a class="back" href="index.html">← Temario</a>
+  </nav>
+
+  <div class="course-header">
+    <div class="k">Matemáticas 4 · Tema 4</div>
+    <h1>Función lineal</h1>
+  </div>
+
+  <div class="callout">
+    <div class="k">Objetivo</div>
+    <p>Reconocer una <strong>función lineal f(x) = ax + b</strong>, graficarla, decir su
+       <strong>dominio</strong>, su <strong>rango</strong>, dónde corta a los ejes y si crece o decrece,
+       y usarla para resolver problemas.</p>
+  </div>
+
+  <p class="section-label">Para empezar</p>
+  <div class="prose">
+    <p>Un taxi cobra <strong>$15 al subir</strong> y <strong>$8 por cada kilómetro</strong>.
+       ¿Cuánto pagas por 1 km? ¿Y por 4 km?</p>
+  </div>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Kilómetros (x)</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead>
+      <tbody><tr><td>Pago f(x)</td><td class="ans">15</td><td class="ans">23</td><td class="ans">31</td><td class="ans">39</td><td class="ans">47</td></tr></tbody>
+    </table>
+  </div>
+  <div class="prose">
+    <p>Cada kilómetro el pago <strong>aumenta lo mismo</strong>: $8. La función es
+       <strong>f(x) = 8x + 15</strong>.</p>
+  </div>
+
+  <p class="section-label">Definición</p>
+  <div class="example-box">
+    <span class="eq">f(x) = ax + b</span>
+    <ul class="def-list" style="margin-top:1rem;">
+      <li><strong>a</strong> y <strong>b</strong> son números reales, con <strong>a ≠ 0</strong>.</li>
+      <li><strong>a</strong> es la <strong>pendiente</strong>: cuánto cambia y cuando x aumenta 1.</li>
+      <li><strong>b</strong> es la <strong>ordenada al origen</strong>: la gráfica corta al eje y en (0, b).</li>
+      <li>Su gráfica es una <strong>recta</strong>.</li>
+      <li>Si a = 0 queda f(x) = b, que es la <a href="../matematicas-3/tema-04-constante.html" style="color:var(--forest); font-weight:700;">función constante</a>.</li>
+    </ul>
+  </div>
+  <div class="callout">
+    <div class="k">Repasa</div>
+    <p>¿No recuerdas cómo graficar con la pendiente y la ordenada al origen? Está paso a paso, con
+       animación, en <a href="../matematicas-2/tema-04-ecuacion-ordinaria-y-grafica.html" style="color:inherit; font-weight:700;">Matemáticas 2: ecuación ordinaria de la recta</a>.</p>
+  </div>
+
+  <p class="section-label">Mueve a y b</p>
+  <div class="example-box" style="text-align:center;">
+    <p><label>a = <strong id="lab-a"></strong><br><input type="range" id="ctl-a" min="-3" max="3" step="0.5" value="2" style="width:min(100%, 18rem);"></label></p>
+    <p><label>b = <strong id="lab-b"></strong><br><input type="range" id="ctl-b" min="-5" max="5" step="1" value="-2" style="width:min(100%, 18rem);"></label></p>
+    <div id="fig-mover"></div>
+    <p id="txt-mover" style="margin-top:0.6rem; font-family:'IBM Plex Mono',monospace; color:var(--forest); line-height:2;"></p>
+  </div>
+
+  <p class="section-label">Características</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th></th><th>Si a &gt; 0</th><th>Si a &lt; 0</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Dominio</strong></td><td>(−∞, ∞)</td><td>(−∞, ∞)</td></tr>
+        <tr><td><strong>Rango</strong></td><td>(−∞, ∞)</td><td>(−∞, ∞)</td></tr>
+        <tr><td><strong>Gráfica</strong></td><td>recta que sube</td><td>recta que baja</td></tr>
+        <tr><td><strong>¿Crece o decrece?</strong></td><td>creciente</td><td>decreciente</td></tr>
+        <tr><td><strong>Corte con el eje y</strong></td><td>(0, b)</td><td>(0, b)</td></tr>
+        <tr><td><strong>Corte con el eje x (raíz)</strong></td><td colspan="2">se obtiene resolviendo ax + b = 0</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="section-label">Ejemplos</p>
+
+  <div class="example-box">
+    <h2>Ejemplo 1 · Graficar f(x) = 2x − 4</h2>
+    <p><strong>Corte con el eje y</strong> (x = 0):</p>
+    <p><span class="calc"><span>f(0) = 2(0) − 4</span><span>f(0) = −4</span><span>Punto (0, −4)</span></span></p>
+    <p><strong>Corte con el eje x</strong> (f(x) = 0):</p>
+    <p><span class="calc"><span>2x − 4 = 0</span><span>2x = 4</span><span>x = 2</span><span>Punto (2, 0)</span></span></p>
+    <div style="text-align:center;" id="fig-ej1"></div>
+    <p><span class="calc"><span>a = 2 &gt; 0: la función es creciente.</span><span>Dom = (−∞, ∞)</span><span>Ran = (−∞, ∞)</span></span></p>
+  </div>
+
+  <div class="example-box">
+    <h2>Ejemplo 2 · Pendiente en fracción: f(x) = −<span class="frac frac-inline"><span class="num">1</span><span class="den">2</span></span>x + 3</h2>
+    <p><strong>Corte con el eje y:</strong></p>
+    <p><span class="calc"><span>b = 3</span><span>Punto (0, 3)</span></span></p>
+    <p><strong>Corte con el eje x:</strong></p>
+    <p><span class="calc"><span>−<span class="frac frac-inline"><span class="num">1</span><span class="den">2</span></span>x + 3 = 0</span><span>−<span class="frac frac-inline"><span class="num">1</span><span class="den">2</span></span>x = −3</span><span>x = (−3)(−2)</span><span>x = 6</span><span>Punto (6, 0)</span></span></p>
+    <div style="text-align:center;" id="fig-ej2"></div>
+    <p><span class="calc"><span>a &lt; 0: la función es decreciente.</span><span>Dom = (−∞, ∞)</span><span>Ran = (−∞, ∞)</span></span></p>
+  </div>
+
+  <div class="example-box">
+    <h2>Ejemplo 3 · La función que pasa por (1, 2) y (3, 8)</h2>
+    <p><strong>La pendiente:</strong></p>
+    <p><span class="calc"><span>a = <span class="frac frac-inline"><span class="num">y₂ − y₁</span><span class="den">x₂ − x₁</span></span></span><span>a = <span class="frac frac-inline"><span class="num">8 − 2</span><span class="den">3 − 1</span></span></span><span>a = <span class="frac frac-inline"><span class="num">6</span><span class="den">2</span></span></span><span>a = 3</span></span></p>
+    <p><strong>La ordenada al origen</strong>, con el punto (1, 2):</p>
+    <p><span class="calc"><span>2 = 3(1) + b</span><span>2 = 3 + b</span><span>b = −1</span></span></p>
+    <p><strong>f(x) = 3x − 1</strong></p>
+    <p><strong>Comprobación</strong> con el punto (3, 8):</p>
+    <p><span class="calc"><span>f(3) = 3(3) − 1</span><span>f(3) = 9 − 1</span><span>f(3) = 8 ✓</span></span></p>
+  </div>
+
+  <div class="example-box">
+    <h2>Ejemplo 4 · El taxi: f(x) = 8x + 15</h2>
+    <p><strong>¿Cuánto se paga por 6 km?</strong></p>
+    <p><span class="calc"><span>f(6) = 8(6) + 15</span><span>f(6) = 48 + 15</span><span>f(6) = 63</span><span>Se pagan $63.</span></span></p>
+    <p><strong>Con $95, ¿cuántos kilómetros se recorren?</strong></p>
+    <p><span class="calc"><span>8x + 15 = 95</span><span>8x = 80</span><span>x = 10</span><span>Se recorren 10 km.</span></span></p>
+    <p>En el problema x no puede ser negativa (no hay kilómetros negativos), así que aquí el dominio es
+       [0, ∞) y el rango es [15, ∞).</p>
+  </div>
+
+  <p class="section-label">Actividad 1 · Analiza y grafica</p>
+  <div class="prose">
+    <p>Para cada función encuentra los cortes con los ejes, haz su gráfica en tu cuaderno y escribe su
+       dominio, su rango y si es creciente o decreciente.</p>
+  </div>
+  <div class="exercise-grid">
+    <div class="exercise-card"><span class="enum">1</span><span class="eqs">f(x) = x + 3</span></div>
+    <div class="exercise-card"><span class="enum">2</span><span class="eqs">f(x) = −2x + 6</span></div>
+    <div class="exercise-card"><span class="enum">3</span><span class="eqs">f(x) = 3x − 3</span></div>
+    <div class="exercise-card"><span class="enum">4</span><span class="eqs">f(x) = <span class="frac frac-inline"><span class="num">1</span><span class="den">2</span></span>x − 2</span></div>
+    <div class="exercise-card"><span class="enum">5</span><span class="eqs">f(x) = −x − 4</span></div>
+    <div class="exercise-card"><span class="enum">6</span><span class="eqs">f(x) = −<span class="frac frac-inline"><span class="num">2</span><span class="den">3</span></span>x + 2</span></div>
+  </div>
+
+  <p class="section-label">Actividad 2 · Encuentra la función</p>
+  <div class="prose">
+    <p>Escribe la función lineal f(x) = ax + b cuya gráfica pasa por los dos puntos y compruébala.</p>
+  </div>
+  <div class="exercise-grid">
+    <div class="exercise-card"><span class="enum">1</span><span class="eqs">(0, 1) y (2, 5)</span></div>
+    <div class="exercise-card"><span class="enum">2</span><span class="eqs">(1, 4) y (3, −2)</span></div>
+    <div class="exercise-card"><span class="enum">3</span><span class="eqs">(−2, −9) y (2, 7)</span></div>
+    <div class="exercise-card"><span class="enum">4</span><span class="eqs">(−4, 1) y (4, 5)</span></div>
+  </div>
+
+  <p class="section-label">Actividad 3 · Problemas</p>
+  <div class="prose">
+    <p>En cada problema escribe qué representa x, escribe la función, haz su gráfica y revisa que la
+       respuesta tenga sentido.</p>
+    <ol>
+      <li>Un plomero cobra $200 por la visita y $150 por cada hora de trabajo. ¿Cuánto cobra por 3 horas?
+          Si cobró $950, ¿cuántas horas trabajó?</li>
+      <li>Un tinaco tiene 1100 litros y cada día se gastan 125 litros. ¿Cuánta agua queda después de 4 días?
+          ¿En cuántos días quedan 100 litros? ¿Es creciente o decreciente?</li>
+      <li>Para pasar de grados Celsius a Fahrenheit se sabe que 0 °C son 32 °F y que 100 °C son 212 °F.
+          Encuentra la función lineal. ¿Cuántos °F son 25 °C?</li>
+    </ol>
+  </div>
+
+  <p class="section-label" id="ejercicios-lineal">Ejercicios: función lineal</p>
+  <div class="prose">
+    <p>Cuando la respuesta sea una fracción, escribe el numerador arriba y el denominador abajo; si es un
+       número entero, deja vacío el cuadro de abajo.</p>
+    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>100</strong>. Al oprimir
+       <strong>Comprobar</strong> verás la solución paso a paso (en los ejercicios de funciones, con su gráfica). Cuando termines, oprime
+       <strong>Otros 10 ejercicios</strong>.</p>
+  </div>
+  <div class="practice-grid" id="fl-grid"></div>
+  <p class="practice-score" id="fl-score"></p>
+  <div class="page-next">
+    <button type="button" class="pg-btn" id="fl-new">Otros 10 ejercicios (volver a intentar)</button>
+  </div>
+
+  <p class="section-label no-caps" id="rubrica-lineal">Rúbrica · Función lineal</p>
+  <details class="rubric rubric-matriz">
+    <summary>Ver rúbrica por competencias</summary>
+    <div class="table-scroll">
+      <table class="matriz">
+        <thead>
+          <tr>
+            <th>Criterio</th>
+            <th>Nivel 1<small>Insuficiente</small></th>
+            <th>Nivel 2<small>En desarrollo</small></th>
+            <th>Nivel 3<small>En desarrollo · mínimo indispensable</small></th>
+            <th>Nivel 4<small>Suficiente</small></th>
+            <th>Nivel 5<small>Satisfactorio</small></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="crit"><strong>Comunicación</strong><span class="sub">Expresión escrita y oral</span><span class="crit-desc">Transmite sus ideas utilizando vocabulario matemático y con una variedad de representaciones (escrito, oral, visual, electrónico, etc.).</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Escribe la función con la notación f(x) = ax + b y los cortes como puntos.</li><li>Rotula su gráfica (ejes, escala y puntos de corte).</li><li>Usa el vocabulario adecuado (pendiente, ordenada al origen, raíz, creciente, dominio, rango).</li></ul></div></td>
+            <td>Escribe números sueltos sin decir qué son; su gráfica no tiene ejes ni escala.</td>
+            <td colspan="2">Escribe algunas funciones y puntos con notación correcta, pero omite el dominio o el rango, no rotula la gráfica o usa poco el vocabulario.</td>
+            <td>Presenta con claridad la función, los cortes, la gráfica rotulada, el dominio y el rango con el vocabulario adecuado; puede tener una omisión menor.</td>
+            <td>Expresa la función lineal por diferentes medios (situación, tabla, expresión y gráfica) y explica cómo se reconocen a y b en cada uno.</td>
+          </tr>
+          <tr>
+            <td class="crit"><strong>Representación geométrica</strong><span class="crit-desc">Distingue, decodifica, selecciona e intercambia entre diferentes representaciones de objetos matemáticos.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Grafica la recta a partir de los cortes o de la pendiente y la ordenada.</li><li>Prolonga la recta en los dos sentidos y lee de ella el dominio y el rango.</li><li>Relaciona la inclinación de la recta con el signo y el tamaño de a.</li></ul></div></td>
+            <td>Marca puntos sueltos que no forman la recta o confunde el eje x con el eje y.</td>
+            <td colspan="2">Grafica bien con pendientes enteras y positivas, pero se equivoca con pendientes negativas o fraccionarias.</td>
+            <td>Grafica correctamente cualquier función lineal e interpreta en la gráfica los cortes y si crece o decrece.</td>
+            <td>Integra las representaciones: a partir de la gráfica escribe la función y predice cómo cambia la recta al cambiar a o b.</td>
+          </tr>
+          <tr>
+            <td class="crit"><strong>Representación algebraica</strong><span class="crit-desc">Distingue, decodifica, selecciona e intercambia entre diferentes representaciones de objetos matemáticos.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Identifica a y b en la expresión, sin importar el orden de los términos.</li><li>Evalúa la función y resuelve ax + b = 0 con un paso por renglón.</li><li>Obtiene a y b a partir de dos puntos.</li></ul></div></td>
+            <td>No distingue a de b o sustituye en el lugar equivocado.</td>
+            <td colspan="2">Evalúa la función e identifica a y b en casos directos, pero falla al despejar o al calcular la pendiente con números negativos.</td>
+            <td>Evalúa, encuentra la raíz y obtiene la función a partir de dos puntos sin errores.</td>
+            <td>Dota de significado: explica qué indica a como cambio por unidad y b como valor inicial, y por qué la raíz es −b entre a.</td>
+          </tr>
+          <tr>
+            <td class="crit"><strong>Modelación y resolución de problemas</strong><span class="crit-desc">Formulación del problema y sistematización · Matematización y análisis del sistema matemático · Interpretación, evaluación y validación.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>En la Actividad 3 dice qué representa x y qué representa f(x).</li><li>Escribe la función de la situación y la usa para responder.</li><li>Revisa si la respuesta y la gráfica tienen sentido en el contexto.</li></ul></div></td>
+            <td>Opera con los números del enunciado sin decir qué es x ni plantear una función.</td>
+            <td colspan="2">Plantea la función en situaciones donde algo aumenta, pero confunde el valor inicial con el cambio o no revisa su respuesta.</td>
+            <td colspan="2">Define la variable, plantea la función (también cuando algo disminuye), responde con unidades y revisa que los valores sean razonables en la situación.</td>
+          </tr>
+          <tr>
+            <td class="crit"><strong>Argumentación</strong><span class="sub">Pensamiento y razonamiento matemático</span><span class="crit-desc">Seguir y elaborar cadenas de argumentos.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Justifica por qué la función es creciente o decreciente.</li><li>Comprueba la función sustituyendo los puntos.</li><li>Explica por qué el dominio y el rango son todos los reales (y cuándo el problema los limita).</li></ul></div></td>
+            <td>Defiende su respuesta con «así se hace», sin señalar nada.</td>
+            <td>Explica con sus palabras («la rayita va para arriba»), con pocos términos matemáticos.</td>
+            <td>Valida con ejemplos: evalúa varios valores de x para mostrar que la función crece o que pasa por los puntos.</td>
+            <td>Explica la estructura del argumento: como a es positiva (hipótesis), al aumentar x aumenta f(x) y la función es creciente (conclusión).</td>
+            <td>Generaliza: explica para cualquier a ≠ 0 por qué hay exactamente una raíz y el rango son todos los reales, y distingue probar valores de justificar para todos.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="rubric-note"><strong>Nivel 0 · No hay elementos:</strong> no existen evidencias suficientes para evaluar (no se presentó o asistió a menos del 20% del curso).</p>
+  </details>
+
+  <footer class="site-footer">
+    DTI. Maria del Carmen Pérez Zarate · Matemáticas · IEMS
+  </footer>
+
+  <script src="../assets/dominio-rango.js?v=20261208"></script>
+  <script src="../assets/practica-tarjetas.js?v=20261129"></script>
+  <script>
+  (function () {
+    var M = '−', h = Practica.h;
+
+    // ---- escritura de números y funciones (las fracciones siempre apiladas) ----
+    function num(v) { return DR.num(v); }
+    function red(n, d) { var g = h.gcd(Math.abs(n), Math.abs(d)) || 1; if (d < 0) g = -g; return [n / g, d / g]; }
+    function pila(n, d) { return '<span class="frac frac-inline"><span class="num">' + n + '</span><span class="den">' + d + '</span></span>'; }
+    function q(n, d) { var r = red(n, d); return r[1] === 1 ? num(r[0]) : (r[0] < 0 ? M : '') + pila(Math.abs(r[0]), r[1]); }
+    function mas(b) { return b === 0 ? '' : (b > 0 ? ' + ' : ' ' + M + ' ') + Math.abs(b); }
+    function coef(n, d) { var r = red(n, d); if (r[1] === 1 && r[0] === 1) return ''; if (r[1] === 1 && r[0] === -1) return M; return q(n, d); }
+    function lado(n, d, b) { return coef(n, d) + 'x' + mas(b); }
+    function f(n, d, b) { return 'f(x) = ' + lado(n, d, b); }
+    function par(v) { return v < 0 ? '(' + num(v) + ')' : num(v); }
+    function calc(l) { return l.join('<br>'); }
+
+    // ---- gráfica de y = (n / d)x + b, recortada a la cuadrícula ----
+    function recta(n, d, b, puntos, V) {
+      V = V || [-7, 7, -7, 7];
+      var a = n / d, x1 = V[0] + 0.4, x2 = V[1] - 0.4;
+      if (a) {
+        var u = (V[2] + 0.4 - b) / a, w = (V[3] - 0.4 - b) / a;
+        x1 = Math.max(x1, Math.min(u, w)); x2 = Math.min(x2, Math.max(u, w));
+      }
+      var t = [DR.T(DR.E(x1, a * x1 + b, 'f'), DR.E(x2, a * x2 + b, 'f'))];
+      (puntos || []).forEach(function (p) { if (p[0] >= V[0] && p[0] <= V[1] && p[1] >= V[2] && p[1] <= V[3]) t.push(DR.P(p[0], p[1])); });
+      return DR.dibujo({ v: V, t: t, nombre: 'Gráfica de una función lineal' });
+    }
+    document.getElementById('fig-ej1').innerHTML = recta(2, 1, -4, [[0, -4], [2, 0]], [-4, 6, -6, 4]);
+    document.getElementById('fig-ej2').innerHTML = recta(-1, 2, 3, [[0, 3], [6, 0]], [-4, 8, -3, 6]);
+
+    // ---- figura con deslizadores ----
+    var ca = document.getElementById('ctl-a'), cb = document.getElementById('ctl-b');
+    function mover() {
+      var n = Math.round(+ca.value * 2), b = +cb.value;     // a = n entre 2
+      var raiz = n ? q(-2 * b, n) : null, vr = n ? -2 * b / n : 0;
+      document.getElementById('lab-a').innerHTML = q(n, 2);
+      document.getElementById('lab-b').innerHTML = num(b);
+      document.getElementById('fig-mover').innerHTML = recta(n, 2, b, n ? [[0, b], [vr, 0]] : [[0, b]]);
+      document.getElementById('txt-mover').innerHTML = n
+        ? calc(['<strong>' + f(n, 2, b) + '</strong>', n > 0 ? 'Creciente' : 'Decreciente', 'Corta al eje y en (0, ' + num(b) + ')', 'Corta al eje x en (' + raiz + ', 0)', 'Dom = (−∞, ∞)', 'Ran = (−∞, ∞)'])
+        : calc(['<strong>f(x) = ' + num(b) + '</strong>', 'Con a = 0 es la función constante.', 'Dom = (−∞, ∞)', 'Ran = {' + num(b) + '}']);
+    }
+    ca.addEventListener('input', mover); cb.addEventListener('input', mover); mover();
+
+    // ---- banco de 100 ejercicios (siempre el mismo) ----
+    var semilla = 23;
+    function azar(n) { semilla = (semilla * 16807) % 2147483647; return semilla % n; }
+    function entre(a, b) { return a + azar(b - a + 1); }
+    function noCero(a, b) { var z; do { z = entre(a, b); } while (z === 0); return z; }
+    var BANK = [], vistos = {};
+    function llena(tipo, cuantos, crea) {
+      var i = 0;
+      while (i < cuantos) {
+        var e = crea(i), k = tipo + JSON.stringify(e);
+        if (vistos[k]) continue;
+        vistos[k] = 1; e.tipo = tipo; BANK.push(e); i++;
+      }
+    }
+    llena('valor', 18, function () { var e; do { e = { a: noCero(-4, 4), b: entre(-7, 7), x: entre(-4, 5) }; } while (Math.abs(e.a * e.x + e.b) > 9); return e; });
+    llena('datos', 18, function (i) {
+      var p = i % 3 === 2 ? [[1, 2], [-1, 2], [2, 3], [-3, 4], [1, 3], [-2, 5], [3, 2], [-1, 4]][azar(8)] : [noCero(-7, 7), 1];
+      return { n: p[0], d: p[1], b: noCero(-8, 8), alReves: i % 4 === 1 };
+    });
+    llena('raiz', 16, function (i) {
+      var a = noCero(-5, 5), r;
+      if (i % 4 === 3) { var b; if (Math.abs(a) < 2) a = 3; do { b = noCero(-9, 9); } while (b % a === 0); return { a: a, b: b }; }
+      do { r = noCero(-6, 6); } while (Math.abs(a * r) > 9);
+      return { a: a, b: -a * r };
+    });
+    llena('grafica', 18, function (i) {
+      var p = i % 2 ? [[1, 2], [-1, 2], [2, 3], [-2, 3], [3, 2], [-3, 2], [1, 3], [-1, 3]][azar(8)] : [noCero(-3, 3), 1];
+      return { n: p[0], d: p[1], b: entre(-3, 3) };
+    });
+    llena('puntos', 16, function (i) {
+      var p = i % 4 === 3 ? [[1, 2], [-1, 2], [3, 2], [-2, 3]][azar(4)] : [noCero(-4, 4), 1];
+      var b, x1, x2;
+      do { b = entre(-5, 5); x1 = p[1] * entre(-2, 1); x2 = x1 + p[1] * entre(1, 3); }
+      while (Math.max(Math.abs(p[0] * x1 / p[1] + b), Math.abs(p[0] * x2 / p[1] + b), Math.abs(x1), Math.abs(x2)) > 9);
+      return { n: p[0], d: p[1], b: b, x1: x1, x2: x2 };
+    });
+    llena('problema', 14, function (i) {
+      return { cual: i % 4, a: entre(2, 9), k: entre(2, 12), x: entre(3, 12), inversa: i % 8 >= 4 };
+    });
+
+    var PROB = [
+      function (e) { var a = 5 + e.a, b = 10 + e.k; return { a: a, b: b, x: e.x, texto: 'Un taxi cobra $' + b + ' al subir y $' + a + ' por cada kilómetro.', dir: '¿Cuánto se paga por ' + e.x + ' km?', inv: function (y) { return 'Si se pagaron $' + y + ', ¿cuántos kilómetros se recorrieron?'; }, ux: 'km', uy: 'pesos' }; },
+      function (e) { var a = 40 + 10 * e.a, b = 100 + 10 * e.k; return { a: a, b: b, x: e.x, texto: 'Un electricista cobra $' + b + ' por la visita y $' + a + ' por cada hora.', dir: '¿Cuánto cobra por ' + e.x + ' horas?', inv: function (y) { return 'Si cobró $' + y + ', ¿cuántas horas trabajó?'; }, ux: 'horas', uy: 'pesos' }; },
+      function (e) { var a = 5 * e.a, b = a * (e.x + e.k); return { a: -a, b: b, x: e.x, texto: 'Un tinaco tiene ' + b + ' litros y cada día se gastan ' + a + ' litros.', dir: '¿Cuántos litros quedan después de ' + e.x + ' días?', inv: function (y) { return '¿Después de cuántos días quedan ' + y + ' litros?'; }, ux: 'días', uy: 'litros' }; },
+      function (e) { var a = 10 * e.a, b = 50 * e.k; return { a: a, b: b, x: e.x, texto: 'Ana tiene $' + b + ' ahorrados y cada semana guarda $' + a + '.', dir: '¿Cuánto tendrá en ' + e.x + ' semanas?', inv: function (y) { return '¿En cuántas semanas tendrá $' + y + '?'; }, ux: 'semanas', uy: 'pesos' }; }
+    ];
+
+    // ---- lectura de las respuestas ----
+    function leeNum(s) { var t = String(s).replace(/[−–—]/g, '-').replace(/[\s$]/g, ''); return /^-?\d+(\.\d+)?$/.test(t) ? +t : null; }
+    function cajaFrac(k, label) {
+      return '<span class="frac frac-in"><span class="num">' + h.inputHTML(k + 'n', label + ', numerador') + '</span><span class="den">' + h.inputHTML(k + 'd', label + ', denominador') + '</span></span>';
+    }
+    function leeFrac(ctx, k) {
+      var n = leeNum(ctx.inp[k + 'n'].value), s = ctx.inp[k + 'd'].value.trim(), d = s ? leeNum(s) : 1;
+      return n === null || d === null || d === 0 ? null : n / d;
+    }
+    function igual(u, v) { return Math.abs(u - v) < 0.005; }
+    function fila(eti, caja) { return '<div class="practice-row" style="margin-top:0.4rem;"><span class="eq">' + eti + '</span>' + caja + '</div>'; }
+    function caja(k, label) { return h.inputHTML(k, label, 'max-width:7rem;'); }
+    var FALTA = { msg: 'Contesta todas las casillas con números.' };
+    function califica(lista) {
+      var wrong = [], msgs = [];
+      lista.forEach(function (c) { if (!c[0]) { wrong.push(c[1]); msgs.push('<strong>' + c[1] + ':</strong> ' + c[2]); } });
+      return { wrong: wrong, msgs: msgs, total: lista.length };
+    }
+    var CD = [['c', 'Creciente'], ['d', 'Decreciente']];
+    function dibujoSol(n, d, b, puntos, V) { return recta(n, d, b, puntos, V) + '<br>'; }
+    function vista(pts) {   // cuadrícula que alcanza para ver los puntos importantes
+      var m = 6;
+      pts.forEach(function (p) { m = Math.max(m, Math.abs(p[0]) + 1, Math.abs(p[1]) + 1); });
+      m = Math.min(Math.ceil(m), 10);
+      return [-m, m, -m, m];
+    }
+    function pendienteGraf(e) { return 'Desde (0, ' + num(e.b) + ') avanza ' + e.d + ' a la derecha y ' + (e.n > 0 ? 'sube ' : 'baja ') + Math.abs(e.n) + '.'; }
+
+    var CARD = {
+      valor: function (e, n) {
+        var y = e.a * e.x + e.b;
+        return {
+          head: f(e.a, 1, e.b), body: fila('f(' + num(e.x) + ') =', caja('y', 'Valor, ejercicio ' + n)),
+          sol: dibujoSol(e.a, 1, e.b, [[e.x, y]], vista([[e.x, y]])) + calc(['f(' + num(e.x) + ') = ' + num(e.a) + '(' + num(e.x) + ')' + mas(e.b), 'f(' + num(e.x) + ') = ' + num(e.a * e.x) + mas(e.b), '<strong>f(' + num(e.x) + ') = ' + num(y) + '</strong>']),
+          check: function (ctx) {
+            var v = leeNum(ctx.inp.y.value);
+            if (v === null) return FALTA;
+            return califica([[v === y, 'Valor', 'sustituye x por ' + num(e.x) + ', multiplica primero y suma después.']]);
+          }
+        };
+      },
+      datos: function (e, n) {
+        var expr = e.alReves ? 'f(x) = ' + num(e.b) + (e.n > 0 ? ' + ' : ' ' + M + ' ') + coef(Math.abs(e.n), e.d) + 'x' : f(e.n, e.d, e.b);
+        return {
+          head: expr,
+          body: fila('Pendiente a =', cajaFrac('a', 'Pendiente, ejercicio ' + n)) + fila('Ordenada b =', caja('b', 'Ordenada, ejercicio ' + n)) + h.optsHTML('c', CD),
+          sol: dibujoSol(e.n, e.d, e.b, [[0, e.b]], vista([[0, e.b]])) + calc(['El número que multiplica a x es la pendiente: <strong>a = ' + q(e.n, e.d) + '</strong>', 'El número solo es la ordenada: <strong>b = ' + num(e.b) + '</strong>', 'Como a ' + (e.n > 0 ? '&gt;' : '&lt;') + ' 0, es <strong>' + (e.n > 0 ? 'creciente' : 'decreciente') + '</strong>.']),
+          check: function (ctx) {
+            var a = leeFrac(ctx, 'a'), b = leeNum(ctx.inp.b.value);
+            if (a === null || b === null) return FALTA;
+            if (!ctx.chosen.c) return { msg: 'Elige si es creciente o decreciente.' };
+            return califica([
+              [igual(a, e.n / e.d), 'Pendiente', 'es el número que multiplica a x, con su signo.'],
+              [b === e.b, 'Ordenada', 'es el número que no tiene x, con su signo.'],
+              [ctx.chosen.c === (e.n > 0 ? 'c' : 'd'), 'Crece o decrece', 'fíjate en el signo de la pendiente.']
+            ]);
+          }
+        };
+      },
+      raiz: function (e, n) {
+        var r = -e.b / e.a, pasos = [lado(e.a, 1, e.b) + ' = 0', coef(e.a, 1) + 'x = ' + num(-e.b)];
+        if (e.a === -1) pasos.push('x = ' + num(r));
+        else if (e.a !== 1) pasos.push('x = ' + pila(num(-e.b), num(e.a)), 'x = ' + q(-e.b, e.a));
+        pasos.push('<strong>Corta al eje x en (' + q(-e.b, e.a) + ', 0)</strong>', '<strong>Corta al eje y en (0, ' + num(e.b) + ')</strong>');
+        return {
+          head: f(e.a, 1, e.b),
+          body: fila('Corta al eje x en x =', cajaFrac('r', 'Corte con el eje x, ejercicio ' + n)) + fila('Corta al eje y en y =', caja('b', 'Corte con el eje y, ejercicio ' + n)),
+          sol: dibujoSol(e.a, 1, e.b, [[r, 0], [0, e.b]], vista([[r, 0], [0, e.b]])) + calc(pasos),
+          check: function (ctx) {
+            var x = leeFrac(ctx, 'r'), b = leeNum(ctx.inp.b.value);
+            if (x === null || b === null) return FALTA;
+            return califica([
+              [igual(x, r), 'Eje x', 'iguala la función a 0 y despeja x.'],
+              [b === e.b, 'Eje y', 'calcula f(0).']
+            ]);
+          }
+        };
+      },
+      grafica: function (e, n) {
+        var V = [-7, 7, -7, 7];
+        return {
+          head: 'Escribe la función de la gráfica',
+          body: '<div style="text-align:center;">' + recta(e.n, e.d, e.b, [], V) + '</div>' +
+            fila('a =', cajaFrac('a', 'Pendiente, ejercicio ' + n)) + fila('b =', caja('b', 'Ordenada, ejercicio ' + n)),
+          sol: dibujoSol(e.n, e.d, e.b, [[0, e.b], [e.d, e.b + e.n]], V) + calc(['La recta corta al eje y en b = ' + num(e.b) + '.', pendienteGraf(e), 'a = ' + (e.d === 1 ? num(e.n) : q(e.n, e.d)), '<strong>' + f(e.n, e.d, e.b) + '</strong>']),
+          check: function (ctx) {
+            var a = leeFrac(ctx, 'a'), b = leeNum(ctx.inp.b.value);
+            if (a === null || b === null) return FALTA;
+            return califica([
+              [igual(a, e.n / e.d), 'Pendiente', 'cuenta cuánto sube o baja entre cuánto avanza, de un cruce de la cuadrícula a otro.'],
+              [b === e.b, 'Ordenada', 'mira en qué número cruza la recta al eje y.']
+            ]);
+          }
+        };
+      },
+      puntos: function (e, n) {
+        var y1 = e.n * e.x1 / e.d + e.b, y2 = e.n * e.x2 / e.d + e.b, dy = y2 - y1, dx = e.x2 - e.x1, ax = e.n * e.x1 / e.d;
+        return {
+          head: 'Pasa por (' + num(e.x1) + ', ' + num(y1) + ') y (' + num(e.x2) + ', ' + num(y2) + ')',
+          body: fila('a =', cajaFrac('a', 'Pendiente, ejercicio ' + n)) + fila('b =', caja('b', 'Ordenada, ejercicio ' + n)),
+          sol: dibujoSol(e.n, e.d, e.b, [[e.x1, y1], [e.x2, y2]], vista([[e.x1, y1], [e.x2, y2]])) +
+            calc(['a = ' + pila(num(y2) + ' − ' + par(y1), num(e.x2) + ' − ' + par(e.x1)), 'a = ' + pila(num(dy), num(dx)), 'a = ' + q(dy, dx),
+              'Con el primer punto:', num(y1) + ' = (' + q(e.n, e.d) + ')(' + num(e.x1) + ') + b', num(y1) + ' = ' + num(ax) + ' + b', 'b = ' + num(e.b), '<strong>' + f(e.n, e.d, e.b) + '</strong>']),
+          check: function (ctx) {
+            var a = leeFrac(ctx, 'a'), b = leeNum(ctx.inp.b.value);
+            if (a === null || b === null) return FALTA;
+            return califica([
+              [igual(a, e.n / e.d), 'Pendiente', 'resta las y entre la resta de las x, en el mismo orden.'],
+              [b === e.b, 'Ordenada', 'sustituye un punto en y = ax + b y despeja b.']
+            ]);
+          }
+        };
+      },
+      problema: function (e, n) {
+        var p = PROB[e.cual](e), y = p.a * p.x + p.b, A = Math.abs(p.a), signo = p.a < 0 ? ' − ' : ' + ';
+        var expr = p.a < 0 ? 'f(x) = ' + p.b + ' − ' + A + 'x' : 'f(x) = ' + A + 'x + ' + p.b;
+        var lhs = p.a < 0 ? p.b + ' − ' + A + 'x' : A + 'x + ' + p.b;
+        var pasos = e.inversa
+          ? [lhs + ' = ' + y, (p.a < 0 ? '−' : '') + A + 'x = ' + y + ' − ' + p.b, (p.a < 0 ? '−' : '') + A + 'x = ' + num(y - p.b), 'x = ' + pila(num(y - p.b), num(p.a)), '<strong>x = ' + p.x + ' ' + p.ux + '</strong>']
+          : [p.a < 0 ? 'f(' + p.x + ') = ' + p.b + signo + A + '(' + p.x + ')' : 'f(' + p.x + ') = ' + A + '(' + p.x + ')' + signo + p.b,
+             p.a < 0 ? 'f(' + p.x + ') = ' + p.b + signo + (A * p.x) : 'f(' + p.x + ') = ' + (A * p.x) + signo + p.b,
+             '<strong>f(' + p.x + ') = ' + y + ' ' + p.uy + '</strong>'];
+        return {
+          head: p.texto + ' ' + (e.inversa ? p.inv(y) : p.dir) + ' Escribe f(x) = ax + b y responde.',
+          body: fila('a =', caja('a', 'Valor de a, ejercicio ' + n)) + fila('b =', caja('b', 'Valor de b, ejercicio ' + n)) +
+            fila('Respuesta:', caja('r', 'Respuesta, ejercicio ' + n) + ' <span>' + (e.inversa ? p.ux : p.uy) + '</span>'),
+          sol: calc(['x: número de ' + p.ux, '<strong>' + expr + '</strong>'].concat(pasos)),
+          check: function (ctx) {
+            var a = leeNum(ctx.inp.a.value), b = leeNum(ctx.inp.b.value), r = leeNum(ctx.inp.r.value);
+            if (a === null || b === null || r === null) return FALTA;
+            return califica([
+              [a === p.a, 'a', p.a < 0 ? 'la cantidad disminuye, así que a es negativa.' : 'es lo que aumenta por cada unidad de x.'],
+              [b === p.b, 'b', 'es la cantidad que hay al principio, cuando x = 0.'],
+              [r === (e.inversa ? p.x : y), 'Respuesta', e.inversa ? 'iguala la función a la cantidad que te dan y despeja x.' : 'sustituye x en tu función.']
+            ]);
+          }
+        };
+      }
+    };
+
+    Practica.setup({
+      id: 'fl', bank: BANK, anchor: 'ejercicios-lineal',
+      pick: function (banco) {   // de cada tipo salen algunos, de lo más sencillo a los problemas
+        var out = [];
+        [['valor', 1], ['datos', 2], ['raiz', 2], ['grafica', 2], ['puntos', 2], ['problema', 1]].forEach(function (c) {
+          var l = banco.filter(function (e) { return e.tipo === c[0]; });
+          for (var j = 0; j < c[1]; j++) out.push(l.splice(Math.floor(Math.random() * l.length), 1)[0]);
+        });
+        return out;
+      },
+      card: function (e, n) { return CARD[e.tipo](e, n); }
+    });
+  })();
+  </script>
+
+</body>
+</html>

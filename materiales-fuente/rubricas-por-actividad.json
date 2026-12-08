@@ -4399,6 +4399,87 @@
           "n5": "Generaliza: explica por qué todo valor del rango se detecta con una recta horizontal que toca la gráfica y distingue revisar algunos puntos de revisar todos."
         }
       ]
+    },
+    {
+      "id": "m4lineal",
+      "titulo": "Matemáticas 4 · Tema 4 · Función lineal",
+      "file": "matematicas-4/tema-04-funcion-lineal.html",
+      "ocurrencia": 0,
+      "evidencia": [
+        "La Actividad 1: cortes con los ejes, gráfica, dominio, rango y si crece o decrece.",
+        "La Actividad 2: la pendiente, la ordenada, la función y su comprobación.",
+        "La Actividad 3: qué representa x, la función, la gráfica y la respuesta con unidades."
+      ],
+      "errores": [
+        "Cambia la pendiente por la ordenada al origen, sobre todo si la función está escrita como b + ax.",
+        "Calcula la pendiente con las x arriba, o resta los puntos en distinto orden.",
+        "Pierde el signo al despejar la raíz.",
+        "Une los puntos sólo entre ellos y no prolonga la recta.",
+        "En un problema donde algo disminuye, pone la pendiente positiva.",
+        "Responde sin unidades o acepta valores que no tienen sentido (días o kilómetros negativos)."
+      ],
+      "rows": [
+        {
+          "id": "COM",
+          "observar": [
+            "Escribe la función con la notación f(x) = ax + b y los cortes como puntos.",
+            "Rotula su gráfica (ejes, escala y puntos de corte).",
+            "Usa el vocabulario adecuado (pendiente, ordenada al origen, raíz, creciente, dominio, rango)."
+          ],
+          "n1": "Escribe números sueltos sin decir qué son; su gráfica no tiene ejes ni escala.",
+          "n23": "Escribe algunas funciones y puntos con notación correcta, pero omite el dominio o el rango, no rotula la gráfica o usa poco el vocabulario.",
+          "n4": "Presenta con claridad la función, los cortes, la gráfica rotulada, el dominio y el rango con el vocabulario adecuado; puede tener una omisión menor.",
+          "n5": "Expresa la función lineal por diferentes medios (situación, tabla, expresión y gráfica) y explica cómo se reconocen a y b en cada uno."
+        },
+        {
+          "id": "REP_GEO",
+          "observar": [
+            "Grafica la recta a partir de los cortes o de la pendiente y la ordenada.",
+            "Prolonga la recta en los dos sentidos y lee de ella el dominio y el rango.",
+            "Relaciona la inclinación de la recta con el signo y el tamaño de a."
+          ],
+          "n1": "Marca puntos sueltos que no forman la recta o confunde el eje x con el eje y.",
+          "n23": "Grafica bien con pendientes enteras y positivas, pero se equivoca con pendientes negativas o fraccionarias.",
+          "n4": "Grafica correctamente cualquier función lineal e interpreta en la gráfica los cortes y si crece o decrece.",
+          "n5": "Integra las representaciones: a partir de la gráfica escribe la función y predice cómo cambia la recta al cambiar a o b."
+        },
+        {
+          "id": "REP_ALG",
+          "observar": [
+            "Identifica a y b en la expresión, sin importar el orden de los términos.",
+            "Evalúa la función y resuelve ax + b = 0 con un paso por renglón.",
+            "Obtiene a y b a partir de dos puntos."
+          ],
+          "n1": "No distingue a de b o sustituye en el lugar equivocado.",
+          "n23": "Evalúa la función e identifica a y b en casos directos, pero falla al despejar o al calcular la pendiente con números negativos.",
+          "n4": "Evalúa, encuentra la raíz y obtiene la función a partir de dos puntos sin errores.",
+          "n5": "Dota de significado: explica qué indica a como cambio por unidad y b como valor inicial, y por qué la raíz es −b entre a."
+        },
+        {
+          "id": "MOD",
+          "observar": [
+            "En la Actividad 3 dice qué representa x y qué representa f(x).",
+            "Escribe la función de la situación y la usa para responder.",
+            "Revisa si la respuesta y la gráfica tienen sentido en el contexto."
+          ],
+          "n1": "Opera con los números del enunciado sin decir qué es x ni plantear una función.",
+          "n23": "Plantea la función en situaciones donde algo aumenta, pero confunde el valor inicial con el cambio o no revisa su respuesta.",
+          "n45": "Define la variable, plantea la función (también cuando algo disminuye), responde con unidades y revisa que los valores sean razonables en la situación."
+        },
+        {
+          "id": "ARG",
+          "observar": [
+            "Justifica por qué la función es creciente o decreciente.",
+            "Comprueba la función sustituyendo los puntos.",
+            "Explica por qué el dominio y el rango son todos los reales (y cuándo el problema los limita)."
+          ],
+          "n1": "Defiende su respuesta con «así se hace», sin señalar nada.",
+          "n2": "Explica con sus palabras («la rayita va para arriba»), con pocos términos matemáticos.",
+          "n3": "Valida con ejemplos: evalúa varios valores de x para mostrar que la función crece o que pasa por los puntos.",
+          "n4": "Explica la estructura del argumento: como a es positiva (hipótesis), al aumentar x aumenta f(x) y la función es creciente (conclusión).",
+          "n5": "Generaliza: explica para cualquier a ≠ 0 por qué hay exactamente una raíz y el rango son todos los reales, y distingue probar valores de justificar para todos."
+        }
+      ]
     }
   ]
 }
