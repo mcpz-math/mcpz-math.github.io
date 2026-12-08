@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conjuntos e intervalos — Matemáticas 4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Karla:wght@400;700&family=IBM+Plex+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+  <nav class="site-nav">
+    <a class="brand" href="../index.html"><span class="mark"></span> DTI. Maria del Carmen Pérez Zarate</a>
+    <a class="back" href="tema-01-definicion-de-funciones.html">← Tema 1</a>
+  </nav>
+
+  <div class="course-header">
+    <div class="k">Matemáticas 4 · Tema 1 · Antes de empezar</div>
+    <h1>Conjuntos e intervalos</h1>
+  </div>
+
+  <div class="callout">
+    <div class="k">Objetivo</div>
+    <p>Representar intervalos con desigualdades y gráficas, para después definir dominios,
+       contradominios y rangos de funciones.</p>
+  </div>
+
+  <p class="section-label">Conjunto</p>
+  <div class="prose">
+    <p>Un <strong>conjunto</strong> es una colección de <strong>elementos distintos, que no tienen un orden
+       establecido</strong>. Normalmente están caracterizados por compartir alguna propiedad.</p>
+    <p>Se puede escribir por <strong>comprensión</strong> (diciendo la propiedad) o por <strong>extensión</strong>
+       (escribiendo la lista de sus elementos).</p>
+    <p><strong>Actividad 1.</strong> Copia la tabla en tu cuaderno y completa lo que falta.</p>
+  </div>
+  <div class="table-scroll">
+    <table class="fill-table">
+      <thead><tr><th>Comprensión</th><th>Extensión</th></tr></thead>
+      <tbody>
+        <tr><td>A = {x : x es un día de la semana}</td><td></td></tr>
+        <tr><td></td><td>B = {a, e, i, o, u}</td></tr>
+        <tr><td>C = {x : x es un color primario}</td><td></td></tr>
+        <tr><td></td><td>D = {Lengua 2, Matemáticas 2, Física 2, POE 2, Filosofía 2, Computación 2}</td></tr>
+        <tr><td>E = {x : x es un número natural}</td><td></td></tr>
+        <tr><td>F = {x : x es un hermano de Carmen}</td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="section-label">Conjuntos numéricos</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Símbolo</th><th>Nombre</th><th>Elementos</th></tr></thead>
+      <tbody>
+        <tr><td>ℕ</td><td>Naturales</td><td>ℕ = {1, 2, 3, 4, …}</td></tr>
+        <tr><td>ℕ ∪ {0}</td><td>Naturales unidos con el cero</td><td>ℕ ∪ {0} = {0, 1, 2, 3, 4, …}</td></tr>
+        <tr><td>ℤ</td><td>Enteros</td><td>ℤ = {…, −4, −3, −2, −1, 0, 1, 2, 3, 4, …}</td></tr>
+        <tr><td>ℚ</td><td>Racionales</td><td>ℚ = {x : x = <span class="frac frac-inline"><span class="num">a</span><span class="den">b</span></span>, a ∈ ℤ, b ∈ ℤ y b ≠ 0}</td></tr>
+        <tr><td>𝕀</td><td>Irracionales</td><td>Los números reales que <strong>no</strong> se pueden escribir como <span class="frac frac-inline"><span class="num">a</span><span class="den">b</span></span>, con a ∈ ℤ, b ∈ ℤ y b ≠ 0</td></tr>
+        <tr><td>ℝ</td><td>Reales</td><td>ℝ = ℚ ∪ 𝕀</td></tr>
+        <tr><td>i</td><td>Imaginarios</td><td>Los números que multiplican al factor i</td></tr>
+        <tr><td>ℂ</td><td>Complejos</td><td>ℂ = {a + bi : a ∈ ℝ, b ∈ ℝ}</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="prose"><p><strong>Los conjuntos de números que se estudian en los cursos de Matemáticas:</strong></p></div>
+  <div class="example-box" style="text-align:center;">
+    <svg viewBox="0 0 600 300" role="img" aria-label="Los naturales están dentro de los enteros, los enteros dentro de los racionales; racionales e irracionales forman los reales; reales e imaginarios están dentro de los complejos" style="width:100%; height:auto;">
+      <g fill="none" stroke="#3f6b4a" stroke-width="2">
+        <ellipse cx="300" cy="158" rx="296" ry="138"/>
+        <ellipse cx="228" cy="165" rx="208" ry="112"/>
+        <ellipse cx="160" cy="170" rx="128" ry="86"/>
+        <ellipse cx="146" cy="176" rx="100" ry="62"/>
+        <ellipse cx="132" cy="182" rx="68" ry="36"/>
+        <ellipse cx="362" cy="170" rx="62" ry="40"/>
+        <ellipse cx="512" cy="165" rx="70" ry="30"/>
+      </g>
+      <g font-family="Karla, sans-serif" font-size="15" font-weight="700" fill="#14301f" text-anchor="middle">
+        <text x="300" y="15">Complejos ℂ</text>
+        <text x="228" y="72">Reales ℝ</text>
+        <text x="160" y="102">Racionales ℚ</text>
+        <text x="146" y="134">Enteros ℤ</text>
+        <text x="132" y="187">Naturales ℕ</text>
+        <text x="362" y="175">Irracionales 𝕀</text>
+        <text x="512" y="170">Imaginarios</text>
+      </g>
+    </svg>
+  </div>
+
+  <p class="section-label">Subconjunto</p>
+  <div class="example-box">
+    <div class="elem-figura">
+      <div>
+        <p>Decimos que B es un <strong>subconjunto</strong> de A cuando <strong>TODOS los elementos de B están en A</strong>.
+           Decimos entonces que B está contenido en A, y se escribe:</p>
+        <span class="eq">B ⊂ A</span>
+      </div>
+      <svg viewBox="0 0 170 140" role="img" aria-label="Dentro del universo U está el conjunto A, y dentro de A el conjunto B">
+        <rect x="2" y="2" width="166" height="136" fill="none" stroke="#14301f" stroke-width="2"/>
+        <circle cx="80" cy="72" r="58" fill="none" stroke="#3f6b4a" stroke-width="2"/>
+        <circle cx="90" cy="82" r="32" fill="#c4e86b" stroke="#14301f" stroke-width="2"/>
+        <g font-family="IBM Plex Mono, monospace" font-size="15" fill="#14301f"><text x="148" y="22">U</text><text x="52" y="46">A</text><text x="84" y="87">B</text></g>
+      </svg>
+    </div>
+  </div>
+
+  <p class="section-label">Intervalos</p>
+  <div class="prose">
+    <p>Un <strong>intervalo</strong> es un subconjunto de los números reales que se encuentran entre dos valores
+       que delimitan un extremo inferior y/o uno superior.</p>
+    <p style="font-family:'IBM Plex Mono',monospace; color:var(--forest); text-align:center;">I ⊂ ℝ</p>
+    <p>En la recta numérica, el <strong>círculo relleno</strong> indica que el extremo sí se incluye (corchete) y el
+       <strong>círculo vacío</strong> que no se incluye (paréntesis).</p>
+  </div>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Tipo</th><th>Desigualdad</th><th>Intervalo</th><th>Gráfica</th></tr></thead>
+      <tbody>
+        <tr><td>Cerrado: incluye los números que lo delimitan</td><td class="ans">a ≤ x ≤ b</td><td class="ans">[a, b]</td><td data-recta='{"i":"cerrado","d":"cerrado"}'></td></tr>
+        <tr><td>Abierto: no incluye los extremos, pero sí los números entre ellos</td><td class="ans">a &lt; x &lt; b</td><td class="ans">(a, b)</td><td data-recta='{"i":"abierto","d":"abierto"}'></td></tr>
+        <tr><td>Semiabierto: abierto en un extremo y cerrado en el otro</td><td class="ans">a &lt; x ≤ b</td><td class="ans">(a, b]</td><td data-recta='{"i":"abierto","d":"cerrado"}'></td></tr>
+        <tr><td>Semiabierto</td><td class="ans">a ≤ x &lt; b</td><td class="ans">[a, b)</td><td data-recta='{"i":"cerrado","d":"abierto"}'></td></tr>
+        <tr><td>Infinito: limitado sólo en un extremo</td><td class="ans">x &lt; b</td><td class="ans">(−∞, b)</td><td data-recta='{"i":null,"d":"abierto"}'></td></tr>
+        <tr><td>Infinito</td><td class="ans">x ≤ b</td><td class="ans">(−∞, b]</td><td data-recta='{"i":null,"d":"cerrado"}'></td></tr>
+        <tr><td>Infinito</td><td class="ans">a &lt; x</td><td class="ans">(a, ∞)</td><td data-recta='{"i":"abierto","d":null}'></td></tr>
+        <tr><td>Infinito</td><td class="ans">a ≤ x</td><td class="ans">[a, ∞)</td><td data-recta='{"i":"cerrado","d":null}'></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="section-label">Actividad 2</p>
+  <div class="prose">
+    <p>Copia las tablas en tu cuaderno y complétalas: explica con palabras cada intervalo, escríbelo como
+       desigualdad y dibuja su gráfica. El primero ya tiene su explicación.</p>
+  </div>
+  <div class="table-scroll">
+    <table class="fill-table">
+      <thead><tr><th>Intervalo</th><th>Con palabras (explícita)</th><th>Desigualdad</th></tr></thead>
+      <tbody>
+        <tr><td>A = (2, 8)</td><td>A contiene a todos los números entre 2 y 8, sin incluirlos.</td><td></td></tr>
+        <tr><td>B = [2, 8]</td><td></td><td></td></tr>
+        <tr><td>C = (2, 8]</td><td></td><td></td></tr>
+        <tr><td>D = [2, 8)</td><td></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="table-scroll">
+    <table class="fill-table">
+      <thead><tr><th>Intervalo</th><th>Gráfica</th></tr></thead>
+      <tbody>
+        <tr><td>A = (2, 8)</td><td></td></tr>
+        <tr><td>B = [2, 8]</td><td></td></tr>
+        <tr><td>C = (2, 8]</td><td></td></tr>
+        <tr><td>D = [2, 8)</td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="section-label no-caps" id="rubrica-conjuntos">Rúbrica · Conjuntos e intervalos</p>
+  <details class="rubric rubric-matriz">
+    <summary>Ver rúbrica por competencias</summary>
+    <div class="table-scroll">
+      <table class="matriz">
+        <thead>
+          <tr>
+            <th>Criterio</th>
+            <th>Nivel 1<small>Insuficiente</small></th>
+            <th>Nivel 2<small>En desarrollo</small></th>
+            <th>Nivel 3<small>En desarrollo · mínimo indispensable</small></th>
+            <th>Nivel 4<small>Suficiente</small></th>
+            <th>Nivel 5<small>Satisfactorio</small></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="crit"><strong>Comunicación</strong><span class="sub">Expresión escrita y oral</span><span class="crit-desc">Transmite sus ideas utilizando vocabulario matemático y con una variedad de representaciones (escrito, oral, visual, electrónico, etc.).</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Explica con palabras qué números contiene cada intervalo, diciendo si incluye los extremos.</li><li>Usa llaves, paréntesis y corchetes correctamente.</li><li>Usa el vocabulario adecuado (conjunto, elemento, extensión, comprensión, intervalo, extremo).</li></ul></div></td>
+            <td>Escribe símbolos sueltos sin explicar; casi no usa vocabulario matemático.</td>
+            <td colspan="2">Explica algunos conjuntos e intervalos, pero omite si se incluyen los extremos o confunde la notación.</td>
+            <td>Explica casi todos con claridad y usa la notación y el vocabulario adecuados; puede tener una omisión menor.</td>
+            <td>Expresa un mismo conjunto de varias maneras (palabras, desigualdad, intervalo y gráfica) y explica cuándo conviene cada una.</td>
+          </tr>
+          <tr>
+            <td class="crit"><strong>Representación algebraica</strong><span class="crit-desc">Distingue, decodifica, selecciona e intercambia entre diferentes representaciones de objetos matemáticos.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Completa la tabla pasando de comprensión a extensión y al revés.</li><li>Convierte cada intervalo en desigualdad y en gráfica.</li><li>Marca en la recta el círculo vacío o relleno según corresponda.</li></ul></div></td>
+            <td>Reconoce los símbolos, pero no sabe pasar de una representación a otra.</td>
+            <td colspan="2">Convierte los intervalos cerrados y abiertos, pero se equivoca en los semiabiertos o en la gráfica.</td>
+            <td>Pasa correctamente entre intervalo, desigualdad y gráfica en todos los casos.</td>
+            <td>Integra las representaciones y las aplica a casos nuevos, como los intervalos infinitos.</td>
+          </tr>
+          <tr>
+            <td class="crit"><strong>Argumentación</strong><span class="sub">Pensamiento y razonamiento matemático</span><span class="crit-desc">Seguir y elaborar cadenas de argumentos.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Justifica por qué un extremo lleva corchete o paréntesis.</li><li>Da un número que sí pertenece y otro que no pertenece al intervalo.</li><li>Explica por qué entre 2 y 8 hay una infinidad de números.</li></ul></div></td>
+            <td>Defiende su respuesta con «así es», sin referirse a si el extremo se incluye.</td>
+            <td>Explica con sus palabras («el 8 sí cuenta»), con pocos términos matemáticos.</td>
+            <td>Valida con ejemplos y no-ejemplos de números que pertenecen o no al intervalo.</td>
+            <td>Explica la estructura del argumento: como la desigualdad permite la igualdad (hipótesis), el extremo pertenece y va con corchete (conclusión).</td>
+            <td>Generaliza: explica por qué en ∞ y −∞ siempre va paréntesis y por qué todo intervalo es un subconjunto de ℝ.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="rubric-note"><strong>Nivel 0 · No hay elementos:</strong> no existen evidencias suficientes para evaluar (no se presentó o asistió a menos del 20% del curso).</p>
+  </details>
+
+  <div class="page-next">
+    <span class="lbl">Siguiente</span>
+    <a href="tema-01-definicion-de-funciones.html">Relación y función →</a>
+  </div>
+
+  <footer class="site-footer">
+    DTI. Maria del Carmen Pérez Zarate · Matemáticas · IEMS
+  </footer>
+
+  <script src="../assets/funciones-comun.js?v=20261208"></script>
+
+</body>
+</html>

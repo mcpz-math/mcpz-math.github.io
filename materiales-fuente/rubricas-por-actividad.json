@@ -4341,6 +4341,118 @@
           "n5": "Elabora una cadena de argumentos que generaliza: deduce y² = 4px a partir de PF = PD, explica por qué el lado recto mide |4p| y qué cambia al intercambiar x con y. Distingue convencerse con un dibujo de demostrar."
         }
       ]
+    },
+    {
+      "id": "m4definicion",
+      "titulo": "Matemáticas 4 · Tema 1 · Definición de funciones",
+      "file": "matematicas-4/tema-01-definicion-de-funciones.html",
+      "ocurrencia": 0,
+      "evidencia": [
+        "Las Actividades 1 y 2: cada diagrama y cada conjunto de pares clasificado como función o relación, con su argumento.",
+        "La Actividad 3: una función y una relación propias, cada una con diagrama sagital y pares ordenados.",
+        "La Actividad 4: la recta vertical trazada sobre cada gráfica y la justificación."
+      ],
+      "errores": [
+        "Dice que es relación porque dos elementos del dominio llegan al mismo valor (eso sí puede ser función).",
+        "Da por función un diagrama en el que un elemento del dominio no tiene flecha.",
+        "Revisa que no se repitan las y en lugar de las x.",
+        "En el diagrama sagital escribe dos veces el mismo elemento del dominio en lugar de dibujar dos flechas que salen de él.",
+        "En la prueba de la recta vertical usa una recta horizontal, o no la pasa por toda la gráfica."
+      ],
+      "rows": [
+        {
+          "id": "COM",
+          "observar": [
+            "Escribe para cada caso si es función o relación y el «porque» con sus palabras.",
+            "Dibuja los diagramas sagitales con el dominio, el contradominio y las flechas claras.",
+            "Usa el vocabulario adecuado (función, relación, dominio, contradominio, par ordenado, recta vertical)."
+          ],
+          "n1": "Escribe sólo «función» o «relación» sin explicar, y sus diagramas no se entienden; casi no usa vocabulario matemático.",
+          "n23": "Explica algunos casos y otros no; sus diagramas o sus conjuntos de pares tienen omisiones y usa el vocabulario de manera limitada.",
+          "n4": "Explica casi todos los casos con claridad, dibuja diagramas completos, escribe bien los pares ordenados y usa el vocabulario adecuado; puede tener una omisión menor.",
+          "n5": "Expresa la misma correspondencia por diferentes medios (situación, pares, diagrama sagital y gráfica) y explica cómo decidir si cualquier relación nueva es función."
+        },
+        {
+          "id": "REP_GEO",
+          "observar": [
+            "Pasa de diagrama sagital a pares ordenados y de pares a diagrama sin perder elementos.",
+            "Traza rectas verticales sobre cada gráfica de la Actividad 4 y cuenta los cortes.",
+            "Relaciona «más de un corte» con «un valor de x con dos valores de y»."
+          ],
+          "n1": "Reconoce los diagramas y las gráficas, pero no sabe cómo usarlos para decidir.",
+          "n23": "Describe los diagramas y hace la prueba de la recta vertical en los casos claros, pero se equivoca en las gráficas que se cortan en pocos lugares o en los diagramas con un elemento sin flecha.",
+          "n4": "Clasifica correctamente los diagramas y las gráficas usando la flecha única y la prueba de la recta vertical, e interpreta qué significa un corte doble.",
+          "n5": "Integra las representaciones: explica por qué la prueba de la recta vertical es la misma idea que «una sola flecha por elemento» y dibuja ejemplos propios de función y de relación."
+        },
+        {
+          "id": "ARG",
+          "observar": [
+            "Justifica cada «función» o «relación» con la definición (a cada elemento del dominio, uno y sólo uno).",
+            "Cuando dice que es relación, señala el elemento que rompe la regla.",
+            "Explica por qué dos flechas que llegan al mismo valor no impiden que sea función."
+          ],
+          "n1": "Defiende su decisión con «porque sí» o «se ve», sin usar la definición.",
+          "n2": "Explica con sus palabras («el 2 tiene dos flechas»), con pocos términos matemáticos.",
+          "n3": "Valida con ejemplos y no-ejemplos: señala el elemento con dos valores o sin ninguno, o muestra que todos tienen uno solo.",
+          "n4": "Explica la estructura del argumento: parte de la definición (hipótesis), revisa cada elemento del dominio y concluye; distingue «dos flechas que salen» de «dos flechas que llegan».",
+          "n5": "Generaliza: explica por qué la prueba de la recta vertical funciona para cualquier gráfica y distingue convencerse con algunos puntos de revisar todo el dominio."
+        }
+      ]
+    },
+    {
+      "id": "m4conjuntos",
+      "titulo": "Matemáticas 4 · Tema 1 · Conjuntos e intervalos",
+      "file": "matematicas-4/tema-01-conjuntos-e-intervalos.html",
+      "ocurrencia": 0,
+      "evidencia": [
+        "La Actividad 1: la tabla de conjuntos completa, por comprensión y por extensión.",
+        "La Actividad 2: cada intervalo explicado con palabras, escrito como desigualdad y dibujado en la recta numérica."
+      ],
+      "errores": [
+        "Confunde el paréntesis con el corchete, o el círculo vacío con el relleno.",
+        "Escribe la desigualdad con los signos al revés (8 < x < 2).",
+        "Pone sólo los enteros como elementos de un intervalo (3, 4, 5, 6, 7).",
+        "En la escritura por extensión omite elementos o los repite."
+      ],
+      "rows": [
+        {
+          "id": "COM",
+          "observar": [
+            "Explica con palabras qué números contiene cada intervalo, diciendo si incluye los extremos.",
+            "Usa llaves, paréntesis y corchetes correctamente.",
+            "Usa el vocabulario adecuado (conjunto, elemento, extensión, comprensión, intervalo, extremo)."
+          ],
+          "n1": "Escribe símbolos sueltos sin explicar; casi no usa vocabulario matemático.",
+          "n23": "Explica algunos conjuntos e intervalos, pero omite si se incluyen los extremos o confunde la notación.",
+          "n4": "Explica casi todos con claridad y usa la notación y el vocabulario adecuados; puede tener una omisión menor.",
+          "n5": "Expresa un mismo conjunto de varias maneras (palabras, desigualdad, intervalo y gráfica) y explica cuándo conviene cada una."
+        },
+        {
+          "id": "REP_ALG",
+          "observar": [
+            "Completa la tabla pasando de comprensión a extensión y al revés.",
+            "Convierte cada intervalo en desigualdad y en gráfica.",
+            "Marca en la recta el círculo vacío o relleno según corresponda."
+          ],
+          "n1": "Reconoce los símbolos, pero no sabe pasar de una representación a otra.",
+          "n23": "Convierte los intervalos cerrados y abiertos, pero se equivoca en los semiabiertos o en la gráfica.",
+          "n4": "Pasa correctamente entre intervalo, desigualdad y gráfica en todos los casos.",
+          "n5": "Integra las representaciones y las aplica a casos nuevos, como los intervalos infinitos."
+        },
+        {
+          "id": "ARG",
+          "observar": [
+            "Justifica por qué un extremo lleva corchete o paréntesis.",
+            "Da un número que sí pertenece y otro que no pertenece al intervalo.",
+            "Explica por qué entre 2 y 8 hay una infinidad de números."
+          ],
+          "n1": "Defiende su respuesta con «así es», sin referirse a si el extremo se incluye.",
+          "n2": "Explica con sus palabras («el 8 sí cuenta»), con pocos términos matemáticos.",
+          "n3": "Valida con ejemplos y no-ejemplos de números que pertenecen o no al intervalo.",
+          "n4": "Explica la estructura del argumento: como la desigualdad permite la igualdad (hipótesis), el extremo pertenece y va con corchete (conclusión).",
+          "n5": "Generaliza: explica por qué en ∞ y −∞ siempre va paréntesis y por qué todo intervalo es un subconjunto de ℝ."
+        }
+      ]
     }
   ]
 }

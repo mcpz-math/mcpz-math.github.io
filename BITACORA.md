@@ -2343,3 +2343,12 @@ Registro de lo que vamos haciendo, en orden cronológico.
 - Los temas todavía no tienen página: salen como «Próximamente», sin enlace. De la hoja no se publicaron las fechas (2022) ni los campos del estudiante.
 - En la página de inicio, la descripción de Matemáticas 4 cambió para coincidir con el temario (antes mencionaba límites y derivadas). La tarjeta sigue con «Próximamente».
 - Después, a pedido de Carmen, se agregaron al temario de Matemáticas 4 el tema 10 **Límites** (directos, indeterminados, al infinito y en infinito) y el tema 11 **Continuidad**. La descripción del curso en la página de inicio ahora los menciona.
+
+## 2026-12-08 (Matemáticas 4: Tema 1, Definición de funciones)
+- Se armó el tema con los materiales de Carmen (`D:\prepa\Mate_IV`: presentación de la clase 1, ejercicios y series de «Definición de funciones»). No se publicaron las evaluaciones.
+  - `matematicas-4/tema-01-definicion-de-funciones.html`: relación, función, función o relación, pares ordenados (2 ejemplos), prueba de la recta vertical con una recta que se mueve, representación analítica, clasificación, Actividades 1 a 4 (de las Series 1 y 2), **ejercicios** (10 al azar de un banco de 100 con revisión automática) y rúbrica con la matriz (`m4definicion`).
+  - `matematicas-4/tema-01-conjuntos-e-intervalos.html`: conjuntos, conjuntos numéricos, subconjunto, intervalos con su recta numérica, Actividades 1 y 2 y rúbrica (`m4conjuntos`).
+  - Los dibujos (diagramas, gráficas y rectas) están en `assets/funciones-comun.js`.
+- Correcciones respecto a la presentación: se escribe B ⊂ A (decía A ⊂ B); en la relación del ejemplo va (d, d) (el par (d, b) estaba repetido); los complejos como a + bi.
+- Matemáticas 4 ya no tiene la etiqueta «Próximamente» en la página de inicio. Guía en Word regenerada con las dos rúbricas nuevas.
+- Probado: 25 rondas de ejercicios resueltas bien (250 de 250), respuestas equivocadas, vista de celular.
