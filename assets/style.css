@@ -617,6 +617,10 @@ footer.site-footer {
   color: var(--forest);
   white-space: nowrap;
 }
+/* Temas que todavía no tienen página (sin enlace) y su fórmula */
+.tema-row.pendiente:hover { transform: none; border-color: var(--line); }
+.tema-row.pendiente .go { color: var(--moss); }
+.tema-formula { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.95rem; color: var(--forest); white-space: nowrap; }
 
 /* ---- Gráfica interactiva (pendiente y ordenada) ---- */
 .pg-equation {

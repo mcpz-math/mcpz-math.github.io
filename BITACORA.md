@@ -2336,3 +2336,9 @@ Registro de lo que vamos haciendo, en orden cronológico.
 - Las piezas comunes (gráfica, revisión, escritura de las ecuaciones) están en `assets/hiperbola-comun.js`.
 - Probado: 20 rondas en (h,k) y 25 en ecuación general resolviendo bien (10 de 10, con gráfica en todos los que son hipérbola). En la prueba apareció y se corrigió un error en las hipérbolas que abren arriba y abajo (la general salía con A y C intercambiados).
 - Guía en Word regenerada con las dos rúbricas nuevas.
+
+## 2026-12-08 (Temario de Matemáticas 4)
+- Carmen compartió la hoja de registro «registro_2021B_mateIV» y pidió usarla para el temario del curso.
+- `matematicas-4/index.html` ahora muestra los 9 temas en el orden de la hoja: definición de funciones; dominio y rango; f(x) = k; f(x) = ax + b; f(x) = a(x + h)² + b; f(x) = a sobre (x − h)², más b; f(x) = p(x) sobre q(x); raíz de ax + b; raíz de ax² + bx + c.
+- Los temas todavía no tienen página: salen como «Próximamente», sin enlace. De la hoja no se publicaron las fechas (2022) ni los campos del estudiante.
+- En la página de inicio, la descripción de Matemáticas 4 cambió para coincidir con el temario (antes mencionaba límites y derivadas). La tarjeta sigue con «Próximamente».
