@@ -2352,3 +2352,8 @@ Registro de lo que vamos haciendo, en orden cronológico.
 - Correcciones respecto a la presentación: se escribe B ⊂ A (decía A ⊂ B); en la relación del ejemplo va (d, d) (el par (d, b) estaba repetido); los complejos como a + bi.
 - Matemáticas 4 ya no tiene la etiqueta «Próximamente» en la página de inicio. Guía en Word regenerada con las dos rúbricas nuevas.
 - Probado: 25 rondas de ejercicios resueltas bien (250 de 250), respuestas equivocadas, vista de celular.
+
+## 2026-12-08 (Matemáticas 4: tema 1 como liga y tema 2, Dominio y rango)
+- A pedido de Carmen, el **tema 01** del temario de Matemáticas 4 ahora es una liga a la clase de Matemáticas 3 (`matematicas-3/tema-04-definicion.html`). Se quitaron las dos páginas armadas ese día (definición de funciones; conjuntos e intervalos), `assets/funciones-comun.js` y sus dos rúbricas (quedan en el historial de GitHub).
+- **Tema 02** nuevo: `matematicas-4/tema-02-dominio-y-rango.html`, a partir de las Series 1 y 2 de dominio y rango: definiciones, las «sombras» sobre los ejes con una figura con botones, cómo se lee cada señal, Ejemplos 1 a 4, Actividades 1 y 2 (gráficas redibujadas, porque las originales traían marca de agua de otra página), **ejercicios** (10 al azar de un banco de 100; al comprobar salen las sombras y la solución) y rúbrica con la matriz (`m4dominio`). Dibujos y revisión de intervalos en `assets/dominio-rango.js`.
+- Guía en Word regenerada. Probado: 25 rondas (250 de 250), respuestas equivocadas y vista de celular. Las gráficas de las actividades e) y d) se redibujaron con algunos valores ajustados a la cuadrícula.

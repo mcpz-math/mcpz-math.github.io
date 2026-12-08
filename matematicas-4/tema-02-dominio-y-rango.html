@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dominio y rango — Matemáticas 4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Karla:wght@400;700&family=IBM+Plex+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+  <nav class="site-nav">
+    <a class="brand" href="../index.html"><span class="mark"></span> DTI. Maria del Carmen Pérez Zarate</a>
+    <a class="back" href="index.html">← Temario</a>
+  </nav>
+
+  <div class="course-header">
+    <div class="k">Matemáticas 4 · Tema 2</div>
+    <h1>Dominio y rango</h1>
+  </div>
+
+  <div class="callout">
+    <div class="k">Objetivo</div>
+    <p>Identificar el <strong>dominio</strong> y el <strong>rango</strong> de funciones representadas mediante su
+       gráfica, y escribirlos por medio de <strong>intervalos</strong>.</p>
+  </div>
+
+  <p class="section-label">¿Qué son?</p>
+  <div class="example-box">
+    <ul class="def-list">
+      <li><strong>Dominio:</strong> todos los valores de <span class="eq-plain">x</span> para los que la función existe.</li>
+      <li><strong>Rango:</strong> todos los valores de <span class="eq-plain">y</span> que la función realmente toma.</li>
+      <li><strong>Contradominio:</strong> el conjunto a donde pueden llegar los valores; el rango es la parte del contradominio que sí se usa.</li>
+    </ul>
+    <p style="margin-top:0.9rem;">Con pares ordenados se leen directamente (sin repetir elementos):</p>
+    <p style="font-family:'IBM Plex Mono',monospace;"><span class="calc"><span>R = {(1, 3), (2, 5), (4, 5), (7, 9)}</span><span>Dom = {1, 2, 4, 7}</span><span>Ran = {3, 5, 9}</span></span></p>
+  </div>
+
+  <p class="section-label">En una gráfica: las «sombras»</p>
+  <div class="prose">
+    <p>El <strong>dominio</strong> es la sombra de la gráfica sobre el <strong>eje x</strong>: léela de
+       <strong>izquierda a derecha</strong>.</p>
+    <p>El <strong>rango</strong> es la sombra de la gráfica sobre el <strong>eje y</strong>: léela de
+       <strong>abajo hacia arriba</strong>.</p>
+  </div>
+  <div class="example-box" style="text-align:center;">
+    <div class="practice-opts" style="justify-content:center; margin-bottom:0.8rem;">
+      <button type="button" id="ver-dom">Ver el dominio</button>
+      <button type="button" id="ver-ran">Ver el rango</button>
+    </div>
+    <div id="fig-mover"></div>
+    <p id="txt-mover" style="margin-top:0.6rem; font-family:'IBM Plex Mono',monospace; color:var(--forest);"></p>
+  </div>
+
+  <p class="section-label">Cómo se lee cada señal</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>En la gráfica</th><th>Qué significa</th><th>En el intervalo</th></tr></thead>
+      <tbody>
+        <tr><td>● Punto relleno</td><td>El valor sí se incluye.</td><td>Corchete [ ]</td></tr>
+        <tr><td>○ Punto hueco</td><td>El valor no se incluye (a menos que otra parte de la gráfica lo tome).</td><td>Paréntesis ( )</td></tr>
+        <tr><td>→ Flecha</td><td>La gráfica sigue sin terminar.</td><td>∞ o −∞, siempre con paréntesis</td></tr>
+        <tr><td>┆ Línea punteada (asíntota)</td><td>La gráfica se acerca a ese valor, pero no lo alcanza por ahí.</td><td>Paréntesis ( )</td></tr>
+        <tr><td>Varios tramos</td><td>Se juntan todos los pedazos.</td><td>Se unen con ∪</td></tr>
+        <tr><td>Un solo valor</td><td>Un punto suelto o un valor aislado.</td><td>Entre llaves: {2}</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="section-label">Ejemplos</p>
+  <div class="prose"><p>En verde está la sombra sobre el eje x (dominio) y en naranja la sombra sobre el eje y (rango).</p></div>
+
+  <div class="example-box">
+    <h2>Ejemplo 1 · Un segmento</h2>
+    <div style="text-align:center;" data-dr="ej1" data-sombra></div>
+    <p><span class="calc"><span>La x va desde −3 hasta 4, con los dos puntos rellenos.</span><span><strong>Dom = [−3, 4]</strong></span><span>La y va desde −1 hasta 3.</span><span><strong>Ran = [−1, 3]</strong></span></span></p>
+  </div>
+
+  <div class="example-box">
+    <h2>Ejemplo 2 · Una parábola</h2>
+    <div style="text-align:center;" data-dr="ej2" data-sombra></div>
+    <p><span class="calc"><span>Las flechas siguen hacia la izquierda y hacia la derecha.</span><span><strong>Dom = (−∞, ∞)</strong></span><span>El punto más bajo tiene y = −2 y hacia arriba no termina.</span><span><strong>Ran = [−2, ∞)</strong></span></span></p>
+  </div>
+
+  <div class="example-box">
+    <h2>Ejemplo 3 · Dos tramos</h2>
+    <div style="text-align:center;" data-dr="ej3" data-sombra></div>
+    <p><span class="calc"><span>Primer tramo: x en [−4, −1)</span><span>Segundo tramo: x en (1, ∞)</span><span><strong>Dom = [−4, −1) ∪ (1, ∞)</strong></span><span>Primer tramo: y en (0, 3]</span><span>Segundo tramo: y siempre vale −2</span><span><strong>Ran = {−2} ∪ (0, 3]</strong></span></span></p>
+  </div>
+
+  <div class="example-box">
+    <h2>Ejemplo 4 · Con asíntotas</h2>
+    <div style="text-align:center;" data-dr="ej4" data-sombra></div>
+    <p><span class="calc"><span>La gráfica nunca toca la recta x = 1.</span><span><strong>Dom = (−∞, 1) ∪ (1, ∞)</strong></span><span>La gráfica nunca toca la recta y = 2.</span><span><strong>Ran = (−∞, 2) ∪ (2, ∞)</strong></span></span></p>
+  </div>
+
+  <p class="section-label">Actividad 1</p>
+  <div class="prose">
+    <p>Para las siguientes funciones determina el <strong>dominio</strong> y el <strong>rango</strong>, y
+       represéntalos en forma de intervalos (puedes usar colores).</p>
+  </div>
+  <div class="example-box" style="text-align:center;">
+    <p><strong>a)</strong></p><div data-dr="s1a"></div>
+    <p><strong>b)</strong></p><div data-dr="s1b"></div>
+    <p><strong>c)</strong></p><div data-dr="s1c"></div>
+  </div>
+
+  <p class="section-label">Actividad 2</p>
+  <div class="prose">
+    <p>Determina el dominio y el rango de cada función y escríbelos en forma de intervalos.</p>
+  </div>
+  <div class="example-box" style="text-align:center;">
+    <p><strong>d)</strong></p><div data-dr="s2a"></div>
+    <p><strong>e)</strong></p><div data-dr="s2b"></div>
+  </div>
+
+  <p class="section-label" id="ejercicios-dominio">Ejercicios: dominio y rango</p>
+  <div class="prose">
+    <p>Escribe el dominio y el rango de cada gráfica en forma de intervalos, por ejemplo
+       <strong>[−3, 2) ∪ (4, ∞)</strong>. Usa los botones para los símbolos. Cada cuadro de la cuadrícula vale 1.</p>
+    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>100</strong>. Al oprimir
+       <strong>Comprobar</strong> verás las sombras sobre los ejes y la solución. Cuando termines, oprime
+       <strong>Otros 10 ejercicios</strong>.</p>
+  </div>
+  <div class="practice-grid" id="dr-grid"></div>
+  <p class="practice-score" id="dr-score"></p>
+  <div class="page-next">
+    <button type="button" class="pg-btn" id="dr-new">Otros 10 ejercicios (volver a intentar)</button>
+  </div>
+
+  <p class="section-label no-caps" id="rubrica-dominio">Rúbrica · Dominio y rango</p>
+  <details class="rubric rubric-matriz">
+    <summary>Ver rúbrica por competencias</summary>
+    <div class="table-scroll">
+      <table class="matriz">
+        <thead>
+          <tr>
+            <th>Criterio</th>
+            <th>Nivel 1<small>Insuficiente</small></th>
+            <th>Nivel 2<small>En desarrollo</small></th>
+            <th>Nivel 3<small>En desarrollo · mínimo indispensable</small></th>
+            <th>Nivel 4<small>Suficiente</small></th>
+            <th>Nivel 5<small>Satisfactorio</small></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="crit"><strong>Comunicación</strong><span class="sub">Expresión escrita y oral</span><span class="crit-desc">Transmite sus ideas utilizando vocabulario matemático y con una variedad de representaciones (escrito, oral, visual, electrónico, etc.).</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Escribe el dominio y el rango de cada gráfica, indicando cuál es cuál.</li><li>Usa corchetes, paréntesis, llaves, ∪ e ∞ correctamente.</li><li>Usa el vocabulario adecuado (dominio, rango, intervalo, extremo, asíntota).</li></ul></div></td>
+            <td>Escribe números sueltos sin decir si son del dominio o del rango; casi no usa la notación de intervalos.</td>
+            <td colspan="2">Escribe intervalos en varias gráficas, pero omite alguna parte o confunde la notación, y usa el vocabulario de manera limitada.</td>
+            <td>Escribe con claridad el dominio y el rango de casi todas las gráficas, con la notación y el vocabulario adecuados; puede tener una omisión menor.</td>
+            <td>Expresa el dominio y el rango de varias maneras (palabras, desigualdades, intervalos y sombras en los ejes) y explica cómo se leen en cualquier gráfica.</td>
+          </tr>
+          <tr>
+            <td class="crit"><strong>Representación geométrica</strong><span class="crit-desc">Distingue, decodifica, selecciona e intercambia entre diferentes representaciones de objetos matemáticos.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Proyecta la gráfica sobre el eje x para el dominio y sobre el eje y para el rango.</li><li>Interpreta puntos rellenos y huecos, flechas y asíntotas.</li><li>Junta correctamente las partes de las gráficas por tramos.</li></ul></div></td>
+            <td>Reconoce la gráfica, pero no sabe en qué eje leer el dominio y el rango.</td>
+            <td colspan="2">Lee bien las gráficas de un solo tramo, pero se equivoca con varios tramos, puntos huecos o asíntotas.</td>
+            <td>Determina correctamente el dominio y el rango de gráficas con varios tramos, huecos, flechas y asíntotas.</td>
+            <td>Integra las representaciones: dibuja una gráfica que cumpla un dominio y un rango dados.</td>
+          </tr>
+          <tr>
+            <td class="crit"><strong>Argumentación</strong><span class="sub">Pensamiento y razonamiento matemático</span><span class="crit-desc">Seguir y elaborar cadenas de argumentos.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Justifica cada corchete o paréntesis señalando el punto de la gráfica.</li><li>Explica por qué un valor excluido en un tramo puede estar incluido por otro.</li><li>Verifica con un valor que sí pertenece y otro que no.</li></ul></div></td>
+            <td>Defiende su respuesta con «se ve», sin señalar nada en la gráfica.</td>
+            <td>Explica con sus palabras («ahí está la bolita rellena»), con pocos términos matemáticos.</td>
+            <td>Valida con ejemplos: traza una recta vertical u horizontal en un valor y muestra si toca o no la gráfica.</td>
+            <td>Explica la estructura del argumento: como en x = a hay un punto hueco y ninguna otra parte de la gráfica tiene esa x (hipótesis), a no pertenece al dominio (conclusión).</td>
+            <td>Generaliza: explica por qué todo valor del rango se detecta con una recta horizontal que toca la gráfica y distingue revisar algunos puntos de revisar todos.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="rubric-note"><strong>Nivel 0 · No hay elementos:</strong> no existen evidencias suficientes para evaluar (no se presentó o asistió a menos del 20% del curso).</p>
+  </details>
+
+  <footer class="site-footer">
+    DTI. Maria del Carmen Pérez Zarate · Matemáticas · IEMS
+  </footer>
+
+  <script src="../assets/dominio-rango.js?v=20261208"></script>
+  <script src="../assets/practica-tarjetas.js?v=20261129"></script>
+  <script>
+  // ---- la figura de las sombras ----
+  (function () {
+    var ver = { dom: false, ran: false }, g = DR.G.mover;
+    function pinta() {
+      document.getElementById('fig-mover').innerHTML = DR.dibujo(g, ver);
+      var l = [];
+      if (ver.dom) l.push('Dom = ' + DR.texto(DR.dominio(g)));
+      if (ver.ran) l.push('Ran = ' + DR.texto(DR.rango(g)));
+      document.getElementById('txt-mover').innerHTML = l.join('<br>');
+    }
+    ['dom', 'ran'].forEach(function (k) {
+      var b = document.getElementById('ver-' + k);
+      b.addEventListener('click', function () { ver[k] = !ver[k]; b.classList.toggle('on', ver[k]); pinta(); });
+    });
+    pinta();
+  })();
+
+  // ---- ejercicios ----
+  (function () {
+    var h = Practica.h, E = DR.E, T = DR.T, P = DR.P, INF = Infinity, V = [-7, 7, -6, 6];
+    var semilla = 11;   // el banco es siempre el mismo
+    function azar(n) { semilla = (semilla * 16807) % 2147483647; return semilla % n; }
+    function entre(a, b) { return a + azar(b - a + 1); }
+    function marca() { return azar(2) ? 'c' : 'o'; }
+    function signo() { return azar(2) ? 1 : -1; }
+    var BANK = [], i;
+    function pon(tramos, extra) { var g = { v: V, t: tramos }; if (extra) for (var k in extra) g[k] = extra[k]; BANK.push({ g: g }); }
+    function distinto(y, a, b) { var z; do { z = entre(a, b); } while (z === y); return z; }
+
+    // 18 con un segmento (recto o curvo)
+    for (i = 0; i < 18; i++) {
+      var x1 = entre(-6, 0), x2 = entre(x1 + 2, 6), y1 = entre(-5, 5), y2 = distinto(y1, -5, 5);
+      pon([T(E(x1, y1, marca()), E(x2, y2, marca()), ['l', 'h1', 'h2'][i % 3])]);
+    }
+    // 16 con una flecha
+    for (i = 0; i < 16; i++) {
+      var x0 = entre(-3, 3), y0 = entre(-3, 3), s = i % 4 < 2 ? signo() : 0, m = marca();
+      var yf = s === 0 ? y0 : (s > 0 ? entre(y0 + 1, 5) : entre(-5, y0 - 1));
+      var lyf = s === 0 ? y0 : s * INF;
+      if (i % 2) pon([T(E(x0, y0, m), E(6.6, yf, 'f', INF, lyf))]);
+      else pon([T(E(-6.6, yf, 'f', -INF, lyf), E(x0, y0, m))]);
+    }
+    // 22 con dos tramos
+    for (i = 0; i < 22; i++) {
+      var a1 = entre(-6, -4), b1 = entre(a1 + 2, 0), a2 = i % 3 === 0 ? b1 : entre(b1, 2), b2 = entre(a2 + 2, 6);
+      var c1 = entre(-5, 5), d1 = i % 4 === 1 ? c1 : distinto(c1, -5, 5), c2 = entre(-5, 5), d2 = i % 4 === 3 ? c2 : distinto(c2, -5, 5);
+      var fin = marca(), ini = marca();
+      if (a2 === b1) { ini = fin === 'c' ? 'o' : marca(); if (c2 === d1) c2 = d1 === 5 ? 4 : d1 + 1; }
+      if (c1 === d1) { c1 = d1 = c1; }
+      pon([T(E(a1, c1, c1 === d1 ? 'c' : marca()), E(b1, d1, fin)), T(E(a2, c2, ini), E(b2, d2, marca()))]);
+    }
+    // 16 parábolas
+    for (i = 0; i < 16; i++) {
+      var hx = entre(-2, 2), k = entre(-2, 2), up = signo();
+      if (i % 2) {   // completa, con flechas
+        var ext = k + up * 4;
+        pon([T(E(hx - 2, ext, 'f', -INF, up * INF), E(hx, k, ''), 'v2'), T(E(hx, k, ''), E(hx + 2, ext, 'f', INF, up * INF), 'v1')]);
+      } else {       // un pedazo, con extremos a distinta altura
+        var iz = entre(2, 4), de = distinto(iz, 1, 4);
+        pon([T(E(hx - entre(1, 3), k + up * iz, marca()), E(hx, k, ''), 'v2'), T(E(hx, k, ''), E(hx + entre(1, 3), k + up * de, marca()), 'v1')]);
+      }
+    }
+    // 16 con asíntotas
+    for (i = 0; i < 16; i++) {
+      var av = entre(-2, 2), ah = entre(-2, 2);
+      if (i % 4 === 0) {        // dos ramas
+        pon([T(E(-6.6, ah + 0.2, 'f', -INF, ah), E(av - 0.2, -6, 'f', av, -INF), 'h1'), T(E(av + 0.2, 6, 'f', av, INF), E(6.6, ah + 0.2, 'f', INF, ah), 'h2')], { av: [av], ah: [[ah]] });
+      } else if (i % 4 === 1) { // una rama que baja hacia la asíntota horizontal
+        var px = entre(-4, 0), py = ah + entre(2, 3);
+        pon([T(E(px, py, marca()), E(6.6, ah + 0.2, 'f', INF, ah), 'h2')], { ah: [[ah]] });
+      } else if (i % 4 === 2) { // sube sin límite junto a la asíntota vertical
+        var qx = av - entre(3, 4), qy = entre(-3, 1);
+        pon([T(E(qx, qy, marca()), E(av - 0.2, 6, 'f', av, INF), 'h1')], { av: [av] });
+      } else {                  // baja sin límite junto a la asíntota vertical
+        var rx = av + entre(3, 4), ry = entre(-1, 3);
+        pon([T(E(av + 0.2, -6, 'f', av, -INF), E(rx, ry, marca()), 'h2')], { av: [av] });
+      }
+    }
+    // 12 con un tramo y un punto suelto
+    for (i = 0; i < 12; i++) {
+      var s1 = entre(-6, -2), s2 = entre(s1 + 3, 3), t1 = entre(-4, 4), t2 = i % 3 === 0 ? t1 : distinto(t1, -4, 4);
+      var sx = entre(s2 + 1, 6), sy = distinto(t1, -5, 5), m1 = t1 === t2 ? 'c' : marca();
+      pon([T(E(s1, t1, m1), E(s2, t2, t1 === t2 ? 'c' : marca())), P(sx, sy)]);
+    }
+
+    function unaSola(t) { return DR.texto(DR.unir([t])); }
+    function solucion(g) {
+      var s = DR.dibujo(g, { dom: true, ran: true }) + '<br>';
+      if (g.t.length > 1) s += g.t.map(function (t, j) { return (t.p ? 'Punto suelto' : 'Parte ' + (j + 1)) + ': x en ' + unaSola(DR.deX(t)) + ', y en ' + unaSola(DR.deY(t)); }).join('<br>') + '<br>Se juntan todas las partes:<br>';
+      return s + '<strong>Dom = ' + DR.texto(DR.dominio(g)) + '</strong><br><strong>Ran = ' + DR.texto(DR.rango(g)) + '</strong>';
+    }
+
+    Practica.setup({
+      id: 'dr', bank: BANK, anchor: 'ejercicios-dominio',
+      pick: function (banco, n) {   // al azar, procurando variedad: se reparten a lo largo del banco
+        var out = [], paso = banco.length / n;
+        for (var j = 0; j < n; j++) out.push(banco[Math.floor(j * paso + Math.random() * paso)]);
+        return out;
+      },
+      card: function (e, n) {
+        var g = e.g, D = DR.dominio(g), R = DR.rango(g);
+        var body = '<div style="text-align:center;">' + DR.dibujo(g) + '</div>' +
+          '<div class="practice-row"><span class="eq">Dom =</span>' + h.inputHTML('d', 'Dominio, ejercicio ' + n) + '</div>' +
+          '<div class="practice-row" style="margin-top:0.4rem;"><span class="eq">Ran =</span>' + h.inputHTML('r', 'Rango, ejercicio ' + n) + '</div>' +
+          h.keysHTML(['[', ']', '(', ')', '{', '}', ',', '−', '∞', '∪'], 'd,r');
+        return {
+          head: 'Gráfica', body: body, sol: solucion(g),
+          check: function (ctx) {
+            var d = DR.leer(ctx.inp.d.value), r = DR.leer(ctx.inp.r.value), wrong = [], msgs = [];
+            if (d.error) return { msg: '<strong>Dominio:</strong> ' + d.error };
+            if (r.error) return { msg: '<strong>Rango:</strong> ' + r.error };
+            [['Dominio', d.l, D, R], ['Rango', r.l, R, D]].forEach(function (c) {
+              if (DR.iguales(c[1], c[2])) return;
+              wrong.push(c[0]);
+              if (DR.mismosNumeros(c[1], c[2])) msgs.push('<strong>' + c[0] + ':</strong> los números están bien; revisa los corchetes y paréntesis (punto relleno [ ], punto hueco ( )).');
+              else if (DR.iguales(c[1], c[3])) msgs.push('<strong>' + c[0] + ':</strong> parece que cambiaste el dominio por el rango. El dominio se lee en x y el rango en y.');
+              else msgs.push('<strong>' + c[0] + ':</strong> ' + (c[0] === 'Dominio' ? 'recorre la gráfica de izquierda a derecha y anota en qué valores de x hay gráfica.' : 'recorre la gráfica de abajo hacia arriba y anota en qué valores de y hay gráfica.'));
+            });
+            return { wrong: wrong, msgs: msgs, total: 2 };
+          }
+        };
+      }
+    });
+  })();
+  </script>
+
+</body>
+</html>
