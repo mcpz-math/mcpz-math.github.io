@@ -4561,6 +4561,76 @@
           "n5": "Generaliza: explica para cualquier a, h y b cuándo hay dos, una o ninguna raíz, y distingue probar valores de justificar para todos."
         }
       ]
+    },
+    {
+      "id": "m4racional1",
+      "titulo": "Matemáticas 4 · Tema 6 · Función racional (primer caso)",
+      "file": "matematicas-4/tema-06-funcion-racional.html",
+      "ocurrencia": 0,
+      "evidencia": [
+        "La Actividad 1: asíntotas marcadas con color, cortes, gráfica, dominio y rango.",
+        "La Actividad 2: la función obtenida a partir de las asíntotas y un punto, con su comprobación.",
+        "La Actividad 3 (tarea): gráfica con escala, asíntotas en color, dominio y rango."
+      ],
+      "errores": [
+        "Cambia el signo de la asíntota vertical: de (x + 2)² dice x = 2.",
+        "En (4x + 3) toma x = −3 como asíntota, sin dividir entre 4.",
+        "Dibuja las ramas cruzando o tocando la asíntota vertical.",
+        "Con exponente impar dibuja las dos ramas del mismo lado.",
+        "Incluye en el dominio o en el rango el valor de la asíntota (usa corchete).",
+        "Suma b antes de hacer la división."
+      ],
+      "rows": [
+        {
+          "id": "COM",
+          "observar": [
+            "Escribe las asíntotas como ecuaciones (x = …, y = …) y el dominio y el rango con intervalos.",
+            "Rotula su gráfica: ejes, escala y asíntotas en color.",
+            "Usa el vocabulario adecuado (asíntota vertical, asíntota horizontal, rama, dominio, rango)."
+          ],
+          "n1": "Escribe números sueltos sin decir qué son; su gráfica no tiene escala ni asíntotas marcadas.",
+          "n23": "Escribe las asíntotas y parte del dominio o del rango, pero con notación incompleta o la gráfica poco rotulada.",
+          "n4": "Presenta con claridad asíntotas, cortes, gráfica con escala y color, dominio y rango; puede tener una omisión menor.",
+          "n5": "Expresa la función por diferentes medios (expresión, tabla, gráfica y palabras) y explica cómo se ven las asíntotas en cada uno."
+        },
+        {
+          "id": "REP_GEO",
+          "observar": [
+            "Traza las asíntotas en su lugar antes de dibujar las ramas.",
+            "Coloca las ramas del lado correcto y las acerca a las asíntotas sin tocarlas.",
+            "Lee de la gráfica el dominio y el rango."
+          ],
+          "n1": "Dibuja una curva sin relación con las asíntotas.",
+          "n23": "Grafica bien cuando el exponente es par y a es positiva, pero falla con a negativa, con exponente impar o con la escala.",
+          "n4": "Grafica correctamente cualquier función del primer caso e interpreta en la gráfica asíntotas, cortes, dominio y rango.",
+          "n5": "Integra las representaciones: escribe la función a partir de la gráfica y predice cómo cambia al cambiar a, h, b o el exponente."
+        },
+        {
+          "id": "REP_ALG",
+          "observar": [
+            "Obtiene la asíntota vertical resolviendo el denominador igual a cero.",
+            "Calcula f(0) y resuelve f(x) = 0 con un paso por renglón.",
+            "Obtiene a sustituyendo las asíntotas y un punto."
+          ],
+          "n1": "No relaciona el denominador con la asíntota o sustituye en el lugar equivocado.",
+          "n23": "Encuentra las asíntotas en casos directos, pero falla al despejar con fracciones, signos o el ±.",
+          "n4": "Obtiene asíntotas, cortes y la función a partir de sus datos sin errores.",
+          "n5": "Dota de significado: explica por qué el denominador no puede ser cero y por qué la fracción nunca vale cero."
+        },
+        {
+          "id": "ARG",
+          "observar": [
+            "Justifica de qué lado de la asíntota horizontal queda cada rama.",
+            "Explica la diferencia entre exponente par e impar.",
+            "Explica por qué el valor de la asíntota no está en el dominio."
+          ],
+          "n1": "Defiende su respuesta con «así se ve», sin señalar nada.",
+          "n2": "Explica con sus palabras («no se puede entre cero»), con pocos términos matemáticos.",
+          "n3": "Valida con ejemplos: evalúa un valor a cada lado de la asíntota para mostrar de qué lado queda la rama.",
+          "n4": "Explica la estructura del argumento: como el exponente es par (hipótesis), el denominador es positivo y las dos ramas quedan del lado que marca a (conclusión).",
+          "n5": "Generaliza: explica para cualquier a y cualquier n el comportamiento de las ramas y distingue probar valores de justificar para todos."
+        }
+      ]
     }
   ]
 }

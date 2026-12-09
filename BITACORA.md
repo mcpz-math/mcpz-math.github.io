@@ -2371,3 +2371,8 @@ Registro de lo que vamos haciendo, en orden cronológico.
 ## 2026-12-08 (Matemáticas 4: tema 5, f(x) = a(x + h)² + b)
 - **Tema 05** nuevo: `matematicas-4/tema-05-funcion-cuadratica.html`. No había material de Carmen sobre esta forma, así que se redactó para que lo revise: liga de repaso a Funciones cuadráticas de Matemáticas 3, qué hace cada letra, figura con deslizadores para a, h y b, características, cómo graficar, 5 ejemplos, Actividades 1 a 3 (sin respuestas en el sitio), **ejercicios** (10 al azar de un banco de 100, de seis tipos) y rúbrica con la matriz (`m4cuadratica`).
 - Guía en Word regenerada. Probado: 50 rondas (500 de 500), respuestas equivocadas y vista de celular.
+
+## 2026-12-08 (Matemáticas 4: tema 6, función racional, primer caso)
+- **Tema 06** nuevo: `matematicas-4/tema-06-funcion-racional.html`: la función a entre (x − h)² más b, asíntotas, figura con deslizadores, cómo graficar, 3 ejemplos, el primer caso en general (exponente par e impar), Actividades 1 y 2, **Actividad 3 = Tarea 4 de Carmen** (`D:\prepa\Mate_IV\Funciones racionales`), **ejercicios** (10 al azar de un banco de 100) y rúbrica con la matriz (`m4racional1`). No se publicaron las evaluaciones.
+- `assets/dominio-rango.js` ahora dibuja también curvas por puntos (`curvas`) y asíntotas de color (`colorAsin`).
+- Guía en Word regenerada. Probado: 40 rondas (400 de 400), todas las gráficas con sus dos ramas y vista de celular.

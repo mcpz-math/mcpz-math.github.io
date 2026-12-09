@@ -86,8 +86,9 @@
       '<g stroke="#e3e8df" stroke-width="1">' + rej + '</g>' +
       '<g stroke="#56604f" stroke-width="1.4"><line x1="6" y1="' + Y(0) + '" x2="' + (W - 6) + '" y2="' + Y(0) + '"/><line x1="' + X(0) + '" y1="6" x2="' + X(0) + '" y2="' + (H - 6) + '"/></g>' +
       '<g ' + MONO + ' font-size="9" fill="#56604f">' + lab + '<text x="' + (W - 4) + '" y="' + (Y(0) - 5) + '" text-anchor="end" font-size="11">x</text><text x="' + (X(0) + 6) + '" y="11" font-size="11">y</text></g>';
-    (g.av || []).forEach(function (x) { s += '<line x1="' + X(x) + '" y1="14" x2="' + X(x) + '" y2="' + (H - 14) + '" stroke="#56604f" stroke-width="1.4" stroke-dasharray="5 4"/>'; });
-    (g.ah || []).forEach(function (a) { s += '<line x1="' + X(a[1] === undefined ? v[0] : a[1]) + '" y1="' + Y(a[0]) + '" x2="' + X(a[2] === undefined ? v[1] : a[2]) + '" y2="' + Y(a[0]) + '" stroke="#56604f" stroke-width="1.4" stroke-dasharray="5 4"/>'; });
+    var asin = g.colorAsin || '#56604f', grueso = g.colorAsin ? 2 : 1.4;     // colorAsin: asíntotas marcadas con color
+    (g.av || []).forEach(function (x) { s += '<line x1="' + X(x) + '" y1="14" x2="' + X(x) + '" y2="' + (H - 14) + '" stroke="' + asin + '" stroke-width="' + grueso + '" stroke-dasharray="5 4"/>'; });
+    (g.ah || []).forEach(function (a) { s += '<line x1="' + X(a[1] === undefined ? v[0] : a[1]) + '" y1="' + Y(a[0]) + '" x2="' + X(a[2] === undefined ? v[1] : a[2]) + '" y2="' + Y(a[0]) + '" stroke="' + asin + '" stroke-width="' + grueso + '" stroke-dasharray="5 4"/>'; });
 
     function sombra(lista, eje, color) {
       var out = '';
@@ -107,6 +108,10 @@
     if (op.ran) s += sombra(rango(g), 'y', '#d9650b');
 
     var trazos = '', puntos = '';
+    // curvas: lista de [[x, y]…] para las que no son rectas ni parábolas; siguen más allá de sus dos puntas
+    (g.curvas || []).forEach(function (c) {
+      trazos += '<path d="' + c.map(function (p, i) { return (i ? 'L' : 'M') + X(p[0]) + ' ' + Y(p[1]); }).join(' ') + '" stroke-linejoin="round" marker-start="url(#' + id + ')" marker-end="url(#' + id + ')"/>';
+    });
     function marca(e) {
       if (e.m === 'c') puntos += '<circle cx="' + X(e.x) + '" cy="' + Y(e.y) + '" r="4.6" fill="#14301f"/>';
       if (e.m === 'o') puntos += '<circle cx="' + X(e.x) + '" cy="' + Y(e.y) + '" r="4.6" fill="#fff" stroke="#14301f" stroke-width="2"/>';
