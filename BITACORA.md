@@ -2367,3 +2367,7 @@ Registro de lo que vamos haciendo, en orden cronológico.
 
 ## 2026-12-08 (Matemáticas 4: tema 1 como repaso)
 - A pedido de Carmen, el renglón del **tema 01** del temario de Matemáticas 4 ahora es el **repaso**: abre el tema «Funciones» completo de Matemáticas 3 (`matematicas-3/tema-04-funciones.html`, con definición y función constante) en vez de sólo la clase de definición.
+
+## 2026-12-08 (Matemáticas 4: tema 5, f(x) = a(x + h)² + b)
+- **Tema 05** nuevo: `matematicas-4/tema-05-funcion-cuadratica.html`. No había material de Carmen sobre esta forma, así que se redactó para que lo revise: liga de repaso a Funciones cuadráticas de Matemáticas 3, qué hace cada letra, figura con deslizadores para a, h y b, características, cómo graficar, 5 ejemplos, Actividades 1 a 3 (sin respuestas en el sitio), **ejercicios** (10 al azar de un banco de 100, de seis tipos) y rúbrica con la matriz (`m4cuadratica`).
+- Guía en Word regenerada. Probado: 50 rondas (500 de 500), respuestas equivocadas y vista de celular.

@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Función cuadrática — Matemáticas 4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Karla:wght@400;700&family=IBM+Plex+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+  <nav class="site-nav">
+    <a class="brand" href="../index.html"><span class="mark"></span> DTI. Maria del Carmen Pérez Zarate</a>
+    <a class="back" href="index.html">← Temario</a>
+  </nav>
+
+  <div class="course-header">
+    <div class="k">Matemáticas 4 · Tema 5</div>
+    <h1>La función f(x) = a(x + h)² + b</h1>
+  </div>
+
+  <div class="callout">
+    <div class="k">Objetivo</div>
+    <p>Graficar una <strong>función cuadrática</strong> escrita como <strong>f(x) = a(x + h)² + b</strong>,
+       encontrar su <strong>vértice</strong>, su <strong>dominio</strong>, su <strong>rango</strong> y sus
+       cortes con los ejes, y usarla para resolver problemas.</p>
+  </div>
+
+  <div class="callout">
+    <div class="k">Repaso de Matemáticas 3</div>
+    <p>Antes de empezar repasa las parábolas f(x) = x², f(x) = ax², f(x) = ax² + b y f(x) = a(x − h)² en
+       <a href="../matematicas-3/tema-05-funciones-cuadraticas.html" style="color:inherit; font-weight:700;">Funciones cuadráticas →</a></p>
+  </div>
+
+  <p class="section-label">Qué hace cada letra</p>
+  <div class="example-box">
+    <span class="eq">f(x) = a(x + h)² + b</span>
+    <ul class="def-list" style="margin-top:1rem;">
+      <li><strong>a</strong> (a ≠ 0): si es positiva la parábola abre hacia arriba; si es negativa, hacia abajo. Entre más grande es su tamaño, más cerrada.</li>
+      <li><strong>h</strong> mueve la parábola de lado: con <strong>(x + 3)²</strong> se va 3 a la <strong>izquierda</strong>; con <strong>(x − 3)²</strong>, 3 a la <strong>derecha</strong>.</li>
+      <li><strong>b</strong> la sube (si es positiva) o la baja (si es negativa).</li>
+      <li>El <strong>vértice</strong> está en <strong>(−h, b)</strong>: la x del vértice es la que hace cero al paréntesis.</li>
+    </ul>
+  </div>
+
+  <p class="section-label">Mueve a, h y b</p>
+  <div class="example-box" style="text-align:center;">
+    <p><label>a = <strong id="lab-a"></strong><br><input type="range" id="ctl-a" min="-3" max="3" step="0.5" value="1" style="width:min(100%, 18rem);"></label></p>
+    <p><label>h = <strong id="lab-h"></strong><br><input type="range" id="ctl-h" min="-4" max="4" step="1" value="-2" style="width:min(100%, 18rem);"></label></p>
+    <p><label>b = <strong id="lab-b"></strong><br><input type="range" id="ctl-b" min="-5" max="5" step="1" value="-1" style="width:min(100%, 18rem);"></label></p>
+    <div id="fig-mover"></div>
+    <p id="txt-mover" style="margin-top:0.6rem; font-family:'IBM Plex Mono',monospace; color:var(--forest); line-height:2;"></p>
+  </div>
+
+  <p class="section-label">Características</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th></th><th>Si a &gt; 0</th><th>Si a &lt; 0</th></tr></thead>
+      <tbody>
+        <tr><td><strong>La parábola abre</strong></td><td>hacia arriba</td><td>hacia abajo</td></tr>
+        <tr><td><strong>Vértice (−h, b)</strong></td><td>es el punto más bajo (mínimo)</td><td>es el punto más alto (máximo)</td></tr>
+        <tr><td><strong>Eje de simetría</strong></td><td>x = −h</td><td>x = −h</td></tr>
+        <tr><td><strong>Dominio</strong></td><td>(−∞, ∞)</td><td>(−∞, ∞)</td></tr>
+        <tr><td><strong>Rango</strong></td><td>[b, ∞)</td><td>(−∞, b]</td></tr>
+        <tr><td><strong>Corte con el eje y</strong></td><td colspan="2">se calcula f(0)</td></tr>
+        <tr><td><strong>Cortes con el eje x (raíces)</strong></td><td colspan="2">se resuelve a(x + h)² + b = 0; puede haber dos, una o ninguna</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="section-label">Cómo graficar</p>
+  <ol class="steps">
+    <li><span><strong>Marca el vértice</strong> (−h, b) y traza el eje de simetría x = −h.</span></li>
+    <li><span><strong>Avanza desde el vértice</strong> 1 unidad a cada lado y sube (o baja) a; avanza 2 y sube (o baja) 4a.</span></li>
+    <li><span><strong>Calcula los cortes</strong> con los ejes.</span></li>
+    <li><span><strong>Une los puntos</strong> con una curva suave, sin picos, y prolóngala.</span></li>
+  </ol>
+
+  <p class="section-label">Ejemplos</p>
+
+  <div class="example-box">
+    <h2>Ejemplo 1 · f(x) = (x − 2)² − 1</h2>
+    <p><span class="calc"><span>a = 1, h = −2, b = −1</span><span>Vértice (2, −1)</span><span>Eje de simetría x = 2</span></span></p>
+    <p><strong>Corte con el eje y:</strong></p>
+    <p><span class="calc"><span>f(0) = (0 − 2)² − 1</span><span>f(0) = 4 − 1</span><span>f(0) = 3</span></span></p>
+    <p><strong>Cortes con el eje x:</strong></p>
+    <p><span class="calc"><span>(x − 2)² − 1 = 0</span><span>(x − 2)² = 1</span><span>x − 2 = ±1</span><span>x = 3</span><span>x = 1</span></span></p>
+    <div style="text-align:center;" id="fig-ej1"></div>
+    <p><span class="calc"><span>Dom = (−∞, ∞)</span><span>Ran = [−1, ∞)</span></span></p>
+  </div>
+
+  <div class="example-box">
+    <h2>Ejemplo 2 · f(x) = −2(x + 1)² + 8</h2>
+    <p><span class="calc"><span>a = −2, h = 1, b = 8</span><span>Vértice (−1, 8)</span><span>Abre hacia abajo.</span></span></p>
+    <p><strong>Corte con el eje y:</strong></p>
+    <p><span class="calc"><span>f(0) = −2(0 + 1)² + 8</span><span>f(0) = −2 + 8</span><span>f(0) = 6</span></span></p>
+    <p><strong>Cortes con el eje x:</strong></p>
+    <p><span class="calc"><span>−2(x + 1)² + 8 = 0</span><span>−2(x + 1)² = −8</span><span>(x + 1)² = 4</span><span>x + 1 = ±2</span><span>x = 1</span><span>x = −3</span></span></p>
+    <div style="text-align:center;" id="fig-ej2"></div>
+    <p><span class="calc"><span>Dom = (−∞, ∞)</span><span>Ran = (−∞, 8]</span></span></p>
+  </div>
+
+  <div class="example-box">
+    <h2>Ejemplo 3 · Sin raíces: f(x) = <span class="frac frac-inline"><span class="num">1</span><span class="den">2</span></span>(x − 1)² + 2</h2>
+    <p><span class="calc"><span>Vértice (1, 2)</span><span>Abre hacia arriba.</span></span></p>
+    <p><strong>Cortes con el eje x:</strong></p>
+    <p><span class="calc"><span><span class="frac frac-inline"><span class="num">1</span><span class="den">2</span></span>(x − 1)² + 2 = 0</span><span><span class="frac frac-inline"><span class="num">1</span><span class="den">2</span></span>(x − 1)² = −2</span><span>(x − 1)² = −4</span><span>Ningún número real al cuadrado es negativo: no corta al eje x.</span></span></p>
+    <div style="text-align:center;" id="fig-ej3"></div>
+    <p><span class="calc"><span>Dom = (−∞, ∞)</span><span>Ran = [2, ∞)</span></span></p>
+  </div>
+
+  <div class="example-box">
+    <h2>Ejemplo 4 · Vértice (3, −4) y pasa por (1, 4)</h2>
+    <p><strong>El vértice nos da h y b:</strong></p>
+    <p><span class="calc"><span>h = −3</span><span>b = −4</span><span>f(x) = a(x − 3)² − 4</span></span></p>
+    <p><strong>El punto nos da a:</strong></p>
+    <p><span class="calc"><span>4 = a(1 − 3)² − 4</span><span>4 = a(4) − 4</span><span>8 = 4a</span><span>a = 2</span></span></p>
+    <p><strong>f(x) = 2(x − 3)² − 4</strong></p>
+  </div>
+
+  <div class="example-box">
+    <h2>Ejemplo 5 · Una pelota</h2>
+    <p>La altura en metros de una pelota a los t segundos es <strong>f(t) = −5(t − 2)² + 20</strong>.</p>
+    <p><strong>¿Cuál es la altura máxima y cuándo la alcanza?</strong></p>
+    <p><span class="calc"><span>Vértice (2, 20)</span><span>La altura máxima es 20 m, a los 2 segundos.</span></span></p>
+    <p><strong>¿Cuándo vuelve al suelo?</strong></p>
+    <p><span class="calc"><span>−5(t − 2)² + 20 = 0</span><span>−5(t − 2)² = −20</span><span>(t − 2)² = 4</span><span>t − 2 = ±2</span><span>t = 4</span><span>t = 0</span><span>Sale del suelo en t = 0 y regresa a los 4 segundos.</span></span></p>
+    <p>En el problema el dominio es [0, 4] y el rango es [0, 20].</p>
+  </div>
+
+  <p class="section-label">Actividad 1 · Analiza y grafica</p>
+  <div class="prose">
+    <p>Para cada función escribe el vértice, el eje de simetría, hacia dónde abre y los cortes con los
+       ejes; haz su gráfica en tu cuaderno y escribe su dominio y su rango.</p>
+  </div>
+  <div class="exercise-grid">
+    <div class="exercise-card"><span class="enum">1</span><span class="eqs">f(x) = (x − 1)² − 4</span></div>
+    <div class="exercise-card"><span class="enum">2</span><span class="eqs">f(x) = (x + 2)² − 1</span></div>
+    <div class="exercise-card"><span class="enum">3</span><span class="eqs">f(x) = −(x − 2)² + 9</span></div>
+    <div class="exercise-card"><span class="enum">4</span><span class="eqs">f(x) = 2(x + 1)² − 8</span></div>
+    <div class="exercise-card"><span class="enum">5</span><span class="eqs">f(x) = (x − 3)²</span></div>
+    <div class="exercise-card"><span class="enum">6</span><span class="eqs">f(x) = −(x + 1)² − 2</span></div>
+  </div>
+
+  <p class="section-label">Actividad 2 · Encuentra la función</p>
+  <div class="prose">
+    <p>Escribe la función f(x) = a(x + h)² + b con el vértice y el punto dados, y compruébala.</p>
+  </div>
+  <div class="exercise-grid">
+    <div class="exercise-card"><span class="enum">1</span><span class="eqs">Vértice (0, 1), pasa por (2, 9)</span></div>
+    <div class="exercise-card"><span class="enum">2</span><span class="eqs">Vértice (2, −3), pasa por (4, 1)</span></div>
+    <div class="exercise-card"><span class="enum">3</span><span class="eqs">Vértice (−1, 5), pasa por (1, −3)</span></div>
+    <div class="exercise-card"><span class="enum">4</span><span class="eqs">Vértice (4, 2), pasa por (0, 10)</span></div>
+  </div>
+
+  <p class="section-label">Actividad 3 · Problemas</p>
+  <div class="prose">
+    <p>En cada problema di qué representa la variable, encuentra el vértice y los cortes, haz la gráfica
+       y revisa que la respuesta tenga sentido.</p>
+    <ol>
+      <li>La altura en metros de un cohete de juguete a los t segundos es f(t) = −5(t − 3)² + 45. ¿Cuál es
+          su altura máxima? ¿Cuándo vuelve al suelo?</li>
+      <li>La ganancia en pesos de un puesto, si vende cada agua a x pesos, es G(x) = −2(x − 15)² + 450.
+          ¿Qué precio da la mayor ganancia? ¿Con qué precios no se gana nada?</li>
+      <li>El chorro de una fuente tiene una altura de f(x) = −(x − 2)² + 4 metros a x metros de la salida.
+          ¿Cuál es la altura máxima? ¿A qué distancia cae el agua?</li>
+    </ol>
+  </div>
+
+  <p class="section-label" id="ejercicios-cuadratica">Ejercicios: f(x) = a(x + h)² + b</p>
+  <div class="prose">
+    <p>Cuando la respuesta sea una fracción, escribe el numerador arriba y el denominador abajo; si es un
+       número entero, deja vacío el cuadro de abajo.</p>
+    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>100</strong>. Al oprimir
+       <strong>Comprobar</strong> verás la solución paso a paso (en los ejercicios de funciones, con su
+       gráfica). Cuando termines, oprime <strong>Otros 10 ejercicios</strong>.</p>
+  </div>
+  <div class="practice-grid" id="fc-grid"></div>
+  <p class="practice-score" id="fc-score"></p>
+  <div class="page-next">
+    <button type="button" class="pg-btn" id="fc-new">Otros 10 ejercicios (volver a intentar)</button>
+  </div>
+
+  <p class="section-label no-caps" id="rubrica-cuadratica">Rúbrica · Función cuadrática</p>
+  <details class="rubric rubric-matriz">
+    <summary>Ver rúbrica por competencias</summary>
+    <div class="table-scroll">
+      <table class="matriz">
+        <thead>
+          <tr>
+            <th>Criterio</th>
+            <th>Nivel 1<small>Insuficiente</small></th>
+            <th>Nivel 2<small>En desarrollo</small></th>
+            <th>Nivel 3<small>En desarrollo · mínimo indispensable</small></th>
+            <th>Nivel 4<small>Suficiente</small></th>
+            <th>Nivel 5<small>Satisfactorio</small></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="crit"><strong>Comunicación</strong><span class="sub">Expresión escrita y oral</span><span class="crit-desc">Transmite sus ideas utilizando vocabulario matemático y con una variedad de representaciones (escrito, oral, visual, electrónico, etc.).</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Escribe el vértice y los cortes como puntos, y el eje de simetría como una ecuación x = −h.</li><li>Rotula su gráfica (ejes, escala, vértice y cortes).</li><li>Usa el vocabulario adecuado (parábola, vértice, eje de simetría, raíz, máximo, mínimo, dominio, rango).</li></ul></div></td>
+            <td>Escribe números sueltos sin decir qué son; su gráfica no tiene ejes ni escala.</td>
+            <td colspan="2">Escribe el vértice y algunos cortes, pero omite el eje de simetría, el dominio o el rango, o rotula poco la gráfica.</td>
+            <td>Presenta con claridad vértice, eje, cortes, gráfica rotulada, dominio y rango con el vocabulario adecuado; puede tener una omisión menor.</td>
+            <td>Expresa la función por diferentes medios (expresión, tabla, gráfica y palabras) y explica cómo se ven a, h y b en cada uno.</td>
+          </tr>
+          <tr>
+            <td class="crit"><strong>Representación geométrica</strong><span class="crit-desc">Distingue, decodifica, selecciona e intercambia entre diferentes representaciones de objetos matemáticos.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Ubica el vértice y el eje de simetría y dibuja la parábola simétrica.</li><li>Abre la parábola hacia el lado correcto y con la abertura que da a.</li><li>Relaciona la gráfica con el rango y con el número de raíces.</li></ul></div></td>
+            <td>Dibuja una curva o líneas que no son una parábola, o coloca el vértice en cualquier punto.</td>
+            <td colspan="2">Dibuja la parábola con el vértice correcto en casos sencillos, pero falla en el sentido del desplazamiento, la abertura o la simetría.</td>
+            <td>Grafica correctamente cualquier función a(x + h)² + b e interpreta vértice, eje, cortes y rango en la gráfica.</td>
+            <td>Integra las representaciones: escribe la función a partir de la gráfica y predice cómo cambia la parábola al cambiar a, h o b.</td>
+          </tr>
+          <tr>
+            <td class="crit"><strong>Representación algebraica</strong><span class="crit-desc">Distingue, decodifica, selecciona e intercambia entre diferentes representaciones de objetos matemáticos.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Identifica a, h y b con su signo.</li><li>Calcula f(0) y resuelve a(x + h)² + b = 0 con un paso por renglón.</li><li>Obtiene a sustituyendo un punto en la función.</li></ul></div></td>
+            <td>No distingue a, h y b o sustituye en el lugar equivocado.</td>
+            <td colspan="2">Identifica a, h y b y evalúa la función en casos directos, pero se equivoca con los signos, el orden de las operaciones o el ±.</td>
+            <td>Identifica los parámetros, encuentra los cortes y obtiene la función a partir del vértice y un punto sin errores.</td>
+            <td>Dota de significado: explica por qué el vértice está en (−h, b) y por qué las raíces quedan a la misma distancia del eje de simetría.</td>
+          </tr>
+          <tr>
+            <td class="crit"><strong>Modelación y resolución de problemas</strong><span class="crit-desc">Formulación del problema y sistematización · Matematización y análisis del sistema matemático · Interpretación, evaluación y validación.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>En la Actividad 3 dice qué representan la variable y la función.</li><li>Relaciona el vértice con el máximo y las raíces con el momento o la distancia en que algo vale cero.</li><li>Revisa que las respuestas y el dominio tengan sentido en la situación.</li></ul></div></td>
+            <td>Opera con los números del enunciado sin relacionarlos con la gráfica ni con lo que se pregunta.</td>
+            <td colspan="2">Encuentra el vértice o las raíces, pero confunde cuál responde cada pregunta o no revisa su respuesta.</td>
+            <td colspan="2">Interpreta vértice y raíces en la situación, responde con unidades y limita el dominio y el rango a los valores que tienen sentido.</td>
+          </tr>
+          <tr>
+            <td class="crit"><strong>Argumentación</strong><span class="sub">Pensamiento y razonamiento matemático</span><span class="crit-desc">Seguir y elaborar cadenas de argumentos.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Justifica hacia dónde abre y si el vértice es máximo o mínimo.</li><li>Explica por qué hay dos, una o ninguna raíz.</li><li>Comprueba la función sustituyendo el punto.</li></ul></div></td>
+            <td>Defiende su respuesta con «así se ve», sin señalar nada.</td>
+            <td>Explica con sus palabras («la parábola está de cabeza»), con pocos términos matemáticos.</td>
+            <td>Valida con ejemplos: evalúa valores a los dos lados del vértice para mostrar que es el máximo o el mínimo.</td>
+            <td>Explica la estructura del argumento: como (x + h)² nunca es negativo y a es positiva (hipótesis), f(x) nunca es menor que b (conclusión).</td>
+            <td>Generaliza: explica para cualquier a, h y b cuándo hay dos, una o ninguna raíz, y distingue probar valores de justificar para todos.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="rubric-note"><strong>Nivel 0 · No hay elementos:</strong> no existen evidencias suficientes para evaluar (no se presentó o asistió a menos del 20% del curso).</p>
+  </details>
+
+  <footer class="site-footer">
+    DTI. Maria del Carmen Pérez Zarate · Matemáticas · IEMS
+  </footer>
+
+  <script src="../assets/dominio-rango.js?v=20261208"></script>
+  <script src="../assets/practica-tarjetas.js?v=20261129"></script>
+  <script>
+  (function () {
+    var M = '−', INF = Infinity, h = Practica.h;
+
+    // ---- escritura de números y funciones (las fracciones siempre apiladas) ----
+    function num(v) { return DR.num(v); }
+    function red(n, d) { var g = h.gcd(Math.abs(n), Math.abs(d)) || 1; if (d < 0) g = -g; return [n / g, d / g]; }
+    function pila(n, d) { return '<span class="frac frac-inline"><span class="num">' + n + '</span><span class="den">' + d + '</span></span>'; }
+    function q(n, d) { var r = red(n, d); return r[1] === 1 ? num(r[0]) : (r[0] < 0 ? M : '') + pila(Math.abs(r[0]), r[1]); }
+    function mas(b) { return b === 0 ? '' : (b > 0 ? ' + ' : ' ' + M + ' ') + Math.abs(b); }
+    function coef(n, d) { var r = red(n, d); if (r[1] === 1 && r[0] === 1) return ''; if (r[1] === 1 && r[0] === -1) return M; return q(n, d); }
+    function dentro(p) { return p === 0 ? 'x' : 'x' + mas(-p); }                        // p = x del vértice
+    function cuad(p) { return p === 0 ? 'x²' : '(' + dentro(p) + ')²'; }
+    function lado(n, d, p, k) { return coef(n, d) + cuad(p) + mas(k); }
+    function f(n, d, p, k) { return 'f(x) = ' + lado(n, d, p, k); }
+    function calc(l) { return l.join('<br>'); }
+
+    // ---- gráfica de y = (n / d)(x − p)² + k, recortada a la cuadrícula ----
+    function parabola(n, d, p, k, puntos, V) {
+      var a = n / d, tope = a > 0 ? V[3] - 0.3 : V[2] + 0.3, ancho = Math.sqrt((tope - k) / a);
+      var x1 = Math.max(V[0] + 0.3, p - ancho), x2 = Math.min(V[1] - 0.3, p + ancho);
+      function y(x) { return a * (x - p) * (x - p) + k; }
+      var t = [DR.T(DR.E(x1, y(x1), 'f'), DR.E(p, k, ''), 'v2'), DR.T(DR.E(p, k, ''), DR.E(x2, y(x2), 'f'), 'v1')];
+      [[p, k]].concat(puntos || []).forEach(function (s) { if (s[0] >= V[0] && s[0] <= V[1] && s[1] >= V[2] && s[1] <= V[3]) t.push(DR.P(s[0], s[1])); });
+      return DR.dibujo({ v: V, t: t, av: [p], nombre: 'Gráfica de una parábola' });
+    }
+    document.getElementById('fig-ej1').innerHTML = parabola(1, 1, 2, -1, [[0, 3], [1, 0], [3, 0]], [-3, 7, -3, 7]);
+    document.getElementById('fig-ej2').innerHTML = parabola(-2, 1, -1, 8, [[0, 6], [1, 0], [-3, 0]], [-6, 4, -2, 10]);
+    document.getElementById('fig-ej3').innerHTML = parabola(1, 2, 1, 2, [[0, 2.5], [3, 4], [-1, 4]], [-5, 7, -2, 9]);
+
+    // ---- figura con deslizadores ----
+    var ca = document.getElementById('ctl-a'), ch = document.getElementById('ctl-h'), cb = document.getElementById('ctl-b');
+    function mover() {
+      var n = Math.round(+ca.value * 2), hh = +ch.value, p = -hh, k = +cb.value, V = [-8, 8, -8, 8];   // a = n entre 2
+      document.getElementById('lab-a').innerHTML = q(n, 2);
+      document.getElementById('lab-h').innerHTML = num(hh);
+      document.getElementById('lab-b').innerHTML = num(k);
+      var fig = document.getElementById('fig-mover'), txt = document.getElementById('txt-mover');
+      if (!n) {
+        fig.innerHTML = DR.dibujo({ v: V, t: [DR.T(DR.E(-7.7, k, 'f'), DR.E(7.7, k, 'f'))] });
+        txt.innerHTML = calc(['<strong>f(x) = ' + num(k) + '</strong>', 'Con a = 0 ya no es cuadrática: es la función constante.']);
+        return;
+      }
+      var m2 = -2 * k / n, m = m2 >= 0 ? Math.sqrt(m2) : null, y0 = n * p * p / 2 + k;
+      var raices = m === null ? 'No corta al eje x' : m === 0 ? 'Toca al eje x en (' + num(p) + ', 0)'
+        : 'Corta al eje x en x ' + (Number.isInteger(m) ? '= ' : '≈ ') + num(p - m) + ' y x ' + (Number.isInteger(m) ? '= ' : '≈ ') + num(p + m);
+      fig.innerHTML = parabola(n, 2, p, k, m === null ? [[0, y0]] : [[0, y0], [p - m, 0], [p + m, 0]], V);
+      txt.innerHTML = calc(['<strong>' + f(n, 2, p, k) + '</strong>', 'Vértice (' + num(p) + ', ' + num(k) + ')', 'Eje de simetría x = ' + num(p),
+        n > 0 ? 'Abre hacia arriba' : 'Abre hacia abajo', 'Corta al eje y en (0, ' + num(y0) + ')', raices, 'Dom = (−∞, ∞)',
+        'Ran = ' + (n > 0 ? '[' + num(k) + ', ∞)' : '(−∞, ' + num(k) + ']')]);
+    }
+    [ca, ch, cb].forEach(function (c) { c.addEventListener('input', mover); }); mover();
+
+    // ---- banco de 100 ejercicios (siempre el mismo) ----
+    var semilla = 37;
+    function azar(n) { semilla = (semilla * 16807) % 2147483647; return semilla % n; }
+    function entre(a, b) { return a + azar(b - a + 1); }
+    function noCero(a, b) { var z; do { z = entre(a, b); } while (z === 0); return z; }
+    function de(l) { return l[azar(l.length)]; }
+    var BANK = [], vistos = {};
+    function llena(tipo, cuantos, crea) {
+      var i = 0;
+      while (i < cuantos) {
+        var e = crea(i), key = tipo + JSON.stringify(e);
+        if (vistos[key]) continue;
+        vistos[key] = 1; e.tipo = tipo; BANK.push(e); i++;
+      }
+    }
+    var AES = [[1, 1], [-1, 1], [2, 1], [-2, 1], [3, 1], [-3, 1], [1, 2], [-1, 2]];
+    llena('vertice', 18, function (i) {
+      var a = de(AES);
+      return { n: a[0], d: a[1], p: i % 6 === 4 ? 0 : noCero(-5, 5), k: i % 6 === 5 ? 0 : noCero(-5, 5), alReves: i % 5 === 3 };
+    });
+    llena('rango', 16, function () { var a = de(AES); return { n: a[0], d: a[1], p: entre(-4, 4), k: entre(-5, 5) }; });
+    llena('cortes', 18, function (i) {
+      var cuantas = i % 6 === 4 ? 1 : i % 6 === 5 ? 0 : 2, a, p, k, m;
+      do {
+        a = de([1, -1, 1, -1, 2, -2, 3, -3]); p = entre(-4, 4); m = entre(1, 3);
+        k = cuantas === 2 ? -a * m * m : cuantas === 1 ? 0 : (a > 0 ? 1 : -1) * entre(1, 6);
+      } while (Math.abs(k) > 9 || Math.abs(a * p * p + k) > 9 || Math.abs(p) + m > 8);
+      return { n: a, p: p, k: k, cuantas: cuantas, m: cuantas === 2 ? m : 0 };
+    });
+    llena('grafica', 18, function () {
+      var a = de([[1, 1], [-1, 1], [2, 1], [-2, 1], [1, 2], [-1, 2]]);
+      return { n: a[0], d: a[1], p: entre(-3, 3), k: a[0] > 0 ? entre(-4, 2) : entre(-2, 4) };
+    });
+    llena('punto', 16, function (i) {
+      var a, p, k, x, y;
+      do {
+        a = i % 4 === 3 ? de([[1, 2], [-1, 2]]) : [de([1, -1, 2, -2, 3, -3]), 1];
+        p = entre(-4, 4); k = entre(-5, 5); x = p + (a[1] === 2 ? de([2, -2, 4, -4]) : de([1, -1, 2, -2, 3, -3]));
+        y = a[0] * (x - p) * (x - p) / a[1] + k;
+      } while (Math.abs(y) > 9 || Math.abs(x) > 8);
+      return { n: a[0], d: a[1], p: p, k: k, x: x, y: y };
+    });
+    [1, 2, 3, 4, 5].forEach(function (p) { BANK.push({ tipo: 'problema', cual: 'pelota', p: p }); });
+    [2, 3, 4, 5].forEach(function (p) { BANK.push({ tipo: 'problema', cual: 'fuente', p: p }); });
+    [[2, 15, 450, 5], [3, 12, 432, 2], [5, 10, 500, 3], [2, 20, 600, 4], [4, 8, 256, 3]].forEach(function (v) {
+      BANK.push({ tipo: 'problema', cual: 'puesto', k: v[0], p: v[1], max: v[2], d: v[3] });
+    });
+
+    // ---- lectura de las respuestas ----
+    function leeNum(s) { var t = String(s).replace(/[−–—]/g, '-').replace(/[\s$]/g, ''); return /^-?\d+(\.\d+)?$/.test(t) ? +t : null; }
+    function cajaFrac(key, label) {
+      return '<span class="frac frac-in"><span class="num">' + h.inputHTML(key + 'n', label + ', numerador') + '</span><span class="den">' + h.inputHTML(key + 'd', label + ', denominador') + '</span></span>';
+    }
+    function leeFrac(ctx, key) {
+      var n = leeNum(ctx.inp[key + 'n'].value), s = ctx.inp[key + 'd'].value.trim(), d = s ? leeNum(s) : 1;
+      return n === null || d === null || d === 0 ? null : n / d;
+    }
+    function igual(u, v) { return Math.abs(u - v) < 0.005; }
+    function fila(eti, caja) { return '<div class="practice-row" style="margin-top:0.4rem;"><span class="eq">' + eti + '</span>' + caja + '</div>'; }
+    function caja(key, label) { return h.inputHTML(key, label, 'max-width:7rem;'); }
+    var FALTA = { msg: 'Contesta todas las casillas con números.' };
+    function califica(lista) {
+      var wrong = [], msgs = [];
+      lista.forEach(function (c) { if (!c[0]) { wrong.push(c[1]); msgs.push('<strong>' + c[1] + ':</strong> ' + c[2]); } });
+      return { wrong: wrong, msgs: msgs, total: lista.length };
+    }
+    function vista(pts) {   // cuadrícula que alcanza para ver los puntos importantes
+      var m = 6;
+      pts.forEach(function (s) { m = Math.max(m, Math.abs(s[0]) + 1, Math.abs(s[1]) + 1); });
+      m = Math.min(Math.ceil(m), 10);
+      return [-m, m, -m, m];
+    }
+    function dibujoSol(n, d, p, k, puntos, V) { return parabola(n, d, p, k, puntos, V || vista([[p, k]].concat(puntos || []))) + '<br>'; }
+    function abre(n) { return n > 0 ? 'arriba' : 'abajo'; }
+    function rangoTxt(n, k) { return n > 0 ? '[' + num(k) + ', ∞)' : '(−∞, ' + num(k) + ']'; }
+    function camposFuncion(n) {
+      return fila('a =', cajaFrac('a', 'a, ejercicio ' + n)) + fila('h =', caja('h', 'h, ejercicio ' + n)) + fila('b =', caja('b', 'b, ejercicio ' + n));
+    }
+    function revisaFuncion(ctx, e, pistaA) {
+      var a = leeFrac(ctx, 'a'), hh = leeNum(ctx.inp.h.value), b = leeNum(ctx.inp.b.value);
+      if (a === null || hh === null || b === null) return FALTA;
+      return califica([
+        [igual(a, e.n / e.d), 'a', pistaA],
+        [hh === -e.p, 'h', hh === e.p && e.p !== 0 ? 'cuidado con el signo: el vértice está en (−h, b), así que h es el opuesto de la x del vértice.' : 'es el opuesto de la x del vértice.'],
+        [b === e.k, 'b', 'es la y del vértice.']
+      ]);
+    }
+
+    var PROB = {
+      pelota: function (e) {
+        var p = e.p, max = 5 * p * p;
+        return {
+          texto: 'La altura en metros de una pelota a los t segundos es f(t) = −5(t − ' + p + ')² + ' + max + '.',
+          campos: [['Altura máxima (m) =', max, 'es la y del vértice.'], ['La alcanza a los (s) =', p, 'es la t que hace cero al paréntesis.'], ['Vuelve al suelo a los (s) =', 2 * p, 'resuelve f(t) = 0 y toma el tiempo mayor.']],
+          sol: ['Vértice (' + p + ', ' + max + ')', '<strong>Altura máxima: ' + max + ' m, a los ' + p + ' s</strong>', '−5(t − ' + p + ')² + ' + max + ' = 0', '−5(t − ' + p + ')² = −' + max, '(t − ' + p + ')² = ' + (p * p), 't − ' + p + ' = ±' + p, '<strong>Vuelve al suelo a los ' + (2 * p) + ' s</strong>']
+        };
+      },
+      fuente: function (e) {
+        var p = e.p, max = p * p;
+        return {
+          texto: 'El chorro de una fuente tiene una altura de f(x) = −(x − ' + p + ')² + ' + max + ' metros a x metros de la salida.',
+          campos: [['Altura máxima (m) =', max, 'es la y del vértice.'], ['Está a (m) de la salida =', p, 'es la x que hace cero al paréntesis.'], ['El agua cae a (m) =', 2 * p, 'resuelve f(x) = 0 y toma la distancia mayor.']],
+          sol: ['Vértice (' + p + ', ' + max + ')', '<strong>Altura máxima: ' + max + ' m, a ' + p + ' m de la salida</strong>', '−(x − ' + p + ')² + ' + max + ' = 0', '(x − ' + p + ')² = ' + max, 'x − ' + p + ' = ±' + p, '<strong>El agua cae a ' + (2 * p) + ' m</strong>']
+        };
+      },
+      puesto: function (e) {
+        var x = e.p + e.d, g = e.max - e.k * e.d * e.d;
+        return {
+          texto: 'La ganancia en pesos de un puesto, si vende cada agua a x pesos, es G(x) = −' + e.k + '(x − ' + e.p + ')² + ' + e.max + '.',
+          campos: [['Mejor precio ($) =', e.p, 'es la x que hace cero al paréntesis.'], ['Ganancia máxima ($) =', e.max, 'es la y del vértice.'], ['Ganancia si vende a $' + x + ' =', g, 'sustituye x = ' + x + ' en la función.']],
+          sol: ['Vértice (' + e.p + ', ' + e.max + ')', '<strong>Precio de $' + e.p + ', con ganancia de $' + e.max + '</strong>', 'G(' + x + ') = −' + e.k + '(' + x + ' − ' + e.p + ')² + ' + e.max, 'G(' + x + ') = −' + e.k + '(' + (e.d * e.d) + ') + ' + e.max, 'G(' + x + ') = −' + (e.k * e.d * e.d) + ' + ' + e.max, '<strong>G(' + x + ') = ' + g + ' pesos</strong>']
+        };
+      }
+    };
+
+    var CARD = {
+      vertice: function (e, n) {
+        var expr = e.alReves && e.k ? 'f(x) = ' + num(e.k) + (e.n > 0 ? ' + ' : ' ' + M + ' ') + coef(Math.abs(e.n), e.d) + cuad(e.p) : f(e.n, e.d, e.p, e.k);
+        return {
+          head: expr,
+          body: fila('Vértice: x =', caja('x', 'x del vértice, ejercicio ' + n)) + fila('y =', caja('y', 'y del vértice, ejercicio ' + n)) + h.optsHTML('o', [['arriba', 'Abre hacia arriba'], ['abajo', 'Abre hacia abajo']]),
+          sol: dibujoSol(e.n, e.d, e.p, e.k) + calc(['a = ' + q(e.n, e.d), 'h = ' + num(-e.p), 'b = ' + num(e.k), '<strong>Vértice (' + num(e.p) + ', ' + num(e.k) + ')</strong>', 'Como a ' + (e.n > 0 ? '&gt;' : '&lt;') + ' 0, <strong>abre hacia ' + abre(e.n) + '</strong>.']),
+          check: function (ctx) {
+            var x = leeNum(ctx.inp.x.value), y = leeNum(ctx.inp.y.value);
+            if (x === null || y === null) return FALTA;
+            if (!ctx.chosen.o) return { msg: 'Elige hacia dónde abre.' };
+            return califica([
+              [x === e.p, 'x del vértice', 'es el número que hace cero al paréntesis (cambia el signo).'],
+              [y === e.k, 'y del vértice', 'es el número que está sumando fuera del paréntesis.'],
+              [ctx.chosen.o === abre(e.n), 'Hacia dónde abre', 'fíjate en el signo de a.']
+            ]);
+          }
+        };
+      },
+      rango: function (e, n) {
+        var D = [{ a: -INF, ac: false, b: INF, bc: false }];
+        var R = e.n > 0 ? [{ a: e.k, ac: true, b: INF, bc: false }] : [{ a: -INF, ac: false, b: e.k, bc: true }];
+        return {
+          head: f(e.n, e.d, e.p, e.k),
+          body: fila('Dom =', h.inputHTML('d', 'Dominio, ejercicio ' + n)) + fila('Ran =', h.inputHTML('r', 'Rango, ejercicio ' + n)) + h.keysHTML(['[', ']', '(', ')', ',', '−', '∞'], 'd,r'),
+          sol: dibujoSol(e.n, e.d, e.p, e.k) + calc(['Vértice (' + num(e.p) + ', ' + num(e.k) + ')', 'Abre hacia ' + abre(e.n) + '.', '<strong>Dom = (−∞, ∞)</strong>', '<strong>Ran = ' + rangoTxt(e.n, e.k) + '</strong>']),
+          check: function (ctx) {
+            var d = DR.leer(ctx.inp.d.value), r = DR.leer(ctx.inp.r.value);
+            if (d.error) return { msg: '<strong>Dominio:</strong> ' + d.error };
+            if (r.error) return { msg: '<strong>Rango:</strong> ' + r.error };
+            return califica([
+              [DR.iguales(d.l, D), 'Dominio', 'una función cuadrática acepta cualquier valor de x.'],
+              [DR.iguales(r.l, R), 'Rango', 'empieza (o termina) en la y del vértice, que sí se incluye.']
+            ]);
+          }
+        };
+      },
+      cortes: function (e, n) {
+        var y0 = e.n * e.p * e.p + e.k, raices = e.cuantas === 2 ? [e.p - e.m, e.p + e.m] : e.cuantas === 1 ? [e.p] : [];
+        var pasos = ['<em>Eje x:</em>', lado(e.n, 1, e.p, e.k) + ' = 0'];
+        if (e.k) pasos.push(coef(e.n, 1) + cuad(e.p) + ' = ' + num(-e.k));
+        if (e.n !== 1) pasos.push(cuad(e.p) + ' = ' + q(-e.k, e.n));
+        if (e.cuantas === 2) {
+          pasos.push(dentro(e.p) + ' = ±' + e.m);
+          if (e.p) pasos.push('x = ' + num(e.p) + ' + ' + e.m, 'x = ' + num(e.p + e.m), 'x = ' + num(e.p) + ' − ' + e.m, 'x = ' + num(e.p - e.m));
+          pasos.push('<strong>Dos cortes: x = ' + num(raices[0]) + ' y x = ' + num(raices[1]) + '</strong>');
+        } else if (e.cuantas === 1) pasos.push('<strong>Un solo corte: x = ' + num(e.p) + '</strong>');
+        else pasos.push('Un cuadrado no puede ser negativo.', '<strong>No corta al eje x.</strong>');
+        pasos.push('<em>Eje y:</em>', 'f(0) = ' + (e.p ? coef(e.n, 1) + '(0' + mas(-e.p) + ')²' + mas(e.k) : coef(e.n, 1) + '(0)²' + mas(e.k)));
+        if (e.p) pasos.push('f(0) = ' + num(e.n * e.p * e.p) + mas(e.k));
+        pasos.push('<strong>f(0) = ' + num(y0) + '</strong>');
+        return {
+          head: f(e.n, 1, e.p, e.k),
+          body: '<div class="practice-row" style="margin-top:0.4rem;">¿Cuántas veces toca al eje x?</div>' + h.optsHTML('c', [['2', 'Dos'], ['1', 'Una'], ['0', 'Ninguna']]) +
+            fila('x₁ =', caja('x1', 'Primera raíz, ejercicio ' + n)) + fila('x₂ =', caja('x2', 'Segunda raíz, ejercicio ' + n)) +
+            '<div class="practice-row">(Deja vacíos los cuadros que no necesites.)</div>' + fila('Eje y: f(0) =', caja('y', 'Corte con el eje y, ejercicio ' + n)),
+          sol: dibujoSol(e.n, 1, e.p, e.k, raices.map(function (r) { return [r, 0]; }).concat([[0, y0]])) + calc(pasos),
+          check: function (ctx) {
+            if (!ctx.chosen.c) return { msg: 'Elige cuántas veces toca al eje x.' };
+            var y = leeNum(ctx.inp.y.value), c = +ctx.chosen.c;
+            var escritos = [ctx.inp.x1.value, ctx.inp.x2.value].filter(function (s) { return s.trim() !== ''; }).map(leeNum);
+            if (y === null || escritos.indexOf(null) >= 0) return FALTA;
+            if (escritos.length !== c) return { msg: c ? 'Escribe ' + (c === 2 ? 'las dos raíces (x₁ y x₂).' : 'una sola raíz.') : 'Si no toca al eje x, deja vacíos x₁ y x₂.' };
+            return califica([
+              [c === e.cuantas, 'Número de cortes', 'despeja el cuadrado y mira si queda positivo, cero o negativo.'],
+              [h.sameSet(escritos, raices), 'Raíces', 'iguala a 0, despeja el cuadrado y no olvides el ±.'],
+              [y === y0, 'Eje y', 'sustituye x = 0: primero el paréntesis, luego el cuadrado, después multiplica y suma.']
+            ]);
+          }
+        };
+      },
+      grafica: function (e, n) {
+        var V = [-7, 7, -7, 7];
+        return {
+          head: 'Escribe a, h y b de la gráfica',
+          body: '<div style="text-align:center;">' + parabola(e.n, e.d, e.p, e.k, [], V) + '</div>' + camposFuncion(n),
+          sol: dibujoSol(e.n, e.d, e.p, e.k, [[e.p + e.d, e.k + e.n], [e.p - e.d, e.k + e.n]], V) +
+            calc(['Vértice (' + num(e.p) + ', ' + num(e.k) + ')', 'h = ' + num(-e.p), 'b = ' + num(e.k),
+              'Desde el vértice, avanzando ' + e.d + ' a un lado, ' + (e.n > 0 ? 'sube ' : 'baja ') + Math.abs(e.n) + ':'].concat(
+              e.d === 1 ? ['a = ' + num(e.n)] : ['a(' + e.d + ')² = ' + num(e.n), 'a = ' + pila(num(e.n), e.d * e.d), 'a = ' + q(e.n, e.d * e.d)]).concat(
+              ['<strong>' + f(e.n, e.d, e.p, e.k) + '</strong>'])),
+          check: function (ctx) { return revisaFuncion(ctx, e, 'toma otro punto de la parábola sobre un cruce de la cuadrícula, sustitúyelo y despeja a.'); }
+        };
+      },
+      punto: function (e, n) {
+        var dx = e.x - e.p, c = dx * dx, resta = e.y - e.k;
+        return {
+          head: 'Vértice (' + num(e.p) + ', ' + num(e.k) + '), pasa por (' + num(e.x) + ', ' + num(e.y) + ')',
+          body: camposFuncion(n),
+          sol: dibujoSol(e.n, e.d, e.p, e.k, [[e.x, e.y]]) +
+            calc(['h = ' + num(-e.p), 'b = ' + num(e.k), num(e.y) + ' = a(' + num(e.x) + (e.p ? mas(-e.p) : '') + ')²' + mas(e.k),
+              num(e.y) + ' = a(' + c + ')' + mas(e.k), num(resta) + ' = ' + (c === 1 ? '' : c) + 'a', 'a = ' + pila(num(resta), c), 'a = ' + q(resta, c),
+              '<strong>' + f(e.n, e.d, e.p, e.k) + '</strong>']),
+          check: function (ctx) { return revisaFuncion(ctx, e, 'sustituye el punto en la función y despeja a.'); }
+        };
+      },
+      problema: function (e, n) {
+        var P = PROB[e.cual](e);
+        return {
+          head: P.texto,
+          body: P.campos.map(function (c, i) { return fila(c[0], caja('r' + i, c[0] + ' ejercicio ' + n)); }).join(''),
+          sol: calc(P.sol),
+          check: function (ctx) {
+            var v = P.campos.map(function (c, i) { return leeNum(ctx.inp['r' + i].value); });
+            if (v.indexOf(null) >= 0) return FALTA;
+            return califica(P.campos.map(function (c, i) { return [v[i] === c[1], c[0].replace(/ =$/, ''), c[2]]; }));
+          }
+        };
+      }
+    };
+
+    Practica.setup({
+      id: 'fc', bank: BANK, anchor: 'ejercicios-cuadratica',
+      pick: function (banco) {   // de cada tipo salen algunos, de lo más sencillo a los problemas
+        var out = [];
+        [['vertice', 2], ['rango', 1], ['cortes', 2], ['grafica', 2], ['punto', 2], ['problema', 1]].forEach(function (c) {
+          var l = banco.filter(function (e) { return e.tipo === c[0]; });
+          for (var j = 0; j < c[1]; j++) out.push(l.splice(Math.floor(Math.random() * l.length), 1)[0]);
+        });
+        return out;
+      },
+      card: function (e, n) { return CARD[e.tipo](e, n); }
+    });
+  })();
+  </script>
+
+</body>
+</html>

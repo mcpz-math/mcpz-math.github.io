@@ -4480,6 +4480,87 @@
           "n5": "Generaliza: explica para cualquier a ≠ 0 por qué hay exactamente una raíz y el rango son todos los reales, y distingue probar valores de justificar para todos."
         }
       ]
+    },
+    {
+      "id": "m4cuadratica",
+      "titulo": "Matemáticas 4 · Tema 5 · f(x) = a(x + h)² + b",
+      "file": "matematicas-4/tema-05-funcion-cuadratica.html",
+      "ocurrencia": 0,
+      "evidencia": [
+        "La Actividad 1: vértice, eje de simetría, hacia dónde abre, cortes, gráfica, dominio y rango.",
+        "La Actividad 2: h y b a partir del vértice, a a partir del punto, la función y su comprobación.",
+        "La Actividad 3: qué representa la variable, el vértice, los cortes, la gráfica y la respuesta con unidades."
+      ],
+      "errores": [
+        "Toma h como la x del vértice y cambia el signo: de (x + 3)² dice que el vértice está en x = 3.",
+        "Al buscar las raíces olvida el ± y da sólo una.",
+        "Desarrolla (x − p)² como x² − p².",
+        "Multiplica a antes de elevar al cuadrado.",
+        "Une los puntos con segmentos rectos o dibuja un pico en el vértice.",
+        "Escribe el rango al revés o excluye la y del vértice."
+      ],
+      "rows": [
+        {
+          "id": "COM",
+          "observar": [
+            "Escribe el vértice y los cortes como puntos, y el eje de simetría como una ecuación x = −h.",
+            "Rotula su gráfica (ejes, escala, vértice y cortes).",
+            "Usa el vocabulario adecuado (parábola, vértice, eje de simetría, raíz, máximo, mínimo, dominio, rango)."
+          ],
+          "n1": "Escribe números sueltos sin decir qué son; su gráfica no tiene ejes ni escala.",
+          "n23": "Escribe el vértice y algunos cortes, pero omite el eje de simetría, el dominio o el rango, o rotula poco la gráfica.",
+          "n4": "Presenta con claridad vértice, eje, cortes, gráfica rotulada, dominio y rango con el vocabulario adecuado; puede tener una omisión menor.",
+          "n5": "Expresa la función por diferentes medios (expresión, tabla, gráfica y palabras) y explica cómo se ven a, h y b en cada uno."
+        },
+        {
+          "id": "REP_GEO",
+          "observar": [
+            "Ubica el vértice y el eje de simetría y dibuja la parábola simétrica.",
+            "Abre la parábola hacia el lado correcto y con la abertura que da a.",
+            "Relaciona la gráfica con el rango y con el número de raíces."
+          ],
+          "n1": "Dibuja una curva o líneas que no son una parábola, o coloca el vértice en cualquier punto.",
+          "n23": "Dibuja la parábola con el vértice correcto en casos sencillos, pero falla en el sentido del desplazamiento, la abertura o la simetría.",
+          "n4": "Grafica correctamente cualquier función a(x + h)² + b e interpreta vértice, eje, cortes y rango en la gráfica.",
+          "n5": "Integra las representaciones: escribe la función a partir de la gráfica y predice cómo cambia la parábola al cambiar a, h o b."
+        },
+        {
+          "id": "REP_ALG",
+          "observar": [
+            "Identifica a, h y b con su signo.",
+            "Calcula f(0) y resuelve a(x + h)² + b = 0 con un paso por renglón.",
+            "Obtiene a sustituyendo un punto en la función."
+          ],
+          "n1": "No distingue a, h y b o sustituye en el lugar equivocado.",
+          "n23": "Identifica a, h y b y evalúa la función en casos directos, pero se equivoca con los signos, el orden de las operaciones o el ±.",
+          "n4": "Identifica los parámetros, encuentra los cortes y obtiene la función a partir del vértice y un punto sin errores.",
+          "n5": "Dota de significado: explica por qué el vértice está en (−h, b) y por qué las raíces quedan a la misma distancia del eje de simetría."
+        },
+        {
+          "id": "MOD",
+          "observar": [
+            "En la Actividad 3 dice qué representan la variable y la función.",
+            "Relaciona el vértice con el máximo y las raíces con el momento o la distancia en que algo vale cero.",
+            "Revisa que las respuestas y el dominio tengan sentido en la situación."
+          ],
+          "n1": "Opera con los números del enunciado sin relacionarlos con la gráfica ni con lo que se pregunta.",
+          "n23": "Encuentra el vértice o las raíces, pero confunde cuál responde cada pregunta o no revisa su respuesta.",
+          "n45": "Interpreta vértice y raíces en la situación, responde con unidades y limita el dominio y el rango a los valores que tienen sentido."
+        },
+        {
+          "id": "ARG",
+          "observar": [
+            "Justifica hacia dónde abre y si el vértice es máximo o mínimo.",
+            "Explica por qué hay dos, una o ninguna raíz.",
+            "Comprueba la función sustituyendo el punto."
+          ],
+          "n1": "Defiende su respuesta con «así se ve», sin señalar nada.",
+          "n2": "Explica con sus palabras («la parábola está de cabeza»), con pocos términos matemáticos.",
+          "n3": "Valida con ejemplos: evalúa valores a los dos lados del vértice para mostrar que es el máximo o el mínimo.",
+          "n4": "Explica la estructura del argumento: como (x + h)² nunca es negativo y a es positiva (hipótesis), f(x) nunca es menor que b (conclusión).",
+          "n5": "Generaliza: explica para cualquier a, h y b cuándo hay dos, una o ninguna raíz, y distingue probar valores de justificar para todos."
+        }
+      ]
     }
   ]
 }
