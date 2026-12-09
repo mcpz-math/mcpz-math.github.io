@@ -2376,3 +2376,9 @@ Registro de lo que vamos haciendo, en orden cronológico.
 - **Tema 06** nuevo: `matematicas-4/tema-06-funcion-racional.html`: la función a entre (x − h)² más b, asíntotas, figura con deslizadores, cómo graficar, 3 ejemplos, el primer caso en general (exponente par e impar), Actividades 1 y 2, **Actividad 3 = Tarea 4 de Carmen** (`D:\prepa\Mate_IV\Funciones racionales`), **ejercicios** (10 al azar de un banco de 100) y rúbrica con la matriz (`m4racional1`). No se publicaron las evaluaciones.
 - `assets/dominio-rango.js` ahora dibuja también curvas por puntos (`curvas`) y asíntotas de color (`colorAsin`).
 - Guía en Word regenerada. Probado: 40 rondas (400 de 400), todas las gráficas con sus dos ramas y vista de celular.
+
+## 2026-12-08 (Matemáticas 4: tema 7, gráficas de funciones racionales usando límites)
+- **Tema 07** nuevo: `matematicas-4/tema-07-funcion-racional.html`, con el método del documento de Carmen (`graficas_fun_raci_con_limites.pdf`): dominio, asíntotas, límite en infinito, signo a cada lado y cortes; 4 ejemplos (el último con hueco), Actividades 1 y 2 (sin respuestas en el sitio), **ejercicios** (10 al azar de un banco de 100, de seis tipos) y rúbrica con la matriz (`m4racional2`).
+- En el ejemplo 2 se corrigió la factorización: (2x − 5)(x + 7), con asíntotas x = 2.5 y x = −7. El documento original no se modificó. No se publicaron las evaluaciones ni se usaron sus funciones.
+- `assets/dominio-rango.js` admite otra escala en el eje y (`uy`, `pasoY`) para que ninguna rama quede fuera de la gráfica.
+- Guía en Word regenerada. Probado: 60 rondas (600 de 600), sin errores y vista de celular.

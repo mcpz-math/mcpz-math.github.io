@@ -4631,6 +4631,76 @@
           "n5": "Generaliza: explica para cualquier a y cualquier n el comportamiento de las ramas y distingue probar valores de justificar para todos."
         }
       ]
+    },
+    {
+      "id": "m4racional2",
+      "titulo": "Matemáticas 4 · Tema 7 · Gráficas de funciones racionales usando límites",
+      "file": "matematicas-4/tema-07-funcion-racional.html",
+      "ocurrencia": 0,
+      "evidencia": [
+        "La Actividad 1: factorización, dominio, asíntotas verticales y el límite para la horizontal.",
+        "La Actividad 2: en hoja cuadriculada, todas las operaciones justificadas y la gráfica a lápiz.",
+        "La explicación del signo a cada lado de cada asíntota vertical."
+      ],
+      "errores": [
+        "Factoriza mal el denominador y no comprueba multiplicando.",
+        "Escribe en el dominio el signo contrario al del factor.",
+        "Al dividir entre la potencia de x, deja algún término sin dividir.",
+        "Calcula el valor en vez de fijarse en el signo, o prueba un número que ya pasó la otra asíntota.",
+        "Dibuja la gráfica cruzando una asíntota vertical.",
+        "Pone una asíntota donde en realidad hay un hueco."
+      ],
+      "rows": [
+        {
+          "id": "COM",
+          "observar": [
+            "Escribe el dominio como ℝ ∖ {a, b} y las asíntotas como ecuaciones.",
+            "Usa la notación de límite, indicando por qué lado se acerca.",
+            "Rotula su gráfica: ejes, escala y asíntotas en color."
+          ],
+          "n1": "Escribe operaciones sueltas sin decir qué calcula; su gráfica no tiene asíntotas ni escala.",
+          "n23": "Escribe el dominio y algunas asíntotas, pero usa la notación de límite de manera incompleta o rotula poco la gráfica.",
+          "n4": "Presenta con orden dominio, asíntotas, límites, cortes y gráfica rotulada, con la notación adecuada; puede tener una omisión menor.",
+          "n5": "Expresa el comportamiento por diferentes medios (límites, tabla de valores, palabras y gráfica) y los relaciona entre sí."
+        },
+        {
+          "id": "REP_GEO",
+          "observar": [
+            "Traza las asíntotas antes de las ramas.",
+            "Lleva cada rama a +∞ o −∞ según los límites obtenidos.",
+            "Marca los cortes con los ejes y los huecos."
+          ],
+          "n1": "Dibuja una curva que no corresponde con lo que calculó.",
+          "n23": "Grafica bien con una sola asíntota vertical, pero se equivoca con dos, con la rama de en medio o con la horizontal.",
+          "n4": "Hace un bosquejo correcto con todas sus asíntotas, ramas y cortes.",
+          "n5": "Integra las representaciones: a partir de una gráfica propone una función que la cumpla."
+        },
+        {
+          "id": "REP_ALG",
+          "observar": [
+            "Factoriza el denominador y resuelve cada factor igual a cero.",
+            "Calcula el límite en infinito dividiendo cada término.",
+            "Encuentra los cortes y, si un factor se cancela, la altura del hueco."
+          ],
+          "n1": "No factoriza o confunde numerador con denominador.",
+          "n23": "Factoriza trinomios sencillos y calcula algunos límites, pero falla en trinomios de la forma ax² + bx + c o en la división entre la potencia de x.",
+          "n4": "Factoriza, calcula límites y cortes sin errores, con un paso por renglón.",
+          "n5": "Dota de significado: explica por qué la asíntota horizontal depende de los grados y de los coeficientes principales."
+        },
+        {
+          "id": "ARG",
+          "observar": [
+            "Justifica cada operación, como pide la actividad.",
+            "Explica por qué cada límite lateral es +∞ o −∞ usando los signos.",
+            "Explica la diferencia entre una asíntota vertical y un hueco."
+          ],
+          "n1": "Entrega la gráfica sin justificación o dice que así la vio en una aplicación.",
+          "n2": "Explica con sus palabras («ahí se va para arriba»), con pocos términos matemáticos.",
+          "n3": "Valida con ejemplos: sustituye valores cada vez más cercanos para mostrar que la función crece sin límite.",
+          "n4": "Explica la estructura del argumento: como el numerador es positivo y el denominador es negativo cerca de la asíntota (hipótesis), el límite es −∞ (conclusión).",
+          "n5": "Generaliza: explica para cualquier función racional cuándo hay asíntota vertical, hueco o asíntota horizontal, y distingue revisar valores de justificar con límites."
+        }
+      ]
     }
   ]
 }

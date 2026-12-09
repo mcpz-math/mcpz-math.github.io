@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gráficas de funciones racionales usando límites — Matemáticas 4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Karla:wght@400;700&family=IBM+Plex+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+  <nav class="site-nav">
+    <a class="brand" href="../index.html"><span class="mark"></span> DTI. Maria del Carmen Pérez Zarate</a>
+    <a class="back" href="index.html">← Temario</a>
+  </nav>
+
+  <div class="course-header">
+    <div class="k">Matemáticas 4 · Tema 7</div>
+    <h1>La función f(x) = <span class="frac frac-inline"><span class="num">p(x)</span><span class="den">q(x)</span></span></h1>
+  </div>
+
+  <div class="callout">
+    <div class="k">Objetivo</div>
+    <p>Encontrar el <strong>dominio</strong> de una función racional y <strong>graficarla usando límites</strong>:
+       sus asíntotas y el signo que toma a cada lado de ellas.</p>
+  </div>
+
+  <div class="callout">
+    <div class="k">Repaso de Matemáticas 3</div>
+    <p>Para encontrar el dominio hay que factorizar el denominador (factor común, diferencia de cuadrados,
+       trinomios). Repásalo en
+       <a href="../matematicas-3/tema-06-productos-notables-y-factorizacion.html" style="color:inherit; font-weight:700;">Productos notables y factorización →</a></p>
+  </div>
+
+  <p class="section-label">¿Qué es?</p>
+  <div class="example-box">
+    <span class="eq">f(x) = <span class="frac frac-inline"><span class="num">p(x)</span><span class="den">q(x)</span></span></span>
+    <ul class="def-list" style="margin-top:1rem;">
+      <li><strong>p(x)</strong> y <strong>q(x)</strong> son polinomios.</li>
+      <li>Como no se puede dividir entre cero, el <strong>dominio</strong> son todos los reales menos los números que hacen cero a q(x). Se escribe ℝ ∖ {a, b}.</li>
+    </ul>
+  </div>
+
+  <p class="section-label">Cómo graficar usando límites</p>
+  <ol class="steps">
+    <li><span><strong>Factoriza el denominador</strong> y escribe el dominio.</span></li>
+    <li><span><strong>Asíntotas verticales:</strong> una en cada número que hace cero al denominador (si el factor no se cancela).</span></li>
+    <li><span><strong>Asíntota horizontal:</strong> calcula el límite cuando x tiende a infinito.</span></li>
+    <li><span><strong>A cada lado de cada asíntota vertical</strong> sustituye un valor cercano: <strong>sólo interesa el signo que predomina</strong>. Así sabes si la gráfica va a +∞ o a −∞.</span></li>
+    <li><span><strong>Cortes con los ejes:</strong> p(x) = 0 y f(0).</span></li>
+    <li><span><strong>Haz el bosquejo</strong> juntando todo.</span></li>
+  </ol>
+
+  <p class="section-label">La asíntota horizontal</p>
+  <div class="prose">
+    <p>Se divide cada término entre la potencia más grande de x del denominador. Cuando x crece mucho, las
+       fracciones con x abajo se van a cero. Pueden pasar tres cosas:</p>
+  </div>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Comparando los grados</th><th>Asíntota horizontal</th></tr></thead>
+      <tbody>
+        <tr><td>El de arriba es menor</td><td>y = 0</td></tr>
+        <tr><td>Son iguales</td><td>y = el cociente de los coeficientes principales</td></tr>
+        <tr><td>El de arriba es mayor</td><td>no tiene</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="section-label">Ejemplos</p>
+
+  <div class="example-box">
+    <h2>Ejemplo 1 · f(x) = <span class="frac frac-inline"><span class="num">2x + 3</span><span class="den">x² − 8x + 12</span></span></h2>
+    <p><strong>Dominio:</strong></p>
+    <p><span class="calc"><span>f(x) = <span class="frac frac-inline"><span class="num">2x + 3</span><span class="den">(x − 6)(x − 2)</span></span></span><span>Dom = ℝ ∖ {2, 6}</span><span>Asíntotas verticales x = 2 y x = 6</span></span></p>
+    <p><strong>Asíntota horizontal</strong> (se divide entre x²):</p>
+    <p><span class="calc">
+      <span>lím<sub>x → ∞</sub> <span class="frac frac-inline"><span class="num">2x + 3</span><span class="den">x² − 8x + 12</span></span></span>
+      <span>= lím<sub>x → ∞</sub> <span class="frac frac-inline"><span class="num"><span class="frac frac-inline"><span class="num">2</span><span class="den">x</span></span> + <span class="frac frac-inline"><span class="num">3</span><span class="den">x²</span></span></span><span class="den">1 − <span class="frac frac-inline"><span class="num">8</span><span class="den">x</span></span> + <span class="frac frac-inline"><span class="num">12</span><span class="den">x²</span></span></span></span></span>
+      <span>= <span class="frac frac-inline"><span class="num">0</span><span class="den">1</span></span></span>
+      <span>= 0</span>
+      <span>Asíntota horizontal y = 0</span>
+    </span></p>
+    <p><strong>Junto a las asíntotas verticales</strong> (sólo el signo):</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>x →</th><th>Pruebo</th><th>2x + 3</th><th>x − 6</th><th>x − 2</th><th>Límite</th></tr></thead>
+        <tbody>
+          <tr><td>2 por la izquierda</td><td>1.9</td><td>+</td><td>−</td><td>−</td><td class="ans">+∞</td></tr>
+          <tr><td>2 por la derecha</td><td>2.1</td><td>+</td><td>−</td><td>+</td><td class="ans">−∞</td></tr>
+          <tr><td>6 por la izquierda</td><td>5.9</td><td>+</td><td>−</td><td>+</td><td class="ans">−∞</td></tr>
+          <tr><td>6 por la derecha</td><td>6.1</td><td>+</td><td>+</td><td>+</td><td class="ans">+∞</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>¿De verdad crece tanto?</strong> Mira lo que pasa al acercarse a 2:</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>x</th><th>1.9</th><th>1.99</th><th>1.999</th><th>2</th><th>2.001</th><th>2.01</th><th>2.1</th></tr></thead>
+        <tbody><tr><td>f(x)</td><td>16.6</td><td>174</td><td>1749</td><td class="ans">no existe</td><td>−1751</td><td>−176</td><td>−18.5</td></tr></tbody>
+      </table>
+    </div>
+    <p><strong>Cortes:</strong></p>
+    <p><span class="calc"><span>2x + 3 = 0</span><span>x = −<span class="frac frac-inline"><span class="num">3</span><span class="den">2</span></span></span><span>f(0) = <span class="frac frac-inline"><span class="num">3</span><span class="den">12</span></span></span><span>f(0) = <span class="frac frac-inline"><span class="num">1</span><span class="den">4</span></span></span></span></p>
+    <div style="text-align:center;" id="fig-ej1"></div>
+  </div>
+
+  <div class="example-box">
+    <h2>Ejemplo 2 · f(x) = <span class="frac frac-inline"><span class="num">2x − 3</span><span class="den">2x² + 9x − 35</span></span></h2>
+    <p><strong>Dominio:</strong></p>
+    <p><span class="calc"><span>f(x) = <span class="frac frac-inline"><span class="num">2x − 3</span><span class="den">(2x − 5)(x + 7)</span></span></span><span>2x − 5 = 0</span><span>x = <span class="frac frac-inline"><span class="num">5</span><span class="den">2</span></span></span><span>x + 7 = 0</span><span>x = −7</span><span>Dom = ℝ ∖ {−7, <span class="frac frac-inline"><span class="num">5</span><span class="den">2</span></span>}</span></span></p>
+    <p><strong>Asíntota horizontal</strong> (se divide entre x²):</p>
+    <p><span class="calc">
+      <span>lím<sub>x → ∞</sub> <span class="frac frac-inline"><span class="num"><span class="frac frac-inline"><span class="num">2</span><span class="den">x</span></span> − <span class="frac frac-inline"><span class="num">3</span><span class="den">x²</span></span></span><span class="den">2 + <span class="frac frac-inline"><span class="num">9</span><span class="den">x</span></span> − <span class="frac frac-inline"><span class="num">35</span><span class="den">x²</span></span></span></span></span>
+      <span>= <span class="frac frac-inline"><span class="num">0</span><span class="den">2</span></span></span>
+      <span>= 0</span>
+      <span>Asíntota horizontal y = 0</span>
+    </span></p>
+    <p><strong>Junto a las asíntotas verticales:</strong></p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>x →</th><th>Pruebo</th><th>2x − 3</th><th>2x − 5</th><th>x + 7</th><th>Límite</th></tr></thead>
+        <tbody>
+          <tr><td>−7 por la izquierda</td><td>−8</td><td>−</td><td>−</td><td>−</td><td class="ans">−∞</td></tr>
+          <tr><td>−7 por la derecha</td><td>−6</td><td>−</td><td>−</td><td>+</td><td class="ans">+∞</td></tr>
+          <tr><td><span class="frac frac-inline"><span class="num">5</span><span class="den">2</span></span> por la izquierda</td><td>2</td><td>+</td><td>−</td><td>+</td><td class="ans">−∞</td></tr>
+          <tr><td><span class="frac frac-inline"><span class="num">5</span><span class="den">2</span></span> por la derecha</td><td>3</td><td>+</td><td>+</td><td>+</td><td class="ans">+∞</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Cortes:</strong></p>
+    <p><span class="calc"><span>2x − 3 = 0</span><span>x = <span class="frac frac-inline"><span class="num">3</span><span class="den">2</span></span></span><span>f(0) = <span class="frac frac-inline"><span class="num">−3</span><span class="den">−35</span></span></span><span>f(0) = <span class="frac frac-inline"><span class="num">3</span><span class="den">35</span></span></span></span></p>
+    <div style="text-align:center;" id="fig-ej2"></div>
+  </div>
+
+  <div class="example-box">
+    <h2>Ejemplo 3 · Grados iguales: f(x) = <span class="frac frac-inline"><span class="num">3x − 6</span><span class="den">x + 1</span></span></h2>
+    <p><span class="calc"><span>Dom = ℝ ∖ {−1}</span><span>Asíntota vertical x = −1</span></span></p>
+    <p><strong>Asíntota horizontal</strong> (se divide entre x):</p>
+    <p><span class="calc">
+      <span>lím<sub>x → ∞</sub> <span class="frac frac-inline"><span class="num">3 − <span class="frac frac-inline"><span class="num">6</span><span class="den">x</span></span></span><span class="den">1 + <span class="frac frac-inline"><span class="num">1</span><span class="den">x</span></span></span></span></span>
+      <span>= <span class="frac frac-inline"><span class="num">3</span><span class="den">1</span></span></span>
+      <span>= 3</span>
+      <span>Asíntota horizontal y = 3</span>
+    </span></p>
+    <p><strong>Junto a x = −1:</strong></p>
+    <p><span class="calc"><span>Con x = −1.1: arriba −, abajo −, el límite es +∞.</span><span>Con x = −0.9: arriba −, abajo +, el límite es −∞.</span></span></p>
+    <p><span class="calc"><span>Corte con el eje x: x = 2</span><span>Corte con el eje y: f(0) = −6</span></span></p>
+    <div style="text-align:center;" id="fig-ej3"></div>
+  </div>
+
+  <div class="example-box">
+    <h2>Ejemplo 4 · Un hueco: f(x) = <span class="frac frac-inline"><span class="num">x − 2</span><span class="den">x² − x − 2</span></span></h2>
+    <p><span class="calc"><span>f(x) = <span class="frac frac-inline"><span class="num">x − 2</span><span class="den">(x − 2)(x + 1)</span></span></span><span>Dom = ℝ ∖ {−1, 2}</span></span></p>
+    <p>El factor (x − 2) <strong>se cancela</strong>: en x = 2 no hay asíntota, sino un <strong>hueco</strong>.</p>
+    <p><span class="calc"><span>f(x) = <span class="frac frac-inline"><span class="num">1</span><span class="den">x + 1</span></span>, con x ≠ 2</span><span>La altura del hueco es <span class="frac frac-inline"><span class="num">1</span><span class="den">2 + 1</span></span></span><span>Hueco en (2, <span class="frac frac-inline"><span class="num">1</span><span class="den">3</span></span>)</span><span>Asíntota vertical x = −1</span><span>Asíntota horizontal y = 0</span></span></p>
+    <div style="text-align:center;" id="fig-ej4"></div>
+  </div>
+
+  <p class="section-label">Actividad 1 · Dominio y asíntotas</p>
+  <div class="prose">
+    <p>Encuentra el dominio (factoriza si hace falta), las asíntotas verticales y la horizontal (con el límite).</p>
+  </div>
+  <div class="exercise-grid">
+    <div class="exercise-card"><span class="enum">1</span><span class="eqs">f(x) = <span class="frac frac-inline"><span class="num">x + 4</span><span class="den">x − 5</span></span></span></div>
+    <div class="exercise-card"><span class="enum">2</span><span class="eqs">f(x) = <span class="frac frac-inline"><span class="num">3</span><span class="den">x² − 16</span></span></span></div>
+    <div class="exercise-card"><span class="enum">3</span><span class="eqs">f(x) = <span class="frac frac-inline"><span class="num">2x − 1</span><span class="den">x² + 3x</span></span></span></div>
+    <div class="exercise-card"><span class="enum">4</span><span class="eqs">f(x) = <span class="frac frac-inline"><span class="num">4x² − 1</span><span class="den">x² − x − 6</span></span></span></div>
+    <div class="exercise-card"><span class="enum">5</span><span class="eqs">f(x) = <span class="frac frac-inline"><span class="num">x + 1</span><span class="den">x² + 4x − 5</span></span></span></div>
+    <div class="exercise-card"><span class="enum">6</span><span class="eqs">f(x) = <span class="frac frac-inline"><span class="num">x² + 1</span><span class="den">x − 2</span></span></span></div>
+  </div>
+
+  <p class="section-label">Actividad 2 · Grafica usando límites</p>
+  <div class="prose">
+    <p>Usa una hoja cuadriculada y <strong>justifica todas las operaciones</strong>: dominio, asíntotas, el
+       signo a cada lado, los cortes y la gráfica a lápiz. Marca las asíntotas con color.</p>
+  </div>
+  <div class="exercise-grid">
+    <div class="exercise-card"><span class="enum">1</span><span class="eqs">f(x) = <span class="frac frac-inline"><span class="num">x + 2</span><span class="den">x − 1</span></span></span></div>
+    <div class="exercise-card"><span class="enum">2</span><span class="eqs">f(x) = <span class="frac frac-inline"><span class="num">6</span><span class="den">x² − x − 2</span></span></span></div>
+    <div class="exercise-card"><span class="enum">3</span><span class="eqs">f(x) = <span class="frac frac-inline"><span class="num">x − 1</span><span class="den">x² − 4</span></span></span></div>
+    <div class="exercise-card"><span class="enum">4</span><span class="eqs">f(x) = <span class="frac frac-inline"><span class="num">2x² − 2</span><span class="den">x² − 9</span></span></span></div>
+  </div>
+
+  <p class="section-label" id="ejercicios-limites">Ejercicios: funciones racionales</p>
+  <div class="prose">
+    <p>Cuando la respuesta sea una fracción, escribe el numerador arriba y el denominador abajo; si es un
+       número entero, deja vacío el cuadro de abajo.</p>
+    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>100</strong>. Al oprimir
+       <strong>Comprobar</strong> verás la solución paso a paso y la gráfica. Cuando termines, oprime
+       <strong>Otros 10 ejercicios</strong>.</p>
+  </div>
+  <div class="practice-grid" id="rl-grid"></div>
+  <p class="practice-score" id="rl-score"></p>
+  <div class="page-next">
+    <button type="button" class="pg-btn" id="rl-new">Otros 10 ejercicios (volver a intentar)</button>
+  </div>
+
+  <p class="section-label no-caps" id="rubrica-limites">Rúbrica · Gráficas de funciones racionales</p>
+  <details class="rubric rubric-matriz">
+    <summary>Ver rúbrica por competencias</summary>
+    <div class="table-scroll">
+      <table class="matriz">
+        <thead>
+          <tr>
+            <th>Criterio</th>
+            <th>Nivel 1<small>Insuficiente</small></th>
+            <th>Nivel 2<small>En desarrollo</small></th>
+            <th>Nivel 3<small>En desarrollo · mínimo indispensable</small></th>
+            <th>Nivel 4<small>Suficiente</small></th>
+            <th>Nivel 5<small>Satisfactorio</small></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="crit"><strong>Comunicación</strong><span class="sub">Expresión escrita y oral</span><span class="crit-desc">Transmite sus ideas utilizando vocabulario matemático y con una variedad de representaciones (escrito, oral, visual, electrónico, etc.).</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Escribe el dominio como ℝ ∖ {a, b} y las asíntotas como ecuaciones.</li><li>Usa la notación de límite, indicando por qué lado se acerca.</li><li>Rotula su gráfica: ejes, escala y asíntotas en color.</li></ul></div></td>
+            <td>Escribe operaciones sueltas sin decir qué calcula; su gráfica no tiene asíntotas ni escala.</td>
+            <td colspan="2">Escribe el dominio y algunas asíntotas, pero usa la notación de límite de manera incompleta o rotula poco la gráfica.</td>
+            <td>Presenta con orden dominio, asíntotas, límites, cortes y gráfica rotulada, con la notación adecuada; puede tener una omisión menor.</td>
+            <td>Expresa el comportamiento por diferentes medios (límites, tabla de valores, palabras y gráfica) y los relaciona entre sí.</td>
+          </tr>
+          <tr>
+            <td class="crit"><strong>Representación geométrica</strong><span class="crit-desc">Distingue, decodifica, selecciona e intercambia entre diferentes representaciones de objetos matemáticos.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Traza las asíntotas antes de las ramas.</li><li>Lleva cada rama a +∞ o −∞ según los límites obtenidos.</li><li>Marca los cortes con los ejes y los huecos.</li></ul></div></td>
+            <td>Dibuja una curva que no corresponde con lo que calculó.</td>
+            <td colspan="2">Grafica bien con una sola asíntota vertical, pero se equivoca con dos, con la rama de en medio o con la horizontal.</td>
+            <td>Hace un bosquejo correcto con todas sus asíntotas, ramas y cortes.</td>
+            <td>Integra las representaciones: a partir de una gráfica propone una función que la cumpla.</td>
+          </tr>
+          <tr>
+            <td class="crit"><strong>Representación algebraica</strong><span class="crit-desc">Distingue, decodifica, selecciona e intercambia entre diferentes representaciones de objetos matemáticos.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Factoriza el denominador y resuelve cada factor igual a cero.</li><li>Calcula el límite en infinito dividiendo cada término.</li><li>Encuentra los cortes y, si un factor se cancela, la altura del hueco.</li></ul></div></td>
+            <td>No factoriza o confunde numerador con denominador.</td>
+            <td colspan="2">Factoriza trinomios sencillos y calcula algunos límites, pero falla en trinomios de la forma ax² + bx + c o en la división entre la potencia de x.</td>
+            <td>Factoriza, calcula límites y cortes sin errores, con un paso por renglón.</td>
+            <td>Dota de significado: explica por qué la asíntota horizontal depende de los grados y de los coeficientes principales.</td>
+          </tr>
+          <tr>
+            <td class="crit"><strong>Argumentación</strong><span class="sub">Pensamiento y razonamiento matemático</span><span class="crit-desc">Seguir y elaborar cadenas de argumentos.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Justifica cada operación, como pide la actividad.</li><li>Explica por qué cada límite lateral es +∞ o −∞ usando los signos.</li><li>Explica la diferencia entre una asíntota vertical y un hueco.</li></ul></div></td>
+            <td>Entrega la gráfica sin justificación o dice que así la vio en una aplicación.</td>
+            <td>Explica con sus palabras («ahí se va para arriba»), con pocos términos matemáticos.</td>
+            <td>Valida con ejemplos: sustituye valores cada vez más cercanos para mostrar que la función crece sin límite.</td>
+            <td>Explica la estructura del argumento: como el numerador es positivo y el denominador es negativo cerca de la asíntota (hipótesis), el límite es −∞ (conclusión).</td>
+            <td>Generaliza: explica para cualquier función racional cuándo hay asíntota vertical, hueco o asíntota horizontal, y distingue revisar valores de justificar con límites.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="rubric-note"><strong>Nivel 0 · No hay elementos:</strong> no existen evidencias suficientes para evaluar (no se presentó o asistió a menos del 20% del curso).</p>
+  </details>
+
+  <footer class="site-footer">
+    DTI. Maria del Carmen Pérez Zarate · Matemáticas · IEMS
+  </footer>
+
+  <script src="../assets/dominio-rango.js?v=20261210"></script>
+  <script src="../assets/practica-tarjetas.js?v=20261129"></script>
+  <script>
+  (function () {
+    var M = '−', h = Practica.h, NARANJA = '#d9650b';
+
+    // ---- escritura (las fracciones siempre apiladas) ----
+    function num(v) { return DR.num(v); }
+    function red(n, d) { var g = h.gcd(Math.abs(n), Math.abs(d)) || 1; if (d < 0) g = -g; return [n / g, d / g]; }
+    function pila(n, d) { return '<span class="frac frac-inline"><span class="num">' + n + '</span><span class="den">' + d + '</span></span>'; }
+    function q(n, d) { var r = red(n, d); return r[1] === 1 ? num(r[0]) : (r[0] < 0 ? M : '') + pila(Math.abs(r[0]), r[1]); }
+    function pot(k) { return k === 0 ? '' : k === 1 ? 'x' : 'x' + h.sup(k); }
+    function poli(c) {                       // c = coeficientes de mayor a menor grado
+      var s = '', g = c.length - 1;
+      c.forEach(function (v, i) {
+        if (!v) return;
+        var k = g - i, a = Math.abs(v), t = (k && a === 1 ? '' : a) + pot(k);
+        s += s ? (v > 0 ? ' + ' : ' ' + M + ' ') + t : (v < 0 ? M : '') + t;
+      });
+      return s || '0';
+    }
+    function factor(m, n) { return n === 0 && m === 1 ? 'x' : '(' + poli([m, -n]) + ')'; }   // se anula en n entre m
+    function calc(l) { return l.join('<br>'); }
+    function valor(c, x) { return c.reduce(function (s, v) { return s * x + v; }, 0); }
+    function domTxt(rs) { return 'ℝ ∖ {' + rs.slice().sort(function (a, b) { return a[0] / a[1] - b[0] / b[1]; }).map(function (r) { return q(r[0], r[1]); }).join(', ') + '}'; }
+
+    // ---- gráfica: se recorre por intervalos entre las asíntotas y se recorta a la cuadrícula ----
+    function grafica(f, o) {
+      var V = o.v.slice(), curvas = [], k, j;
+      var cortes = [V[0] + 0.2].concat((o.av || []).slice().sort(function (a, b) { return a - b; }), [V[1] - 0.2]);
+      // si alguna rama queda completa fuera de la cuadrícula, se hace más alta (con otra escala en y)
+      var falta = 0;
+      for (k = 0; k + 1 < cortes.length; k++) {
+        var cerca = Infinity;
+        for (j = 1; j < 400; j++) cerca = Math.min(cerca, Math.abs(f(cortes[k] + (cortes[k + 1] - cortes[k]) * j / 400)));
+        falta = Math.max(falta, cerca);
+      }
+      if (falta > Math.min(V[3], -V[2]) - 0.7) { var alto = Math.ceil(falta) + 3; V[2] = -alto; V[3] = alto; }
+      var uy = V[3] - V[2] > 20 ? 440 / (V[3] - V[2]) : 24;
+      var pasoY = [1, 2, 5, 10, 20, 50, 100].filter(function (s) { return s * uy >= 11; })[0] || 100;
+      var y1 = V[2] + 5 / uy, y2 = V[3] - 5 / uy;
+      for (k = 0; k + 1 < cortes.length; k++) {
+        var L = cortes[k], R = cortes[k + 1], N = 1200, run = [], ant = null;
+        var ini = k > 0 ? 1 : 0, fin = k + 2 < cortes.length ? N - 1 : N;
+        for (var i = ini; i <= fin; i++) {
+          var x = L + (R - L) * (1 - Math.cos(Math.PI * i / N)) / 2, y = f(x), dentro = y >= y1 && y <= y2;
+          if (ant && dentro !== ant[2]) {                       // cruza el borde de la cuadrícula
+            var fuera = dentro ? ant[1] : y, borde = fuera > y2 ? y2 : y1, t = (borde - ant[1]) / (y - ant[1]);
+            run.push([ant[0] + t * (x - ant[0]), borde]);
+            if (!dentro) { curvas.push(run); run = []; }
+          }
+          if (dentro) {
+            var u = run[run.length - 1];
+            if (!u || Math.abs(u[0] - x) + Math.abs(u[1] - y) > 0.12 || i === fin) run.push([x, y]);
+          }
+          ant = [x, y, dentro];
+        }
+        if (run.length) curvas.push(run);
+      }
+      var t2 = (o.puntos || []).filter(function (s) { return s[0] >= V[0] && s[0] <= V[1] && s[1] >= V[2] && s[1] <= V[3]; }).map(function (s) { return DR.P(s[0], s[1]); });
+      if (o.hueco) t2.push(DR.T(DR.E(o.hueco[0], o.hueco[1], 'o'), DR.E(o.hueco[0], o.hueco[1], '')));
+      return DR.dibujo({ v: V, uy: uy, pasoY: pasoY, t: t2, curvas: curvas.filter(function (c) { return c.length > 1; }), av: o.av || [], ah: o.ah === undefined ? [] : [[o.ah]], colorAsin: NARANJA, nombre: 'Gráfica de una función racional' });
+    }
+    function ancho(xs, alto) {               // cuadrícula que deja ver todas las ramas
+      var a = Math.min.apply(null, [-2].concat(xs)), b = Math.max.apply(null, [2].concat(xs));
+      return [Math.floor(a) - 4, Math.ceil(b) + 4, -(alto || 7), alto || 7];
+    }
+    function funcion(p, d) { return function (x) { return valor(p, x) / valor(d, x); }; }
+
+    document.getElementById('fig-ej1').innerHTML = grafica(funcion([2, 3], [1, -8, 12]), { v: [-5, 12, -10, 10], av: [2, 6], ah: 0, puntos: [[-1.5, 0], [0, 0.25]] });
+    document.getElementById('fig-ej2').innerHTML = grafica(funcion([2, -3], [2, 9, -35]), { v: [-12, 8, -4, 4], av: [-7, 2.5], ah: 0, puntos: [[1.5, 0], [0, 3 / 35]] });
+    document.getElementById('fig-ej3').innerHTML = grafica(funcion([3, -6], [1, 1]), { v: [-8, 8, -8, 12], av: [-1], ah: 3, puntos: [[2, 0], [0, -6]] });
+    document.getElementById('fig-ej4').innerHTML = grafica(function (x) { return 1 / (x + 1); }, { v: [-6, 6, -5, 5], av: [-1], ah: 0, puntos: [[0, 1]], hueco: [2, 1 / 3] });
+
+    // ---- banco de 100 ejercicios (siempre el mismo) ----
+    var semilla = 71;
+    function azar(n) { semilla = (semilla * 16807) % 2147483647; return semilla % n; }
+    function entre(a, b) { return a + azar(b - a + 1); }
+    function noCero(a, b) { var z; do { z = entre(a, b); } while (z === 0); return z; }
+    function de(l) { return l[azar(l.length)]; }
+    var BANK = [], vistos = {};
+    function llena(tipo, cuantos, crea) {
+      var i = 0;
+      while (i < cuantos) {
+        var e = crea(i), key = tipo + JSON.stringify(e);
+        if (vistos[key]) continue;
+        vistos[key] = 1; e.tipo = tipo; BANK.push(e); i++;
+      }
+    }
+    function prod(m1, n1, m2, n2) { return [m1 * m2, -(m1 * n2 + m2 * n1), n1 * n2]; }
+    function ceros(c) {                      // raíces reales de un polinomio de grado 1 o 2
+      if (c.length === 2) return [-c[1] / c[0]];
+      var D = c[1] * c[1] - 4 * c[0] * c[2];
+      if (D < 0) return [];
+      var s = Math.sqrt(D), r = [(-c[1] - s) / (2 * c[0]), (-c[1] + s) / (2 * c[0])];
+      return D === 0 ? [r[0]] : r;
+    }
+
+    llena('dominio', 18, function (i) {
+      var m1 = 1, n1, m2 = 1, n2, caso = i % 4, p;
+      do {
+        if (caso === 1) { n1 = entre(2, 8); n2 = -n1; }                    // diferencia de cuadrados
+        else if (caso === 2) { n1 = 0; n2 = noCero(-9, 9); }               // factor común
+        else if (caso === 3) { m1 = 2; n1 = de([1, -1, 3, -3, 5, -5]); n2 = noCero(-6, 6); }
+        else { n1 = noCero(-7, 7); n2 = noCero(-7, 7); }
+        p = [entre(1, 5), noCero(-9, 9)];
+      } while (n1 / m1 === n2 / m2 || -p[1] / p[0] === n1 / m1 || -p[1] / p[0] === n2 / m2);
+      return { p: p, m1: m1, n1: n1, m2: m2, n2: n2 };
+    });
+    llena('horizontal', 18, function (i) {
+      var caso = ['cero', 'num', 'no'][i % 3], g = 1 + azar(2), p, d;
+      function pol(grado) { var c = [grado ? entre(1, 6) * (azar(4) ? 1 : -1) : noCero(-9, 9)]; for (var j = 0; j < grado; j++) c.push(entre(-9, 9)); return c; }
+      do { d = pol(g); p = pol(caso === 'cero' ? g - 1 : caso === 'num' ? g : g + 1); }
+      while (ceros(d).some(function (r) { return Math.abs(valor(p, r)) < 1e-6; }));     // sin factores que se cancelen
+      return { caso: caso, p: p, d: d };
+    });
+    llena('signo', 18, function (i) {
+      var k = de([1, -1, 2, -2, 3]), r1, r2, z, doble = i % 6 === 5;
+      do { r1 = entre(-6, 5); r2 = doble ? r1 : entre(r1 + 2, 7); z = entre(-8, 8); } while (Math.abs(z - r1) < 1 || Math.abs(z - r2) < 1);
+      return { k: k, z: z, r1: r1, r2: r2, a: azar(2) ? r1 : r2 };
+    });
+    llena('cortes', 14, function () {
+      var a, b, r1, r2;
+      do { a = entre(1, 5); b = noCero(-9, 9); r1 = noCero(-6, 6); r2 = noCero(-6, 6); } while (r1 === r2 || -b / a === r1 || -b / a === r2);
+      return { a: a, b: b, r1: r1, r2: r2 };
+    });
+    llena('grafica', 18, function (i) {
+      var e;
+      if (i % 2) { var r, z; do { r = entre(-3, 3); z = entre(-4, 4); } while (r === z); e = { fam: 1, b: de([1, -1, 2, -2]), r: r, z: z }; }
+      else { var s = entre(-3, 1); e = { fam: 2, k: de([4, -4, 6, -6]), r: s, z: s + de([2, 4]) }; }
+      e.giro = azar(3);
+      return e;
+    });
+    llena('hueco', 14, function (i) {
+      var s, r, z, k;
+      do { s = noCero(-5, 5); r = entre(-5, 5); z = entre(-6, 6); k = i % 2 ? de([1, 2, 3]) : 1; } while (s === r || (i % 2 && (z === r || z === s)));
+      return { s: s, r: r, z: i % 2 ? z : null, k: k };
+    });
+
+    // ---- lectura de las respuestas ----
+    function leeNum(s) { var t = String(s).replace(/[−–—]/g, '-').replace(/\s/g, ''); return /^-?\d+(\.\d+)?$/.test(t) ? +t : null; }
+    function cajaFrac(key, label) {
+      return '<span class="frac frac-in"><span class="num">' + h.inputHTML(key + 'n', label + ', numerador') + '</span><span class="den">' + h.inputHTML(key + 'd', label + ', denominador') + '</span></span>';
+    }
+    function leeFrac(ctx, key) {
+      var n = leeNum(ctx.inp[key + 'n'].value), s = ctx.inp[key + 'd'].value.trim(), d = s ? leeNum(s) : 1;
+      return n === null || d === null || d === 0 ? null : n / d;
+    }
+    function igual(u, v) { return Math.abs(u - v) < 0.0005; }
+    function fila(eti, caja) { return '<div class="practice-row" style="margin-top:0.4rem;"><span class="eq">' + eti + '</span>' + caja + '</div>'; }
+    var FALTA = { msg: 'Contesta todas las casillas con números.' };
+    function califica(lista) {
+      var wrong = [], msgs = [];
+      lista.forEach(function (c) { if (!c[0]) { wrong.push(c[1]); msgs.push('<strong>' + c[1] + ':</strong> ' + c[2]); } });
+      return { wrong: wrong, msgs: msgs, total: lista.length };
+    }
+    function dividido(c, g) {                // cada término entre x elevado a g
+      var n = c.length - 1, s = '';
+      c.forEach(function (v, i) {
+        if (!v) return;
+        var k = n - i - g, a = Math.abs(v);
+        var t = k === 0 ? a : k > 0 ? (a === 1 ? '' : a) + pot(k) : pila(a, pot(-k));
+        s += s ? (v > 0 ? ' + ' : ' ' + M + ' ') + t : (v < 0 ? M : '') + t;
+      });
+      return s || '0';
+    }
+    function signoTxt(v) { return v > 0 ? '+' : '−'; }
+    var INFS = [['mas', '+∞'], ['menos', '−∞']];
+
+    var CARD = {
+      dominio: function (e, n) {
+        var den = prod(e.m1, e.n1, e.m2, e.n2), rs = [[e.n1, e.m1], [e.n2, e.m2]], v1 = e.n1 / e.m1, v2 = e.n2 / e.m2;
+        var pasos = [poli(den) + ' = 0', factor(e.m1, e.n1) + factor(e.m2, e.n2) + ' = 0'];
+        rs.forEach(function (r) {
+          var m = r[1], k = r[0];
+          if (m === 1 && k === 0) pasos.push('x = 0');
+          else { pasos.push(poli([m, -k]) + ' = 0'); if (m > 1) pasos.push(m + 'x = ' + num(k)); pasos.push('x = ' + q(k, m)); }
+        });
+        pasos.push('<strong>Dom = ' + domTxt(rs) + '</strong>', 'Asíntotas verticales en esos dos valores.');
+        return {
+          head: 'f(x) = ' + pila(poli(e.p), poli(den)),
+          body: '<div class="practice-row" style="margin-top:0.4rem;">¿Qué dos números no están en el dominio?</div>' + fila('x₁ =', cajaFrac('a', 'Primer número, ejercicio ' + n)) + fila('x₂ =', cajaFrac('b', 'Segundo número, ejercicio ' + n)),
+          sol: calc(pasos) + '<br>' + grafica(funcion(e.p, den), { v: ancho([v1, v2]), av: [v1, v2], ah: 0 }),
+          check: function (ctx) {
+            var a = leeFrac(ctx, 'a'), b = leeFrac(ctx, 'b');
+            if (a === null || b === null) return FALTA;
+            var bien = (igual(a, v1) && igual(b, v2)) || (igual(a, v2) && igual(b, v1));
+            return califica([[bien, 'Dominio', 'factoriza el denominador e iguala a cero cada factor; cuida los signos.']]);
+          }
+        };
+      },
+      horizontal: function (e, n) {
+        var gp = e.p.length - 1, gd = e.d.length - 1, lim = e.caso === 'num' ? q(e.p[0], e.d[0]) : '0';
+        var pasos = ['Grado de arriba: ' + gp, 'Grado de abajo: ' + gd, 'Se divide entre ' + pot(gd) + ':', 'lím<sub>x → ∞</sub> ' + pila(dividido(e.p, gd), dividido(e.d, gd))];
+        if (e.caso === 'no') pasos.push('Arriba sigue creciendo y abajo se acerca a ' + num(e.d[0]) + '.', '<strong>No tiene asíntota horizontal.</strong>');
+        else {
+          var cociente = pila(e.caso === 'num' ? num(e.p[0]) : '0', num(e.d[0]));
+          pasos.push('= ' + cociente);
+          if (cociente !== lim) pasos.push('= ' + lim);           // si ya no se simplifica, no se repite
+          pasos.push('<strong>Asíntota horizontal y = ' + lim + '</strong>');
+        }
+        var raices = ceros(e.d), lados = ancho(raices, 10);
+        var alto = e.caso === 'num' ? Math.max(8, Math.ceil(Math.abs(e.p[0] / e.d[0])) + 4) : 10;
+        return {
+          head: 'f(x) = ' + pila(poli(e.p), poli(e.d)),
+          body: '<div class="practice-row" style="margin-top:0.4rem;">¿Qué asíntota horizontal tiene?</div>' + h.optsHTML('t', [['cero', 'y = 0'], ['num', 'y = otro número'], ['no', 'No tiene']]) +
+            '<div class="practice-row">Si es otro número, escríbelo:</div>' + fila('y =', cajaFrac('y', 'Asíntota horizontal, ejercicio ' + n)),
+          sol: calc(pasos) + '<br>' + grafica(funcion(e.p, e.d), { v: [Math.min(-8, lados[0]), Math.max(8, lados[1]), -alto, alto], av: raices, ah: e.caso === 'no' ? undefined : e.caso === 'num' ? e.p[0] / e.d[0] : 0 }),
+          check: function (ctx) {
+            if (!ctx.chosen.t) return { msg: 'Elige una opción.' };
+            var y = e.caso === 'num' && ctx.chosen.t === 'num' ? leeFrac(ctx, 'y') : 0;
+            if (y === null) return FALTA;
+            var lista = [[ctx.chosen.t === e.caso, 'Tipo', 'compara el grado de arriba con el de abajo.']];
+            if (e.caso === 'num') lista.push([ctx.chosen.t === 'num' && igual(y, e.p[0] / e.d[0]), 'Número', 'es el cociente de los coeficientes de las potencias más grandes, con su signo.']);
+            return califica(lista);
+          }
+        };
+      },
+      signo: function (e, n) {
+        var doble = e.r1 === e.r2, den = doble ? factor(1, e.r1) + '²' : factor(1, e.r1) + factor(1, e.r2);
+        var arriba = (e.k === 1 ? '' : e.k === -1 ? M : num(e.k)) + factor(1, e.z);
+        var f = function (x) { return e.k * (x - e.z) / ((x - e.r1) * (x - e.r2)); };
+        function prueba(x) {
+          var l = ['Con x = ' + num(x) + ':', 'arriba: ' + signoTxt(e.k * (x - e.z))];
+          if (doble) l.push('abajo: + (está al cuadrado)');
+          else l.push(factor(1, e.r1) + ': ' + signoTxt(x - e.r1), factor(1, e.r2) + ': ' + signoTxt(x - e.r2));
+          l.push('<strong>límite: ' + (f(x) > 0 ? '+∞' : '−∞') + '</strong>');
+          return l;
+        }
+        var izq = Math.round((e.a - 0.1) * 10) / 10, der = Math.round((e.a + 0.1) * 10) / 10;
+        function L(lado) { return 'lím<sub>x → ' + num(e.a) + lado + '</sub> f(x)'; }
+        return {
+          head: 'f(x) = ' + pila(arriba, den),
+          body: '<div class="practice-row" style="margin-top:0.4rem;">' + L('⁻') + ' (por la izquierda)</div>' + h.optsHTML('i', INFS) +
+            '<div class="practice-row" style="margin-top:0.4rem;">' + L('⁺') + ' (por la derecha)</div>' + h.optsHTML('d', INFS),
+          sol: calc(prueba(izq).concat(prueba(der))) + '<br>' + grafica(f, { v: ancho([e.r1, e.r2], 8), av: doble ? [e.r1] : [e.r1, e.r2], ah: 0 }),
+          check: function (ctx) {
+            if (!ctx.chosen.i || !ctx.chosen.d) return { msg: 'Elige los dos límites.' };
+            return califica([
+              [ctx.chosen.i === (f(izq) > 0 ? 'mas' : 'menos'), 'Por la izquierda', 'sustituye ' + num(izq) + ' y fíjate sólo en el signo de cada factor.'],
+              [ctx.chosen.d === (f(der) > 0 ? 'mas' : 'menos'), 'Por la derecha', 'sustituye ' + num(der) + ' y fíjate sólo en el signo de cada factor.']
+            ]);
+          }
+        };
+      },
+      cortes: function (e, n) {
+        var den = prod(1, e.r1, 1, e.r2), p = [e.a, e.b], x0 = -e.b / e.a, c = e.r1 * e.r2;
+        var pasos = ['<em>Eje x</em> (arriba igual a cero):', poli(p) + ' = 0'];
+        if (e.a > 1) pasos.push(e.a + 'x = ' + num(-e.b));
+        pasos.push('<strong>x = ' + q(-e.b, e.a) + '</strong>', '<em>Eje y:</em>');
+        if (pila(num(e.b), num(c)) !== q(e.b, c)) pasos.push('f(0) = ' + pila(num(e.b), num(c)));
+        pasos.push('<strong>f(0) = ' + q(e.b, c) + '</strong>');
+        return {
+          head: 'f(x) = ' + pila(poli(p), poli(den)),
+          body: fila('Corta al eje x en x =', cajaFrac('x', 'Corte con el eje x, ejercicio ' + n)) + fila('f(0) =', cajaFrac('y', 'Corte con el eje y, ejercicio ' + n)),
+          sol: calc(pasos) + '<br>' + grafica(funcion(p, den), { v: ancho([e.r1, e.r2, x0]), av: [e.r1, e.r2], ah: 0, puntos: [[x0, 0], [0, e.b / c]] }),
+          check: function (ctx) {
+            var x = leeFrac(ctx, 'x'), y = leeFrac(ctx, 'y');
+            if (x === null || y === null) return FALTA;
+            return califica([
+              [igual(x, x0), 'Eje x', 'la fracción vale cero cuando el numerador vale cero.'],
+              [igual(y, e.b / c), 'Eje y', 'sustituye x = 0 arriba y abajo.']
+            ]);
+          }
+        };
+      },
+      grafica: function (e, n) {
+        var V = [-8, 8, -8, 8], opciones, f, av, ah;
+        function lineal(b, z, r) { return { html: pila(b === 1 ? poli([1, -z]) : (b === -1 ? M : num(b)) + factor(1, z), poli([1, -r])), f: function (x) { return b * (x - z) / (x - r); } }; }
+        function doble(k, r1, r2) { return { html: pila(num(k), factor(1, r1) + factor(1, r2)), f: function (x) { return k / ((x - r1) * (x - r2)); } }; }
+        if (e.fam === 1) {
+          opciones = [lineal(e.b, e.z, e.r), lineal(-e.b, e.z, e.r), e.r ? lineal(e.b, e.z, -e.r) : lineal(e.b, e.r, e.z)];
+          f = opciones[0].f; av = [e.r]; ah = e.b;
+        } else {
+          opciones = [doble(e.k, e.r, e.z), doble(-e.k, e.r, e.z), e.r + e.z ? doble(e.k, -e.z, -e.r) : doble(e.k, e.r + 1, e.z + 1)];
+          f = opciones[0].f; av = [e.r, e.z]; ah = 0;
+        }
+        var orden = [0, 1, 2].map(function (i) { return (i + e.giro) % 3; });
+        var pista = e.fam === 1 ? ['La asíntota vertical es x = ' + num(e.r) + ': el denominador es ' + poli([1, -e.r]) + '.', 'La asíntota horizontal es y = ' + num(e.b) + '.']
+          : ['Las asíntotas verticales son x = ' + num(e.r) + ' y x = ' + num(e.z) + '.', 'Entre ellas la curva va hacia ' + (e.k > 0 ? 'abajo' : 'arriba') + ', así que el numerador es ' + num(e.k) + '.'];
+        return {
+          head: '¿Cuál es la función de la gráfica?',
+          body: '<div style="text-align:center;">' + grafica(f, { v: V, av: av, ah: ah }) + '</div>' +
+            h.optsHTML('f', orden.map(function (i) { return [String(i), 'f(x) = ' + opciones[i].html]; })),
+          sol: calc(pista.concat(['<strong>f(x) = ' + opciones[0].html + '</strong>'])),
+          check: function (ctx) {
+            if (!ctx.chosen.f) return { msg: 'Elige una función.' };
+            return califica([[ctx.chosen.f === '0', 'Función', 'compara las asíntotas y prueba un valor de x: ¿la curva queda arriba o abajo?']]);
+          }
+        };
+      },
+      hueco: function (e, n) {
+        var den = prod(1, e.s, 1, e.r), p = e.z === null ? [1, -e.s] : prod(1, e.s, 1, e.z).map(function (v) { return v * e.k; });
+        var k = e.k === 1 ? '' : e.k;
+        var corto = e.z === null ? pila('1', poli([1, -e.r])) : pila(k + factor(1, e.z), poli([1, -e.r]));
+        var yn = e.z === null ? 1 : e.k * (e.s - e.z), yd = e.s - e.r, y = yn / yd, lim = e.z === null ? 0 : e.k;
+        var f = function (x) { return e.z === null ? 1 / (x - e.r) : e.k * (x - e.z) / (x - e.r); };
+        var pasos = ['f(x) = ' + pila((e.z === null ? factor(1, e.s) : k + factor(1, e.s) + factor(1, e.z)), factor(1, e.s) + factor(1, e.r)),
+          'Se cancela ' + factor(1, e.s) + ':', 'f(x) = ' + corto + ', con x ≠ ' + num(e.s),
+          'La altura del hueco es ' + pila(num(yn), num(yd)), '<strong>Hueco en (' + num(e.s) + ', ' + q(yn, yd) + ')</strong>', '<strong>Asíntota vertical x = ' + num(e.r) + '</strong>'];
+        return {
+          head: 'f(x) = ' + pila(poli(p), poli(den)),
+          body: fila('Asíntota vertical: x =', h.inputHTML('v', 'Asíntota vertical, ejercicio ' + n, 'max-width:7rem;')) +
+            fila('Hueco: x =', h.inputHTML('s', 'x del hueco, ejercicio ' + n, 'max-width:7rem;')) + fila('Hueco: y =', cajaFrac('y', 'y del hueco, ejercicio ' + n)),
+          sol: calc(pasos) + '<br>' + grafica(f, { v: ancho([e.r, e.s], Math.max(7, Math.ceil(Math.abs(y)) + 2, Math.abs(lim) + 4)), av: [e.r], ah: lim, hueco: [e.s, y] }),
+          check: function (ctx) {
+            var v = leeNum(ctx.inp.v.value), s = leeNum(ctx.inp.s.value), yy = leeFrac(ctx, 'y');
+            if (v === null || s === null || yy === null) return FALTA;
+            return califica([
+              [v === e.r, 'Asíntota vertical', 'es el factor del denominador que NO se cancela.'],
+              [s === e.s, 'x del hueco', 'es el factor que se cancela.'],
+              [igual(yy, y), 'y del hueco', 'sustituye la x del hueco en la función ya simplificada.']
+            ]);
+          }
+        };
+      }
+    };
+
+    Practica.setup({
+      id: 'rl', bank: BANK, anchor: 'ejercicios-limites',
+      pick: function (banco) {   // de cada tipo salen algunos
+        var out = [];
+        [['dominio', 2], ['horizontal', 2], ['signo', 2], ['cortes', 1], ['grafica', 2], ['hueco', 1]].forEach(function (c) {
+          var l = banco.filter(function (e) { return e.tipo === c[0]; });
+          for (var j = 0; j < c[1]; j++) out.push(l.splice(Math.floor(Math.random() * l.length), 1)[0]);
+        });
+        return out;
+      },
+      card: function (e, n) { return CARD[e.tipo](e, n); }
+    });
+  })();
+  </script>
+
+</body>
+</html>

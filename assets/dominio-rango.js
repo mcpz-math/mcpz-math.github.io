@@ -75,12 +75,13 @@
   // op: { dom: true, ran: true } pinta la «sombra» de la gráfica sobre el eje x y sobre el eje y
   function dibujo(g, op) {
     op = op || {};
-    var id = 'dr' + (++n), v = g.v, U = 24, W = (v[1] - v[0]) * U + 28, H = (v[3] - v[2]) * U + 28, i;
+    // uy: pixeles por unidad en y (si es distinto que en x); pasoY: cada cuántas unidades va una línea horizontal
+    var id = 'dr' + (++n), v = g.v, U = 24, UY = g.uy || U, py = g.pasoY || 1, W = (v[1] - v[0]) * U + 28, H = (v[3] - v[2]) * UY + 28, i;
     function X(x) { return +(14 + (x - v[0]) * U).toFixed(1); }
-    function Y(y) { return +(14 + (v[3] - y) * U).toFixed(1); }
+    function Y(y) { return +(14 + (v[3] - y) * UY).toFixed(1); }
     var rej = '', lab = '';
     for (i = v[0]; i <= v[1]; i++) { rej += '<line x1="' + X(i) + '" y1="14" x2="' + X(i) + '" y2="' + (H - 14) + '"/>'; if (i) lab += '<text x="' + X(i) + '" y="' + (Y(0) + 11) + '" text-anchor="middle">' + num(i) + '</text>'; }
-    for (i = v[2]; i <= v[3]; i++) { rej += '<line x1="14" y1="' + Y(i) + '" x2="' + (W - 14) + '" y2="' + Y(i) + '"/>'; if (i) lab += '<text x="' + (X(0) - 4) + '" y="' + (Y(i) + 3.5) + '" text-anchor="end">' + num(i) + '</text>'; }
+    for (i = Math.ceil(v[2] / py) * py; i <= v[3]; i += py) { rej += '<line x1="14" y1="' + Y(i) + '" x2="' + (W - 14) + '" y2="' + Y(i) + '"/>'; if (i) lab += '<text x="' + (X(0) - 4) + '" y="' + (Y(i) + 3.5) + '" text-anchor="end">' + num(i) + '</text>'; }
     var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="' + (g.nombre || 'Gráfica de una función') + '" style="max-width:100%; height:auto;">' +
       '<defs><marker id="' + id + '" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14301f"/></marker></defs>' +
       '<g stroke="#e3e8df" stroke-width="1">' + rej + '</g>' +
