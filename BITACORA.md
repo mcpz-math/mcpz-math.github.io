@@ -2364,3 +2364,6 @@ Registro de lo que vamos haciendo, en orden cronológico.
 ## 2026-12-08 (Matemáticas 4: tema 4, Función lineal)
 - **Tema 04** nuevo: `matematicas-4/tema-04-funcion-lineal.html`. No había material de Carmen sobre este tema, así que se redactó para que lo revise: situación del taxi, definición, liga de repaso a la recta de Matemáticas 2, figura con deslizadores para a y b, características, 4 ejemplos, Actividades 1 a 3 (sin respuestas en el sitio), **ejercicios** (10 al azar de un banco de 100, de seis tipos) y rúbrica con la matriz (`m4lineal`).
 - Guía en Word regenerada. Probado: 40 rondas (400 de 400), respuestas equivocadas y vista de celular.
+
+## 2026-12-08 (Matemáticas 4: tema 1 como repaso)
+- A pedido de Carmen, el renglón del **tema 01** del temario de Matemáticas 4 ahora es el **repaso**: abre el tema «Funciones» completo de Matemáticas 3 (`matematicas-3/tema-04-funciones.html`, con definición y función constante) en vez de sólo la clase de definición.
