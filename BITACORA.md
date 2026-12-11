@@ -2483,3 +2483,5 @@ Registro de lo que vamos haciendo, en orden cronológico.
 - Matemáticas 3, tema 8 (parábola con vértice en (h, k)): **todos los ejercicios piden además la ecuación general**
   (desarrollar, igualar a cero y juntar los números, p. ej. y² − 4y − 8x − 4 = 0). La revisión acepta los términos en
   cualquier orden (o la ecuación multiplicada por −1) y la solución lo muestra paso a paso. Se probaron los 100 ejercicios.
+- Parábola con vértice en (h, k): en los **ejemplos 6 a 9** se desarrolla la ecuación ordinaria hasta la **ecuación general**
+  (un cálculo por renglón), con liga a «Binomio al cuadrado y TCP» (tema 6) para repasar.
