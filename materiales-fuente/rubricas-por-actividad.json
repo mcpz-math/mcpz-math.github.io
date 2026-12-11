@@ -1833,7 +1833,7 @@
           ],
           "n1": "Escribe el vértice con las coordenadas invertidas o sin paréntesis, junta varios cálculos en un renglón y sus respuestas no se entienden. No usa apoyos como la forma vértice.",
           "n23": "Usa la simbología con limitaciones: escribe V(h, b) y las raíces, pero omite signos, el ± o paréntesis. Contesta sin explicar o sólo repite la regla.",
-          "n4": "Escribe con simbología correcta el vértice, el despeje, las raíces y el corte con el eje y, con alguna deficiencia menor. Explica con claridad qué hizo en cada paso.",
+          "n4": "Escribe con simbología correcta el desarrollo, el TCP, la factorización, las raíces y el corte con el eje y, con alguna deficiencia menor. Explica con claridad qué hizo en cada paso.",
           "n5": "Escribe y explica con notación correcta a, h, b, V(h, b), el despeje con ± y el corte, por diferentes medios (fórmula, gráfica y palabras), y reconstruye el análisis de una función nueva."
         },
         {
@@ -1856,8 +1856,8 @@
             "Sustituye x = 0 para obtener f(0) = a·h² + b."
           ],
           "n1": "Conoce la forma a(x − h)² + b sólo de memoria; confunde los papeles de a, h y b o no sabe despejar el paréntesis.",
-          "n23": "Identifica a, h y b y despeja con h y b enteros positivos. Le fallan los signos al pasar b, la división entre a o el ±.",
-          "n4": "Maneja la forma vértice en cualquier caso: identifica h con su signo, despeja (x − h)², obtiene las raíces reales o imaginarias y el corte con el eje y.",
+          "n23": "Desarrolla y factoriza cuando h y b son enteros positivos. Le fallan los signos al desarrollar el binomio, al sacar a como factor común o al buscar los dos números.",
+          "n4": "Maneja la forma vértice en cualquier caso: desarrolla y completa el TCP para hallar el vértice, factoriza para obtener las raíces reales (o despeja (x − h)² si son imaginarias) y obtiene el corte con el eje y.",
           "n5": "Generaliza: las raíces son x = h ± √(−b/a) y el corte es (0, a·h² + b) para cualquier a, h y b; relaciona la forma vértice con la forma desarrollada."
         },
         {

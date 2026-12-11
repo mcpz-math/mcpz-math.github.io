@@ -69,20 +69,25 @@
     <span class="calc">
       <span>V(3, −8)</span>
     </span>
-    <p><strong>Raíces.</strong> Igualamos a cero y despejamos el paréntesis:</p>
+    <p><strong>Raíces.</strong> a = 2 es positivo y b = −8 es negativo: tienen signos diferentes, así que las raíces son <strong>reales y diferentes</strong>. Las calculamos factorizando la forma desarrollada: igualamos a cero y sacamos 2 como factor común.</p>
     <span class="calc">
-      <span>2(x − 3)² − 8 = 0</span>
-      <span>2(x − 3)² = 8</span>
-      <span>(x − 3)² = <span class="frac frac-inline"><span class="num">8</span><span class="den">2</span></span></span>
-      <span>(x − 3)² = 4</span>
-      <span>x − 3 = ±√4</span>
-      <span>x − 3 = ±2</span>
-      <span>x₁ = 3 − 2</span>
+      <span>2x² − 12x + 10 = 0</span>
+      <span>2(x² − 6x + 5) = 0</span>
+    </span>
+    <p>Factorizamos x² − 6x + 5: dos números que multiplicados den 5 y sumados den −6.</p>
+    <span class="calc">
+      <span>(−1) · (−5) = 5</span>
+      <span>(−1) + (−5) = −6</span>
+      <span>2(x − 1)(x − 5) = 0</span>
+    </span>
+    <p>Como 2 no es cero, el producto vale cero cuando un factor vale cero:</p>
+    <span class="calc">
+      <span>x − 1 = 0</span>
       <span>x₁ = 1</span>
-      <span>x₂ = 3 + 2</span>
+      <span>x − 5 = 0</span>
       <span>x₂ = 5</span>
     </span>
-    <p>Hay dos valores distintos: las raíces son <strong>reales y diferentes</strong> (a = 2 es positivo y b = −8 es negativo: signos diferentes).</p>
+    <p>Si a y b tienen el <strong>mismo signo</strong>, no se puede factorizar con números reales: se despeja el paréntesis, (x − h)² queda igual a un número negativo y las raíces son imaginarias.</p>
     <p><strong>Corte con el eje y.</strong> Sustituimos x = 0:</p>
     <span class="calc">
       <span>f(0) = 2(0 − 3)² − 8</span>
@@ -121,7 +126,7 @@
     <div class="k no-caps">En f(x) = a(x − h)² + b</div>
     <p><strong>1.</strong> El vértice es <strong>V(h, b)</strong> y el eje de simetría es <strong>x = h</strong>. h es el número que se le resta a x; b es el número que se suma al final.</p>
     <p><strong>2.</strong> a &gt; 0: abre hacia arriba (mínimo). a &lt; 0: abre hacia abajo (máximo).</p>
-    <p><strong>3.</strong> Raíces: despeja (x − h)². Si te queda un número positivo, son reales y diferentes; si queda 0, repetidas; si queda negativo, imaginarias.</p>
+    <p><strong>3.</strong> Raíces: si a y b tienen signos diferentes (o b = 0), desarrolla y <strong>factoriza</strong>: a(x − x₁)(x − x₂) = 0. Si tienen el mismo signo, despeja (x − h)²: queda un número negativo y las raíces son imaginarias.</p>
     <p><strong>4.</strong> El corte con el eje y es f(0) = a·h² + b.</p>
   </div>
 
@@ -143,7 +148,7 @@
     <button type="button" class="pg-btn" id="qv-new">Otros 10 ejercicios (volver a intentar)</button>
   </p>
 
-  <script src="../assets/practica-cuadraticas.js?v=20261211g"></script>
+  <script src="../assets/practica-cuadraticas.js?v=20261211h"></script>
   <script>
     quadLab({ form: 'vertice', prefix: 'qv' });
     // Banco de 100 funciones [a, h, b]: f(x) = a(x − h)² + b. 50 o 55 con raíces reales y diferentes, 10 o 15 repetidas y 35 imaginarias.
@@ -191,7 +196,7 @@
             <td class="crit"><strong>Comunicación</strong><span class="sub">Expresión escrita y oral</span><span class="crit-desc">Transmite sus ideas utilizando vocabulario matemático y con una variedad de representaciones (escrito, oral, visual, electrónico, etc.).</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Escribe el vértice V(h, b), las raíces y el corte (0, f(0)) con las coordenadas en orden, con paréntesis y con su signo.</li><li>Escribe el despeje de (x − h)² y el cálculo de f(0) con un cálculo por renglón.</li><li>Explica con sus palabras qué hacen a, h y b.</li></ul></div></td>
             <td>Escribe el vértice con las coordenadas invertidas o sin paréntesis, junta varios cálculos en un renglón y sus respuestas no se entienden. No usa apoyos como la forma vértice.</td>
             <td colspan="2">Usa la simbología con limitaciones: escribe V(h, b) y las raíces, pero omite signos, el ± o paréntesis. Contesta sin explicar o sólo repite la regla.</td>
-            <td>Escribe con simbología correcta el vértice, el despeje, las raíces y el corte con el eje y, con alguna deficiencia menor. Explica con claridad qué hizo en cada paso.</td>
+            <td>Escribe con simbología correcta el desarrollo, el TCP, la factorización, las raíces y el corte con el eje y, con alguna deficiencia menor. Explica con claridad qué hizo en cada paso.</td>
             <td>Escribe y explica con notación correcta a, h, b, V(h, b), el despeje con ± y el corte, por diferentes medios (fórmula, gráfica y palabras), y reconstruye el análisis de una función nueva.</td>
           </tr>
           <tr>
@@ -204,8 +209,8 @@
           <tr>
             <td class="crit"><strong>Representación algebraica</strong><span class="crit-desc">Distingue, decodifica, selecciona e intercambia entre diferentes representaciones de objetos matemáticos.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Identifica a, h y b, también con (x + k) = (x − (−k)) y con a negativa.</li><li>Despeja (x − h)² paso a paso y saca la raíz con ±, también cuando queda negativo (raíces imaginarias).</li><li>Sustituye x = 0 para obtener f(0) = a·h² + b.</li></ul></div></td>
             <td>Conoce la forma a(x − h)² + b sólo de memoria; confunde los papeles de a, h y b o no sabe despejar el paréntesis.</td>
-            <td colspan="2">Identifica a, h y b y despeja con h y b enteros positivos. Le fallan los signos al pasar b, la división entre a o el ±.</td>
-            <td>Maneja la forma vértice en cualquier caso: identifica h con su signo, despeja (x − h)², obtiene las raíces reales o imaginarias y el corte con el eje y.</td>
+            <td colspan="2">Desarrolla y factoriza cuando h y b son enteros positivos. Le fallan los signos al desarrollar el binomio, al sacar a como factor común o al buscar los dos números.</td>
+            <td>Maneja la forma vértice en cualquier caso: desarrolla y completa el TCP para hallar el vértice, factoriza para obtener las raíces reales (o despeja (x − h)² si son imaginarias) y obtiene el corte con el eje y.</td>
             <td>Generaliza: las raíces son x = h ± √(−b/a) y el corte es (0, a·h² + b) para cualquier a, h y b; relaciona la forma vértice con la forma desarrollada.</td>
           </tr>
           <tr>

@@ -2477,3 +2477,6 @@ Registro de lo que vamos haciendo, en orden cronológico.
   la solución de los ejercicios (también en x² + bx + c) y la rúbrica.
 - En f(x) = a(x − h)² + b el vértice ahora se obtiene **desarrollando el binomio al cuadrado y completando el TCP para
   regresar** a la forma a(x − h)² + b (en el ejemplo resuelto y en la solución de los 100 ejercicios). Si h = 0 se lee directo.
+- En f(x) = a(x − h)² + b las **raíces reales también se calculan factorizando** la forma desarrollada (sacar a como factor
+  común y buscar los dos números, o sacar x si no hay término sin x). Cuando a y b tienen el mismo signo (raíces imaginarias)
+  se despeja el paréntesis. Se cambiaron el ejemplo, «Para recordar», la solución de los 100 ejercicios y la rúbrica.
