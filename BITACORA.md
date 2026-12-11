@@ -2467,3 +2467,7 @@ Registro de lo que vamos haciendo, en orden cronológico.
   (7 preguntas en total) y la solución lo explica comparando |a| con 1. Para que haya parábolas «más gordas», los bancos
   de a(x − h)² + b y de ax² + bx + c incluyen ahora funciones con a = ½ o a = −½ (las respuestas siguen siendo enteras).
   En x² + bx + c la respuesta siempre es «igual que x²» (a = 1). Se revisaron otra vez los 300 ejercicios.
+- En f(x) = x² + bx + c y f(x) = ax² + bx + c el **vértice ahora se obtiene completando el trinomio cuadrado perfecto (TCP)**
+  (en lugar de h = −b/2a y k = f(h)): mitad del coeficiente de x, su cuadrado, sumar y restar, y llegar a a(x − h)² + k.
+  En ax² + bx + c primero se saca a como factor común. Se cambiaron la explicación, el ejemplo resuelto, «Para recordar»,
+  la solución de los 200 ejercicios, las tarjetas del tema 5 y las rúbricas (con la guía en Word regenerada).

@@ -1882,12 +1882,12 @@
       "ocurrencia": 0,
       "evidencia": [
         "La exploración con la gráfica interactiva: qué pasa con la parábola al cambiar b y c.",
-        "Los ejercicios al azar resueltos en el cuaderno, un cálculo por renglón: h = −b/2, k = f(h), el discriminante, la factorización o la fórmula general y el corte (0, c).",
+        "Los ejercicios al azar resueltos en el cuaderno, un cálculo por renglón: el vértice completando el TCP, el discriminante, la factorización o la fórmula general y el corte (0, c).",
         "La explicación de cómo el discriminante dice si la parábola corta al eje x."
       ],
       "errores": [
-        "Calcula h = b/2 (olvida el signo menos) o h = −b sin dividir entre 2.",
-        "Al calcular k = f(h) eleva mal un número negativo: (−3)² = −9.",
+        "Al completar el TCP suma el cuadrado de b en lugar del cuadrado de la mitad de b, o lo suma sin restarlo.",
+        "Eleva mal un número negativo al completar el TCP: (−3)² = −9, o escribe el binomio con el signo cambiado: x² − 6x + 9 = (x + 3)².",
         "Calcula el discriminante como b² + 4ac o con el signo de c equivocado.",
         "Factoriza con dos números que suman c y multiplican b, o da las raíces con el signo cambiado: (x − 1)(x − 5) = 0 → x = −1, x = −5.",
         "Dice que las raíces son imaginarias porque c es positivo, sin calcular Δ.",
@@ -1897,8 +1897,8 @@
         {
           "id": "COM",
           "observar": [
-            "Escribe a, b y c con su signo, el vértice V(h, k), el discriminante y las raíces con la notación correcta.",
-            "Escribe un cálculo por renglón al obtener h, k, Δ y las raíces.",
+            "Escribe a, b y c con su signo, la forma (x − h)² + k obtenida al completar el TCP, el vértice V(h, k), el discriminante y las raíces con la notación correcta.",
+            "Escribe un cálculo por renglón al completar el TCP y al obtener Δ y las raíces.",
             "Explica con sus palabras qué le dice cada resultado sobre la parábola."
           ],
           "n1": "No identifica a, b y c, junta los cálculos en un renglón o escribe el vértice sin paréntesis; sus respuestas no se entienden.",
@@ -1921,14 +1921,14 @@
         {
           "id": "REP_ALG",
           "observar": [
-            "Calcula h = −b/2 y k = f(h) sustituyendo con paréntesis.",
+            "Completa el TCP: toma la mitad de b, la eleva al cuadrado, la suma y la resta, y escribe f(x) = (x − h)² + k.",
             "Calcula Δ = b² − 4ac con los signos correctos.",
             "Encuentra las raíces factorizando el trinomio o con la fórmula general, también cuando son imaginarias."
           ],
           "n1": "Conoce las fórmulas sólo de memoria y no las aplica; confunde b con c.",
           "n23": "Aplica las fórmulas con b y c positivos; le fallan los signos negativos, el cuadrado de un negativo o la factorización.",
-          "n4": "Aplica correctamente h = −b/2, k = f(h), Δ, la factorización o la fórmula general en todos los casos.",
-          "n5": "Generaliza: relaciona x² + bx + c con la forma vértice (completa el cuadrado) y explica por qué h = −b/2."
+          "n4": "Completa correctamente el TCP y aplica Δ, la factorización o la fórmula general en todos los casos.",
+          "n5": "Generaliza: explica por qué al completar el TCP el vértice queda en x = −b/2 y relaciona x² + bx + c con la forma vértice."
         },
         {
           "id": "ARG",
@@ -1952,12 +1952,12 @@
       "ocurrencia": 0,
       "evidencia": [
         "La exploración con la gráfica interactiva: qué pasa con la parábola al cambiar a, b y c.",
-        "Los ejercicios al azar resueltos en el cuaderno, un cálculo por renglón: h = −b/(2a), k = f(h), el discriminante, la fórmula general y el corte (0, c).",
+        "Los ejercicios al azar resueltos en el cuaderno, un cálculo por renglón: el vértice completando el TCP (sacando a como factor común), el discriminante, la fórmula general y el corte (0, c).",
         "La explicación de cómo a y el discriminante deciden la forma de la parábola y sus cortes con el eje x."
       ],
       "errores": [
-        "Calcula h = −b/2 sin el factor a, o pierde el signo de a en el denominador.",
-        "Al sustituir en k = f(h) eleva antes de multiplicar mal: −2(2)² = 16.",
+        "Completa el TCP sin sacar antes a como factor común, o al final no multiplica por a el número que restó dentro del paréntesis.",
+        "Pierde el signo de a al sacarlo como factor común: −2x² + 8x = −2(x² + 4x).",
         "Olvida a en el discriminante (b² − 4c) o se equivoca con el signo de −4ac cuando a o c son negativos.",
         "Divide entre 2 en lugar de entre 2a en la fórmula general, o divide sólo un término del numerador.",
         "Dice que abre hacia arriba cuando a es negativo, o que tiene un mínimo cuando abre hacia abajo.",
@@ -1991,14 +1991,14 @@
         {
           "id": "REP_ALG",
           "observar": [
-            "Calcula h = −b/(2a) y k = f(h) sustituyendo con paréntesis.",
+            "Completa el TCP: saca a como factor común de los términos con x, suma y resta el cuadrado de la mitad del coeficiente de x, multiplica por a lo que restó y escribe f(x) = a(x − h)² + k.",
             "Calcula Δ = b² − 4ac con los signos correctos, también con a o c negativos.",
             "Aplica la fórmula general dividiendo todo el numerador entre 2a, también con raíces imaginarias."
           ],
           "n1": "Conoce las fórmulas sólo de memoria y no las aplica; confunde a, b y c.",
           "n23": "Aplica las fórmulas con coeficientes positivos; le fallan los signos negativos, el 2a o la simplificación.",
-          "n4": "Aplica correctamente h = −b/(2a), k = f(h), Δ y la fórmula general en todos los casos.",
-          "n5": "Generaliza: relaciona ax² + bx + c con la forma vértice y explica de dónde salen h = −b/(2a) y la fórmula general."
+          "n4": "Completa correctamente el TCP (con a como factor común) y aplica Δ y la fórmula general en todos los casos.",
+          "n5": "Generaliza: completa el TCP con letras para mostrar que el vértice está en x = −b/(2a) y de ahí sale la fórmula general."
         },
         {
           "id": "ARG",

@@ -136,6 +136,40 @@
     return s;
   }
 
+  // ---------- vértice completando el trinomio cuadrado perfecto (TCP) ----------
+  function tm(n) { return n === 0 ? '' : (n < 0 ? ' ' + M + ' ' : ' + ') + abs(n); }   // « − 9», « + 5»
+  function tcp(e, L) {
+    var a = e.a, b = e.b, c = e.c, hT = qTxt(e.h), kT = qTxt(e.k), m = Math.round(b / a), p = m / 2, sq = p * p, h = -p;
+    var one = a === 1, pre = aPre(a), cT = tm(c);
+    L.push(H('Vértice: completamos el trinomio cuadrado perfecto (TCP) para escribir f(x) en la forma a(x − h)² + k.'));
+    L.push('f(x) = ' + poly(a, b, c));
+    if (b === 0) {
+      L.push(H('No hay término con x: la función ya está en la forma a(x − h)² + k, con h = 0.'));
+      L.push(nw('V(' + hT + ', ' + kT + ')'));
+      return;
+    }
+    if (!one) {
+      L.push(H('Sacamos a = ' + aT(a) + ' como factor común de los dos términos con x:'));
+      L.push('f(x) = ' + pre + '(' + poly(1, m, 0) + ')' + cT);
+    }
+    L.push(H('La mitad del coeficiente de x y su cuadrado:'));
+    L.push(F(sg(m), '2') + ' = ' + sg(p));
+    L.push(par(p) + '² = ' + sq);
+    L.push(H('Sumamos y restamos ' + sq + ' para formar el TCP:'));
+    if (one) {
+      L.push('f(x) = ' + poly(1, m, 0) + ' + ' + sq + ' ' + M + ' ' + sq + cT);
+      L.push('f(x) = ' + paren(h) + '²' + ' ' + M + ' ' + sq + cT);
+    } else {
+      L.push('f(x) = ' + pre + '(' + poly(1, m, 0) + ' + ' + sq + ' ' + M + ' ' + sq + ')' + cT);
+      L.push('f(x) = ' + pre + '(' + paren(h) + '² ' + M + ' ' + sq + ')' + cT);
+      L.push(H('Multiplicamos a por el ' + M + sq + ' que quedó dentro del paréntesis:'));
+      L.push('f(x) = ' + pre + paren(h) + '²' + tm(-a * sq) + cT);
+    }
+    if (c !== 0) L.push('f(x) = ' + vform(a, h, qv(e.k)));
+    L.push(H('En la forma a(x − h)² + k el vértice es V(h, k):'));
+    L.push(nw('V(' + hT + ', ' + kT + ')'));
+  }
+
   // ---------- solución paso a paso ----------
   function pasos(e) {
     var L = [], a = e.a, b = e.b, c = e.c, hT = qTxt(e.h), kT = qTxt(e.k), h = qv(e.h), k = qv(e.k);
@@ -191,13 +225,7 @@
     // x² + bx + c  y  ax² + bx + c
     L.push(H('Identificamos los coeficientes:'));
     L.push('a = ' + aT(a) + ',  b = ' + sg(b) + ',  c = ' + sg(c));
-    L.push(H('Vértice: la coordenada x es h = ' + F(M + 'b', '2a') + '.'));
-    L.push('h = ' + F(M + par(b), '2(' + aT(a) + ')'));
-    L.push('h = ' + F(sg(-b), sg(2 * a)));
-    if (qTxt(e.h) !== F(sg(-b), sg(2 * a))) L.push('h = ' + hT);
-    L.push(H('La coordenada y es k = f(h): sustituimos x = ' + hT + ' en f(x).'));
-    if (e.h.d === 1) evalLines('k', a, b, c, h, L); else L.push('k = ' + kT);
-    L.push(nw('V(' + hT + ', ' + kT + ')'));
+    tcp(e, L);
     L.push(H('Raíces: calculamos el discriminante Δ = b² − 4ac.'));
     L.push('Δ = ' + par(b) + '² ' + M + ' 4(' + aT(a) + ')' + par(c));
     L.push('Δ = ' + (b * b) + ' ' + (4 * a * c < 0 ? '+ ' + abs(4 * a * c) : M + ' ' + 4 * a * c));

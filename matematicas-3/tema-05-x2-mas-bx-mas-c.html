@@ -32,7 +32,7 @@
     <h2>Lo que nos dice cada parte de x² + bx + c</h2>
     <ul class="def-list">
       <li><strong>Hacia dónde abre y forma:</strong> el coeficiente de x² es a = 1, positivo: siempre abre <strong>hacia arriba</strong>, el vértice es un <strong>mínimo</strong> y es <strong>igual de abierta que x²</strong> (sólo cambia de lugar).</li>
-      <li><strong>Vértice:</strong> la coordenada x es <strong>h = <span class="frac frac-inline"><span class="num">−b</span><span class="den">2</span></span></strong>; la coordenada y se obtiene sustituyendo: <strong>k = f(h)</strong>. El vértice es V(h, k).</li>
+      <li><strong>Vértice:</strong> se <strong>completa el trinomio cuadrado perfecto (TCP)</strong>: se toma la mitad del coeficiente de x, se eleva al cuadrado y ese número se <strong>suma y se resta</strong>. Así f(x) queda en la forma <a href="tema-05-a-x-menos-h-cuadrada-mas-b.html">(x − h)² + k</a> y el vértice es <strong>V(h, k)</strong>.</li>
       <li><strong>Raíces:</strong> el <strong>discriminante Δ = b² − 4ac</strong> (aquí a = 1) dice cómo son: Δ &gt; 0 reales y diferentes, Δ = 0 reales y repetidas, Δ &lt; 0 imaginarias.
           Para encontrarlas se <a href="tema-06-trinomio-x2-bx-c.html">factoriza el trinomio</a> (dos números que multiplicados den c y sumados den b) o se usa la <a href="tema-06-factorizar-x2-bx-c.html#formula-general">fórmula general</a>.</li>
       <li><strong>Corte con el eje y:</strong> f(0) = c, así que corta en <strong>(0, c)</strong>.</li>
@@ -43,14 +43,14 @@
   <div class="example-box">
     <h2>Analizar f(x) = x² − 6x + 5</h2>
     <p>Los coeficientes son a = 1, b = −6, c = 5. Abre <strong>hacia arriba</strong> (a = 1 &gt; 0) y tiene un <strong>mínimo</strong>.</p>
-    <p><strong>Vértice.</strong></p>
+    <p><strong>Vértice.</strong> Completamos el TCP: la mitad de −6 es −3 y su cuadrado es 9. Sumamos y restamos 9:</p>
     <span class="calc">
-      <span>h = <span class="frac frac-inline"><span class="num">−(−6)</span><span class="den">2</span></span></span>
-      <span>h = <span class="frac frac-inline"><span class="num">6</span><span class="den">2</span></span></span>
-      <span>h = 3</span>
-      <span>k = (3)² − 6(3) + 5</span>
-      <span>k = 9 − 18 + 5</span>
-      <span>k = −4</span>
+      <span>f(x) = x² − 6x + 5</span>
+      <span><span class="frac frac-inline"><span class="num">−6</span><span class="den">2</span></span> = −3</span>
+      <span>(−3)² = 9</span>
+      <span>f(x) = x² − 6x + 9 − 9 + 5</span>
+      <span>f(x) = (x − 3)² − 9 + 5</span>
+      <span>f(x) = (x − 3)² − 4</span>
       <span>V(3, −4)</span>
     </span>
     <p><strong>Raíces.</strong> Primero el discriminante:</p>
@@ -98,7 +98,7 @@
   <div class="callout">
     <div class="k no-caps">En f(x) = x² + bx + c</div>
     <p><strong>1.</strong> Siempre abre hacia arriba (a = 1) y tiene un mínimo.</p>
-    <p><strong>2.</strong> Vértice: h = <span class="frac frac-inline"><span class="num">−b</span><span class="den">2</span></span> y k = f(h).</p>
+    <p><strong>2.</strong> Vértice: completa el TCP. La mitad de b, al cuadrado, se suma y se resta: x² + bx + c = (x − h)² + k, y el vértice es V(h, k).</p>
     <p><strong>3.</strong> Raíces: Δ = b² − 4ac. Si Δ &gt; 0, reales y diferentes; si Δ = 0, repetidas; si Δ &lt; 0, imaginarias. Se encuentran factorizando o con la fórmula general.</p>
     <p><strong>4.</strong> Corta al eje y en (0, c).</p>
   </div>
@@ -121,7 +121,7 @@
     <button type="button" class="pg-btn" id="qb-new">Otros 10 ejercicios (volver a intentar)</button>
   </p>
 
-  <script src="../assets/practica-cuadraticas.js?v=20261211c"></script>
+  <script src="../assets/practica-cuadraticas.js?v=20261211d"></script>
   <script>
     quadLab({ form: 'x2bxc', prefix: 'qb' });
     // Banco de 100 funciones [b, c]: f(x) = x² + bx + c. 50 o 55 con raíces reales y diferentes, 10 o 15 repetidas y 35 imaginarias.
@@ -166,7 +166,7 @@
         </thead>
         <tbody>
           <tr>
-            <td class="crit"><strong>Comunicación</strong><span class="sub">Expresión escrita y oral</span><span class="crit-desc">Transmite sus ideas utilizando vocabulario matemático y con una variedad de representaciones (escrito, oral, visual, electrónico, etc.).</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Escribe a, b y c con su signo, el vértice V(h, k), el discriminante y las raíces con la notación correcta.</li><li>Escribe un cálculo por renglón al obtener h, k, Δ y las raíces.</li><li>Explica con sus palabras qué le dice cada resultado sobre la parábola.</li></ul></div></td>
+            <td class="crit"><strong>Comunicación</strong><span class="sub">Expresión escrita y oral</span><span class="crit-desc">Transmite sus ideas utilizando vocabulario matemático y con una variedad de representaciones (escrito, oral, visual, electrónico, etc.).</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Escribe a, b y c con su signo, la forma (x − h)² + k obtenida al completar el TCP, el vértice V(h, k), el discriminante y las raíces con la notación correcta.</li><li>Escribe un cálculo por renglón al completar el TCP y al obtener Δ y las raíces.</li><li>Explica con sus palabras qué le dice cada resultado sobre la parábola.</li></ul></div></td>
             <td>No identifica a, b y c, junta los cálculos en un renglón o escribe el vértice sin paréntesis; sus respuestas no se entienden.</td>
             <td colspan="2">Escribe el vértice, Δ y las raíces, pero omite signos o paréntesis en las sustituciones. Contesta sin explicar.</td>
             <td>Escribe con simbología correcta h, k, Δ, la factorización y el corte con el eje y, con alguna deficiencia menor, y explica cada paso.</td>
@@ -180,11 +180,11 @@
             <td>Sin graficar, anticipa la posición del vértice y los cortes con los ejes a partir de b y c, y lo confirma con la gráfica interactiva.</td>
           </tr>
           <tr>
-            <td class="crit"><strong>Representación algebraica</strong><span class="crit-desc">Distingue, decodifica, selecciona e intercambia entre diferentes representaciones de objetos matemáticos.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Calcula h = −b/2 y k = f(h) sustituyendo con paréntesis.</li><li>Calcula Δ = b² − 4ac con los signos correctos.</li><li>Encuentra las raíces factorizando el trinomio o con la fórmula general, también cuando son imaginarias.</li></ul></div></td>
+            <td class="crit"><strong>Representación algebraica</strong><span class="crit-desc">Distingue, decodifica, selecciona e intercambia entre diferentes representaciones de objetos matemáticos.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Completa el TCP: toma la mitad de b, la eleva al cuadrado, la suma y la resta, y escribe f(x) = (x − h)² + k.</li><li>Calcula Δ = b² − 4ac con los signos correctos.</li><li>Encuentra las raíces factorizando el trinomio o con la fórmula general, también cuando son imaginarias.</li></ul></div></td>
             <td>Conoce las fórmulas sólo de memoria y no las aplica; confunde b con c.</td>
             <td colspan="2">Aplica las fórmulas con b y c positivos; le fallan los signos negativos, el cuadrado de un negativo o la factorización.</td>
-            <td>Aplica correctamente h = −b/2, k = f(h), Δ, la factorización o la fórmula general en todos los casos.</td>
-            <td>Generaliza: relaciona x² + bx + c con la forma vértice (completa el cuadrado) y explica por qué h = −b/2.</td>
+            <td>Completa correctamente el TCP y aplica Δ, la factorización o la fórmula general en todos los casos.</td>
+            <td>Generaliza: explica por qué al completar el TCP el vértice queda en x = −b/2 y relaciona x² + bx + c con la forma vértice.</td>
           </tr>
           <tr>
             <td class="crit"><strong>Argumentación</strong><span class="sub">Pensamiento y razonamiento matemático</span><span class="crit-desc">Seguir y elaborar cadenas de argumentos.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Justifica con el signo de Δ cómo son las raíces.</li><li>Explica por qué el corte con el eje y es (0, c): f(0) = c.</li><li>Comprueba sus raíces sustituyéndolas en f(x) o con la gráfica.</li></ul></div></td>
