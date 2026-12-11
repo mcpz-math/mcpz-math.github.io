@@ -244,7 +244,7 @@
   <div class="example-box exc-lab">
     <h2>Prueba tú: mueve la excentricidad</h2>
     <p>Todas las curvas que verás comparten el mismo <strong>foco F</strong> y el mismo <strong>vértice V</strong>. Mueve la barra y observa cómo la
-       circunferencia se alarga en elipse, se abre en parábola y luego en hipérbola (de la hipérbola sólo se ve la rama que está cerca del foco; la otra queda fuera del dibujo).</p>
+       circunferencia se alarga en elipse, se abre en parábola y luego en hipérbola. La hipérbola tiene <strong>dos ramas</strong> (V y V′ son sus dos vértices); el dibujo se aleja solo para que quepa la curva completa (mira cuánto vale cada cuadrito).</p>
     <svg id="exc-svg" viewBox="0 0 420 300" role="img" aria-label="Cónica con foco y vértice fijos; su forma cambia con la excentricidad"></svg>
     <div class="exc-out" id="exc-out"></div>
     <input type="range" id="exc-e" min="0" max="2.5" step="0.05" value="0.6" aria-label="Valor de la excentricidad">
@@ -388,42 +388,51 @@
   </footer>
 
   <script>
-  // Laboratorio de excentricidad: foco F en el origen, vértice V a 1 unidad; r = (1 + e) / (1 + e cos θ)
+  // Laboratorio de excentricidad: foco F en el origen, vértice V a 1 unidad; r = (1 + e) / (1 + e cos θ).
+  // Con r negativo sale la otra rama de la hipérbola. La escala se ajusta para que se vea la curva completa.
   (function () {
     var svg = document.getElementById('exc-svg'), rng = document.getElementById('exc-e'), out = document.getElementById('exc-out');
     if (!svg) return;
-    var S = 34, OX = 290, OY = 150;   // 1 unidad = 34 px; el foco queda en (290, 150)
+    var W = 420, Hh = 300, S, OX, OY = 150;
     function X(x) { return (OX + x * S).toFixed(1); }
     function Y(y) { return (OY - y * S).toFixed(1); }
     function draw() {
-      var e = parseFloat(rng.value), s = '', i, x;
-      s += '<defs><clipPath id="exc-clip"><rect x="0" y="0" width="420" height="300"/></clipPath></defs><g stroke="#e3e8df" stroke-width="1">';
-      for (i = -9; i <= 4; i++) s += '<line x1="' + X(i) + '" y1="0" x2="' + X(i) + '" y2="300"/>';
-      for (i = -5; i <= 5; i++) s += '<line x1="0" y1="' + Y(i) + '" x2="420" y2="' + Y(i) + '"/>';
-      s += '</g><line x1="0" y1="' + Y(0) + '" x2="420" y2="' + Y(0) + '" stroke="#56604f" stroke-width="1.2"/>';
+      var e = parseFloat(rng.value), s = '', i, xmin, xmax, ymax, V2 = null;
+      if (e < 1) { xmin = -(1 + e) / (1 - e); xmax = 1; var a = (xmax - xmin) / 2; ymax = a * Math.sqrt(1 - e * e); }
+      else if (e === 1) { xmin = -5; xmax = 1.5; ymax = 3.5; }
+      else { V2 = (1 + e) / (e - 1); xmin = -3; xmax = V2 + 3; ymax = Math.max(3.5, (xmax - xmin) * 0.32); }
+      S = Math.min(34, (W - 30) / (xmax - xmin + 2), (Hh - 30) / (2 * ymax + 2));
+      OX = W / 2 - S * (xmin + xmax) / 2;
+      var k = [1, 2, 5, 10, 20].filter(function (q) { return q * S >= 12; })[0] || 50;
+      var gx0 = Math.ceil(-OX / S / k) * k, gx1 = Math.floor((W - OX) / S / k) * k, gy = Math.floor(OY / S / k) * k;
+      s += '<defs><clipPath id="exc-clip"><rect x="0" y="0" width="' + W + '" height="' + Hh + '"/></clipPath></defs><g stroke="#e3e8df" stroke-width="1">';
+      for (i = gx0; i <= gx1; i += k) s += '<line x1="' + X(i) + '" y1="0" x2="' + X(i) + '" y2="' + Hh + '"/>';
+      for (i = -gy; i <= gy; i += k) s += '<line x1="0" y1="' + Y(i) + '" x2="' + W + '" y2="' + Y(i) + '"/>';
+      s += '</g><line x1="0" y1="' + Y(0) + '" x2="' + W + '" y2="' + Y(0) + '" stroke="#56604f" stroke-width="1.2"/>';
       if (e > 0) {
         var d = (1 + e) / e;   // directriz x = d
-        if (d * S < 130) s += '<line x1="' + X(d) + '" y1="0" x2="' + X(d) + '" y2="300" stroke="#d9650b" stroke-width="2" stroke-dasharray="6 4"/>' +
+        if (+X(d) < W - 2) s += '<line x1="' + X(d) + '" y1="0" x2="' + X(d) + '" y2="' + Hh + '" stroke="#d9650b" stroke-width="2" stroke-dasharray="6 4"/>' +
           '<text x="' + (+X(d) - 4) + '" y="16" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#d9650b">directriz</text>';
       }
-      var pts = [], th, r, seg = [], paths = [];
-      for (i = 0; i <= 720; i++) {
-        th = Math.PI * (i / 360);
-        var den = 1 + e * Math.cos(th);
-        if (den <= 0.004) { if (seg.length) { paths.push(seg); seg = []; } continue; }
-        r = (1 + e) / den; if (r > 40) { if (seg.length) { paths.push(seg); seg = []; } continue; }
+      var th, r, den, seg = [], paths = [], lim = 2000 / S;
+      for (i = 0; i <= 1440; i++) {
+        th = Math.PI * 2 * (i / 1440);
+        den = 1 + e * Math.cos(th);
+        if (Math.abs(den) < 0.002) { if (seg.length) { paths.push(seg); seg = []; } continue; }
+        r = (1 + e) / den;
+        if (Math.abs(r) > lim) { if (seg.length) { paths.push(seg); seg = []; } continue; }
         seg.push(X(r * Math.cos(th)) + ' ' + Y(r * Math.sin(th)));
       }
       if (seg.length) paths.push(seg);
-      // une el final con el principio si la curva es cerrada
-      if (e < 1 && paths.length === 1) paths[0].push(paths[0][0]);
-      paths.forEach(function (p) { s += '<path d="M' + p.join(' L') + '" fill="none" stroke="#14301f" stroke-width="2.8" clip-path="url(#exc-clip)"/>'; });
+      paths.forEach(function (p) { s += '<path d="M' + p.join(' L') + '" fill="none" stroke="#14301f" stroke-width="2.8" stroke-linejoin="round" clip-path="url(#exc-clip)"/>'; });
       s += '<circle cx="' + X(0) + '" cy="' + Y(0) + '" r="5" fill="#c4e86b" stroke="#14301f" stroke-width="1.5"/>';
       s += '<circle cx="' + X(1) + '" cy="' + Y(0) + '" r="4" fill="#14301f"/>';
-      s += '<g font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="#14301f" stroke="#fff" stroke-width="3" paint-order="stroke">' +
-           '<text x="' + X(0) + '" y="' + (+Y(0) - 10) + '" text-anchor="middle">F</text><text x="' + (+X(1) + 6) + '" y="' + (+Y(0) + 16) + '">V</text></g>';
+      var lab = '<text x="' + X(0) + '" y="' + (+Y(0) - 10) + '" text-anchor="middle">F</text><text x="' + (+X(1) + 6) + '" y="' + (+Y(0) + 16) + '">V</text>';
+      if (V2 !== null) { s += '<circle cx="' + X(V2) + '" cy="' + Y(0) + '" r="4" fill="#14301f"/>'; lab += '<text x="' + (+X(V2) - 6) + '" y="' + (+Y(0) + 16) + '" text-anchor="end">V′</text>'; }
+      s += '<g font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="#14301f" stroke="#fff" stroke-width="3" paint-order="stroke">' + lab + '</g>';
+      s += '<text x="' + (W - 6) + '" y="' + (Hh - 6) + '" text-anchor="end" font-family="Karla, sans-serif" font-size="11" fill="#56604f" stroke="#fff" stroke-width="3" paint-order="stroke">cada cuadrito = ' + k + (k === 1 ? ' unidad' : ' unidades') + '</text>';
       svg.innerHTML = s;
-      var nom = e === 0 ? 'circunferencia' : e < 1 ? 'elipse' : e === 1 ? 'parábola' : 'hipérbola';
+      var nom = e === 0 ? 'circunferencia' : e < 1 ? 'elipse' : e === 1 ? 'parábola' : 'hipérbola (dos ramas)';
       var rel = e === 0 ? 'e = 0' : e < 1 ? '0 < e < 1' : e === 1 ? 'e = 1' : 'e > 1';
       out.textContent = 'e = ' + e.toFixed(2) + '  →  ' + rel + ': ' + nom;
     }

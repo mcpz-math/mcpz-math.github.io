@@ -2495,3 +2495,5 @@ Registro de lo que vamos haciendo, en orden cronológico.
   de un tema anterior (números enteros, ecuaciones de primer grado, fracciones, distancia, punto medio, intervalos,
   funciones, binomio al cuadrado, completar el TCP, factorizar, dominio y rango…), esa palabra lleva liga a ese tema
   (57 ligas). No se agregan en títulos, fórmulas, ejercicios ni rúbricas, ni donde la página ya tenía liga a ese tema.
+- Introducción a las cónicas, gráfica de excentricidad: la **hipérbola se ve con sus dos ramas** (vértices V y V′) y el
+  dibujo se aleja solo para que quepa la curva completa (también la elipse muy alargada), con la escala de cada cuadrito.
