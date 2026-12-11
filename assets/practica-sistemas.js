@@ -137,7 +137,63 @@
     divide(Q[e], Q.c - kv, e, L);
     return L;
   }
-  var METHODS = { sustitucion: sustitucion, igualacion: igualacion, sumaresta: sumaresta };
+  // número racional n/d simplificado: { n, d } con d > 0
+  function Q(n, d) { if (d < 0) { n = -n; d = -d; } var g = gcd(n, d); return { n: n / g, d: d / g }; }
+  function qTxt(q) { return q.d === 1 ? sg(q.n) : (q.n < 0 ? M : '') + F(abs(q.n), q.d); }
+  // término con coeficiente racional: «−⅔x», «x», «4»
+  function qTerm(q, v, first) {
+    if (q.n === 0) return '';
+    var body = q.d === 1 ? (v && abs(q.n) === 1 ? '' : abs(q.n)) : F(abs(q.n), q.d);
+    return (first ? (q.n < 0 ? M : '') : (q.n < 0 ? ' ' + M + ' ' : ' + ')) + body + v;
+  }
+  function grafico(E, sol) {
+    var L = [];
+    E.forEach(function (Q0, i) {
+      L.push(H('Ecuación ' + (i + 1) + ': la escribimos como y = mx + b'));
+      L.push(eqH(Q0.x, Q0.y, Q0.c));
+      if (Q0.y !== 1) L.push(join([T(Q0.y, 'y')]) + ' = ' + join([T(Q0.c, ''), T(-Q0.x, 'x')]));
+      var m = Q(-Q0.x, Q0.y), b = Q(Q0.c, Q0.y);
+      if (Q0.y !== 1 && (m.d !== 1 || b.d !== 1 || Q0.y !== -1)) {
+        L.push('y = ' + F(join([T(Q0.c, ''), T(-Q0.x, 'x')]), Q0.y));
+      }
+      var r = 'y = ' + (qTerm(m, 'x', true) || '') + (b.n ? qTerm(b, '', !m.n) : '');
+      L.push(r);
+      L.push('pendiente m = ' + qTxt(m) + ',  ordenada b = ' + qTxt(b));
+    });
+    L.push(H('Graficamos las dos rectas: se cruzan en el punto (' + sg(sol.x) + ', ' + sg(sol.y) + ').'));
+    L.push('x = ' + sg(sol.x));
+    L.push('y = ' + sg(sol.y));
+    return L;
+  }
+  function det(a, b, c, d) {
+    return '<span class="det det-sm"><span class="det-bar"></span><span class="det-grid"><span>' + sg(a) + '</span><span>' + sg(b) +
+           '</span><span>' + sg(c) + '</span><span>' + sg(d) + '</span></span><span class="det-bar"></span></span>';
+  }
+  function detPasos(nom, a, b, c, d, L) {
+    L.push(nom + ' = ' + det(a, b, c, d));
+    L.push(nom + ' = ' + par(a) + par(d) + ' ' + M + ' ' + par(b) + par(c));
+    L.push(nom + ' = ' + sg(a * d) + ' ' + M + ' ' + par(b * c));
+    L.push(nom + ' = ' + sg(a * d - b * c));
+    return a * d - b * c;
+  }
+  function cramer(E, sol) {
+    var L = [], a1 = E[0].x, b1 = E[0].y, c1 = E[0].c, a2 = E[1].x, b2 = E[1].y, c2 = E[1].c;
+    L.push(H('Paso 1. Determinante principal (coeficientes de x y de y):'));
+    var D = detPasos('Δ', a1, b1, a2, b2, L);
+    L.push(H('Paso 2. Δx: cambiamos la columna de x por los términos independientes:'));
+    var Dx = detPasos('Δx', c1, b1, c2, b2, L);
+    L.push(H('Paso 3. Δy: cambiamos la columna de y por los términos independientes:'));
+    var Dy = detPasos('Δy', a1, c1, a2, c2, L);
+    L.push(H('Paso 4. Dividimos entre Δ:'));
+    L.push('x = ' + F('Δx', 'Δ'));
+    L.push('x = ' + F(Dx, D));
+    L.push('x = ' + sg(Dx / D));
+    L.push('y = ' + F('Δy', 'Δ'));
+    L.push('y = ' + F(Dy, D));
+    L.push('y = ' + sg(Dy / D));
+    return L;
+  }
+  var METHODS = { sustitucion: sustitucion, igualacion: igualacion, sumaresta: sumaresta, grafico: grafico, cramer: cramer };
 
   // ---------- gráfica de las dos rectas ----------
   var COL = ['#2f6f4f', '#d9650b'];

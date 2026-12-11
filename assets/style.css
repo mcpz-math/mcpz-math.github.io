@@ -1134,3 +1134,6 @@ details.rubric .interval-card svg { display: block; width: 100%; max-width: 260p
 .ps-sol .ps-step { display: inline-block; margin-top: 0.45rem; font-family: 'Karla', sans-serif; font-weight: 700; color: var(--ink); }
 .ps-sum { display: inline-block; border-bottom: 1.5px solid var(--forest); padding-bottom: 0.1rem; }
 .ps-sol .frac.frac-inline { font-size: 0.78rem; }
+.ps-sol .det.det-sm { margin: 0.15rem 0.2rem; }
+.ps-sol .det-sm .det-bar { margin: 0.05rem 0.35rem; }
+.ps-sol .det-sm .det-grid { font-size: 0.8rem; gap: 0 0.7rem; line-height: 1.35; }

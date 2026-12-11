@@ -2412,3 +2412,12 @@ Registro de lo que vamos haciendo, en orden cronológico.
   de Cramer). Guiones de voz en `materiales-fuente/voz/sustitucion.json`, `igualacion.json` y `suma-y-resta.json`
   (voz Sabina, `generar-voz.ps1 -Video <nombre>`). El generador acomoda los tiempos para que cada paso espere sólo lo
   que tarda su frase.
+
+## 2026-12-11 (bancos de 100 ejercicios para el método gráfico y Cramer)
+- En `tema-01-grafico.html` y `tema-01-cramer.html` se agregó la **Serie 3 · Práctica con revisión automática**:
+  10 sistemas al azar de un banco de **100** en cada página, con botón «Otros 10 ejercicios». Al oprimir
+  **Comprobar** aparece la gráfica de las dos rectas y la solución paso a paso: en el gráfico, cada ecuación pasada a
+  y = mx + b con su pendiente y su ordenada; en Cramer, Δ, Δx y Δy con un cálculo por renglón y la división entre Δ.
+- El banco del gráfico tiene rectas fáciles de graficar (pendiente entera o con denominador 2 o 3, ordenada entera
+  entre −8 y 8); el de Cramer, coeficientes de −7 a 7. Se revisaron automáticamente los 200 ejercicios.
+- Las Series 1 y 2 de cada página se quedaron como estaban. Se usa el mismo programa `assets/practica-sistemas.js`.
