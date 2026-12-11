@@ -1141,3 +1141,4 @@ details.rubric .interval-card svg { display: block; width: 100%; max-width: 260p
   border: 1.5px solid var(--line, #d9ddd3); border-radius: 8px; background: #fff; color: var(--ink); }
 .practice-card .practice-row + .practice-row { margin-top: 0.6rem; }
 .ps-graph.va-graph svg { max-width: 100%; width: auto; }
+.ps-graph.q-graph svg { max-width: 100%; width: auto; }

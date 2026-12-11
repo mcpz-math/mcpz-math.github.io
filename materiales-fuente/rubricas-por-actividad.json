@@ -1806,6 +1806,216 @@
       ]
     },
     {
+      "id": "axhcuadb",
+      "titulo": "Matemáticas 3 · Tema 5 · f(x) = a(x − h)² + b",
+      "file": "matematicas-3/tema-05-a-x-menos-h-cuadrada-mas-b.html",
+      "ocurrencia": 0,
+      "evidencia": [
+        "La exploración con la gráfica interactiva: lo que dice que pasa con la parábola al cambiar a, h y b (con ejemplos propios).",
+        "Los ejercicios al azar resueltos en el cuaderno, un cálculo por renglón: vértice V(h, b), despeje de (x − h)² para las raíces y f(0) para el corte con el eje y.",
+        "La explicación (oral o escrita) de por qué los signos de a y b deciden si la parábola corta al eje x."
+      ],
+      "errores": [
+        "Escribe el vértice como V(−h, b) o V(b, h); con (x + 2)² − 1 escribe V(2, −1).",
+        "Dice que b mueve la parábola hacia los lados o que h la sube o la baja.",
+        "Al despejar, pasa b sin cambiar el signo o divide sólo un lado entre a: 2(x − 3)² = 8 → (x − 3)² = 16.",
+        "Olvida el ± al sacar la raíz y da una sola raíz cuando son diferentes.",
+        "Dice que las raíces son reales cuando (x − h)² queda igual a un número negativo.",
+        "Calcula el corte con el eje y como (0, b) o (0, h² + b) sin multiplicar por a."
+      ],
+      "rows": [
+        {
+          "id": "COM",
+          "observar": [
+            "Escribe el vértice V(h, b), las raíces y el corte (0, f(0)) con las coordenadas en orden, con paréntesis y con su signo.",
+            "Escribe el despeje de (x − h)² y el cálculo de f(0) con un cálculo por renglón.",
+            "Explica con sus palabras qué hacen a, h y b."
+          ],
+          "n1": "Escribe el vértice con las coordenadas invertidas o sin paréntesis, junta varios cálculos en un renglón y sus respuestas no se entienden. No usa apoyos como la forma vértice.",
+          "n23": "Usa la simbología con limitaciones: escribe V(h, b) y las raíces, pero omite signos, el ± o paréntesis. Contesta sin explicar o sólo repite la regla.",
+          "n4": "Escribe con simbología correcta el vértice, el despeje, las raíces y el corte con el eje y, con alguna deficiencia menor. Explica con claridad qué hizo en cada paso.",
+          "n5": "Escribe y explica con notación correcta a, h, b, V(h, b), el despeje con ± y el corte, por diferentes medios (fórmula, gráfica y palabras), y reconstruye el análisis de una función nueva."
+        },
+        {
+          "id": "REP_GEO",
+          "observar": [
+            "Dice hacia dónde abre, si el vértice es máximo o mínimo y dónde está V(h, b).",
+            "Reconoce que h mueve la parábola a los lados y b la sube o la baja, sin cambiar su forma.",
+            "Decide con los signos de a y b si la parábola corta al eje x en dos puntos, lo toca o no lo corta."
+          ],
+          "n1": "Conoce la parábola x², pero no distingue hacia dónde se mueve con h y con b ni dónde queda el vértice.",
+          "n23": "Describe hacia dónde abre y dónde está el vértice en casos sencillos (a = 1, h y b positivos). Se equivoca con h negativo o con a negativa.",
+          "n4": "Clasifica la parábola e interpreta cómo a, h y b cambian la gráfica de x²: ubica el vértice, el eje de simetría, las raíces y el corte con el eje y.",
+          "n5": "Sin graficar, anticipa la forma, la posición, el vértice y los cortes con los ejes a partir de a, h y b, y lo confirma con la gráfica interactiva."
+        },
+        {
+          "id": "REP_ALG",
+          "observar": [
+            "Identifica a, h y b, también con (x + k) = (x − (−k)) y con a negativa.",
+            "Despeja (x − h)² paso a paso y saca la raíz con ±, también cuando queda negativo (raíces imaginarias).",
+            "Sustituye x = 0 para obtener f(0) = a·h² + b."
+          ],
+          "n1": "Conoce la forma a(x − h)² + b sólo de memoria; confunde los papeles de a, h y b o no sabe despejar el paréntesis.",
+          "n23": "Identifica a, h y b y despeja con h y b enteros positivos. Le fallan los signos al pasar b, la división entre a o el ±.",
+          "n4": "Maneja la forma vértice en cualquier caso: identifica h con su signo, despeja (x − h)², obtiene las raíces reales o imaginarias y el corte con el eje y.",
+          "n5": "Generaliza: las raíces son x = h ± √(−b/a) y el corte es (0, a·h² + b) para cualquier a, h y b; relaciona la forma vértice con la forma desarrollada."
+        },
+        {
+          "id": "ARG",
+          "observar": [
+            "Explica por qué el vértice es V(h, b): el paréntesis vale 0 en x = h y ahí f vale b.",
+            "Justifica con los signos de a y b (o con el despeje) por qué las raíces son reales y diferentes, repetidas o imaginarias.",
+            "Comprueba sus resultados con la gráfica."
+          ],
+          "n1": "Dice «así es la regla» sin justificar. Reconoce que los números mueven la gráfica, pero no lo explica ni lo comprueba.",
+          "n2": "Defiende con una regla simple («h va a los lados, b arriba o abajo») con lenguaje matemático básico.",
+          "n3": "Valida con ejemplos: prueba varias funciones en la gráfica interactiva y compara; da ejemplos y no-ejemplos de cuándo corta al eje x.",
+          "n4": "Explica la estructura del argumento: los signos de a y b son la hipótesis y el tipo de raíces es la conclusión; lo justifica con el despeje y lo comprueba con la gráfica.",
+          "n5": "Elabora una cadena de argumentos que generaliza para cualquier a, h y b: por qué cada punto de x² se mueve h a los lados y b hacia arriba, y por qué eso decide los cortes con los ejes."
+        }
+      ]
+    },
+    {
+      "id": "x2bxc",
+      "titulo": "Matemáticas 3 · Tema 5 · f(x) = x² + bx + c",
+      "file": "matematicas-3/tema-05-x2-mas-bx-mas-c.html",
+      "ocurrencia": 0,
+      "evidencia": [
+        "La exploración con la gráfica interactiva: qué pasa con la parábola al cambiar b y c.",
+        "Los ejercicios al azar resueltos en el cuaderno, un cálculo por renglón: h = −b/2, k = f(h), el discriminante, la factorización o la fórmula general y el corte (0, c).",
+        "La explicación de cómo el discriminante dice si la parábola corta al eje x."
+      ],
+      "errores": [
+        "Calcula h = b/2 (olvida el signo menos) o h = −b sin dividir entre 2.",
+        "Al calcular k = f(h) eleva mal un número negativo: (−3)² = −9.",
+        "Calcula el discriminante como b² + 4ac o con el signo de c equivocado.",
+        "Factoriza con dos números que suman c y multiplican b, o da las raíces con el signo cambiado: (x − 1)(x − 5) = 0 → x = −1, x = −5.",
+        "Dice que las raíces son imaginarias porque c es positivo, sin calcular Δ.",
+        "Dice que corta al eje y en (c, 0) o en (0, b)."
+      ],
+      "rows": [
+        {
+          "id": "COM",
+          "observar": [
+            "Escribe a, b y c con su signo, el vértice V(h, k), el discriminante y las raíces con la notación correcta.",
+            "Escribe un cálculo por renglón al obtener h, k, Δ y las raíces.",
+            "Explica con sus palabras qué le dice cada resultado sobre la parábola."
+          ],
+          "n1": "No identifica a, b y c, junta los cálculos en un renglón o escribe el vértice sin paréntesis; sus respuestas no se entienden.",
+          "n23": "Escribe el vértice, Δ y las raíces, pero omite signos o paréntesis en las sustituciones. Contesta sin explicar.",
+          "n4": "Escribe con simbología correcta h, k, Δ, la factorización y el corte con el eje y, con alguna deficiencia menor, y explica cada paso.",
+          "n5": "Escribe y explica con notación correcta todo el análisis por diferentes medios (fórmulas, gráfica y palabras) y lo relaciona con la forma vértice."
+        },
+        {
+          "id": "REP_GEO",
+          "observar": [
+            "Dice que abre hacia arriba y tiene un mínimo porque a = 1.",
+            "Ubica el vértice, el eje de simetría x = h, las raíces y el corte (0, c) en la gráfica.",
+            "Relaciona el signo de Δ con cuántas veces la parábola corta al eje x."
+          ],
+          "n1": "No relaciona la función con su parábola; no sabe dónde queda el vértice ni dónde corta a los ejes.",
+          "n23": "Ubica el corte con el eje y y el vértice en casos sencillos; confunde cuántas veces corta al eje x.",
+          "n4": "Interpreta la gráfica: vértice, eje de simetría, raíces y corte con el eje y, y relaciona Δ con los cortes con el eje x.",
+          "n5": "Sin graficar, anticipa la posición del vértice y los cortes con los ejes a partir de b y c, y lo confirma con la gráfica interactiva."
+        },
+        {
+          "id": "REP_ALG",
+          "observar": [
+            "Calcula h = −b/2 y k = f(h) sustituyendo con paréntesis.",
+            "Calcula Δ = b² − 4ac con los signos correctos.",
+            "Encuentra las raíces factorizando el trinomio o con la fórmula general, también cuando son imaginarias."
+          ],
+          "n1": "Conoce las fórmulas sólo de memoria y no las aplica; confunde b con c.",
+          "n23": "Aplica las fórmulas con b y c positivos; le fallan los signos negativos, el cuadrado de un negativo o la factorización.",
+          "n4": "Aplica correctamente h = −b/2, k = f(h), Δ, la factorización o la fórmula general en todos los casos.",
+          "n5": "Generaliza: relaciona x² + bx + c con la forma vértice (completa el cuadrado) y explica por qué h = −b/2."
+        },
+        {
+          "id": "ARG",
+          "observar": [
+            "Justifica con el signo de Δ cómo son las raíces.",
+            "Explica por qué el corte con el eje y es (0, c): f(0) = c.",
+            "Comprueba sus raíces sustituyéndolas en f(x) o con la gráfica."
+          ],
+          "n1": "Afirma el tipo de raíces sin justificar o «porque sí».",
+          "n2": "Defiende con una regla simple («si Δ es negativo, son imaginarias»).",
+          "n3": "Valida con ejemplos en la gráfica interactiva: compara funciones con Δ positivo, cero y negativo.",
+          "n4": "Explica la estructura del argumento: el valor de Δ es la hipótesis y el tipo de raíces la conclusión; comprueba las raíces sustituyéndolas.",
+          "n5": "Elabora una cadena de argumentos que generaliza: relaciona el discriminante, la fórmula general, la factorización y la gráfica."
+        }
+      ]
+    },
+    {
+      "id": "ax2bxc",
+      "titulo": "Matemáticas 3 · Tema 5 · f(x) = ax² + bx + c",
+      "file": "matematicas-3/tema-05-ax2-mas-bx-mas-c.html",
+      "ocurrencia": 0,
+      "evidencia": [
+        "La exploración con la gráfica interactiva: qué pasa con la parábola al cambiar a, b y c.",
+        "Los ejercicios al azar resueltos en el cuaderno, un cálculo por renglón: h = −b/(2a), k = f(h), el discriminante, la fórmula general y el corte (0, c).",
+        "La explicación de cómo a y el discriminante deciden la forma de la parábola y sus cortes con el eje x."
+      ],
+      "errores": [
+        "Calcula h = −b/2 sin el factor a, o pierde el signo de a en el denominador.",
+        "Al sustituir en k = f(h) eleva antes de multiplicar mal: −2(2)² = 16.",
+        "Olvida a en el discriminante (b² − 4c) o se equivoca con el signo de −4ac cuando a o c son negativos.",
+        "Divide entre 2 en lugar de entre 2a en la fórmula general, o divide sólo un término del numerador.",
+        "Dice que abre hacia arriba cuando a es negativo, o que tiene un mínimo cuando abre hacia abajo.",
+        "Dice que corta al eje y en (c, 0) o en (0, a)."
+      ],
+      "rows": [
+        {
+          "id": "COM",
+          "observar": [
+            "Escribe a, b y c con su signo, el vértice V(h, k), Δ y las raíces con la notación correcta.",
+            "Escribe un cálculo por renglón al sustituir en las fórmulas, con fracciones apiladas.",
+            "Explica con sus palabras qué le dice cada resultado sobre la parábola."
+          ],
+          "n1": "No identifica a, b y c, junta los cálculos o escribe las fórmulas sin el 2a; sus respuestas no se entienden.",
+          "n23": "Escribe el vértice, Δ y las raíces, pero omite signos o paréntesis al sustituir. Contesta sin explicar.",
+          "n4": "Escribe con simbología correcta h, k, Δ, la fórmula general y el corte con el eje y, con alguna deficiencia menor, y explica cada paso.",
+          "n5": "Escribe y explica con notación correcta todo el análisis por diferentes medios (fórmulas, gráfica y palabras) y reconstruye el análisis de una función nueva."
+        },
+        {
+          "id": "REP_GEO",
+          "observar": [
+            "Decide hacia dónde abre y si tiene máximo o mínimo con el signo de a.",
+            "Ubica el vértice, el eje de simetría, las raíces y el corte (0, c) en la gráfica.",
+            "Relaciona el signo de Δ con cuántas veces la parábola corta al eje x."
+          ],
+          "n1": "No relaciona la función con su parábola; no sabe hacia dónde abre ni dónde queda el vértice.",
+          "n23": "Dice hacia dónde abre y ubica el vértice en casos sencillos (a positiva); se equivoca con a negativa.",
+          "n4": "Interpreta la gráfica: hacia dónde abre, vértice máximo o mínimo, eje de simetría, raíces y corte con el eje y.",
+          "n5": "Sin graficar, anticipa la forma, el vértice y los cortes con los ejes a partir de a, b y c, y lo confirma con la gráfica interactiva."
+        },
+        {
+          "id": "REP_ALG",
+          "observar": [
+            "Calcula h = −b/(2a) y k = f(h) sustituyendo con paréntesis.",
+            "Calcula Δ = b² − 4ac con los signos correctos, también con a o c negativos.",
+            "Aplica la fórmula general dividiendo todo el numerador entre 2a, también con raíces imaginarias."
+          ],
+          "n1": "Conoce las fórmulas sólo de memoria y no las aplica; confunde a, b y c.",
+          "n23": "Aplica las fórmulas con coeficientes positivos; le fallan los signos negativos, el 2a o la simplificación.",
+          "n4": "Aplica correctamente h = −b/(2a), k = f(h), Δ y la fórmula general en todos los casos.",
+          "n5": "Generaliza: relaciona ax² + bx + c con la forma vértice y explica de dónde salen h = −b/(2a) y la fórmula general."
+        },
+        {
+          "id": "ARG",
+          "observar": [
+            "Justifica con el signo de a hacia dónde abre y con Δ cómo son las raíces.",
+            "Explica por qué el vértice es el máximo o el mínimo de la función.",
+            "Comprueba sus raíces sustituyéndolas en f(x) o con la gráfica."
+          ],
+          "n1": "Afirma hacia dónde abre o el tipo de raíces sin justificar.",
+          "n2": "Defiende con una regla simple («a negativa, abre hacia abajo»; «Δ negativo, imaginarias»).",
+          "n3": "Valida con ejemplos en la gráfica interactiva: compara funciones con a positiva y negativa y con Δ positivo, cero y negativo.",
+          "n4": "Explica la estructura del argumento: los signos de a y de Δ son la hipótesis y la forma y los cortes son la conclusión; comprueba con la gráfica.",
+          "n5": "Elabora una cadena de argumentos que generaliza: relaciona a, Δ, la fórmula general, la forma vértice y la gráfica para cualquier función cuadrática."
+        }
+      ]
+    },
+    {
       "id": "primoscomp",
       "titulo": "Matemáticas 1 · Tema 6 · Primos y compuestos",
       "file": "matematicas-1/tema-06-primos-y-compuestos.html",

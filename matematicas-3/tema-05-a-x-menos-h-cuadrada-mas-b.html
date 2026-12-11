@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>f(x) = a(x − h)² + b — Matemáticas 3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Karla:wght@400;700&family=IBM+Plex+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="../assets/style.css?v=20261211c">
+</head>
+<body>
+
+  <nav class="site-nav">
+    <a class="brand" href="../index.html"><span class="mark"></span> DTI. Maria del Carmen Pérez Zarate</a>
+    <a class="back" href="tema-05-funciones-cuadraticas.html">← Tema 5</a>
+  </nav>
+
+  <div class="course-header">
+    <div class="k">Matemáticas 3 · Tema 5 · Subtema</div>
+    <h1>La función f(x) = a(x − h)² + b</h1>
+  </div>
+
+  <div class="prose">
+    <p>Ya sabemos que en f(x) = a(x − h)² el número <strong>a</strong> decide hacia dónde abre la parábola y qué tan abierta es, y el número
+       <strong>h</strong> la mueve hacia los lados. Ahora le sumamos un número <strong>b</strong> al final: <strong>f(x) = a(x − h)² + b</strong>.
+       Como en <a href="tema-05-ax-cuadrada-mas-b.html">f(x) = ax² + b</a>, el número b mueve la parábola <strong>hacia arriba o hacia abajo</strong>.
+       Esta forma se llama <strong>forma vértice</strong>, porque en ella se lee directamente el vértice.</p>
+  </div>
+
+  <p class="section-label no-caps">¿Qué hacen a, h y b?</p>
+  <div class="example-box">
+    <h2>Tres números, tres movimientos</h2>
+    <ul class="def-list">
+      <li><strong>a</strong>: si a &gt; 0 abre hacia arriba y el vértice es un <strong>mínimo</strong>; si a &lt; 0 abre hacia abajo y el vértice es un <strong>máximo</strong>. Si |a| &gt; 1 es más delgada que x²; si |a| &lt; 1, más abierta.</li>
+      <li><strong>h</strong>: mueve la parábola h unidades a la <strong>derecha</strong> si h &gt; 0, o a la <strong>izquierda</strong> si h &lt; 0. Recuerda que h es el número que se le resta a x: en (x + 2)², h = −2.</li>
+      <li><strong>b</strong>: mueve la parábola b unidades <strong>hacia arriba</strong> si b &gt; 0, o <strong>hacia abajo</strong> si b &lt; 0.</li>
+    </ul>
+    <p>Por eso el vértice es <strong>V(h, b)</strong> y el eje de simetría es la recta <strong>x = h</strong>.</p>
+    <p><strong>¿Corta al eje x?</strong> Depende de los signos de a y de b:</p>
+    <ul class="def-list">
+      <li>a y b con <strong>signos diferentes</strong> (por ejemplo, abre hacia arriba y el vértice está abajo del eje x): corta al eje x en dos puntos, las raíces son <strong>reales y diferentes</strong>.</li>
+      <li><strong>b = 0</strong>: el vértice está sobre el eje x; las raíces son <strong>reales y repetidas</strong>, x₁ = x₂ = h.</li>
+      <li>a y b con el <strong>mismo signo</strong> (abre hacia arriba y el vértice está arriba del eje x, o al revés): no corta al eje x, las raíces son <strong>imaginarias</strong>.</li>
+    </ul>
+  </div>
+
+  <p class="section-label no-caps">Ejemplo resuelto</p>
+  <div class="example-box">
+    <h2>Analizar f(x) = 2(x − 3)² − 8</h2>
+    <p><strong>Hacia dónde abre.</strong> a = 2 es positivo: abre hacia arriba y el vértice es un <strong>mínimo</strong>.</p>
+    <p><strong>Vértice.</strong> Leemos h y b:</p>
+    <span class="calc">
+      <span>h = 3</span>
+      <span>b = −8</span>
+      <span>V(3, −8)</span>
+    </span>
+    <p><strong>Raíces.</strong> Igualamos a cero y despejamos el paréntesis:</p>
+    <span class="calc">
+      <span>2(x − 3)² − 8 = 0</span>
+      <span>2(x − 3)² = 8</span>
+      <span>(x − 3)² = <span class="frac frac-inline"><span class="num">8</span><span class="den">2</span></span></span>
+      <span>(x − 3)² = 4</span>
+      <span>x − 3 = ±√4</span>
+      <span>x − 3 = ±2</span>
+      <span>x₁ = 3 − 2</span>
+      <span>x₁ = 1</span>
+      <span>x₂ = 3 + 2</span>
+      <span>x₂ = 5</span>
+    </span>
+    <p>Hay dos valores distintos: las raíces son <strong>reales y diferentes</strong> (a = 2 es positivo y b = −8 es negativo: signos diferentes).</p>
+    <p><strong>Corte con el eje y.</strong> Sustituimos x = 0:</p>
+    <span class="calc">
+      <span>f(0) = 2(0 − 3)² − 8</span>
+      <span>f(0) = 2(−3)² − 8</span>
+      <span>f(0) = 2·9 − 8</span>
+      <span>f(0) = 18 − 8</span>
+      <span>f(0) = 10</span>
+    </span>
+    <p>Corta al eje y en <strong>(0, 10)</strong>.</p>
+    <p><strong>¿Y si las raíces son imaginarias?</strong> En f(x) = (x − 1)² + 4 queda (x − 1)² = −4. Un número al cuadrado nunca es negativo,
+       así que no hay raíces reales: x − 1 = ±√(−4) = ±2i, es decir, x₁ = 1 + 2i y x₂ = 1 − 2i.</p>
+  </div>
+
+  <p class="section-label no-caps">Prueba tú: f(x) = a(x − h)² + b</p>
+  <div class="callout">
+    <div class="k">Instrucciones</div>
+    <p>Escribe a, h y b (números enteros entre −9 y 9, a distinta de 0) y oprime <strong>Graficar</strong>. Cambia un número a la vez y observa: a abre, voltea o adelgaza la parábola; h la mueve a los lados; b la sube o la baja. Mira dónde quedan el vértice, las raíces (rombos azules) y el corte con el eje y (cuadro naranja).</p>
+  </div>
+  <div class="graph-figure" id="qv-lab">
+    <div class="pg-controls">
+      <div class="pg-field">
+        <div class="pg-field-row" style="flex-wrap:wrap; justify-content:center; gap:0.8rem;">
+          <span style="display:inline-flex; align-items:center; gap:0.4rem;"><span style="font-family:'IBM Plex Mono',monospace; font-weight:700; color:var(--forest); text-transform:none;">a =</span><input type="text" id="qv-a" class="pg-box wide" value="1" inputmode="text" autocomplete="off" style="width:64px;"></span>
+          <span style="display:inline-flex; align-items:center; gap:0.4rem;"><span style="font-family:'IBM Plex Mono',monospace; font-weight:700; color:var(--forest); text-transform:none;">h =</span><input type="text" id="qv-h" class="pg-box wide" value="2" inputmode="text" autocomplete="off" style="width:64px;"></span>
+          <span style="display:inline-flex; align-items:center; gap:0.4rem;"><span style="font-family:'IBM Plex Mono',monospace; font-weight:700; color:var(--forest); text-transform:none;">b =</span><input type="text" id="qv-b" class="pg-box wide" value="-3" inputmode="text" autocomplete="off" style="width:64px;"></span>
+          <button class="pg-btn" id="qv-go" type="button">Graficar</button>
+        </div>
+      </div>
+    </div>
+    <p id="qv-err" style="text-align:center; color:#b3412e; font-weight:700; min-height:1.2em;"></p>
+    <div id="qv-out"></div>
+  </div>
+
+  <p class="section-label no-caps">Para recordar</p>
+  <div class="callout">
+    <div class="k no-caps">En f(x) = a(x − h)² + b</div>
+    <p><strong>1.</strong> El vértice es <strong>V(h, b)</strong> y el eje de simetría es <strong>x = h</strong>. h es el número que se le resta a x; b es el número que se suma al final.</p>
+    <p><strong>2.</strong> a &gt; 0: abre hacia arriba (mínimo). a &lt; 0: abre hacia abajo (máximo).</p>
+    <p><strong>3.</strong> Raíces: despeja (x − h)². Si te queda un número positivo, son reales y diferentes; si queda 0, repetidas; si queda negativo, imaginarias.</p>
+    <p><strong>4.</strong> El corte con el eje y es f(0) = a·h² + b.</p>
+  </div>
+
+  <p class="section-label no-caps" id="ejercicios-qv">Ejercicios: analiza f(x) = a(x − h)² + b</p>
+  <div class="callout">
+    <div class="k">Instrucciones</div>
+    <p>Analiza cada función en tu cuaderno (escribe un cálculo por renglón) y contesta las seis preguntas: hacia dónde abre, si tiene
+       un máximo o un mínimo, su <strong>vértice</strong>, cómo son sus <strong>raíces</strong>, cuánto valen y dónde <strong>corta al eje y</strong>.
+       Todas las respuestas son números enteros; escríbelos con su signo, por ejemplo <strong>−3</strong>. Si las raíces son
+       <strong>imaginarias</strong>, deja vacías las casillas de x₁ y x₂.</p>
+    <p>Oprime <strong>Comprobar</strong>: aparecerá la gráfica de la parábola y la solución paso a paso para que revises tu procedimiento.</p>
+    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>100</strong>. Cuando termines,
+       oprime <strong>Otros 10 ejercicios</strong> para volver a intentar con ejercicios diferentes.</p>
+  </div>
+
+  <div class="practice-grid" id="qv-grid"></div>
+  <p class="practice-score" id="qv-score"></p>
+  <p style="text-align:center; margin:-1.6rem 0 2.5rem;">
+    <button type="button" class="pg-btn" id="qv-new">Otros 10 ejercicios (volver a intentar)</button>
+  </p>
+
+  <script src="../assets/practica-cuadraticas.js?v=20261211"></script>
+  <script>
+    quadLab({ form: 'vertice', prefix: 'qv' });
+    // Banco de 100 funciones [a, h, b]: f(x) = a(x − h)² + b. 50 o 55 con raíces reales y diferentes, 10 o 15 repetidas y 35 imaginarias.
+    practiceQuad({ form: 'vertice', prefix: 'qv', anchorId: 'ejercicios-qv', bank: [
+      [-1, -4, 9], [2, -4, -18], [1, 2, 4], [2, 1, -2], [1, -5, 1],
+      [-1, 2, -9], [-1, 5, 0], [2, -4, -2], [1, -2, 1], [-1, 4, 4],
+      [-3, 1, 12], [-3, 3, -3], [3, -3, -27], [1, 3, 0], [1, 0, -4],
+      [1, 3, 1], [1, 5, -9], [1, -1, 9], [3, 1, -12], [3, 1, -27],
+      [-1, 4, 1], [3, 0, -3], [1, 2, 9], [-1, -3, -16], [-1, 3, -9],
+      [1, 3, 16], [-1, -2, -1], [1, 1, 9], [-1, -1, 0], [1, 0, 0],
+      [2, -3, 0], [2, 4, -18], [1, -2, 16], [-2, -3, 32], [2, -3, -18],
+      [1, 0, -1], [-2, 0, 32], [1, -5, -9], [-1, -3, -1], [-2, -5, 18],
+      [2, -1, -32], [-1, -5, 0], [1, -5, 4], [3, 1, 12], [1, -1, -9],
+      [1, 1, -16], [-1, -2, 1], [2, 0, -8], [-3, -3, 12], [-2, 5, 32],
+      [-2, -1, 8], [-1, -2, 9], [-2, -2, 18], [1, 2, -16], [-1, 1, -9],
+      [-2, -3, 8], [1, -1, 0], [1, 3, -9], [-1, 5, -9], [-1, -1, -4],
+      [-2, -4, 8], [1, -4, 0], [-2, -1, 32], [-1, 2, 1], [2, 1, 32],
+      [-2, 0, 0], [1, -3, 1], [2, 3, 0], [1, 0, 1], [-2, 0, -32],
+      [2, 5, -18], [-1, -1, -9], [-1, 3, 4], [1, -3, -16], [-1, 5, -1],
+      [1, 0, -9], [1, 5, 0], [-1, 4, 0], [-1, -5, 16], [1, -1, -16],
+      [1, -2, -9], [2, -1, 0], [2, 3, 18], [2, 0, -18], [2, -3, 8],
+      [1, 4, -9], [-2, -1, -2], [2, 4, 0], [1, 2, 0], [1, -3, -9],
+      [-2, 4, -2], [-1, -2, 4], [1, 5, 4], [1, 0, 16], [1, -4, 9],
+      [1, -2, -16], [-3, 0, 27], [1, -4, -1], [3, 2, 3], [-1, -2, -16]
+    ] });
+  </script>
+
+  <p class="section-label no-caps" id="rubrica-qv">Rúbrica · f(x) = a(x − h)² + b</p>
+  <details class="rubric rubric-matriz">
+    <summary>Ver rúbrica por competencias</summary>
+    <div class="table-scroll">
+      <table class="matriz">
+        <thead>
+          <tr>
+            <th>Criterio</th>
+            <th>Nivel 1<small>Insuficiente</small></th>
+            <th>Nivel 2<small>En desarrollo</small></th>
+            <th>Nivel 3<small>En desarrollo · mínimo indispensable</small></th>
+            <th>Nivel 4<small>Suficiente</small></th>
+            <th>Nivel 5<small>Satisfactorio</small></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="crit"><strong>Comunicación</strong><span class="sub">Expresión escrita y oral</span><span class="crit-desc">Transmite sus ideas utilizando vocabulario matemático y con una variedad de representaciones (escrito, oral, visual, electrónico, etc.).</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Escribe el vértice V(h, b), las raíces y el corte (0, f(0)) con las coordenadas en orden, con paréntesis y con su signo.</li><li>Escribe el despeje de (x − h)² y el cálculo de f(0) con un cálculo por renglón.</li><li>Explica con sus palabras qué hacen a, h y b.</li></ul></div></td>
+            <td>Escribe el vértice con las coordenadas invertidas o sin paréntesis, junta varios cálculos en un renglón y sus respuestas no se entienden. No usa apoyos como la forma vértice.</td>
+            <td colspan="2">Usa la simbología con limitaciones: escribe V(h, b) y las raíces, pero omite signos, el ± o paréntesis. Contesta sin explicar o sólo repite la regla.</td>
+            <td>Escribe con simbología correcta el vértice, el despeje, las raíces y el corte con el eje y, con alguna deficiencia menor. Explica con claridad qué hizo en cada paso.</td>
+            <td>Escribe y explica con notación correcta a, h, b, V(h, b), el despeje con ± y el corte, por diferentes medios (fórmula, gráfica y palabras), y reconstruye el análisis de una función nueva.</td>
+          </tr>
+          <tr>
+            <td class="crit"><strong>Representación geométrica</strong><span class="crit-desc">Distingue, decodifica, selecciona e intercambia entre diferentes representaciones de objetos matemáticos.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Dice hacia dónde abre, si el vértice es máximo o mínimo y dónde está V(h, b).</li><li>Reconoce que h mueve la parábola a los lados y b la sube o la baja, sin cambiar su forma.</li><li>Decide con los signos de a y b si la parábola corta al eje x en dos puntos, lo toca o no lo corta.</li></ul></div></td>
+            <td>Conoce la parábola x², pero no distingue hacia dónde se mueve con h y con b ni dónde queda el vértice.</td>
+            <td colspan="2">Describe hacia dónde abre y dónde está el vértice en casos sencillos (a = 1, h y b positivos). Se equivoca con h negativo o con a negativa.</td>
+            <td>Clasifica la parábola e interpreta cómo a, h y b cambian la gráfica de x²: ubica el vértice, el eje de simetría, las raíces y el corte con el eje y.</td>
+            <td>Sin graficar, anticipa la forma, la posición, el vértice y los cortes con los ejes a partir de a, h y b, y lo confirma con la gráfica interactiva.</td>
+          </tr>
+          <tr>
+            <td class="crit"><strong>Representación algebraica</strong><span class="crit-desc">Distingue, decodifica, selecciona e intercambia entre diferentes representaciones de objetos matemáticos.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Identifica a, h y b, también con (x + k) = (x − (−k)) y con a negativa.</li><li>Despeja (x − h)² paso a paso y saca la raíz con ±, también cuando queda negativo (raíces imaginarias).</li><li>Sustituye x = 0 para obtener f(0) = a·h² + b.</li></ul></div></td>
+            <td>Conoce la forma a(x − h)² + b sólo de memoria; confunde los papeles de a, h y b o no sabe despejar el paréntesis.</td>
+            <td colspan="2">Identifica a, h y b y despeja con h y b enteros positivos. Le fallan los signos al pasar b, la división entre a o el ±.</td>
+            <td>Maneja la forma vértice en cualquier caso: identifica h con su signo, despeja (x − h)², obtiene las raíces reales o imaginarias y el corte con el eje y.</td>
+            <td>Generaliza: las raíces son x = h ± √(−b/a) y el corte es (0, a·h² + b) para cualquier a, h y b; relaciona la forma vértice con la forma desarrollada.</td>
+          </tr>
+          <tr>
+            <td class="crit"><strong>Argumentación</strong><span class="sub">Pensamiento y razonamiento matemático</span><span class="crit-desc">Seguir y elaborar cadenas de argumentos.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Explica por qué el vértice es V(h, b): el paréntesis vale 0 en x = h y ahí f vale b.</li><li>Justifica con los signos de a y b (o con el despeje) por qué las raíces son reales y diferentes, repetidas o imaginarias.</li><li>Comprueba sus resultados con la gráfica.</li></ul></div></td>
+            <td>Dice «así es la regla» sin justificar. Reconoce que los números mueven la gráfica, pero no lo explica ni lo comprueba.</td>
+            <td>Defiende con una regla simple («h va a los lados, b arriba o abajo») con lenguaje matemático básico.</td>
+            <td>Valida con ejemplos: prueba varias funciones en la gráfica interactiva y compara; da ejemplos y no-ejemplos de cuándo corta al eje x.</td>
+            <td>Explica la estructura del argumento: los signos de a y b son la hipótesis y el tipo de raíces es la conclusión; lo justifica con el despeje y lo comprueba con la gráfica.</td>
+            <td>Elabora una cadena de argumentos que generaliza para cualquier a, h y b: por qué cada punto de x² se mueve h a los lados y b hacia arriba, y por qué eso decide los cortes con los ejes.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="rubric-note"><strong>Nivel 0 · No hay elementos:</strong> no existen evidencias suficientes para evaluar (no se presentó o asistió a menos del 20% del curso).</p>
+  </details>
+
+  <div class="page-next">
+    <span class="lbl">Siguiente subtema</span>
+    <a href="tema-05-x2-mas-bx-mas-c.html">f(x) = x² + bx + c →</a>
+  </div>
+
+  <footer class="site-footer">
+    DTI. Maria del Carmen Pérez Zarate · Matemáticas · IEMS
+  </footer>
+
+</body>
+</html>

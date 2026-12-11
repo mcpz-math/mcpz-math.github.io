@@ -2451,3 +2451,15 @@ Registro de lo que vamos haciendo, en orden cronológico.
 - Las gráficas de la práctica de valor absoluto ahora se dibujan **con escala**, como en los ejemplos de la página:
   1 unidad = |a| cuadros en los dos ejes, con líneas más marcadas en cada unidad y la leyenda «Escala: 1 unidad = …
   cuadros». Así los extremos fraccionarios caen justo en una línea de la cuadrícula.
+
+## 2026-12-11 (Tema 5: a(x − h)² + b, x² + bx + c y ax² + bx + c)
+- Tres páginas nuevas en Matemáticas 3, Tema 5, enlazadas desde sus tarjetas (antes decían «Próximamente»):
+  `tema-05-a-x-menos-h-cuadrada-mas-b.html`, `tema-05-x2-mas-bx-mas-c.html` y `tema-05-ax2-mas-bx-mas-c.html`.
+- Cada una tiene: explicación (qué hacen los coeficientes, vértice, discriminante, raíces y corte con el eje y), un ejemplo
+  resuelto con un cálculo por renglón, una **gráfica interactiva** («Prueba tú»), «Para recordar», **10 ejercicios al
+  azar de un banco de 100** (hacia dónde abre, máximo o mínimo, vértice, cómo son y cuánto valen las raíces, corte con el
+  eje y; al oprimir Comprobar aparece la gráfica y la solución paso a paso) y su **rúbrica con la matriz**.
+- Programa nuevo compartido: `assets/practica-cuadraticas.js`. Bancos con respuestas enteras: 50–55 con raíces reales y
+  diferentes, 10–15 repetidas y 35 imaginarias. Se revisaron automáticamente los 300 ejercicios.
+- Rúbricas nuevas en `materiales-fuente/rubricas-por-actividad.json` (axhcuadb, x2bxc, ax2bxc); se regeneró la guía en Word.
+- La página de a(x − h)² ahora lleva como siguiente subtema a a(x − h)² + b.
