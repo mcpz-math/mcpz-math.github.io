@@ -2398,3 +2398,17 @@ Registro de lo que vamos haciendo, en orden cronológico.
   también se actualizó la guía en Word `Escritorio\IEMS\Guia_para_evaluar_con_la_matriz.docx`.
 - La página del Tema 1 enlaza los nuevos subtemas y el orden de «Siguiente subtema» quedó:
   Gráfico → Sustitución → Igualación → Suma y resta → Cramer.
+- El temario de Matemáticas 3 (`matematicas-3/index.html`) ahora muestra en la tarjeta del Tema 1 los cinco métodos
+  (Gráfico, Sustitución, Igualación, Suma y resta, Cramer), y en la página del tema la lista «Métodos de solución»
+  lleva a cada página.
+
+## 2026-12-11 (videos de sustitución, igualación y suma y resta)
+- Cada uno de los tres métodos tiene ahora un **video con voz** (≈4 min) en su página, en la sección «Video recomendado»:
+  la idea del método, los pasos, dos ejemplos resueltos con un cálculo por renglón, la comprobación con la gráfica
+  de las dos rectas, errores comunes, un ejercicio «Ahora tú» con cuenta regresiva y un resumen.
+- Videos en `matematicas-3/materiales/tema-01-sustitucion.mp4`, `tema-01-igualacion.mp4` y `tema-01-suma-y-resta.mp4`
+  (con su portada `-portada.jpg`).
+- Generador: `materiales-fuente/generar-video-sistemas.html?m=sustitucion|igualacion|suma-y-resta` (mismo motor que el
+  de Cramer). Guiones de voz en `materiales-fuente/voz/sustitucion.json`, `igualacion.json` y `suma-y-resta.json`
+  (voz Sabina, `generar-voz.ps1 -Video <nombre>`). El generador acomoda los tiempos para que cada paso espere sólo lo
+  que tarda su frase.

@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Generador de videos: sustitución, igualación y suma y resta</title>
+<!--
+  Genera los videos del tema 1 de Matematicas 3 (sistemas 2x2):
+    ?m=sustitucion   -> matematicas-3/materiales/tema-01-sustitucion.mp4
+    ?m=igualacion    -> matematicas-3/materiales/tema-01-igualacion.mp4
+    ?m=suma-y-resta  -> matematicas-3/materiales/tema-01-suma-y-resta.mp4
+  Mismo motor que generar-video-cramer.html (canvas 1280x720 a 30 cuadros por segundo, estilo "Compas",
+  WebCodecs H.264 + AAC y mp4-muxer; musica de los otros videos) y voz en off: guion en voz/<m>.json,
+  pistas con generar-voz.ps1 -Video <m>.
+  Uso: abrir esta pagina desde un servidor local (http://localhost:.../materiales-fuente/generar-video-sistemas.html?m=...)
+  y en la consola llamar  hacerVideo('nombre.mp4', {hw:'prefer-software', br:500000})  (sube el .mp4 a /subir/...)
+  o dibujarEn(segundos) para ver un cuadro.
+-->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Karla:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Karla:wght@400;700&display=swap">
+<style>body{margin:0;background:#222}canvas{width:960px;height:540px;display:block}</style>
+</head>
+<body>
+<canvas id="c" width="1280" height="720"></canvas>
+<script type="module">
+import { Muxer, ArrayBufferTarget } from 'https://cdn.jsdelivr.net/npm/mp4-muxer@5.1.3/build/mp4-muxer.mjs';
+import { cargarVoz, mezclar } from './voz-video.mjs';
+
+const W = 1280, H = 720, FPS = 30;
+const C = { forest:'#14301f', cream:'#f6f3ea', lime:'#c4e86b', blue:'#2f6db5', orange:'#c2621b', red:'#b3261e',
+            green:'#2f7d3b', plum:'#7b3fa0', mute:'#3a6b4a', line:'#d7d2c2', white:'#ffffff' };
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const FM = 'Outfit, "DejaVu Sans", "Segoe UI", sans-serif', FT = 'Karla, "Segoe UI", sans-serif';
+const MINUS = '−', PM = '±', DOT = '·';
+
+// ---------- motor de fórmulas: texto, superíndice, subíndice, fracción apilada y raíz ----------
+const t = (s, c) => ({ t: s, c }), sup = (n, c) => ({ sup: n, c }), sub = (n, c) => ({ sub: n, c });
+const fr = (n, d) => ({ fr: [n, d] }), sq = n => ({ sq: n });
+const bl = s => t(s, C.blue), or = s => t(s, C.orange), pl = s => t(s, C.plum), rd = s => t(s, C.red), gr = s => t(s, C.green);
+const arr = n => Array.isArray(n) ? n : [n];
+let FW = 600;
+function setFont(sz) { ctx.font = `${FW} ${sz}px ${FM}`; }
+function meas(nodes, sz) {
+  let w = 0, asc = sz * .78, desc = 0;
+  for (const n of arr(nodes)) { const r = measOne(n, sz); w += r.w; asc = Math.max(asc, r.asc); desc = Math.max(desc, r.desc); }
+  return { w, asc, desc };
+}
+function measOne(n, sz) {
+  if (Array.isArray(n)) return meas(n, sz);
+  if (n.det) return detMeas(n, sz);
+  if (typeof n === 'string') n = { t: n };
+  if (n.t !== undefined) { setFont(sz); return { w: ctx.measureText(n.t).width, asc: sz * .78, desc: 0 }; }
+  if (n.sup) { const s = sz * .62, r = meas(n.sup, s); return { w: r.w + sz * .03, asc: sz * .42 + r.asc, desc: 0 }; }
+  if (n.sub) { const s = sz * .62, r = meas(n.sub, s); return { w: r.w + sz * .03, asc: sz * .78, desc: sz * .2 + r.desc }; }
+  if (n.fr) {
+    const s = sz * .85, a = meas(n.fr[0], s), b = meas(n.fr[1], s);
+    return { w: Math.max(a.w, b.w) + sz * .2, asc: sz * .42 + a.asc + a.desc, desc: Math.max(0, b.asc + b.desc - sz * .18) };
+  }
+  if (n.sq) { const r = meas(n.sq, sz); return { w: r.w + sz * .52, asc: r.asc + sz * .16, desc: Math.max(r.desc, sz * .08) }; }
+  return { w: 0, asc: 0, desc: 0 };
+}
+function drawSeq(nodes, x, y, sz, col) {
+  let w = 0;
+  for (const n of arr(nodes)) w += drawOne(n, x + w, y, sz, col);
+  return w;
+}
+function drawOne(n, x, y, sz, col) {
+  if (Array.isArray(n)) return drawSeq(n, x, y, sz, col);
+  if (n.det) return detDraw(n, x, y, sz, n.c || col);
+  if (typeof n === 'string') n = { t: n };
+  const c = n.c || col;
+  if (n.t !== undefined) { setFont(sz); ctx.fillStyle = c; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillText(n.t, x, y); return ctx.measureText(n.t).width; }
+  if (n.sup) return drawSeq(n.sup, x, y - sz * .42, sz * .62, c) + sz * .03;
+  if (n.sub) return drawSeq(n.sub, x, y + sz * .18, sz * .62, c) + sz * .03;
+  if (n.fr) {
+    const s = sz * .85, a = meas(n.fr[0], s), b = meas(n.fr[1], s), Wd = Math.max(a.w, b.w), x0 = x + sz * .1, axis = y - sz * .3;
+    drawSeq(n.fr[0], x0 + (Wd - a.w) / 2, axis - sz * .12 - a.desc, s, c);
+    drawSeq(n.fr[1], x0 + (Wd - b.w) / 2, axis + sz * .12 + b.asc, s, c);
+    ctx.strokeStyle = c; ctx.lineWidth = Math.max(3, sz * .08); ctx.lineCap = 'butt';
+    ctx.beginPath(); ctx.moveTo(x0 - sz * .04, axis); ctx.lineTo(x0 + Wd + sz * .04, axis); ctx.stroke();
+    return Wd + sz * .2;
+  }
+  if (n.sq) {
+    const inn = meas(n.sq, sz), top = y - inn.asc - sz * .08, bot = y + sz * .06;
+    ctx.strokeStyle = c; ctx.lineWidth = Math.max(2, sz * .06); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(x + sz * .02, y - sz * .28); ctx.lineTo(x + sz * .1, y - sz * .33); ctx.lineTo(x + sz * .22, bot);
+    ctx.lineTo(x + sz * .38, top); ctx.lineTo(x + sz * .42 + inn.w + sz * .08, top); ctx.stroke();
+    drawSeq(n.sq, x + sz * .42, y, sz, c);
+    return inn.w + sz * .52;
+  }
+  return 0;
+}
+// dibuja las fórmulas centradas / alineadas
+function mathAt(nodes, x, y, sz, col = C.forest, align = 'left') {
+  const m = meas(nodes, sz);
+  const x0 = align === 'center' ? x - m.w / 2 : align === 'right' ? x - m.w : x;
+  drawSeq(nodes, x0, y, sz, col);
+  return m;
+}
+function mathMid(nodes, x, ymid, sz, col, align) { // centra verticalmente
+  const m = meas(nodes, sz);
+  mathAt(nodes, x, ymid + (m.asc - m.desc) / 2, sz, col, align);
+  return m;
+}
+
+// ---------- utilidades de dibujo ----------
+const ease = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
+const fade = (tt, at, d = .6) => ease((tt - at) / d);
+function rr(x, y, w, h, r, fill, stroke, lw = 1.5) {
+  ctx.beginPath(); ctx.roundRect(x, y, w, h, r);
+  if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+  if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
+}
+function txt(s, x, y, sz, col, o = {}) {
+  ctx.font = `${o.w || 400} ${sz}px ${o.f || FT}`; ctx.fillStyle = col; ctx.textAlign = o.align || 'left'; ctx.textBaseline = 'alphabetic';
+  ctx.fillText(s, x, y); return ctx.measureText(s).width;
+}
+function withAlpha(a, fn) { if (a <= 0) return; ctx.save(); ctx.globalAlpha = Math.min(1, a); fn(); ctx.restore(); }
+
+function fondo() {
+  ctx.fillStyle = C.cream; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = 'rgba(196,232,107,.55)'; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(150, 0); ctx.lineTo(0, 130); ctx.fill();
+  ctx.fillStyle = 'rgba(196,232,107,.38)'; ctx.beginPath(); ctx.arc(1230, 745, 135, 0, Math.PI * 2); ctx.fill();
+  rr(936, 682, 330, 32, 16, 'rgba(20,48,31,.88)');
+  ctx.fillStyle = C.lime; ctx.beginPath(); ctx.arc(953, 698, 4.5, 0, Math.PI * 2); ctx.fill();
+  txt('DTI. Maria del Carmen Pérez Zarate', 964, 704, 16, '#eef3e6', { w: 700 });
+}
+function titulo(tt, s, y = 72, sz = 44) { withAlpha(fade(tt, .1), () => txt(s, W / 2, y, sz, C.forest, { w: 600, f: FM, align: 'center' })); }
+
+// fila de un paso: tarjeta con explicación a la izquierda y fórmula a la derecha
+function fila(tt, at, y, h, n, expl, math, o = {}) {
+  withAlpha(fade(tt, at), () => {
+    rr(60, y, 1160, h, 14, o.fill || C.white, o.stroke || C.line, o.lw || 1.5);
+    let x = 88;
+    if (n) x += txt(n, x, y + h / 2 + 8, 22, o.lab || C.mute, { w: 600, f: FM }) + 16;
+    txt(expl, x, y + h / 2 + 8, 24, C.forest, { w: o.lime ? 700 : 400 });
+  });
+  if (math) withAlpha(fade(tt, at + 1.3), () => mathMid(math, 1196, y + h / 2, o.sz || 40, C.forest, 'right'));
+}
+
+// ---------- método que se dibuja: ?m=sustitucion | igualacion | suma-y-resta ----------
+const METODO = new URLSearchParams(location.search).get('m') || 'sustitucion';
+const U = s => s.replace(/-/g, MINUS); // en las fórmulas se escribe "-" y se dibuja "−"
+const F = (n, d) => fr([U(n)], [U(d)]);
+const ESC = [];
+function escena(dur, draw) { ESC.push({ dur, draw }); }
+const COL2 = [C.blue, C.orange];
+
+// pizarra: columnas con pasos; cada paso = encabezado + renglones (un cálculo por renglón)
+// paso: { h, at, gap, l: [renglón...] }  renglón: 'texto' | [nodos] | { m, hl, u } ; { sol: 'texto' } = recuadro final
+function lineaNodos(r) { const m = r.m !== undefined ? r.m : r; return typeof m === 'string' ? [U(m)] : m; }
+function tieneFr(nodes) { return arr(nodes).some(n => n && (n.fr || (Array.isArray(n) && tieneFr(n)))); }
+function envolver(s, maxW, sz) {
+  ctx.font = `700 ${sz}px ${FT}`; const ws = s.split(' '), out = []; let cur = '';
+  for (const w of ws) { const p = cur ? cur + ' ' + w : w; if (ctx.measureText(p).width > maxW && cur) { out.push(cur); cur = w; } else cur = p; }
+  if (cur) out.push(cur); return out;
+}
+function pizarra(tt, cols, o = {}) {
+  const nc = cols.length, gapc = 18, x0 = 60, top = o.top || 124, bottom = 668;
+  const cw = (1160 - gapc * (nc - 1)) / nc, SZ = nc === 3 ? 30 : 34;
+  cols.forEach((col, ci) => {
+    const x = x0 + ci * (cw + gapc);
+    const first = col[0].at;
+    withAlpha(fade(tt, first - .3), () => rr(x, top, cw, bottom - top, 16, C.white, C.line));
+    let y = top + 14;
+    for (const p of col) {
+      if (p.sol) {
+        const yy = y + 8;
+        withAlpha(fade(tt, p.at), () => {
+          rr(x + 14, yy, cw - 28, 62, 12, C.forest);
+          txt(p.sol, x + cw / 2, yy + 41, 26, C.lime, { w: 700, f: FM, align: 'center' });
+        });
+        y += 76; continue;
+      }
+      const hs = envolver(p.h, cw - 36, 21), yh = y;
+      withAlpha(fade(tt, p.at), () => hs.forEach((s, k) => txt(s, x + 18, yh + 26 + k * 25, 21, C.mute, { w: 700 })));
+      y += 14 + hs.length * 25;
+      p.l.forEach((r, i) => {
+        const nodes = lineaNodos(r), alto = tieneFr(nodes) ? 74 : 46, at = p.at + 1.2 + i * (p.gap || 1.1), yl = y;
+        withAlpha(fade(tt, at), () => {
+          const m = meas(nodes, SZ), ym = yl + alto / 2;
+          if (r.hl) rr(x + 12, yl + 3, Math.min(cw - 24, m.w + 24), alto - 6, 10, C.lime);
+          mathMid(nodes, x + 24, ym, SZ, C.forest);
+          if (r.u) { ctx.strokeStyle = C.forest; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x + 18, yl + alto - 2); ctx.lineTo(x + 30 + m.w, yl + alto - 2); ctx.stroke(); }
+        });
+        y += alto;
+      });
+      y += 8;
+    }
+  });
+}
+function encabezadoSistema(tt, tit, e1, e2) {
+  withAlpha(fade(tt, .1), () => txt(tit, 60, 56, 30, C.forest, { w: 600, f: FM }));
+  withAlpha(fade(tt, .3), () => {
+    rr(560, 22, 660, 82, 14, C.white, C.line);
+    mathMid([t(U(e1), COL2[0])], 720, 63, 36, C.forest, 'center');
+    mathMid([t(U(e2), COL2[1])], 1060, 63, 36, C.forest, 'center');
+  });
+}
+
+// gráfica de las dos rectas con el punto de cruce
+function grafica(tt, at, eqs, sol, X0 = 680, Y0 = 118, S = 540) {
+  const R = 8, k = S / (2 * R), cx = X0 + S / 2, cy = Y0 + S / 2;
+  const px = x => cx + x * k, py = y => cy - y * k;
+  withAlpha(fade(tt, at), () => {
+    rr(X0 - 10, Y0 - 10, S + 20, S + 20, 16, C.white, C.line);
+    ctx.save(); ctx.beginPath(); ctx.rect(X0, Y0, S, S); ctx.clip();
+    for (let i = -R; i <= R; i++) {
+      ctx.strokeStyle = i === 0 ? C.forest : '#e7e2d3'; ctx.lineWidth = i === 0 ? 2.5 : 1;
+      ctx.beginPath(); ctx.moveTo(px(i), Y0); ctx.lineTo(px(i), Y0 + S); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(X0, py(i)); ctx.lineTo(X0 + S, py(i)); ctx.stroke();
+    }
+    for (let i = -R + 2; i < R; i += 2) if (i) {
+      txt(U(String(i)), px(i), cy + 22, 16, C.mute, { align: 'center' });
+      txt(U(String(i)), cx - 8, py(i) + 6, 16, C.mute, { align: 'right' });
+    }
+    txt('x', X0 + S - 14, cy - 10, 22, C.forest, { w: 700 }); txt('y', cx + 10, Y0 + 22, 22, C.forest, { w: 700 });
+    eqs.forEach(([a, b, c], i) => withAlpha(fade(tt, at + .8 + i * 1.2), () => {
+      ctx.strokeStyle = COL2[i]; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.beginPath();
+      if (Math.abs(b) >= Math.abs(a)) { ctx.moveTo(px(-R - 1), py((c + a * (R + 1)) / b)); ctx.lineTo(px(R + 1), py((c - a * (R + 1)) / b)); }
+      else { ctx.moveTo(px((c + b * (R + 1)) / a), py(-R - 1)); ctx.lineTo(px((c - b * (R + 1)) / a), py(R + 1)); }
+      ctx.stroke();
+    }));
+    ctx.restore();
+  });
+  withAlpha(fade(tt, at + 3.4), () => {
+    const x = px(sol[0]), y = py(sol[1]);
+    ctx.fillStyle = C.forest; ctx.strokeStyle = C.lime; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.arc(x, y, 11, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    const lab = U(`(${sol[0]}, ${sol[1]})`), der = sol[0] < 3;
+    ctx.save(); ctx.lineWidth = 7; ctx.strokeStyle = C.white; ctx.font = `700 28px ${FM}`; ctx.textAlign = der ? 'left' : 'right';
+    ctx.strokeText(lab, x + (der ? 18 : -18), y - 16); ctx.fillStyle = C.forest; ctx.fillText(lab, x + (der ? 18 : -18), y - 16); ctx.restore();
+  });
+}
+function comprobacion(tt, tit, e1, e2, c1, c2, eqs, sol) {
+  titulo(tt, tit, 70, 40);
+  const card = (at, y, nom, col, lines) => withAlpha(fade(tt, at), () => {
+    rr(60, y, 590, 262, 16, C.white, C.line);
+    ctx.fillStyle = col; ctx.fillRect(60, y + 16, 6, 230);
+    txt(nom, 88, y + 40, 22, col, { w: 700 });
+    lines.forEach((l, i) => withAlpha(fade(tt, at + .6 + i * .8), () => mathAt([U(l), i === lines.length - 1 ? gr('  ✓') : ''], 88, y + 92 + i * 52, 32, C.forest)));
+  });
+  card(.6, 118, 'Ecuación 1', COL2[0], c1);
+  card(4.5, 398, 'Ecuación 2', COL2[1], c2);
+  grafica(tt, 8, eqs, sol, 690, 128, 520);
+}
+function portada(tt, nombre, sub, formula) {
+  withAlpha(fade(tt, .2), () => txt('MATEMÁTICAS 3  ·  TEMA 1  ·  SISTEMAS DE ECUACIONES', W / 2, 190, 22, C.mute, { w: 700, align: 'center' }));
+  withAlpha(fade(tt, .5), () => {
+    ctx.font = `600 74px ${FM}`; const w1 = ctx.measureText('Método de ').width;
+    ctx.font = `700 74px ${FM}`; const w2 = ctx.measureText(nombre).width, x0 = W / 2 - (w1 + w2) / 2;
+    txt('Método de ', x0, 320, 74, C.forest, { w: 600, f: FM });
+    txt(nombre, x0 + w1, 320, 74, C.blue, { w: 700, f: FM });
+  });
+  withAlpha(fade(tt, 1.4), () => { ctx.fillStyle = C.lime; ctx.fillRect(W / 2 - 130, 356, 260, 6); });
+  withAlpha(fade(tt, 1.8), () => mathAt([U(formula)], W / 2, 480, 48, C.forest, 'center'));
+  withAlpha(fade(tt, 2.8), () => txt(sub, W / 2, 600, 28, C.forest, { align: 'center' }));
+}
+function idea(tt, frase, cajas) {
+  titulo(tt, 'La idea');
+  withAlpha(fade(tt, .5), () => txt(frase, W / 2, 160, 30, C.forest, { w: 700, align: 'center' }));
+  cajas.forEach(([nom, lines, at], i) => {
+    const x = 60 + i * 400, w = 360;
+    withAlpha(fade(tt, at), () => {
+      rr(x, 220, w, 90, 16, C.forest);
+      txt(nom, x + w / 2, 278, 34, C.lime, { w: 700, f: FM, align: 'center' });
+      rr(x, 330, w, 220, 16, C.white, C.line);
+      lines.forEach((l, k) => mathMid([U(l)], x + w / 2, 440 + (k - (lines.length - 1) / 2) * 58, 32, C.forest, 'center'));
+      if (i < cajas.length - 1) { txt('→', x + w + 20, 280, 40, C.mute, { w: 700, f: FM, align: 'center' }); }
+    });
+  });
+}
+function pasos(tt, tit, lista) {
+  titulo(tt, tit);
+  lista.forEach((s, i) => withAlpha(fade(tt, .8 + i * 1.8), () => {
+    const y = 110 + i * 94;
+    rr(60, y, 1160, 84, 14, C.white, C.line);
+    ctx.fillStyle = C.forest; ctx.beginPath(); ctx.arc(106, y + 42, 22, 0, Math.PI * 2); ctx.fill();
+    txt(String(i + 1), 106, y + 51, 25, C.lime, { w: 700, f: FM, align: 'center' });
+    txt(s, 148, y + 51, 27, C.forest);
+  }));
+}
+function errores(tt, cards) {
+  titulo(tt, '¡Cuidado con estos errores!');
+  cards.forEach(([mal, bien, nota], i) => withAlpha(fade(tt, [1, 4.6, 8.2][i]), () => {
+    const y = 108 + i * 168;
+    rr(60, y, 1160, 156, 16, C.white, C.line);
+    rr(76, y + 12, 540, 84, 10, '#fbeaea'); rr(644, y + 12, 560, 84, 10, '#eaf5df');
+    txt('✗', 96, y + 66, 34, C.red, { w: 700 }); txt('✓', 664, y + 66, 34, C.green, { w: 700 });
+    mathMid([U(mal)], 140, y + 54, 30, C.forest); mathMid([U(bien)], 712, y + 54, 30, C.forest);
+    txt(nota, 96, y + 134, 23, C.mute, { w: 700 });
+  }));
+}
+function ahoraTu(tt, nombre, e1, e2, cols) {
+  encabezadoSistema(tt, 'Ahora tú', e1, e2);
+  const cd = tt < 2 ? -1 : tt < 11.5 ? Math.ceil(11.5 - tt) : 0;
+  if (tt >= .8 && tt < 11.5) {
+    withAlpha(Math.min(fade(tt, .8), 1 - fade(tt, 11, .5)), () => {
+      txt('Pausa el video y resuélvelo por el método de ' + nombre, W / 2, 250, 34, C.forest, { w: 600, f: FM, align: 'center' });
+      txt('Escribe un cálculo por renglón y comprueba', W / 2, 292, 26, C.mute, { align: 'center' });
+      if (cd > 0) {
+        ctx.strokeStyle = C.line; ctx.lineWidth = 12; ctx.beginPath(); ctx.arc(W / 2, 460, 86, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = C.lime; ctx.lineCap = 'round'; ctx.beginPath();
+        ctx.arc(W / 2, 460, 86, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (1 - (tt - 2) / 9.5)); ctx.stroke();
+        txt(String(cd), W / 2, 490, 86, C.forest, { w: 700, f: FM, align: 'center' });
+      }
+    });
+  }
+  if (tt >= 11.5) pizarra(tt, cols);
+}
+function recordar(tt, lista, caja) {
+  titulo(tt, 'Para recordar');
+  lista.forEach((s, i) => withAlpha(fade(tt, .8 + i * 1.6), () => {
+    const y = 110 + i * 84;
+    rr(60, y, 1160, 70, 14, C.white, C.line);
+    ctx.fillStyle = C.forest; ctx.beginPath(); ctx.arc(106, y + 35, 21, 0, Math.PI * 2); ctx.fill();
+    txt(String(i + 1), 106, y + 44, 24, C.lime, { w: 700, f: FM, align: 'center' });
+    txt(s, 148, y + 44, 27, C.forest);
+  }));
+  withAlpha(fade(tt, 5.8), () => {
+    rr(60, 380, 1160, 170, 18, C.lime);
+    txt('LA SOLUCIÓN', 96, 420, 20, C.forest, { w: 700 });
+    txt(caja, 96, 490, 34, C.forest, { w: 700, f: FM });
+  });
+  withAlpha(fade(tt, 8), () => txt('Y comprueba siempre en las dos ecuaciones', W / 2, 630, 30, C.forest, { w: 700, f: FM, align: 'center' }));
+}
+const HL = m => ({ m, hl: 1 }), UL = m => ({ m, u: 1 });
+
+// ======================================================================= SUSTITUCIÓN
+if (METODO === 'sustitucion') {
+  const NOM = 'sustitución';
+  escena(5, tt => portada(tt, 'sustitución', 'Despejar una incógnita y sustituirla en la otra ecuación, paso a paso', 'y = 7 - 2x   →   3x - 2(7 - 2x) = 0'));
+  escena(12, tt => idea(tt, 'Despeja una incógnita y sustitúyela en la otra ecuación', [
+    ['Despeja', ['y = 7 - 2x'], 2], ['Sustituye', ['3x - 2(7 - 2x) = 0'], 4.5], ['Resuelve', ['x = 2'], 7]]));
+  escena(12, tt => pasos(tt, 'Los pasos del método de sustitución', ['Despeja una incógnita (la que tiene coeficiente 1 o −1)',
+    'Sustituye en la OTRA ecuación, entre paréntesis', 'Resuelve la ecuación que queda', 'Sustituye el valor en el despeje', 'Comprueba en las dos ecuaciones']));
+  escena(30, tt => { encabezadoSistema(tt, 'Ejemplo 1', '2x + y = 7', '3x - 2y = 0'); pizarra(tt, [
+    [{ h: 'Paso 1. Despeja y de la ecuación 1', at: 1, l: ['2x + y = 7', 'y = 7 - 2x'] },
+     { h: 'Paso 2. Sustituye en la ecuación 2', at: 6, l: ['3x - 2y = 0', '3x - 2(7 - 2x) = 0'] }],
+    [{ h: 'Paso 3. Resuelve la ecuación', at: 11, l: ['3x - 14 + 4x = 0', '7x - 14 = 0', '7x = 14', ['x = ', F('14', '7')], HL('x = 2')] }],
+    [{ h: 'Paso 4. Sustituye x = 2 en el despeje', at: 20, l: ['y = 7 - 2x', 'y = 7 - 2(2)', 'y = 7 - 4', HL('y = 3')] }, { sol: 'x = 2,  y = 3', at: 26 }]]); });
+  escena(14, tt => comprobacion(tt, 'Comprobación del ejemplo 1', '', '', ['2x + y = 7', '2(2) + (3) = 7', '4 + 3 = 7', '7 = 7'],
+    ['3x - 2y = 0', '3(2) - 2(3) = 0', '6 - 6 = 0', '0 = 0'], [[2, 1, 7], [3, -2, 0]], [2, 3]));
+  escena(31, tt => { encabezadoSistema(tt, 'Ejemplo 2', 'x + 4y = -5', '3x - 2y = 13'); pizarra(tt, [
+    [{ h: 'Paso 1. Despeja x de la ecuación 1', at: 1, l: ['x + 4y = -5', 'x = -5 - 4y'] },
+     { h: 'Paso 2. Sustituye en la ecuación 2', at: 6, l: ['3x - 2y = 13', '3(-5 - 4y) - 2y = 13'] }],
+    [{ h: 'Paso 3. Resuelve la ecuación', at: 11, l: ['-15 - 12y - 2y = 13', '-15 - 14y = 13', '-14y = 13 + 15', '-14y = 28', ['y = ', F('28', '-14')], HL('y = -2')] }],
+    [{ h: 'Paso 4. Sustituye y = −2 en el despeje', at: 21, l: ['x = -5 - 4y', 'x = -5 - 4(-2)', 'x = -5 + 8', HL('x = 3')] }, { sol: 'x = 3,  y = −2', at: 27 }]]); });
+  escena(14, tt => comprobacion(tt, 'Comprobación del ejemplo 2', '', '', ['x + 4y = -5', '(3) + 4(-2) = -5', '3 - 8 = -5', '-5 = -5'],
+    ['3x - 2y = 13', '3(3) - 2(-2) = 13', '9 + 4 = 13', '13 = 13'], [[1, 4, -5], [3, -2, 13]], [3, -2]));
+  escena(15, tt => errores(tt, [['-2(7 - 2x) = -14 - 4x', '-2(7 - 2x) = -14 + 4x', 'El −2 multiplica a los DOS términos, con la ley de los signos.'],
+    ['2x + y = 7  →  y = 7 + 2x', 'y = 7 - 2x', 'Lo que pasa al otro lado del igual cambia de signo.'],
+    ['2x + (7 - 2x) = 7', '3x - 2(7 - 2x) = 0', 'Sustituye en la OTRA ecuación, no en la que despejaste.']]));
+  escena(29, tt => ahoraTu(tt, NOM, 'x + y = 7', '2x - y = 5', [
+    [{ h: 'Paso 1. Despeja y de la ecuación 1', at: 11.8, l: ['x + y = 7', 'y = 7 - x'] }],
+    [{ h: 'Paso 2. Sustituye y resuelve', at: 15, l: ['2x - (7 - x) = 5', '2x - 7 + x = 5', '3x - 7 = 5', '3x = 12', ['x = ', F('12', '3')], HL('x = 4')] }],
+    [{ h: 'Paso 3. Calcula y', at: 22, l: ['y = 7 - x', 'y = 7 - 4', HL('y = 3')] }, { sol: 'x = 4,  y = 3', at: 25 }]]));
+  escena(11, tt => recordar(tt, ['Despeja la incógnita que tiene coeficiente 1 o −1.', 'Sustitúyela en la OTRA ecuación, entre paréntesis.',
+    'Resuelve y regresa al despeje para la otra incógnita.'], 'Es el punto donde se cruzan las dos rectas'));
+}
+
+// ======================================================================= IGUALACIÓN
+if (METODO === 'igualacion') {
+  const NOM = 'igualación';
+  escena(5, tt => portada(tt, 'igualación', 'Despejar la misma incógnita en las dos ecuaciones e igualar, paso a paso', '5 - x = -4 + 2x'));
+  escena(12, tt => idea(tt, 'Despeja la misma incógnita en las dos ecuaciones e iguala', [
+    ['Despeja en la 1', ['y = 5 - x'], 2], ['Despeja en la 2', ['y = -4 + 2x'], 4.5], ['Iguala', ['5 - x = -4 + 2x'], 7]]));
+  escena(12, tt => pasos(tt, 'Los pasos del método de igualación', ['Despeja la MISMA incógnita en las dos ecuaciones',
+    'Iguala las dos expresiones', 'Resuelve la ecuación que queda', 'Sustituye el valor en uno de los despejes', 'Comprueba en las dos ecuaciones']));
+  escena(28, tt => { encabezadoSistema(tt, 'Ejemplo 1', 'x + y = 5', '2x - y = 4'); pizarra(tt, [
+    [{ h: 'Paso 1. Despeja y de la ecuación 1', at: 1, l: ['x + y = 5', 'y = 5 - x'] },
+     { h: 'Paso 2. Despeja y de la ecuación 2', at: 5, l: ['2x - y = 4', '-y = 4 - 2x', 'y = -4 + 2x'] }],
+    [{ h: 'Paso 3. Iguala y resuelve', at: 11, l: ['5 - x = -4 + 2x', '-x - 2x = -4 - 5', '-3x = -9', ['x = ', F('-9', '-3')], HL('x = 3')] }],
+    [{ h: 'Paso 4. Sustituye x = 3 en el primer despeje', at: 20, l: ['y = 5 - x', 'y = 5 - 3', HL('y = 2')] }, { sol: 'x = 3,  y = 2', at: 24 }]]); });
+  escena(14, tt => comprobacion(tt, 'Comprobación del ejemplo 1', '', '', ['x + y = 5', '(3) + (2) = 5', '5 = 5'],
+    ['2x - y = 4', '2(3) - (2) = 4', '6 - 2 = 4', '4 = 4'], [[1, 1, 5], [2, -1, 4]], [3, 2]));
+  escena(28, tt => { encabezadoSistema(tt, 'Ejemplo 2', 'x - 2y = 8', 'x + 3y = -7'); pizarra(tt, [
+    [{ h: 'Paso 1. Despeja x de la ecuación 1', at: 1, l: ['x - 2y = 8', 'x = 8 + 2y'] },
+     { h: 'Paso 2. Despeja x de la ecuación 2', at: 6, l: ['x + 3y = -7', 'x = -7 - 3y'] }],
+    [{ h: 'Paso 3. Iguala y resuelve', at: 10, l: ['8 + 2y = -7 - 3y', '2y + 3y = -7 - 8', '5y = -15', ['y = ', F('-15', '5')], HL('y = -3')] }],
+    [{ h: 'Paso 4. Sustituye y = −3 en el primer despeje', at: 19, l: ['x = 8 + 2y', 'x = 8 + 2(-3)', 'x = 8 - 6', HL('x = 2')] }, { sol: 'x = 2,  y = −3', at: 24 }]]); });
+  escena(14, tt => comprobacion(tt, 'Comprobación del ejemplo 2', '', '', ['x - 2y = 8', '(2) - 2(-3) = 8', '2 + 6 = 8', '8 = 8'],
+    ['x + 3y = -7', '(2) + 3(-3) = -7', '2 - 9 = -7', '-7 = -7'], [[1, -2, 8], [1, 3, -7]], [2, -3]));
+  escena(15, tt => errores(tt, [['-y = 4 - 2x  →  y = 4 - 2x', 'y = -4 + 2x', 'Al multiplicar por −1 cambian TODOS los signos.'],
+    ['-x + 2x = -4 - 5', '-x - 2x = -4 - 5', 'Lo que pasa al otro lado del igual cambia de signo.'],
+    ['y = …   con   x = …', 'y = …   con   y = …', 'Despeja la MISMA incógnita en las dos ecuaciones.']]));
+  escena(29, tt => ahoraTu(tt, NOM, 'x + y = 8', '3x - y = 4', [
+    [{ h: 'Paso 1. Despeja y de las dos ecuaciones', at: 11.8, l: ['y = 8 - x', '-y = 4 - 3x', 'y = -4 + 3x'] }],
+    [{ h: 'Paso 2. Iguala y resuelve', at: 15.5, l: ['8 - x = -4 + 3x', '-x - 3x = -4 - 8', '-4x = -12', ['x = ', F('-12', '-4')], HL('x = 3')] }],
+    [{ h: 'Paso 3. Calcula y', at: 22.5, l: ['y = 8 - x', 'y = 8 - 3', HL('y = 5')] }, { sol: 'x = 3,  y = 5', at: 25.5 }]]));
+  escena(11, tt => recordar(tt, ['Despeja la MISMA incógnita en las dos ecuaciones.', 'Iguala los dos despejes y resuelve.',
+    'Sustituye el valor en uno de los despejes.'], 'Es el punto donde se cruzan las dos rectas'));
+}
+
+// ======================================================================= SUMA Y RESTA
+if (METODO === 'suma-y-resta') {
+  const NOM = 'suma y resta';
+  escena(5, tt => portada(tt, 'suma y resta', 'Eliminar una incógnita sumando las ecuaciones, paso a paso', '+6y  y  -6y  se eliminan'));
+  escena(12, tt => idea(tt, 'Haz que una incógnita quede con coeficientes iguales y signo contrario, y suma', [
+    ['Multiplica', ['9x + 6y = 48', '10x - 6y = 28'], 2], ['Suma', ['19x = 76'], 4.5], ['Resuelve', ['x = 4'], 7]]));
+  escena(12, tt => pasos(tt, 'Los pasos del método de suma y resta', ['Ordena: x debajo de x, y debajo de y',
+    'Multiplica para tener coeficientes iguales con signo contrario', 'Suma las ecuaciones: una incógnita se elimina',
+    'Resuelve y sustituye en una ecuación original', 'Comprueba en las dos ecuaciones']));
+  escena(34, tt => { encabezadoSistema(tt, 'Ejemplo 1', '3x + 2y = 16', '5x - 3y = 14'); pizarra(tt, [
+    [{ h: 'Paso 1. Para eliminar y: ecuación 1 por 3 y ecuación 2 por 2', at: 1, gap: 3, l: ['3(3x + 2y) = 3(16)', '9x + 6y = 48', '2(5x - 3y) = 2(14)', '10x - 6y = 28'] }],
+    [{ h: 'Paso 2. Suma las ecuaciones', at: 14, l: ['9x + 6y = 48', UL('10x - 6y = 28'), '19x = 76', ['x = ', F('76', '19')], HL('x = 4')] }],
+    [{ h: 'Paso 3. Sustituye x = 4 en la ecuación 1', at: 22, l: ['3(4) + 2y = 16', '12 + 2y = 16', '2y = 16 - 12', '2y = 4', ['y = ', F('4', '2')], HL('y = 2')] }, { sol: 'x = 4,  y = 2', at: 30 }]]); });
+  escena(14, tt => comprobacion(tt, 'Comprobación del ejemplo 1', '', '', ['3x + 2y = 16', '3(4) + 2(2) = 16', '12 + 4 = 16', '16 = 16'],
+    ['5x - 3y = 14', '5(4) - 3(2) = 14', '20 - 6 = 14', '14 = 14'], [[3, 2, 16], [5, -3, 14]], [4, 2]));
+  escena(35, tt => { encabezadoSistema(tt, 'Ejemplo 2', '2x + 3y = 1', '5x + 2y = -14'); pizarra(tt, [
+    [{ h: 'Paso 1. Para eliminar x: ecuación 1 por 5 y ecuación 2 por −2', at: 1, gap: 3, l: ['5(2x + 3y) = 5(1)', '10x + 15y = 5', '-2(5x + 2y) = -2(-14)', '-10x - 4y = 28'] }],
+    [{ h: 'Paso 2. Suma las ecuaciones', at: 15, l: ['10x + 15y = 5', UL('-10x - 4y = 28'), '11y = 33', ['y = ', F('33', '11')], HL('y = 3')] }],
+    [{ h: 'Paso 3. Sustituye y = 3 en la ecuación 1', at: 23, l: ['2x + 3(3) = 1', '2x + 9 = 1', '2x = 1 - 9', '2x = -8', ['x = ', F('-8', '2')], HL('x = -4')] }, { sol: 'x = −4,  y = 3', at: 31 }]]); });
+  escena(14, tt => comprobacion(tt, 'Comprobación del ejemplo 2', '', '', ['2x + 3y = 1', '2(-4) + 3(3) = 1', '-8 + 9 = 1', '1 = 1'],
+    ['5x + 2y = -14', '5(-4) + 2(3) = -14', '-20 + 6 = -14', '-14 = -14'], [[2, 3, 1], [5, 2, -14]], [-4, 3]));
+  escena(15, tt => errores(tt, [['3(3x + 2y) = 16  →  9x + 6y = 16', '9x + 6y = 48', 'Multiplica TODOS los términos, también el del lado derecho.'],
+    ['10x + 10x = 20x', '10x - 10x = 0', 'Para eliminar, los coeficientes deben tener signo contrario.'],
+    ['-2(-14) = -28', '-2(-14) = 28', 'Menos por menos es más: cuida los signos al multiplicar.']]));
+  escena(27, tt => ahoraTu(tt, NOM, '3x + y = 11', '2x - y = 4', [
+    [{ h: 'Paso 1. La y ya tiene 1 y −1: suma', at: 11.8, l: ['3x + y = 11', UL('2x - y = 4'), '5x = 15', ['x = ', F('15', '5')], HL('x = 3')] }],
+    [{ h: 'Paso 2. Sustituye x = 3 en la ecuación 1', at: 18, l: ['3(3) + y = 11', '9 + y = 11', 'y = 11 - 9', HL('y = 2')] }, { sol: 'x = 3,  y = 2', at: 23.5 }]]));
+  escena(11, tt => recordar(tt, ['Elige la incógnita que vas a eliminar (usa el m.c.m.).', 'Multiplica TODA la ecuación: coeficientes iguales, signo contrario.',
+    'Suma, resuelve y sustituye en una ecuación original.'], 'Es el punto donde se cruzan las dos rectas'));
+}
+
+// voz en off (guion en voz/<metodo>.json): alarga las escenas para que alcance a hablar
+// Ajuste por tramos: cada frase empieza cuando termina la anterior (más un respiro) y la escena se estira
+// sólo entre esas frases, así el video no queda más largo de lo necesario. Después cargarVoz ya no tiene que estirar.
+async function retimar() {
+  const base = '/materiales-fuente/voz/', url = `${base}${METODO}.json`;
+  const r = await fetch(url); if (!r.ok) return;
+  const g = await r.json();
+  for (const e of g.escenas) {
+    const esc = ESC[e.n], P = e.pausa || 0, dur0 = esc.dur;
+    const d = [];
+    for (let j = 0; j < e.voz.length; j++) {
+      const b = await (await fetch(`${base}${METODO}/e${String(e.n).padStart(2, '0')}-${j}.wav`)).arrayBuffer();
+      d.push((b.byteLength - 44) / 96000);
+    }
+    const s = e.voz.map(v => v.s), n = [s[0]];
+    for (let i = 1; i < s.length; i++) n[i] = Math.max(n[i - 1] + (s[i] - s[i - 1]), s[i] < P ? s[i] : n[i - 1] + d[i - 1] + .45);
+    const L = s.length - 1, durN = Math.max(n[L] + (dur0 - s[L]), n[L] + d[L] + 1);
+    const ks = [0, ...s, dur0], kn = [0, ...n, durN];
+    const draw = esc.draw;
+    esc.dur = durN;
+    esc.draw = tt => {
+      let i = 0; while (i < kn.length - 2 && tt > kn[i + 1]) i++;
+      const f = kn[i + 1] > kn[i] ? (tt - kn[i]) / (kn[i + 1] - kn[i]) : 0;
+      draw(ks[i] + f * (ks[i + 1] - ks[i]));
+    };
+    e.voz.forEach((v, i) => { v.s = n[i]; });
+  }
+  const texto = JSON.stringify(g), fetch0 = window.fetch;
+  window.fetch = (u, o) => (String(u) === url ? Promise.resolve(new Response(texto)) : fetch0(u, o));
+}
+await retimar();
+const VOZ = await cargarVoz(METODO, ESC);
+const TOTAL = ESC.reduce((s, e) => s + e.dur, 0);
+const FADE = .35;
+function dibujarEn(T) {
+  T = Math.max(0, Math.min(T, TOTAL - 1e-6));
+  let a = 0, i = 0;
+  while (i < ESC.length - 1 && T >= a + ESC[i].dur) { a += ESC[i].dur; i++; }
+  const tt = T - a, d = ESC[i].dur;
+  fondo(); ctx.save(); ESC[i].draw(tt); ctx.restore();
+  const o = Math.max(1 - tt / FADE, 1 - (d - tt) / FADE, 0);
+  if (o > 0) { ctx.fillStyle = `rgba(246,243,234,${Math.min(1, o)})`; ctx.fillRect(0, 0, W, H); }
+}
+function inicioDeEscena(n) { let a = 0; for (let i = 0; i < n; i++) a += ESC[i].dur; return a; }
+
+async function cargarFuentes() {
+  await Promise.all([
+    document.fonts.load('600 40px Outfit', 'x²−±√áéíóú·→'), document.fonts.load('700 40px Outfit', 'x²−±√áéíóú'),
+    document.fonts.load('400 24px Karla', 'x²−±√áéíóú'), document.fonts.load('700 24px Karla', 'x²−±√áéíóú')
+  ]);
+}
+async function subir(nombre, blob) { await fetch('/subir/' + nombre, { method: 'POST', body: blob }); }
+async function guardarCuadro(T, nombre, tipo = 'image/png') {
+  dibujarEn(T);
+  const b = await new Promise(r => cv.toBlob(r, tipo, .92));
+  await subir(nombre, b);
+}
+
+// ---------- codificación ----------
+async function hacerVideo(nombre = 'video.mp4', opc = {}) {
+  const DUR = opc.seg || TOTAL, QP = opc.qp || 0, HW = opc.hw || 'no-preference';
+  await cargarFuentes();
+  window.estado = 'cargando audio';
+  const SR = 48000;
+  const ac = new AudioContext({ sampleRate: SR });
+  const src = await ac.decodeAudioData(await (await fetch('/materiales-fuente/musica-bach.mp4')).arrayBuffer());
+  const N = Math.round(DUR * SR), ch = [src.getChannelData(0), src.getChannelData(1)];
+  const pcm = mezclar(DUR, ch, VOZ ? VOZ.pistas : []); // música en bucle + voz (la música baja al hablar)
+
+  const muxer = new Muxer({ target: new ArrayBufferTarget(), fastStart: 'in-memory',
+    video: { codec: 'avc', width: W, height: H, frameRate: FPS }, audio: { codec: 'aac', numberOfChannels: 2, sampleRate: SR } });
+  const ve = new VideoEncoder({ output: (c, m) => muxer.addVideoChunk(c, m), error: e => { window.estado = 'error video ' + e; } });
+  ve.configure({ codec: 'avc1.640028', width: W, height: H, bitrate: opc.br || 700000, bitrateMode: opc.mode || 'variable', framerate: FPS, hardwareAcceleration: HW });
+  const ae = new AudioEncoder({ output: (c, m) => muxer.addAudioChunk(c, m), error: e => { window.estado = 'error audio ' + e; } });
+  ae.configure({ codec: 'mp4a.40.2', sampleRate: SR, numberOfChannels: 2, bitrate: 96000 });
+  const NF = Math.round(DUR * FPS);
+  for (let f = 0; f < NF; f++) {
+    dibujarEn(f / FPS);
+    const bm = await createImageBitmap(cv); // copia fija del cuadro ya dibujado
+    const vf = new VideoFrame(bm, { timestamp: Math.round(f * 1e6 / FPS), duration: Math.round(1e6 / FPS) }); bm.close();
+    ve.encode(vf, QP ? { keyFrame: f % 150 === 0, avc: { quantizer: QP } } : { keyFrame: f % 150 === 0 }); vf.close();
+    while (ve.encodeQueueSize > 12) await new Promise(r => setTimeout(r, 2));
+    if (f % 150 === 0) { window.estado = 'video ' + f + '/' + NF; await new Promise(r => setTimeout(r, 0)); }
+  }
+  window.estado = 'audio';
+  const CH = SR; // 1 s por bloque
+  for (let s = 0; s < N; s += CH) {
+    const n = Math.min(CH, N - s), data = new Float32Array(n * 2);
+    data.set(pcm[0].subarray(s, s + n), 0); data.set(pcm[1].subarray(s, s + n), n);
+    const ad = new AudioData({ format: 'f32-planar', sampleRate: SR, numberOfFrames: n, numberOfChannels: 2, timestamp: Math.round(s * 1e6 / SR), data });
+    ae.encode(ad); ad.close();
+  }
+  await ve.flush(); await ae.flush(); muxer.finalize();
+  const buf = muxer.target.buffer;
+  window.estado = 'subiendo ' + buf.byteLength;
+  await subir(nombre, new Blob([buf], { type: 'video/mp4' }));
+  window.estado = 'listo ' + buf.byteLength;
+  return buf.byteLength;
+}
+
+Object.assign(window, { dibujarEn, guardarCuadro, hacerVideo, cargarFuentes, TOTAL, inicioDeEscena, ESC });
+await cargarFuentes();
+dibujarEn(0);
+window.listo = true;
+</script>
+</body>
+</html>

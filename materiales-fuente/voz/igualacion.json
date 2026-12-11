@@ -1,0 +1,62 @@
+{
+  "video": "igualacion",
+  "voz": "Microsoft Sabina Desktop",
+  "escenas": [
+    { "n": 0, "voz": [
+      { "s": 0.4, "texto": "Método de igualación. Despejar la misma incógnita en las dos ecuaciones e igualar, paso a paso." }
+    ] },
+    { "n": 1, "voz": [
+      { "s": 0.5, "texto": "La idea del método de igualación: despejamos la misma incógnita en la primera ecuación, y en la segunda." },
+      { "s": 7,   "texto": "Como las dos expresiones valen lo mismo, las igualamos. Queda una ecuación con una sola incógnita." }
+    ] },
+    { "n": 2, "voz": [
+      { "s": 0.8, "texto": "Uno: despeja la misma incógnita en las dos ecuaciones." },
+      { "s": 2.6, "texto": "Dos: iguala las dos expresiones." },
+      { "s": 4.4, "texto": "Tres: resuelve la ecuación que queda." },
+      { "s": 6.2, "texto": "Cuatro: sustituye el valor en uno de los despejes." },
+      { "s": 8,   "texto": "Cinco: comprueba en las dos ecuaciones." }
+    ] },
+    { "n": 3, "voz": [
+      { "s": 1,  "texto": "Ejemplo uno. Paso uno: despejamos ye de la primera ecuación: ye es igual a cinco menos x." },
+      { "s": 5,  "texto": "Paso dos: despejamos ye de la segunda ecuación. Menos ye es cuatro menos dos x. Multiplicamos todo por menos uno: ye es igual a menos cuatro más dos x." },
+      { "s": 11, "texto": "Paso tres: las dos expresiones valen ye, así que las igualamos. Pasamos las x a la izquierda y los números a la derecha, cambiando de signo. Menos tres x igual a menos nueve. x es menos nueve entre menos tres, igual a tres." },
+      { "s": 20, "texto": "Paso cuatro: sustituimos en el primer despeje. Ye es cinco menos tres, igual a dos." },
+      { "s": 24, "texto": "La solución es x igual a tres, ye igual a dos." }
+    ] },
+    { "n": 4, "voz": [
+      { "s": 0.6, "texto": "Comprobamos en la ecuación uno: tres más dos es cinco. Se cumple." },
+      { "s": 4.5, "texto": "En la ecuación dos: dos por tres, menos dos, es cuatro. También se cumple." },
+      { "s": 8,   "texto": "Cada despeje es una recta. La solución es el punto donde se cruzan: tres, dos." }
+    ] },
+    { "n": 5, "voz": [
+      { "s": 1,  "texto": "Ejemplo dos. Ahora conviene despejar x, porque tiene coeficiente uno en las dos ecuaciones. De la primera: x es igual a ocho más dos ye." },
+      { "s": 6,  "texto": "De la segunda: x es igual a menos siete menos tres ye." },
+      { "s": 10, "texto": "Paso tres: igualamos. Las ye a la izquierda y los números a la derecha: cinco ye igual a menos quince. Ye es menos quince entre cinco, igual a menos tres." },
+      { "s": 19, "texto": "Paso cuatro: x es ocho más dos por menos tres, ocho menos seis, igual a dos." },
+      { "s": 24, "texto": "La solución es x igual a dos, ye igual a menos tres." }
+    ] },
+    { "n": 6, "voz": [
+      { "s": 0.6, "texto": "Comprobamos: dos menos dos por menos tres es dos más seis, ocho. Se cumple." },
+      { "s": 4.5, "texto": "Dos más tres por menos tres es dos menos nueve, menos siete. También se cumple." },
+      { "s": 8,   "texto": "Las rectas se cruzan en el punto dos, menos tres." }
+    ] },
+    { "n": 7, "voz": [
+      { "s": 1,   "texto": "Cuidado con estos errores. Primero: al multiplicar por menos uno, cambian todos los signos." },
+      { "s": 4.6, "texto": "Segundo: lo que pasa al otro lado del igual cambia de signo." },
+      { "s": 8.2, "texto": "Tercero: despeja la misma incógnita en las dos ecuaciones; si despejas letras distintas, no se pueden igualar." }
+    ] },
+    { "n": 8, "pausa": 11.5, "voz": [
+      { "s": 0.8,  "texto": "Ahora tú. Pausa el video y resuelve por igualación: x más ye igual a ocho, y tres x menos ye igual a cuatro." },
+      { "s": 11.8, "texto": "Paso uno: ye es ocho menos x. Y de la otra, ye es menos cuatro más tres x." },
+      { "s": 15.5, "texto": "Paso dos: igualamos y resolvemos. Menos cuatro x igual a menos doce, x igual a tres." },
+      { "s": 22.5, "texto": "Paso tres: ye es ocho menos tres, igual a cinco." },
+      { "s": 25.5, "texto": "La solución es x igual a tres, ye igual a cinco." }
+    ] },
+    { "n": 9, "voz": [
+      { "s": 0.8, "texto": "Para recordar. Uno: despeja la misma incógnita en las dos ecuaciones." },
+      { "s": 2.4, "texto": "Dos: iguala los dos despejes y resuelve." },
+      { "s": 4,   "texto": "Tres: sustituye el valor en uno de los despejes." },
+      { "s": 5.8, "texto": "La solución es el punto donde se cruzan las dos rectas. Y comprueba siempre en las dos ecuaciones." }
+    ] }
+  ]
+}
