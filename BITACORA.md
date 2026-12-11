@@ -2497,3 +2497,6 @@ Registro de lo que vamos haciendo, en orden cronológico.
   (57 ligas). No se agregan en títulos, fórmulas, ejercicios ni rúbricas, ni donde la página ya tenía liga a ese tema.
 - Introducción a las cónicas, gráfica de excentricidad: la **hipérbola se ve con sus dos ramas** (vértices V y V′) y el
   dibujo se aleja solo para que quepa la curva completa (también la elipse muy alargada), con la escala de cada cuadrito.
+- Resaltados: en elipse e hipérbola con centro en (h, k), «lo que no cambia al mover la cónica» (ejes, distancia focal,
+  lado recto y excentricidad) va en negritas dentro de un recuadro; en la introducción a las cónicas, la frase sobre
+  e = 1, e < 1 y e > 1 va en negritas.
