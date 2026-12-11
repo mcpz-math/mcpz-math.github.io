@@ -2421,3 +2421,8 @@ Registro de lo que vamos haciendo, en orden cronológico.
 - El banco del gráfico tiene rectas fáciles de graficar (pendiente entera o con denominador 2 o 3, ordenada entera
   entre −8 y 8); el de Cramer, coeficientes de −7 a 7. Se revisaron automáticamente los 200 ejercicios.
 - Las Series 1 y 2 de cada página se quedaron como estaban. Se usa el mismo programa `assets/practica-sistemas.js`.
+
+## 2026-12-11 (video de sustitución con sistemas cualesquiera)
+- Se rehízo el video del método de sustitución, a pedido de Carmen: ahora los ejemplos (3x + 2y = 7, 5x − 4y = 19;
+  2x + 3y = 5, 3x − 5y = −21; y el «Ahora tú» 3x + 2y = 12, 2x − 3y = −5) no tienen coeficientes 1 o −1, así que al
+  despejar queda una fracción y se muestra cómo quitarla multiplicando por el denominador. Se regeneró la voz.

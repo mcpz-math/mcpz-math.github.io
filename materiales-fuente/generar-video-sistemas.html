@@ -147,7 +147,7 @@ const COL2 = [C.blue, C.orange];
 
 // pizarra: columnas con pasos; cada paso = encabezado + renglones (un cálculo por renglón)
 // paso: { h, at, gap, l: [renglón...] }  renglón: 'texto' | [nodos] | { m, hl, u } ; { sol: 'texto' } = recuadro final
-function lineaNodos(r) { const m = r.m !== undefined ? r.m : r; return typeof m === 'string' ? [U(m)] : m; }
+function lineaNodos(r) { const m = r.m !== undefined ? r.m : r; return typeof m === 'string' ? [U(m)] : m.map(n => typeof n === 'string' ? U(n) : n); }
 function tieneFr(nodes) { return arr(nodes).some(n => n && (n.fr || (Array.isArray(n) && tieneFr(n)))); }
 function envolver(s, maxW, sz) {
   ctx.font = `700 ${sz}px ${FT}`; const ws = s.split(' '), out = []; let cur = '';
@@ -252,7 +252,7 @@ function portada(tt, nombre, sub, formula) {
     txt(nombre, x0 + w1, 320, 74, C.blue, { w: 700, f: FM });
   });
   withAlpha(fade(tt, 1.4), () => { ctx.fillStyle = C.lime; ctx.fillRect(W / 2 - 130, 356, 260, 6); });
-  withAlpha(fade(tt, 1.8), () => mathAt([U(formula)], W / 2, 480, 48, C.forest, 'center'));
+  withAlpha(fade(tt, 1.8), () => mathAt(lineaNodos(formula), W / 2, 480, 48, C.forest, 'center'));
   withAlpha(fade(tt, 2.8), () => txt(sub, W / 2, 600, 28, C.forest, { align: 'center' }));
 }
 function idea(tt, frase, cajas) {
@@ -264,7 +264,7 @@ function idea(tt, frase, cajas) {
       rr(x, 220, w, 90, 16, C.forest);
       txt(nom, x + w / 2, 278, 34, C.lime, { w: 700, f: FM, align: 'center' });
       rr(x, 330, w, 220, 16, C.white, C.line);
-      lines.forEach((l, k) => mathMid([U(l)], x + w / 2, 440 + (k - (lines.length - 1) / 2) * 58, 32, C.forest, 'center'));
+      lines.forEach((l, k) => mathMid(lineaNodos(l), x + w / 2, 440 + (k - (lines.length - 1) / 2) * 58, 32, C.forest, 'center'));
       if (i < cajas.length - 1) { txt('→', x + w + 20, 280, 40, C.mute, { w: 700, f: FM, align: 'center' }); }
     });
   });
@@ -286,7 +286,7 @@ function errores(tt, cards) {
     rr(60, y, 1160, 156, 16, C.white, C.line);
     rr(76, y + 12, 540, 84, 10, '#fbeaea'); rr(644, y + 12, 560, 84, 10, '#eaf5df');
     txt('✗', 96, y + 66, 34, C.red, { w: 700 }); txt('✓', 664, y + 66, 34, C.green, { w: 700 });
-    mathMid([U(mal)], 140, y + 54, 30, C.forest); mathMid([U(bien)], 712, y + 54, 30, C.forest);
+    mathMid(lineaNodos(mal), 140, y + 54, 30, C.forest); mathMid(lineaNodos(bien), 712, y + 54, 30, C.forest);
     txt(nota, 96, y + 134, 23, C.mute, { w: 700 });
   }));
 }
@@ -328,36 +328,36 @@ const HL = m => ({ m, hl: 1 }), UL = m => ({ m, u: 1 });
 // ======================================================================= SUSTITUCIÓN
 if (METODO === 'sustitucion') {
   const NOM = 'sustitución';
-  escena(5, tt => portada(tt, 'sustitución', 'Despejar una incógnita y sustituirla en la otra ecuación, paso a paso', 'y = 7 - 2x   →   3x - 2(7 - 2x) = 0'));
+  const Y1 = F('7 - 3x', '2'), X2 = F('5 - 3y', '2'), Y3 = F('12 - 3x', '2');
+  escena(5, tt => portada(tt, 'sustitución', 'Despejar una incógnita y sustituirla en la otra ecuación, paso a paso', ['y = ', Y1, U('   →   5x - 4('), Y1, ') = 19']));
   escena(12, tt => idea(tt, 'Despeja una incógnita y sustitúyela en la otra ecuación', [
-    ['Despeja', ['y = 7 - 2x'], 2], ['Sustituye', ['3x - 2(7 - 2x) = 0'], 4.5], ['Resuelve', ['x = 2'], 7]]));
-  escena(12, tt => pasos(tt, 'Los pasos del método de sustitución', ['Despeja una incógnita (la que tiene coeficiente 1 o −1)',
-    'Sustituye en la OTRA ecuación, entre paréntesis', 'Resuelve la ecuación que queda', 'Sustituye el valor en el despeje', 'Comprueba en las dos ecuaciones']));
-  escena(30, tt => { encabezadoSistema(tt, 'Ejemplo 1', '2x + y = 7', '3x - 2y = 0'); pizarra(tt, [
-    [{ h: 'Paso 1. Despeja y de la ecuación 1', at: 1, l: ['2x + y = 7', 'y = 7 - 2x'] },
-     { h: 'Paso 2. Sustituye en la ecuación 2', at: 6, l: ['3x - 2y = 0', '3x - 2(7 - 2x) = 0'] }],
-    [{ h: 'Paso 3. Resuelve la ecuación', at: 11, l: ['3x - 14 + 4x = 0', '7x - 14 = 0', '7x = 14', ['x = ', F('14', '7')], HL('x = 2')] }],
-    [{ h: 'Paso 4. Sustituye x = 2 en el despeje', at: 20, l: ['y = 7 - 2x', 'y = 7 - 2(2)', 'y = 7 - 4', HL('y = 3')] }, { sol: 'x = 2,  y = 3', at: 26 }]]); });
-  escena(14, tt => comprobacion(tt, 'Comprobación del ejemplo 1', '', '', ['2x + y = 7', '2(2) + (3) = 7', '4 + 3 = 7', '7 = 7'],
-    ['3x - 2y = 0', '3(2) - 2(3) = 0', '6 - 6 = 0', '0 = 0'], [[2, 1, 7], [3, -2, 0]], [2, 3]));
-  escena(31, tt => { encabezadoSistema(tt, 'Ejemplo 2', 'x + 4y = -5', '3x - 2y = 13'); pizarra(tt, [
-    [{ h: 'Paso 1. Despeja x de la ecuación 1', at: 1, l: ['x + 4y = -5', 'x = -5 - 4y'] },
-     { h: 'Paso 2. Sustituye en la ecuación 2', at: 6, l: ['3x - 2y = 13', '3(-5 - 4y) - 2y = 13'] }],
-    [{ h: 'Paso 3. Resuelve la ecuación', at: 11, l: ['-15 - 12y - 2y = 13', '-15 - 14y = 13', '-14y = 13 + 15', '-14y = 28', ['y = ', F('28', '-14')], HL('y = -2')] }],
-    [{ h: 'Paso 4. Sustituye y = −2 en el despeje', at: 21, l: ['x = -5 - 4y', 'x = -5 - 4(-2)', 'x = -5 + 8', HL('x = 3')] }, { sol: 'x = 3,  y = −2', at: 27 }]]); });
-  escena(14, tt => comprobacion(tt, 'Comprobación del ejemplo 2', '', '', ['x + 4y = -5', '(3) + 4(-2) = -5', '3 - 8 = -5', '-5 = -5'],
-    ['3x - 2y = 13', '3(3) - 2(-2) = 13', '9 + 4 = 13', '13 = 13'], [[1, 4, -5], [3, -2, 13]], [3, -2]));
-  escena(15, tt => errores(tt, [['-2(7 - 2x) = -14 - 4x', '-2(7 - 2x) = -14 + 4x', 'El −2 multiplica a los DOS términos, con la ley de los signos.'],
-    ['2x + y = 7  →  y = 7 + 2x', 'y = 7 - 2x', 'Lo que pasa al otro lado del igual cambia de signo.'],
-    ['2x + (7 - 2x) = 7', '3x - 2(7 - 2x) = 0', 'Sustituye en la OTRA ecuación, no en la que despejaste.']]));
-  escena(29, tt => ahoraTu(tt, NOM, 'x + y = 7', '2x - y = 5', [
-    [{ h: 'Paso 1. Despeja y de la ecuación 1', at: 11.8, l: ['x + y = 7', 'y = 7 - x'] }],
-    [{ h: 'Paso 2. Sustituye y resuelve', at: 15, l: ['2x - (7 - x) = 5', '2x - 7 + x = 5', '3x - 7 = 5', '3x = 12', ['x = ', F('12', '3')], HL('x = 4')] }],
-    [{ h: 'Paso 3. Calcula y', at: 22, l: ['y = 7 - x', 'y = 7 - 4', HL('y = 3')] }, { sol: 'x = 4,  y = 3', at: 25 }]]));
-  escena(11, tt => recordar(tt, ['Despeja la incógnita que tiene coeficiente 1 o −1.', 'Sustitúyela en la OTRA ecuación, entre paréntesis.',
-    'Resuelve y regresa al despeje para la otra incógnita.'], 'Es el punto donde se cruzan las dos rectas'));
+    ['Despeja', [['y = ', Y1]], 2], ['Sustituye', [[U('5x - 4('), Y1, ') = 19']], 4.5], ['Resuelve', ['x = 3'], 7]]));
+  escena(12, tt => pasos(tt, 'Los pasos del método de sustitución', ['Despeja una incógnita de una de las ecuaciones',
+    'Sustituye en la OTRA ecuación, entre paréntesis', 'Resuelve (si hay fracción, multiplica todo por el denominador)', 'Sustituye el valor en el despeje', 'Comprueba en las dos ecuaciones']));
+  escena(34, tt => { encabezadoSistema(tt, 'Ejemplo 1', '3x + 2y = 7', '5x - 4y = 19'); pizarra(tt, [
+    [{ h: 'Paso 1. Despeja y de la ecuación 1', at: 1, l: ['3x + 2y = 7', '2y = 7 - 3x', ['y = ', Y1]] },
+     { h: 'Paso 2. Sustituye en la ecuación 2', at: 7, l: ['5x - 4y = 19', [U('5x - 4('), Y1, ') = 19']] }],
+    [{ h: 'Paso 3. Resuelve (4 entre 2 es 2)', at: 12, l: ['5x - 2(7 - 3x) = 19', '5x - 14 + 6x = 19', '11x - 14 = 19', '11x = 19 + 14', '11x = 33', ['x = ', F('33', '11')], HL('x = 3')] }],
+    [{ h: 'Paso 4. Sustituye x = 3 en el despeje', at: 24, l: [['y = ', Y1], ['y = ', F('7 - 3(3)', '2')], ['y = ', F('7 - 9', '2')], ['y = ', F('-2', '2')], HL('y = -1')] }, { sol: 'x = 3,  y = −1', at: 31 }]]); });
+  escena(14, tt => comprobacion(tt, 'Comprobación del ejemplo 1', '', '', ['3x + 2y = 7', '3(3) + 2(-1) = 7', '9 - 2 = 7', '7 = 7'],
+    ['5x - 4y = 19', '5(3) - 4(-1) = 19', '15 + 4 = 19', '19 = 19'], [[3, 2, 7], [5, -4, 19]], [3, -1]));
+  escena(35, tt => { encabezadoSistema(tt, 'Ejemplo 2', '2x + 3y = 5', '3x - 5y = -21'); pizarra(tt, [
+    [{ h: 'Paso 1. Despeja x de la ecuación 1', at: 1, l: ['2x + 3y = 5', '2x = 5 - 3y', ['x = ', X2]] },
+     { h: 'Paso 2. Sustituye en la ecuación 2', at: 7, l: ['3x - 5y = -21', ['3(', X2, U(') - 5y = -21')]] }],
+    [{ h: 'Paso 3. Multiplica todo por 2 y resuelve', at: 12, l: ['3(5 - 3y) - 10y = -42', '15 - 9y - 10y = -42', '15 - 19y = -42', '-19y = -42 - 15', '-19y = -57', ['y = ', F('-57', '-19')], HL('y = 3')] }],
+    [{ h: 'Paso 4. Sustituye y = 3 en el despeje', at: 25, l: [['x = ', X2], ['x = ', F('5 - 3(3)', '2')], ['x = ', F('5 - 9', '2')], ['x = ', F('-4', '2')], HL('x = -2')] }, { sol: 'x = −2,  y = 3', at: 32 }]]); });
+  escena(14, tt => comprobacion(tt, 'Comprobación del ejemplo 2', '', '', ['2x + 3y = 5', '2(-2) + 3(3) = 5', '-4 + 9 = 5', '5 = 5'],
+    ['3x - 5y = -21', '3(-2) - 5(3) = -21', '-6 - 15 = -21', '-21 = -21'], [[2, 3, 5], [3, -5, -21]], [-2, 3]));
+  escena(15, tt => errores(tt, [[['y = 7 - ', F('3x', '2')], ['y = ', Y1], 'El 2 divide a TODO el lado derecho, no sólo a un término.'],
+    ['-2(7 - 3x) = -14 - 6x', '-2(7 - 3x) = -14 + 6x', 'El número de afuera multiplica a los DOS términos, con la ley de los signos.'],
+    [['3x + 2(', Y1, ') = 7'], [U('5x - 4('), Y1, ') = 19'], 'Sustituye en la OTRA ecuación, no en la que despejaste.']]));
+  escena(33, tt => ahoraTu(tt, NOM, '3x + 2y = 12', '2x - 3y = -5', [
+    [{ h: 'Paso 1. Despeja y de la ecuación 1', at: 11.8, l: ['3x + 2y = 12', '2y = 12 - 3x', ['y = ', Y3]] }],
+    [{ h: 'Paso 2. Sustituye, multiplica por 2 y resuelve', at: 15.5, l: [[U('2x - 3('), Y3, U(') = -5')], '4x - 3(12 - 3x) = -10', '4x - 36 + 9x = -10', '13x - 36 = -10', '13x = -10 + 36', '13x = 26', ['x = ', F('26', '13')], HL('x = 2')] }],
+    [{ h: 'Paso 3. Calcula y', at: 25, l: [['y = ', F('12 - 3(2)', '2')], ['y = ', F('12 - 6', '2')], ['y = ', F('6', '2')], HL('y = 3')] }, { sol: 'x = 2,  y = 3', at: 30 }]]));
+  escena(11, tt => recordar(tt, ['Despeja una incógnita de una de las ecuaciones.', 'Sustitúyela en la OTRA ecuación, entre paréntesis.',
+    'Si queda una fracción, multiplica todo por el denominador.'], 'Es el punto donde se cruzan las dos rectas'));
 }
-
 // ======================================================================= IGUALACIÓN
 if (METODO === 'igualacion') {
   const NOM = 'igualación';
