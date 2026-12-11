@@ -2485,3 +2485,5 @@ Registro de lo que vamos haciendo, en orden cronológico.
   cualquier orden (o la ecuación multiplicada por −1) y la solución lo muestra paso a paso. Se probaron los 100 ejercicios.
 - Parábola con vértice en (h, k): en los **ejemplos 6 a 9** se desarrolla la ecuación ordinaria hasta la **ecuación general**
   (un cálculo por renglón), con liga a «Binomio al cuadrado y TCP» (tema 6) para repasar.
+- Parábola, ecuación general: los pasos 3 y 4 (completar el cuadrado y binomio al cuadrado) y el ejemplo 14 llevan ligas
+  de repaso a «Completar el trinomio cuadrado perfecto» y a «Binomio al cuadrado y TCP» (tema 6).
