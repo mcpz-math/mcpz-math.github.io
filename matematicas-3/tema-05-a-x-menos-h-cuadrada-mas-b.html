@@ -48,10 +48,25 @@
   <div class="example-box">
     <h2>Analizar f(x) = 2(x − 3)² − 8</h2>
     <p><strong>Hacia dónde abre.</strong> a = 2 es positivo: abre hacia arriba y el vértice es un <strong>mínimo</strong>.</p>
-    <p><strong>Vértice.</strong> Leemos h y b:</p>
+    <p><strong>Vértice.</strong> Desarrollamos el binomio al cuadrado, (x − 3)² = x² − 6x + 9:</p>
     <span class="calc">
-      <span>h = 3</span>
-      <span>b = −8</span>
+      <span>f(x) = 2(x − 3)² − 8</span>
+      <span>f(x) = 2(x² − 6x + 9) − 8</span>
+      <span>f(x) = 2x² − 12x + 18 − 8</span>
+      <span>f(x) = 2x² − 12x + 10</span>
+    </span>
+    <p>Ahora completamos el TCP para regresar: sacamos 2 como factor común de los términos con x; la mitad de −6 es −3 y su cuadrado es 9; sumamos y restamos 9 dentro del paréntesis:</p>
+    <span class="calc">
+      <span>f(x) = 2(x² − 6x) + 10</span>
+      <span><span class="frac frac-inline"><span class="num">−6</span><span class="den">2</span></span> = −3</span>
+      <span>(−3)² = 9</span>
+      <span>f(x) = 2(x² − 6x + 9 − 9) + 10</span>
+      <span>f(x) = 2((x − 3)² − 9) + 10</span>
+      <span>f(x) = 2(x − 3)² − 18 + 10</span>
+      <span>f(x) = 2(x − 3)² − 8</span>
+    </span>
+    <p>Regresamos a la misma función: en a(x − h)² + b el vértice es V(h, b), con h = 3 y b = −8.</p>
+    <span class="calc">
       <span>V(3, −8)</span>
     </span>
     <p><strong>Raíces.</strong> Igualamos a cero y despejamos el paréntesis:</p>
@@ -128,7 +143,7 @@
     <button type="button" class="pg-btn" id="qv-new">Otros 10 ejercicios (volver a intentar)</button>
   </p>
 
-  <script src="../assets/practica-cuadraticas.js?v=20261211f"></script>
+  <script src="../assets/practica-cuadraticas.js?v=20261211g"></script>
   <script>
     quadLab({ form: 'vertice', prefix: 'qv' });
     // Banco de 100 funciones [a, h, b]: f(x) = a(x − h)² + b. 50 o 55 con raíces reales y diferentes, 10 o 15 repetidas y 35 imaginarias.

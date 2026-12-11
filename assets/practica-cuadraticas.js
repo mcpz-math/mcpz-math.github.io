@@ -138,11 +138,15 @@
 
   // ---------- vértice completando el trinomio cuadrado perfecto (TCP) ----------
   function tm(n) { return n === 0 ? '' : (n < 0 ? ' ' + M + ' ' : ' + ') + abs(n); }   // « − 9», « + 5»
-  function tcp(e, L) {
+  function tcp(e, L, vert) {
     var a = e.a, b = e.b, c = e.c, hT = qTxt(e.h), kT = qTxt(e.k), m = Math.round(b / a), p = m / 2, sq = p * p, h = -p;
     var one = a === 1, pre = aPre(a), cT = tm(c);
-    L.push(H('Vértice: completamos el trinomio cuadrado perfecto (TCP) para escribir f(x) en la forma a(x − h)² + k.'));
-    L.push('f(x) = ' + poly(a, b, c));
+    var kk = vert ? 'b' : 'k';
+    if (vert) L.push(H('Ahora completamos el trinomio cuadrado perfecto (TCP) para regresar a la forma a(x − h)² + b.'));
+    else {
+      L.push(H('Vértice: completamos el trinomio cuadrado perfecto (TCP) para escribir f(x) en la forma a(x − h)² + k.'));
+      L.push('f(x) = ' + poly(a, b, c));
+    }
     if (b === 0) {
       L.push(H('No hay término con x: la función ya está en la forma a(x − h)² + k, con h = 0.'));
       L.push(nw('V(' + hT + ', ' + kT + ')'));
@@ -166,7 +170,7 @@
       L.push('f(x) = ' + pre + paren(h) + '²' + tm(-a * sq) + cT);
     }
     if (c !== 0) L.push('f(x) = ' + vform(a, h, qv(e.k)));
-    L.push(H('En la forma a(x − h)² + k el vértice es V(h, k):'));
+    L.push(H('En la forma a(x − h)² + ' + kk + ' el vértice es V(h, ' + kk + '):'));
     L.push(nw('V(' + hT + ', ' + kT + ')'));
   }
 
@@ -178,10 +182,20 @@
     L.push('|a| = |' + aT(a) + '| = ' + aT(abs(a)));
     L.push(abs(a) > 1 ? abs(a) + ' &gt; 1: es más flaca que x²' : abs(a) < 1 ? aT(abs(a)) + ' &lt; 1: es más gorda que x²' : '|a| = 1: es igual de abierta que x²');
     if (e.form === 'vertice') {
-      L.push(H('Vértice: en a(x − h)² + b el vértice es V(h, b).' + (e.r[1] < 0 ? ' Aquí ' + paren(e.r[1]) + ' = (x ' + M + ' ' + par(e.r[1]) + '), así que h = ' + hT + '.' : '')));
-      L.push('h = ' + hT);
-      L.push('b = ' + kT);
-      L.push(nw('V(' + hT + ', ' + kT + ')'));
+      var hv = e.r[1], Kv = e.r[2];
+      if (hv === 0) {
+        L.push(H('Vértice: no hay número dentro del paréntesis, así que h = 0 y la función ya está en la forma a(x − h)² + b.'));
+        L.push('h = 0');
+        L.push('b = ' + kT);
+        L.push(nw('V(' + hT + ', ' + kT + ')'));
+      } else {
+        L.push(H('Vértice: desarrollamos el binomio al cuadrado; luego completamos el TCP para regresar a la forma a(x − h)² + b y leer el vértice.'));
+        L.push('f(x) = ' + vform(a, hv, Kv));
+        L.push(a === 1 ? 'f(x) = ' + poly(1, -2 * hv, hv * hv) + tm(Kv) : 'f(x) = ' + aPre(a) + '(' + poly(1, -2 * hv, hv * hv) + ')' + tm(Kv));
+        if (a !== 1) L.push('f(x) = ' + poly(a, b, 0) + tm(a * hv * hv) + tm(Kv));
+        if (Kv !== 0) L.push('f(x) = ' + poly(a, b, c));
+        tcp(e, L, true);
+      }
       L.push(H('Raíces: igualamos f(x) a cero y despejamos el paréntesis.'));
       var P = paren(e.r[1]), K = e.r[2], q = null;
       L.push(vform(a, e.r[1], K) + ' = 0');

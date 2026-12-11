@@ -2475,3 +2475,5 @@ Registro de lo que vamos haciendo, en orden cronológico.
   trinomio x² + mx + n (dos números que multiplicados den n y sumados den m); si no hay término sin x se saca x como factor
   común. Sólo cuando Δ < 0 se usa la fórmula general. Se cambiaron la explicación, el ejemplo resuelto, «Para recordar»,
   la solución de los ejercicios (también en x² + bx + c) y la rúbrica.
+- En f(x) = a(x − h)² + b el vértice ahora se obtiene **desarrollando el binomio al cuadrado y completando el TCP para
+  regresar** a la forma a(x − h)² + b (en el ejemplo resuelto y en la solución de los 100 ejercicios). Si h = 0 se lee directo.
