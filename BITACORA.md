@@ -2426,3 +2426,10 @@ Registro de lo que vamos haciendo, en orden cronológico.
 - Se rehízo el video del método de sustitución, a pedido de Carmen: ahora los ejemplos (3x + 2y = 7, 5x − 4y = 19;
   2x + 3y = 5, 3x − 5y = −21; y el «Ahora tú» 3x + 2y = 12, 2x − 3y = −5) no tienen coeficientes 1 o −1, así que al
   despejar queda una fracción y se muestra cómo quitarla multiplicando por el denominador. Se regeneró la voz.
+
+## 2026-12-11 (video de igualación con despejes racionales)
+- En el video del método de igualación, el ejemplo 2 ahora es 2x + 3y = 4, 5x − 2y = 29: al despejar y quedan
+  fracciones (y = (4 − 2x)/3 y y = (−29 + 5x)/2), se igualan, se multiplica en cruz y sale x = 5, y = −2.
+  El paso 3 de la lista dice «si hay fracciones, multiplica en cruz». Se regeneró la voz.
+- En `tema-01-cramer.html` se quitó la Serie 2 (10 sistemas sin respuesta), a pedido de Carmen. La práctica con
+  revisión automática pasó a llamarse «Serie 2».

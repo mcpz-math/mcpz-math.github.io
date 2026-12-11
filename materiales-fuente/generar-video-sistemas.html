@@ -365,7 +365,7 @@ if (METODO === 'igualacion') {
   escena(12, tt => idea(tt, 'Despeja la misma incógnita en las dos ecuaciones e iguala', [
     ['Despeja en la 1', ['y = 5 - x'], 2], ['Despeja en la 2', ['y = -4 + 2x'], 4.5], ['Iguala', ['5 - x = -4 + 2x'], 7]]));
   escena(12, tt => pasos(tt, 'Los pasos del método de igualación', ['Despeja la MISMA incógnita en las dos ecuaciones',
-    'Iguala las dos expresiones', 'Resuelve la ecuación que queda', 'Sustituye el valor en uno de los despejes', 'Comprueba en las dos ecuaciones']));
+    'Iguala las dos expresiones', 'Resuelve (si hay fracciones, multiplica en cruz)', 'Sustituye el valor en uno de los despejes', 'Comprueba en las dos ecuaciones']));
   escena(28, tt => { encabezadoSistema(tt, 'Ejemplo 1', 'x + y = 5', '2x - y = 4'); pizarra(tt, [
     [{ h: 'Paso 1. Despeja y de la ecuación 1', at: 1, l: ['x + y = 5', 'y = 5 - x'] },
      { h: 'Paso 2. Despeja y de la ecuación 2', at: 5, l: ['2x - y = 4', '-y = 4 - 2x', 'y = -4 + 2x'] }],
@@ -373,13 +373,14 @@ if (METODO === 'igualacion') {
     [{ h: 'Paso 4. Sustituye x = 3 en el primer despeje', at: 20, l: ['y = 5 - x', 'y = 5 - 3', HL('y = 2')] }, { sol: 'x = 3,  y = 2', at: 24 }]]); });
   escena(14, tt => comprobacion(tt, 'Comprobación del ejemplo 1', '', '', ['x + y = 5', '(3) + (2) = 5', '5 = 5'],
     ['2x - y = 4', '2(3) - (2) = 4', '6 - 2 = 4', '4 = 4'], [[1, 1, 5], [2, -1, 4]], [3, 2]));
-  escena(28, tt => { encabezadoSistema(tt, 'Ejemplo 2', 'x - 2y = 8', 'x + 3y = -7'); pizarra(tt, [
-    [{ h: 'Paso 1. Despeja x de la ecuación 1', at: 1, l: ['x - 2y = 8', 'x = 8 + 2y'] },
-     { h: 'Paso 2. Despeja x de la ecuación 2', at: 6, l: ['x + 3y = -7', 'x = -7 - 3y'] }],
-    [{ h: 'Paso 3. Iguala y resuelve', at: 10, l: ['8 + 2y = -7 - 3y', '2y + 3y = -7 - 8', '5y = -15', ['y = ', F('-15', '5')], HL('y = -3')] }],
-    [{ h: 'Paso 4. Sustituye y = −3 en el primer despeje', at: 19, l: ['x = 8 + 2y', 'x = 8 + 2(-3)', 'x = 8 - 6', HL('x = 2')] }, { sol: 'x = 2,  y = −3', at: 24 }]]); });
-  escena(14, tt => comprobacion(tt, 'Comprobación del ejemplo 2', '', '', ['x - 2y = 8', '(2) - 2(-3) = 8', '2 + 6 = 8', '8 = 8'],
-    ['x + 3y = -7', '(2) + 3(-3) = -7', '2 - 9 = -7', '-7 = -7'], [[1, -2, 8], [1, 3, -7]], [2, -3]));
+  const YA = F('4 - 2x', '3'), YB = F('-29 + 5x', '2');
+  escena(34, tt => { encabezadoSistema(tt, 'Ejemplo 2', '2x + 3y = 4', '5x - 2y = 29'); pizarra(tt, [
+    [{ h: 'Paso 1. Despeja y de la ecuación 1', at: 1, l: ['2x + 3y = 4', '3y = 4 - 2x', ['y = ', YA]] },
+     { h: 'Paso 2. Despeja y de la ecuación 2', at: 6, l: ['5x - 2y = 29', '-2y = 29 - 5x', '2y = -29 + 5x', ['y = ', YB]] }],
+    [{ h: 'Paso 3. Iguala y multiplica en cruz', at: 12, l: [[YA, U(' = '), YB], '2(4 - 2x) = 3(-29 + 5x)', '8 - 4x = -87 + 15x', '-4x - 15x = -87 - 8', '-19x = -95', ['x = ', F('-95', '-19')], HL('x = 5')] }],
+    [{ h: 'Paso 4. Sustituye x = 5 en el primer despeje', at: 24, l: [['y = ', YA], ['y = ', F('4 - 2(5)', '3')], ['y = ', F('4 - 10', '3')], ['y = ', F('-6', '3')], HL('y = -2')] }, { sol: 'x = 5,  y = −2', at: 31 }]]); });
+  escena(14, tt => comprobacion(tt, 'Comprobación del ejemplo 2', '', '', ['2x + 3y = 4', '2(5) + 3(-2) = 4', '10 - 6 = 4', '4 = 4'],
+    ['5x - 2y = 29', '5(5) - 2(-2) = 29', '25 + 4 = 29', '29 = 29'], [[2, 3, 4], [5, -2, 29]], [5, -2]));
   escena(15, tt => errores(tt, [['-y = 4 - 2x  →  y = 4 - 2x', 'y = -4 + 2x', 'Al multiplicar por −1 cambian TODOS los signos.'],
     ['-x + 2x = -4 - 5', '-x - 2x = -4 - 5', 'Lo que pasa al otro lado del igual cambia de signo.'],
     ['y = …   con   x = …', 'y = …   con   y = …', 'Despeja la MISMA incógnita en las dos ecuaciones.']]));

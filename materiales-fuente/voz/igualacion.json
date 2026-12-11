@@ -12,7 +12,7 @@
     { "n": 2, "voz": [
       { "s": 0.8, "texto": "Uno: despeja la misma incógnita en las dos ecuaciones." },
       { "s": 2.6, "texto": "Dos: iguala las dos expresiones." },
-      { "s": 4.4, "texto": "Tres: resuelve la ecuación que queda." },
+      { "s": 4.4, "texto": "Tres: resuelve la ecuación que queda. Si hay fracciones, multiplica en cruz." },
       { "s": 6.2, "texto": "Cuatro: sustituye el valor en uno de los despejes." },
       { "s": 8,   "texto": "Cinco: comprueba en las dos ecuaciones." }
     ] },
@@ -29,16 +29,16 @@
       { "s": 8,   "texto": "Cada despeje es una recta. La solución es el punto donde se cruzan: tres, dos." }
     ] },
     { "n": 5, "voz": [
-      { "s": 1,  "texto": "Ejemplo dos. Ahora conviene despejar x, porque tiene coeficiente uno en las dos ecuaciones. De la primera: x es igual a ocho más dos ye." },
-      { "s": 6,  "texto": "De la segunda: x es igual a menos siete menos tres ye." },
-      { "s": 10, "texto": "Paso tres: igualamos. Las ye a la izquierda y los números a la derecha: cinco ye igual a menos quince. Ye es menos quince entre cinco, igual a menos tres." },
-      { "s": 19, "texto": "Paso cuatro: x es ocho más dos por menos tres, ocho menos seis, igual a dos." },
-      { "s": 24, "texto": "La solución es x igual a dos, ye igual a menos tres." }
+      { "s": 1,  "texto": "Ejemplo dos. Aquí ninguna incógnita tiene coeficiente uno, así que al despejar quedan fracciones. Paso uno: de la primera ecuación, tres ye es igual a cuatro menos dos x. Ye es igual a cuatro menos dos x, entre tres." },
+      { "s": 6,  "texto": "Paso dos: de la segunda, menos dos ye es igual a veintinueve menos cinco x. Multiplicamos por menos uno: dos ye es igual a menos veintinueve más cinco x. Ye es igual a menos veintinueve más cinco x, entre dos." },
+      { "s": 12, "texto": "Paso tres: igualamos las dos fracciones. Para quitar los denominadores multiplicamos en cruz: dos por, cuatro menos dos x, igual a tres por, menos veintinueve más cinco x. Ocho menos cuatro x igual a menos ochenta y siete más quince x. Pasamos las x a la izquierda y los números a la derecha: menos diecinueve x igual a menos noventa y cinco. x es igual a cinco." },
+      { "s": 24, "texto": "Paso cuatro: sustituimos x igual a cinco en el primer despeje. Cuatro menos diez es menos seis. Menos seis entre tres, igual a menos dos." },
+      { "s": 31, "texto": "La solución es x igual a cinco, ye igual a menos dos." }
     ] },
     { "n": 6, "voz": [
-      { "s": 0.6, "texto": "Comprobamos: dos menos dos por menos tres es dos más seis, ocho. Se cumple." },
-      { "s": 4.5, "texto": "Dos más tres por menos tres es dos menos nueve, menos siete. También se cumple." },
-      { "s": 8,   "texto": "Las rectas se cruzan en el punto dos, menos tres." }
+      { "s": 0.6, "texto": "Comprobamos: dos por cinco, más tres por menos dos, es diez menos seis, cuatro. Se cumple." },
+      { "s": 4.5, "texto": "Cinco por cinco, menos dos por menos dos, es veinticinco más cuatro, veintinueve. También se cumple." },
+      { "s": 8,   "texto": "Las rectas se cruzan en el punto cinco, menos dos." }
     ] },
     { "n": 7, "voz": [
       { "s": 1,   "texto": "Cuidado con estos errores. Primero: al multiplicar por menos uno, cambian todos los signos." },
