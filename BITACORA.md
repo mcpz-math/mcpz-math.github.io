@@ -2382,3 +2382,19 @@ Registro de lo que vamos haciendo, en orden cronológico.
 - En el ejemplo 2 se corrigió la factorización: (2x − 5)(x + 7), con asíntotas x = 2.5 y x = −7. El documento original no se modificó. No se publicaron las evaluaciones ni se usaron sus funciones.
 - `assets/dominio-rango.js` admite otra escala en el eje y (`uy`, `pasoY`) para que ninguna rama quede fuera de la gráfica.
 - Guía en Word regenerada. Probado: 60 rondas (600 de 600), sin errores y vista de celular.
+
+## 2026-12-11 (Matemáticas 3: sustitución, igualación y suma y resta)
+- Se agregaron al Tema 1 (Sistemas de ecuaciones simultáneas) tres subtemas, cada uno en su propia página:
+  `matematicas-3/tema-01-sustitucion.html`, `tema-01-igualacion.html` y `tema-01-suma-y-resta.html`.
+- Cada página trae explicación, objetivo, antecedentes (con ligas a Matemáticas 1 y 2), procedimiento,
+  ejemplo resuelto con un cálculo por renglón y comprobación. En suma y resta se usa también el ejemplo
+  del conejo y la palmera de la página del tema.
+- Ejercicios: cada método tiene un banco de **100 sistemas** (con solución entera) y a cada alumno le tocan
+  **10 al azar**; escribe x y y, oprime **Comprobar** y aparece la gráfica de las dos rectas y, debajo, la
+  solución paso a paso con ese método. Botón «Otros 10 ejercicios» para volver a intentar.
+  El programa compartido está en `assets/practica-sistemas.js`.
+- Se revisaron automáticamente los 300 ejercicios: todos los renglones de cada solución son correctos.
+- Rúbricas con la matriz de niveles para los tres métodos (datos en `materiales-fuente/rubricas-por-actividad.json`);
+  también se actualizó la guía en Word `Escritorio\IEMS\Guia_para_evaluar_con_la_matriz.docx`.
+- La página del Tema 1 enlaza los nuevos subtemas y el orden de «Siguiente subtema» quedó:
+  Gráfico → Sustitución → Igualación → Suma y resta → Cramer.

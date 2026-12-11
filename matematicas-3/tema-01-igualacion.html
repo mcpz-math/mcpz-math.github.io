@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Método de igualación — Matemáticas 3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Karla:wght@400;700&family=IBM+Plex+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+  <nav class="site-nav">
+    <a class="brand" href="../index.html"><span class="mark"></span> DTI. Maria del Carmen Pérez Zarate</a>
+    <a class="back" href="tema-01-sistemas-de-ecuaciones-simultaneas.html">← Tema 1</a>
+  </nav>
+
+  <div class="course-header">
+    <div class="k">Matemáticas 3 · Tema 1 · Subtema</div>
+    <h1>Método de igualación</h1>
+  </div>
+
+  <div class="prose">
+    <p>El <strong>método de igualación</strong> consiste en <strong>despejar la misma incógnita</strong>
+       en las dos ecuaciones. Como las dos expresiones valen lo mismo, las <strong>igualamos</strong>
+       y obtenemos una ecuación con una sola incógnita. Con ese valor regresamos a uno de los
+       despejes y encontramos la otra incógnita.</p>
+  </div>
+
+  <div class="callout">
+    <div class="k">Objetivo general</div>
+    <p>Desarrollar en el estudiante la capacidad para resolver sistemas de ecuaciones lineales
+       de 2×2 mediante el método de igualación, despejando la misma incógnita en ambas ecuaciones,
+       igualando las expresiones y resolviendo la ecuación que resulta, así como comprobar e
+       interpretar la solución obtenida.</p>
+  </div>
+
+  <div class="prose">
+    <p><strong>Antecedentes.</strong> Repasa lo siguiente antes de empezar:</p>
+  </div>
+  <ul class="method-list">
+    <li>Las <a href="../matematicas-1/leyes-de-los-signos.html">leyes de los signos</a> (Matemáticas 1).</li>
+    <li>Cómo se resuelve una <a href="../matematicas-1/tema-05-ecuaciones-de-primer-grado.html">ecuación de primer grado</a> (Matemáticas 1) y cómo se despeja una incógnita en las <a href="../matematicas-2/tema-03-ecuaciones-lineales.html">ecuaciones lineales</a> (Matemáticas 2).</li>
+    <li>El <a href="tema-01-sustitucion.html">método de sustitución</a>: el despeje se hace igual.</li>
+  </ul>
+
+  <p class="section-label">Procedimiento</p>
+  <ol class="steps">
+    <li><span><strong>Despeja la misma incógnita</strong> en las dos ecuaciones (conviene la que tiene coeficiente 1 o −1 en ambas).</span></li>
+    <li><span><strong>Iguala</strong> las dos expresiones que obtuviste.</span></li>
+    <li><span><strong>Resuelve</strong> la ecuación de primer grado que queda: pasa los términos con incógnita de un lado y los números del otro.</span></li>
+    <li><span><strong>Sustituye el valor</strong> encontrado en cualquiera de los dos despejes para obtener la otra incógnita.</span></li>
+    <li><span><strong>Comprueba</strong> los dos valores en las dos ecuaciones.</span></li>
+  </ol>
+
+  <p class="section-label">Ejemplo resuelto</p>
+  <div class="example-box">
+    <h2>Resolver por el método de igualación</h2>
+    <span class="eq">x + y = 5</span>
+    <span class="eq">2x − y = 4</span>
+
+    <p style="margin-top:1.2rem;"><strong>Paso 1.</strong> En las dos ecuaciones la y tiene
+       coeficiente 1 o −1. Despejamos y de cada una:</p>
+    <div class="blocks" style="margin:0.4rem 0 0.6rem; width:100%;">
+      <div class="block">
+        <h2>De la ecuación 1</h2>
+        <span class="calc">
+          <span>x + y = 5</span>
+          <span>y = 5 − x</span>
+        </span>
+      </div>
+      <div class="block">
+        <h2>De la ecuación 2</h2>
+        <span class="calc">
+          <span>2x − y = 4</span>
+          <span>−y = 4 − 2x</span>
+          <span>y = −4 + 2x</span>
+        </span>
+        <p style="font-size:0.85rem;">Al final multiplicamos todo por −1 para que la y quede positiva.</p>
+      </div>
+    </div>
+
+    <p><strong>Paso 2.</strong> Las dos expresiones son iguales a y, así que las igualamos:</p>
+    <span class="calc">
+      <span>5 − x = −4 + 2x</span>
+    </span>
+
+    <p><strong>Paso 3.</strong> Pasamos los términos con x a la izquierda y los números a la
+       derecha (cambian de signo al pasar):</p>
+    <span class="calc">
+      <span>−x − 2x = −4 − 5</span>
+      <span>−3x = −9</span>
+      <span>x = <span class="frac frac-inline"><span class="num">−9</span><span class="den">−3</span></span></span>
+      <span>x = 3</span>
+    </span>
+
+    <p><strong>Paso 4.</strong> Sustituimos x = 3 en el primer despeje:</p>
+    <span class="calc">
+      <span>y = 5 − x</span>
+      <span>y = 5 − (3)</span>
+      <span>y = 5 − 3</span>
+      <span>y = 2</span>
+    </span>
+
+    <p>Por lo que la solución es: <strong>x = 3</strong> y <strong>y = 2</strong>.</p>
+
+    <p><strong>Paso 5. Comprobación.</strong> Sustituimos los valores en ambas ecuaciones.</p>
+  </div>
+
+  <div class="blocks">
+    <div class="block">
+      <h2>Ecuación 1</h2>
+      <span class="calc">
+        <span>x + y = 5</span>
+        <span>(3) + (2) = 5</span>
+        <span><strong>5 = 5 ✓</strong></span>
+      </span>
+    </div>
+    <div class="block">
+      <h2>Ecuación 2</h2>
+      <span class="calc">
+        <span>2x − y = 4</span>
+        <span>2(3) − (2) = 4</span>
+        <span>6 − 2 = 4</span>
+        <span><strong>4 = 4 ✓</strong></span>
+      </span>
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="k">¿Qué significa la solución?</div>
+    <p>Cada despeje es la ecuación de una recta en la forma y = mx + b. Igualarlas es buscar el
+       valor de x donde las dos rectas tienen la misma altura: el <strong>punto donde se cruzan</strong>,
+       (3, 2), como en el <a href="tema-01-grafico.html">método gráfico</a>.</p>
+  </div>
+
+  <div class="callout">
+    <div class="k">Observación</div>
+    <p>Si al igualar desaparece la incógnita y queda una igualdad verdadera (por ejemplo 3 = 3),
+       el sistema tiene <strong>infinitas soluciones</strong>. Si queda una igualdad falsa
+       (por ejemplo 3 = 7), el sistema <strong>no tiene solución</strong> (las rectas son paralelas).</p>
+  </div>
+
+  <h2 class="task-title" id="ejercicios-igu">Método de igualación — Ejercicios</h2>
+  <div class="callout">
+    <div class="k">Instrucciones</div>
+    <p>Resuelve cada sistema por el <strong>método de igualación</strong> en tu cuaderno u hojas
+       cuadriculadas, escribiendo un cálculo por renglón. Después escribe el valor de
+       <strong>x</strong> y el de <strong>y</strong> y oprime <strong>Comprobar</strong>: aparecerá la
+       gráfica de las dos rectas y la solución paso a paso para que revises tu procedimiento.</p>
+    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>100</strong>. Cuando termines,
+       oprime <strong>Otros 10 ejercicios</strong> para volver a intentar con ejercicios diferentes.</p>
+  </div>
+
+  <div class="practice-grid" id="igu-grid"></div>
+  <p class="practice-score" id="igu-score"></p>
+  <p style="text-align:center; margin:-1.6rem 0 2.5rem;">
+    <button type="button" class="pg-btn" id="igu-new">Otros 10 ejercicios (volver a intentar)</button>
+  </p>
+
+  <script src="../assets/practica-sistemas.js"></script>
+  <script>
+    // Banco de 100 sistemas [a1, b1, c1, a2, b2, c2]: a1x + b1y = c1, a2x + b2y = c2.
+    // En cada uno, la misma incógnita tiene coeficiente 1 o −1 en las dos ecuaciones. Soluciones enteras.
+    practiceSystems({ method: 'igualacion', prefix: 'igu', anchorId: 'ejercicios-igu', bank: [
+      [-3, -1, 5, 6, -1, -22], [-2, 1, 4, -3, 1, 7], [-3, -1, -16, -5, -1, -26], [1, 2, -13, 1, -4, 17], [1, -2, -5, 1, 6, 19],
+      [-4, -1, 25, 6, -1, -35], [2, -1, 13, -6, 1, -29], [5, 1, 16, 6, 1, 18], [-1, 2, -9, 1, -5, 21], [1, 5, 27, -1, 1, 9],
+      [4, 1, 14, 5, -1, 13], [-4, 1, 23, -5, -1, 22], [-3, 1, 22, 3, 1, -14], [1, -5, -15, 1, 5, 25], [-1, -4, -11, 1, 1, -1],
+      [6, 1, 20, -6, 1, -28], [-5, 1, -10, 1, 1, -4], [2, 1, -6, -2, 1, 18], [1, 3, 8, -1, -2, -6], [-1, -6, -33, 1, -6, -27],
+      [6, 1, 32, 1, 1, 2], [1, 1, 5, 4, 1, 23], [-5, 1, 22, 6, 1, -22], [1, 1, 3, 1, 5, 27], [1, -3, 13, 1, -5, 23],
+      [-5, -1, -11, 1, 1, 3], [-1, 1, -8, 6, 1, 34], [-1, 1, 7, -3, -1, 13], [1, 2, -4, -1, 2, -12], [1, -5, 26, 1, 4, -19],
+      [-6, -1, -42, 1, -1, 0], [6, -1, -9, 2, 1, -7], [1, 1, 10, 4, 1, 22], [1, 6, -12, 1, -1, 9], [1, -4, -18, 1, -5, -21],
+      [5, 1, 31, -6, 1, -24], [4, 1, 10, -6, 1, -30], [-5, -1, -25, -4, -1, -21], [-1, 1, -1, 1, -4, 19], [-1, -2, -9, 1, 4, 17],
+      [6, 1, 30, 1, 1, 0], [6, -1, 9, -4, 1, -5], [-2, 1, 8, -6, 1, 12], [1, -3, 16, 1, -6, 34], [1, 6, 14, 1, -4, -16],
+      [4, -1, -14, 5, 1, -31], [1, 1, -6, 3, 1, -16], [6, 1, -18, 3, 1, -12], [1, 1, -8, 1, -5, 10], [1, -3, -15, 1, -5, -27],
+      [-2, 1, 3, -1, -1, 6], [5, 1, 26, -5, 1, -34], [-5, 1, -13, -4, 1, -11], [-1, -4, 10, 1, 5, -14], [-1, 1, -7, -1, -4, 13],
+      [3, 1, 9, 3, -1, 15], [3, 1, 6, 1, -1, 10], [-2, 1, -2, -3, -1, -18], [-1, -3, 19, -1, -6, 37], [1, 4, -18, 1, -6, 32],
+      [-4, 1, -14, 6, 1, 36], [-1, 1, -2, 6, 1, 5], [-2, -1, -11, 6, 1, 23], [1, -4, -19, 1, -5, -25], [-1, 1, -3, 1, 1, 1],
+      [-3, 1, 10, 3, 1, -20], [2, 1, 11, 5, 1, 26], [-2, 1, -6, -1, 1, -2], [1, 2, -16, 1, 4, -28], [1, 2, 10, 1, -3, 0],
+      [-6, 1, -16, 4, 1, 4], [-6, 1, 18, 1, 1, -10], [4, 1, -10, 3, -1, 3], [1, -3, 5, 1, 6, -13], [1, -6, -32, 1, 6, 28],
+      [-5, 1, -19, 5, 1, 31], [3, 1, 6, -3, 1, 0], [3, -1, 21, -2, 1, -15], [-1, 6, -31, 1, -4, 21], [1, 5, -9, 1, -3, 15],
+      [1, -1, -2, -5, -1, 22], [-5, 1, -20, 4, 1, 25], [-1, -1, 1, 5, 1, -13], [1, -4, -9, 1, 1, 6], [-1, 1, -1, 1, -5, 21],
+      [-2, 1, 13, 5, 1, -15], [-3, -1, 2, -2, 1, -7], [-2, -1, 0, -4, 1, 18], [1, -1, -7, -1, 4, 13], [1, -3, -1, -1, -6, -8],
+      [4, -1, 5, -1, 1, 1], [5, 1, -32, -3, 1, 16], [-5, 1, -27, -3, -1, -13], [1, 5, 16, -1, -4, -13], [1, -4, -22, 1, -1, -10],
+      [5, 1, -24, 3, -1, -16], [-1, 1, -2, 2, -1, 6], [1, 1, 4, -4, 1, -1], [1, -6, -16, 1, -4, -10], [1, 6, 31, 1, -2, -17]
+    ] });
+  </script>
+
+  <p class="section-label">Método de igualación — Rúbrica</p>
+  <details class="rubric rubric-matriz">
+    <summary>Ver rúbrica del método de igualación</summary>
+    <div class="table-scroll">
+      <table class="matriz">
+        <thead>
+          <tr>
+            <th>Criterio</th>
+            <th>Nivel 1<small>Insuficiente</small></th>
+            <th>Nivel 2<small>En desarrollo</small></th>
+            <th>Nivel 3<small>En desarrollo · mínimo indispensable</small></th>
+            <th>Nivel 4<small>Suficiente</small></th>
+            <th>Nivel 5<small>Satisfactorio</small></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="crit"><strong>Comunicación</strong><span class="sub">Expresión escrita y oral</span><span class="crit-desc">Transmite sus ideas utilizando vocabulario matemático y con una variedad de representaciones (escrito, oral, visual, electrónico, etc.).</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Escribe los dos despejes, la igualación y cada operación en su propio renglón.</li><li>Indica de qué ecuación sale cada despeje.</li><li>Escribe la conclusión: x = … y y = …</li></ul></div></td>
+            <td>Escribe operaciones sueltas sin igualdades ni orden; no se entiende qué despejó ni qué igualó.</td>
+            <td colspan="2">Escribe los despejes y la igualación con la simbología básica, aunque junta varios pasos en un renglón o no dice de qué ecuación sale cada uno. Repite el procedimiento de manera mecánica.</td>
+            <td>Escribe los dos despejes, la igualación, la ecuación resuelta y la conclusión con la simbología correcta, con alguna deficiencia. Su procedimiento se sigue sin dificultad.</td>
+            <td>Escribe cada paso con notación correcta y explica por qué se pueden igualar los dos despejes y de dónde sale cada valor.</td>
+          </tr>
+          <tr>
+            <td class="crit"><strong>Representación algebraica</strong><span class="crit-desc">Distingue, decodifica, selecciona e intercambia entre diferentes representaciones de objetos matemáticos.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Despeja la misma incógnita en las dos ecuaciones.</li><li>Cambia correctamente los signos al despejar una incógnita con coeficiente −1.</li><li>Agrupa los términos con incógnita de un lado y los números del otro.</li></ul></div></td>
+            <td>Conoce el despeje, pero lo hace de forma mecánica: cambia mal los signos o despeja incógnitas distintas en cada ecuación.</td>
+            <td colspan="2">Despeja la misma incógnita en ambas ecuaciones y las iguala con uso correcto de las expresiones; tiene errores ocasionales de signo al trasponer términos.</td>
+            <td>Comprende y maneja las propiedades: despeja, iguala y traspone términos correctamente, también con coeficiente −1, y elige la incógnita que conviene despejar.</td>
+            <td>Da significado y generaliza: explica cada despeje como una recta y = mx + b y aplica el método aunque los despejes tengan fracciones.</td>
+          </tr>
+          <tr>
+            <td class="crit"><strong>Modelación y resolución de problemas</strong><span class="crit-desc">Formulación del problema y sistematización · Matematización y análisis del sistema matemático · Interpretación, evaluación y validación.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Obtiene los valores de x y y de los 10 sistemas.</li><li>Regresa a un despeje para obtener la segunda incógnita.</li><li>Comprueba sustituyendo en ambas ecuaciones y usa la gráfica de la página para revisar.</li></ul></div></td>
+            <td>Hace operaciones con los números del sistema sin seguir el método; obtiene un solo valor o confunde x con y.</td>
+            <td colspan="2">Sigue los pasos del método y obtiene x y y en la mayoría de los sistemas. Se equivoca con los signos al trasponer y no revisa su resultado.</td>
+            <td colspan="2">Resuelve correctamente los sistemas por igualación, obtiene x y y y revisa el resultado sustituyendo en las dos ecuaciones; reconoce la solución como el punto donde se cruzan las rectas.</td>
+          </tr>
+          <tr>
+            <td class="crit"><strong>Argumentación</strong><span class="sub">Pensamiento y razonamiento matemático</span><span class="crit-desc">Seguir y elaborar cadenas de argumentos.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Explica por qué se pueden igualar los dos despejes.</li><li>Usa la comprobación como argumento.</li><li>Relaciona la solución con el cruce de las dos rectas.</li></ul></div></td>
+            <td>Dice «me dio x = …» sin explicar. Reconoce intuitivamente que hay un procedimiento, pero no lo defiende.</td>
+            <td>Defiende que la solución es correcta porque «así salió», con lenguaje matemático básico, sin explicar por qué el método sirve.</td>
+            <td>Valida con ejemplos: sustituye x y y en las dos ecuaciones y muestra que ambas se cumplen; identifica cuando un par de valores sólo cumple una ecuación.</td>
+            <td>Explica la estructura del argumento: el sistema es la hipótesis, la solución es la conclusión y la comprobación la valida. Justifica que los despejes se igualan porque ambos son iguales a la misma incógnita.</td>
+            <td>Elabora una cadena de argumentos que explica por qué igualar los despejes da el punto donde las dos rectas tienen la misma altura, y qué pasa cuando la incógnita desaparece, no sólo que funciona.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="rubric-note"><strong>Nivel 0 · No hay elementos:</strong> no existen evidencias suficientes para evaluar (no se presentó o asistió a menos del 20% del curso).</p>
+  </details>
+
+  <div class="page-next">
+    <span class="lbl">Siguiente subtema</span>
+    <a href="tema-01-suma-y-resta.html">Método de suma y resta →</a>
+  </div>
+
+  <footer class="site-footer">
+    DTI. Maria del Carmen Pérez Zarate · Matemáticas · IEMS
+  </footer>
+
+</body>
+</html>

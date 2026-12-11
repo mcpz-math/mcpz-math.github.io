@@ -1123,3 +1123,14 @@ details.rubric .interval-card svg { display: block; width: 100%; max-width: 260p
   text-decoration: none; transition: background 0.15s ease;
 }
 .page-next a:hover { background: var(--forest-soft); }
+
+/* ---- Sistemas de ecuaciones: ejercicios con gráfica y solución paso a paso ---- */
+.ps-sys { line-height: 1.55; }
+.ps-graph { margin: 0.7rem 0 0.4rem; text-align: center; }
+.ps-graph svg { display: block; width: 100%; max-width: 260px; height: auto; margin: 0 auto; border: 1px solid var(--line); border-radius: 10px; }
+.ps-graph figcaption { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3rem 0.9rem; margin-top: 0.45rem; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.78rem; color: var(--forest); }
+.ps-graph figcaption i { display: inline-block; width: 1.1rem; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 0.35rem; }
+.ps-graph .ps-pt { flex-basis: 100%; font-weight: 700; }
+.ps-sol .ps-step { display: inline-block; margin-top: 0.45rem; font-family: 'Karla', sans-serif; font-weight: 700; color: var(--ink); }
+.ps-sum { display: inline-block; border-bottom: 1.5px solid var(--forest); padding-bottom: 0.1rem; }
+.ps-sol .frac.frac-inline { font-size: 0.78rem; }

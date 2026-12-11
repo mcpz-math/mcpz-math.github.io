@@ -1200,6 +1200,210 @@
       ]
     },
     {
+      "id": "sustitucion",
+      "titulo": "Matemáticas 3 · Tema 1 · Método de sustitución (ejercicios al azar)",
+      "file": "matematicas-3/tema-01-sustitucion.html",
+      "ocurrencia": 0,
+      "evidencia": [
+        "El cuaderno u hojas cuadriculadas con los 10 sistemas que le tocaron en la página, resueltos por sustitución.",
+        "El despeje, la sustitución entre paréntesis y la ecuación resuelta, con un cálculo por renglón.",
+        "La comprobación en ambas ecuaciones y cuántos ejercicios marcó correctos la página."
+      ],
+      "errores": [
+        "Sustituye la expresión en la misma ecuación de la que despejó (llega a 0 = 0 o a una identidad).",
+        "No escribe el paréntesis y sólo multiplica el primer término: −2(7 − 2x) = −14 − 2x.",
+        "Se equivoca con el signo al despejar: de 2x + y = 7 escribe y = 7 + 2x.",
+        "Encuentra x y no regresa al despeje para obtener y.",
+        "Da x y y sin comprobar en las dos ecuaciones."
+      ],
+      "rows": [
+        {
+          "id": "COM",
+          "observar": [
+            "Escribe el despeje, la sustitución y cada operación en su propio renglón.",
+            "Usa paréntesis al sustituir la expresión.",
+            "Escribe la conclusión: x = … y y = …"
+          ],
+          "n1": "Escribe operaciones sueltas sin igualdades ni orden; no se entiende qué despejó ni dónde lo sustituyó.",
+          "n23": "Escribe el despeje y la sustitución con la simbología básica, aunque omite paréntesis o junta varios pasos en un renglón. Repite el procedimiento de manera mecánica.",
+          "n4": "Escribe el despeje, la sustitución entre paréntesis, la ecuación resuelta y la conclusión con la simbología correcta, con alguna deficiencia. Su procedimiento se sigue sin dificultad.",
+          "n5": "Escribe cada paso con notación correcta y explica por qué eligió la incógnita que despejó y de dónde sale cada valor."
+        },
+        {
+          "id": "REP_ALG",
+          "observar": [
+            "Despeja correctamente la incógnita con coeficiente 1 o −1.",
+            "Quita el paréntesis multiplicando todos los términos con la ley de los signos.",
+            "Reduce términos semejantes y resuelve la ecuación de primer grado."
+          ],
+          "n1": "Conoce el despeje, pero lo hace de forma mecánica: cambia mal los signos o no distribuye el número que está fuera del paréntesis.",
+          "n23": "Despeja y sustituye con uso correcto de las expresiones; tiene errores ocasionales de signo al quitar el paréntesis o al reducir términos semejantes.",
+          "n4": "Comprende y maneja las propiedades: despeja, sustituye, distribuye y reduce términos correctamente, y elige la incógnita que conviene despejar.",
+          "n5": "Da significado y generaliza: explica por qué al sustituir queda una ecuación con una sola incógnita y aplica el método aunque el despeje tenga fracciones."
+        },
+        {
+          "id": "MOD",
+          "observar": [
+            "Obtiene los valores de x y y de los 10 sistemas.",
+            "Regresa al despeje para obtener la segunda incógnita.",
+            "Comprueba sustituyendo en ambas ecuaciones y usa la gráfica de la página para revisar."
+          ],
+          "n1": "Hace operaciones con los números del sistema sin seguir el método; obtiene un solo valor o confunde x con y.",
+          "n23": "Sigue los pasos del método y obtiene x y y en la mayoría de los sistemas. Se equivoca con los signos y no revisa su resultado.",
+          "n45": "Resuelve correctamente los sistemas por sustitución, obtiene x y y y revisa el resultado sustituyendo en las dos ecuaciones; reconoce la solución como el punto donde se cruzan las rectas."
+        },
+        {
+          "id": "ARG",
+          "observar": [
+            "Explica por qué la solución es correcta.",
+            "Usa la comprobación como argumento.",
+            "Relaciona la solución con el cruce de las dos rectas."
+          ],
+          "n1": "Dice «me dio x = …» sin explicar. Reconoce intuitivamente que hay un procedimiento, pero no lo defiende.",
+          "n2": "Defiende que la solución es correcta porque «así salió», con lenguaje matemático básico, sin explicar por qué el método sirve.",
+          "n3": "Valida con ejemplos: sustituye x y y en las dos ecuaciones y muestra que ambas se cumplen; identifica cuando un par de valores sólo cumple una ecuación.",
+          "n4": "Explica la estructura del argumento: el sistema es la hipótesis, la solución es la conclusión y la comprobación la valida. Justifica qué pasa si la incógnita desaparece (0 = 0 o una igualdad falsa).",
+          "n5": "Elabora una cadena de argumentos que explica por qué la sustitución funciona (el despeje y la ecuación representan la misma recta) y la relaciona con el punto de cruce de las rectas, no sólo que funciona."
+        }
+      ]
+    },
+    {
+      "id": "igualacion",
+      "titulo": "Matemáticas 3 · Tema 1 · Método de igualación (ejercicios al azar)",
+      "file": "matematicas-3/tema-01-igualacion.html",
+      "ocurrencia": 0,
+      "evidencia": [
+        "El cuaderno u hojas cuadriculadas con los 10 sistemas que le tocaron en la página, resueltos por igualación.",
+        "Los dos despejes de la misma incógnita, la igualación y la ecuación resuelta, con un cálculo por renglón.",
+        "La comprobación en ambas ecuaciones y cuántos ejercicios marcó correctos la página."
+      ],
+      "errores": [
+        "Despeja incógnitas distintas en cada ecuación (x de una y y de la otra) y las iguala.",
+        "Al despejar −y = 4 − 2x olvida cambiar los signos de todo el lado derecho.",
+        "Al pasar términos de un lado al otro del igual no les cambia el signo.",
+        "Encuentra una incógnita y no regresa a un despeje para obtener la otra.",
+        "Da x y y sin comprobar en las dos ecuaciones."
+      ],
+      "rows": [
+        {
+          "id": "COM",
+          "observar": [
+            "Escribe los dos despejes, la igualación y cada operación en su propio renglón.",
+            "Indica de qué ecuación sale cada despeje.",
+            "Escribe la conclusión: x = … y y = …"
+          ],
+          "n1": "Escribe operaciones sueltas sin igualdades ni orden; no se entiende qué despejó ni qué igualó.",
+          "n23": "Escribe los despejes y la igualación con la simbología básica, aunque junta varios pasos en un renglón o no dice de qué ecuación sale cada uno. Repite el procedimiento de manera mecánica.",
+          "n4": "Escribe los dos despejes, la igualación, la ecuación resuelta y la conclusión con la simbología correcta, con alguna deficiencia. Su procedimiento se sigue sin dificultad.",
+          "n5": "Escribe cada paso con notación correcta y explica por qué se pueden igualar los dos despejes y de dónde sale cada valor."
+        },
+        {
+          "id": "REP_ALG",
+          "observar": [
+            "Despeja la misma incógnita en las dos ecuaciones.",
+            "Cambia correctamente los signos al despejar una incógnita con coeficiente −1.",
+            "Agrupa los términos con incógnita de un lado y los números del otro."
+          ],
+          "n1": "Conoce el despeje, pero lo hace de forma mecánica: cambia mal los signos o despeja incógnitas distintas en cada ecuación.",
+          "n23": "Despeja la misma incógnita en ambas ecuaciones y las iguala con uso correcto de las expresiones; tiene errores ocasionales de signo al trasponer términos.",
+          "n4": "Comprende y maneja las propiedades: despeja, iguala y traspone términos correctamente, también con coeficiente −1, y elige la incógnita que conviene despejar.",
+          "n5": "Da significado y generaliza: explica cada despeje como una recta y = mx + b y aplica el método aunque los despejes tengan fracciones."
+        },
+        {
+          "id": "MOD",
+          "observar": [
+            "Obtiene los valores de x y y de los 10 sistemas.",
+            "Regresa a un despeje para obtener la segunda incógnita.",
+            "Comprueba sustituyendo en ambas ecuaciones y usa la gráfica de la página para revisar."
+          ],
+          "n1": "Hace operaciones con los números del sistema sin seguir el método; obtiene un solo valor o confunde x con y.",
+          "n23": "Sigue los pasos del método y obtiene x y y en la mayoría de los sistemas. Se equivoca con los signos al trasponer y no revisa su resultado.",
+          "n45": "Resuelve correctamente los sistemas por igualación, obtiene x y y y revisa el resultado sustituyendo en las dos ecuaciones; reconoce la solución como el punto donde se cruzan las rectas."
+        },
+        {
+          "id": "ARG",
+          "observar": [
+            "Explica por qué se pueden igualar los dos despejes.",
+            "Usa la comprobación como argumento.",
+            "Relaciona la solución con el cruce de las dos rectas."
+          ],
+          "n1": "Dice «me dio x = …» sin explicar. Reconoce intuitivamente que hay un procedimiento, pero no lo defiende.",
+          "n2": "Defiende que la solución es correcta porque «así salió», con lenguaje matemático básico, sin explicar por qué el método sirve.",
+          "n3": "Valida con ejemplos: sustituye x y y en las dos ecuaciones y muestra que ambas se cumplen; identifica cuando un par de valores sólo cumple una ecuación.",
+          "n4": "Explica la estructura del argumento: el sistema es la hipótesis, la solución es la conclusión y la comprobación la valida. Justifica que los despejes se igualan porque ambos son iguales a la misma incógnita.",
+          "n5": "Elabora una cadena de argumentos que explica por qué igualar los despejes da el punto donde las dos rectas tienen la misma altura, y qué pasa cuando la incógnita desaparece, no sólo que funciona."
+        }
+      ]
+    },
+    {
+      "id": "sumaresta",
+      "titulo": "Matemáticas 3 · Tema 1 · Método de suma y resta (ejercicios al azar)",
+      "file": "matematicas-3/tema-01-suma-y-resta.html",
+      "ocurrencia": 0,
+      "evidencia": [
+        "El cuaderno u hojas cuadriculadas con los 10 sistemas que le tocaron en la página, resueltos por suma y resta.",
+        "Por cuánto multiplicó cada ecuación, las ecuaciones nuevas, la suma y la ecuación resuelta, con un cálculo por renglón.",
+        "La comprobación en ambas ecuaciones y cuántos ejercicios marcó correctos la página."
+      ],
+      "errores": [
+        "Multiplica sólo el lado izquierdo de la ecuación y deja igual el número del lado derecho.",
+        "Deja los coeficientes con el mismo signo y al sumar no se elimina la incógnita.",
+        "Se equivoca con los signos al sumar término a término.",
+        "Sustituye el valor encontrado en una ecuación multiplicada y se equivoca con los números grandes.",
+        "Da x y y sin comprobar en las dos ecuaciones."
+      ],
+      "rows": [
+        {
+          "id": "COM",
+          "observar": [
+            "Escribe por cuánto multiplica cada ecuación y las ecuaciones que resultan.",
+            "Acomoda la suma término a término (x debajo de x, y debajo de y).",
+            "Escribe la conclusión: x = … y y = …"
+          ],
+          "n1": "Escribe operaciones sueltas sin igualdades ni orden; no se entiende por cuánto multiplicó ni qué sumó.",
+          "n23": "Escribe las ecuaciones multiplicadas y la suma con la simbología básica, aunque no dice por cuánto multiplicó o junta varios pasos en un renglón. Repite el procedimiento de manera mecánica.",
+          "n4": "Escribe las multiplicaciones, la suma acomodada, la ecuación resuelta y la conclusión con la simbología correcta, con alguna deficiencia. Su procedimiento se sigue sin dificultad.",
+          "n5": "Escribe cada paso con notación correcta y explica por qué eligió la incógnita que eliminó y los números por los que multiplicó."
+        },
+        {
+          "id": "REP_ALG",
+          "observar": [
+            "Elige los números por los que multiplica usando el mínimo común múltiplo.",
+            "Multiplica todos los términos de la ecuación, también el del lado derecho.",
+            "Deja los coeficientes con signo contrario para que al sumar se eliminen."
+          ],
+          "n1": "Conoce el método, pero lo aplica de forma mecánica: multiplica sólo algunos términos o deja los coeficientes con el mismo signo.",
+          "n23": "Multiplica las ecuaciones y las suma con uso correcto de las expresiones; tiene errores ocasionales de signo al multiplicar o al sumar.",
+          "n4": "Comprende y maneja las propiedades: elige la incógnita que conviene eliminar, multiplica por el número adecuado (positivo o negativo) y suma correctamente.",
+          "n5": "Da significado y generaliza: explica por qué multiplicar una ecuación no cambia su solución y aplica el método a cualquier sistema 2×2."
+        },
+        {
+          "id": "MOD",
+          "observar": [
+            "Obtiene los valores de x y y de los 10 sistemas.",
+            "Sustituye el primer valor en una ecuación original para obtener el segundo.",
+            "Comprueba sustituyendo en ambas ecuaciones y usa la gráfica de la página para revisar."
+          ],
+          "n1": "Hace operaciones con los números del sistema sin seguir el método; obtiene un solo valor o confunde x con y.",
+          "n23": "Sigue los pasos del método y obtiene x y y en la mayoría de los sistemas. Se equivoca con los signos al multiplicar o sumar y no revisa su resultado.",
+          "n45": "Resuelve correctamente los sistemas por suma y resta, obtiene x y y y revisa el resultado sustituyendo en las dos ecuaciones; reconoce la solución como el punto donde se cruzan las rectas."
+        },
+        {
+          "id": "ARG",
+          "observar": [
+            "Explica por qué se elimina una incógnita al sumar.",
+            "Usa la comprobación como argumento.",
+            "Relaciona la solución con el cruce de las dos rectas."
+          ],
+          "n1": "Dice «me dio x = …» sin explicar. Reconoce intuitivamente que hay un procedimiento, pero no lo defiende.",
+          "n2": "Defiende que la solución es correcta porque «así salió», con lenguaje matemático básico, sin explicar por qué el método sirve.",
+          "n3": "Valida con ejemplos: sustituye x y y en las dos ecuaciones y muestra que ambas se cumplen; identifica cuando un par de valores sólo cumple una ecuación.",
+          "n4": "Explica la estructura del argumento: el sistema es la hipótesis, la solución es la conclusión y la comprobación la valida. Justifica por qué la incógnita se elimina (coeficientes iguales con signo contrario) y qué pasa si se eliminan las dos.",
+          "n5": "Elabora una cadena de argumentos que explica por qué multiplicar y sumar ecuaciones conserva la solución (el punto de cruce de las rectas) y generaliza el método, no sólo que funciona."
+        }
+      ]
+    },
+    {
       "id": "ax2b",
       "titulo": "Matemáticas 3 · Tema 5 · f(x) = ax² + b",
       "file": "matematicas-3/tema-05-ax-cuadrada-mas-b.html",
