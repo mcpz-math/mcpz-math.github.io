@@ -2441,3 +2441,10 @@ Registro de lo que vamos haciendo, en orden cronológico.
   solución. Al oprimir **Comprobar** aparece la gráfica (recta punteada, la «V», la horizontal y = c y la solución en el
   eje x) y la solución paso a paso con el método gráfico de la página. Programa nuevo: `assets/practica-valor-absoluto.js`.
   Se revisaron automáticamente los 100 ejercicios.
+
+## 2026-12-11 (trinomio ax² + bx + c: multiplicar por a)
+- En `matematicas-3/tema-06-trinomio-ax2-bx-c.html` se agregó la sección **Otra forma: multiplicar por el coeficiente
+  de x²** (antes de la rúbrica): los 5 pasos (multiplicar y dividir por a, buscar dos números que multiplicados den a·c
+  y sumados den b, escribir los binomios con (ax), sacar factor común para cancelar a, igualar cada factor a cero),
+  tres ejemplos resueltos (2x² + 5x + 2, 6x² − 7x − 3, 3x² − 2x − 8) con un cálculo por renglón y un recuadro de
+  cuándo conviene cada forma. En la explicación de la fórmula general se puso una liga a la sección nueva.

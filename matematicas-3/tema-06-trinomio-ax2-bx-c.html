@@ -37,7 +37,7 @@
   <p class="section-label" id="formula-general-a">La fórmula general cuando a no es 1: ax² + bx + c</p>
   <div class="prose">
     <p>Hasta aquí el término x² no tenía coeficiente (a = 1). Pero muchos trinomios son como <strong>2x² + 5x + 2</strong>, <strong>3x² − 2x − 2</strong> o <strong>−x² + 4x − 1</strong>.
-       Con ellos ya no sirve buscar dos números con p + q = b y p · q = c: hay que probar combinaciones de a y de c, y el tanteo se vuelve largo y difícil.</p>
+       Con ellos ya no sirve buscar dos números con p + q = b y p · q = c: hay que probar combinaciones de a y de c, y el tanteo se vuelve largo y difícil. (Hay otra forma que evita el tanteo: <a href="#multiplicar-por-a">multiplicar por el coeficiente de x²</a>, que se explica más abajo).</p>
     <p>La <strong>fórmula general sí funciona igual</strong>; sólo cambia que ahora a ya no vale 1 y que <strong>el denominador es 2a</strong> (no sólo 2):</p>
   </div>
   <div class="callout" style="text-align:center;">
@@ -242,6 +242,164 @@
     newSet();
   })();
   </script>
+
+  <p class="section-label" id="multiplicar-por-a">Otra forma: multiplicar por el coeficiente de x²</p>
+  <div class="prose">
+    <p>Cuando el discriminante <strong>Δ = b² − 4ac es un cuadrado perfecto</strong>, el trinomio <strong>ax² + bx + c</strong> también se puede factorizar
+       <strong>multiplicando por a</strong>, el coeficiente del término cuadrático. La idea es convertirlo en un trinomio en el que el primer término sea un
+       cuadrado, <strong>(ax)²</strong>, para buscar dos números como en el <a href="tema-06-trinomio-x2-bx-c.html">trinomio x² + bx + c</a>.</p>
+  </div>
+  <ol class="steps">
+    <li><span><strong>Multiplica y divide</strong> todo el trinomio por a (así no cambia su valor). En el numerador, el primer término queda (ax)², el segundo
+      se escribe b(ax) y el tercero se multiplica: a · c.</span></li>
+    <li><span><strong>Busca dos números</strong> que <strong>multiplicados</strong> den <strong>a · c</strong> y <strong>sumados</strong> den <strong>b</strong>.</span></li>
+    <li><span><strong>Escribe dos binomios</strong> que empiecen con (ax) y terminen con esos dos números.</span></li>
+    <li><span><strong>Saca factor común</strong> de los binomios para cancelar el a del denominador.</span></li>
+    <li><span><strong>Iguala cada factor a cero</strong> y despeja x para obtener las dos soluciones.</span></li>
+  </ol>
+
+  <p class="section-label">Ejemplo 1 · multiplicando por a</p>
+  <div class="example-box">
+    <h2>Resolver 2x² + 5x + 2 = 0</h2>
+    <p><strong>Paso 1.</strong> El coeficiente de x² es a = 2. Multiplicamos y dividimos por 2:</p>
+    <span class="calc">
+      <span>2x² + 5x + 2</span>
+      <span>= <span class="frac frac-inline"><span class="num">2(2x² + 5x + 2)</span><span class="den">2</span></span></span>
+      <span>= <span class="frac frac-inline"><span class="num">4x² + 5(2x) + 4</span><span class="den">2</span></span></span>
+      <span>= <span class="frac frac-inline"><span class="num">(2x)² + 5(2x) + 4</span><span class="den">2</span></span></span>
+    </span>
+    <p><strong>Paso 2.</strong> Buscamos dos números que multiplicados den a · c = 2 · 2 = <strong>4</strong> y sumados den b = <strong>5</strong>:</p>
+    <span class="calc">
+      <span>4 · 1 = 4</span>
+      <span>4 + 1 = 5</span>
+    </span>
+    <p><strong>Paso 3.</strong> Escribimos los dos binomios con (2x):</p>
+    <span class="calc">
+      <span>= <span class="frac frac-inline"><span class="num">(2x + 4)(2x + 1)</span><span class="den">2</span></span></span>
+    </span>
+    <p><strong>Paso 4.</strong> En (2x + 4) sacamos factor común 2, que se cancela con el 2 del denominador:</p>
+    <span class="calc">
+      <span>= <span class="frac frac-inline"><span class="num">2(x + 2)(2x + 1)</span><span class="den">2</span></span></span>
+      <span>= (x + 2)(2x + 1)</span>
+    </span>
+    <p><strong>Paso 5.</strong> Igualamos cada factor a cero:</p>
+    <div class="blocks" style="margin:0.4rem 0 0.6rem; width:100%;">
+      <div class="block">
+        <h2>Primer factor</h2>
+        <span class="calc">
+          <span>x + 2 = 0</span>
+          <span>x₁ = −2</span>
+        </span>
+      </div>
+      <div class="block">
+        <h2>Segundo factor</h2>
+        <span class="calc">
+          <span>2x + 1 = 0</span>
+          <span>2x = −1</span>
+          <span>x₂ = −<span class="frac frac-inline"><span class="num">1</span><span class="den">2</span></span></span>
+        </span>
+      </div>
+    </div>
+    <p>Son las mismas soluciones que da la fórmula general: Δ = 5² − 4(2)(2) = 9, que es un cuadrado perfecto.</p>
+  </div>
+
+  <p class="section-label">Ejemplo 2 · multiplicando por a</p>
+  <div class="example-box">
+    <h2>Resolver 6x² − 7x − 3 = 0</h2>
+    <p><strong>Paso 1.</strong> El coeficiente de x² es a = 6. Multiplicamos y dividimos por 6:</p>
+    <span class="calc">
+      <span>6x² − 7x − 3</span>
+      <span>= <span class="frac frac-inline"><span class="num">6(6x² − 7x − 3)</span><span class="den">6</span></span></span>
+      <span>= <span class="frac frac-inline"><span class="num">36x² − 7(6x) − 18</span><span class="den">6</span></span></span>
+      <span>= <span class="frac frac-inline"><span class="num">(6x)² − 7(6x) − 18</span><span class="den">6</span></span></span>
+    </span>
+    <p><strong>Paso 2.</strong> Buscamos dos números que multiplicados den a · c = 6 · (−3) = <strong>−18</strong> y sumados den b = <strong>−7</strong>:</p>
+    <span class="calc">
+      <span>(−9) · 2 = −18</span>
+      <span>−9 + 2 = −7</span>
+    </span>
+    <p><strong>Paso 3.</strong> Escribimos los dos binomios con (6x):</p>
+    <span class="calc">
+      <span>= <span class="frac frac-inline"><span class="num">(6x − 9)(6x + 2)</span><span class="den">6</span></span></span>
+    </span>
+    <p><strong>Paso 4.</strong> En (6x − 9) sacamos factor común 3 y en (6x + 2) sacamos 2. Como 3 · 2 = 6, se cancela con el denominador:</p>
+    <span class="calc">
+      <span>= <span class="frac frac-inline"><span class="num">3(2x − 3) · 2(3x + 1)</span><span class="den">6</span></span></span>
+      <span>= <span class="frac frac-inline"><span class="num">6(2x − 3)(3x + 1)</span><span class="den">6</span></span></span>
+      <span>= (2x − 3)(3x + 1)</span>
+    </span>
+    <p><strong>Paso 5.</strong> Igualamos cada factor a cero:</p>
+    <div class="blocks" style="margin:0.4rem 0 0.6rem; width:100%;">
+      <div class="block">
+        <h2>Primer factor</h2>
+        <span class="calc">
+          <span>2x − 3 = 0</span>
+          <span>2x = 3</span>
+          <span>x₁ = <span class="frac frac-inline"><span class="num">3</span><span class="den">2</span></span></span>
+        </span>
+      </div>
+      <div class="block">
+        <h2>Segundo factor</h2>
+        <span class="calc">
+          <span>3x + 1 = 0</span>
+          <span>3x = −1</span>
+          <span>x₂ = −<span class="frac frac-inline"><span class="num">1</span><span class="den">3</span></span></span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <p class="section-label">Ejemplo 3 · multiplicando por a</p>
+  <div class="example-box">
+    <h2>Resolver 3x² − 2x − 8 = 0</h2>
+    <p><strong>Paso 1.</strong> El coeficiente de x² es a = 3. Multiplicamos y dividimos por 3:</p>
+    <span class="calc">
+      <span>3x² − 2x − 8</span>
+      <span>= <span class="frac frac-inline"><span class="num">3(3x² − 2x − 8)</span><span class="den">3</span></span></span>
+      <span>= <span class="frac frac-inline"><span class="num">9x² − 2(3x) − 24</span><span class="den">3</span></span></span>
+      <span>= <span class="frac frac-inline"><span class="num">(3x)² − 2(3x) − 24</span><span class="den">3</span></span></span>
+    </span>
+    <p><strong>Paso 2.</strong> Buscamos dos números que multiplicados den a · c = 3 · (−8) = <strong>−24</strong> y sumados den b = <strong>−2</strong>:</p>
+    <span class="calc">
+      <span>(−6) · 4 = −24</span>
+      <span>−6 + 4 = −2</span>
+    </span>
+    <p><strong>Paso 3.</strong> Escribimos los dos binomios con (3x):</p>
+    <span class="calc">
+      <span>= <span class="frac frac-inline"><span class="num">(3x − 6)(3x + 4)</span><span class="den">3</span></span></span>
+    </span>
+    <p><strong>Paso 4.</strong> En (3x − 6) sacamos factor común 3, que se cancela con el denominador. El otro binomio, (3x + 4), se queda igual:</p>
+    <span class="calc">
+      <span>= <span class="frac frac-inline"><span class="num">3(x − 2)(3x + 4)</span><span class="den">3</span></span></span>
+      <span>= (x − 2)(3x + 4)</span>
+    </span>
+    <p><strong>Paso 5.</strong> Igualamos cada factor a cero:</p>
+    <div class="blocks" style="margin:0.4rem 0 0.6rem; width:100%;">
+      <div class="block">
+        <h2>Primer factor</h2>
+        <span class="calc">
+          <span>x − 2 = 0</span>
+          <span>x₁ = 2</span>
+        </span>
+      </div>
+      <div class="block">
+        <h2>Segundo factor</h2>
+        <span class="calc">
+          <span>3x + 4 = 0</span>
+          <span>3x = −4</span>
+          <span>x₂ = −<span class="frac frac-inline"><span class="num">4</span><span class="den">3</span></span></span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="k">¿Cuándo conviene cada forma?</div>
+    <p>Si encuentras los dos números (multiplicados dan a · c y sumados dan b), multiplicar por a es rápido y te da el trinomio <strong>factorizado</strong>.
+       Si no existen esos dos números enteros (Δ no es cuadrado perfecto, o es negativo), usa la <strong>fórmula general</strong>: siempre funciona.</p>
+    <p><strong>Error común:</strong> olvidar dividir entre a al final. El a del denominador <strong>siempre</strong> se debe cancelar sacando factor común;
+       si no se cancela, revisa los números que escogiste.</p>
+  </div>
 
   <p class="section-label no-caps" id="rubrica-trinomio-ax2-bx-c">Rúbrica · Trinomio ax² + bx + c: fórmula general</p>
   <details class="rubric rubric-matriz">
