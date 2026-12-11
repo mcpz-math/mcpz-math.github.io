@@ -31,6 +31,7 @@
     <h2>Lo que nos dicen a, b y c</h2>
     <ul class="def-list">
       <li><strong>Hacia dónde abre:</strong> a &gt; 0 abre hacia <strong>arriba</strong> (mínimo); a &lt; 0 abre hacia <strong>abajo</strong> (máximo).</li>
+      <li><strong>Forma:</strong> si |a| &gt; 1 es <strong>más flaca</strong> que x²; si |a| &lt; 1 es <strong>más gorda</strong>; si |a| = 1 es <strong>igual</strong> de abierta que x².</li>
       <li><strong>Vértice:</strong> h = <span class="frac frac-inline"><span class="num">−b</span><span class="den">2a</span></span> y k = f(h). El vértice es V(h, k).</li>
       <li><strong>Raíces:</strong> el discriminante <strong>Δ = b² − 4ac</strong> dice cómo son, y la <a href="tema-06-trinomio-ax2-bx-c.html">fórmula general</a>
           x = <span class="frac frac-inline"><span class="num">−b ± √Δ</span><span class="den">2a</span></span> da su valor. (También se puede <a href="tema-06-trinomio-ax2-bx-c.html#multiplicar-por-a">factorizar multiplicando por a</a> cuando Δ es un cuadrado perfecto.)</li>
@@ -109,9 +110,9 @@
   <p class="section-label no-caps" id="ejercicios-qc">Ejercicios: analiza f(x) = ax² + bx + c</p>
   <div class="callout">
     <div class="k">Instrucciones</div>
-    <p>Analiza cada función en tu cuaderno (escribe un cálculo por renglón) y contesta las seis preguntas: hacia dónde abre, si tiene
+    <p>Analiza cada función en tu cuaderno (escribe un cálculo por renglón) y contesta las siete preguntas: hacia dónde abre, si es <strong>más gorda, más flaca o igual que x²</strong>, si tiene
        un máximo o un mínimo, su <strong>vértice</strong>, cómo son sus <strong>raíces</strong>, cuánto valen y dónde <strong>corta al eje y</strong>.
-       Todas las respuestas son números enteros; escríbelos con su signo, por ejemplo <strong>−3</strong>. Si las raíces son
+       Todas las respuestas son números enteros (aunque el coeficiente a puede ser una fracción, como <span class="frac frac-inline"><span class="num">1</span><span class="den">2</span></span>); escríbelos con su signo, por ejemplo <strong>−3</strong>. Si las raíces son
        <strong>imaginarias</strong>, deja vacías las casillas de x₁ y x₂.</p>
     <p>Oprime <strong>Comprobar</strong>: aparecerá la gráfica de la parábola y la solución paso a paso para que revises tu procedimiento.</p>
     <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>100</strong>. Cuando termines,
@@ -124,31 +125,31 @@
     <button type="button" class="pg-btn" id="qc-new">Otros 10 ejercicios (volver a intentar)</button>
   </p>
 
-  <script src="../assets/practica-cuadraticas.js?v=20261211"></script>
+  <script src="../assets/practica-cuadraticas.js?v=20261211c"></script>
   <script>
     quadLab({ form: 'ax2bxc', prefix: 'qc' });
     // Banco de 100 funciones [a, b, c]: f(x) = ax² + bx + c. 50 o 55 con raíces reales y diferentes, 10 o 15 repetidas y 35 imaginarias.
     practiceQuad({ form: 'ax2bxc', prefix: 'qc', anchorId: 'ejercicios-qc', bank: [
-      [4, -8, 20], [-2, -16, -34], [-2, 0, 2], [-2, -16, -14], [2, 0, 2],
-      [3, 12, 39], [-2, -4, 16], [-2, 12, -36], [3, 12, 0], [2, 4, 4],
-      [-3, -12, -24], [-4, 8, -8], [2, 4, 34], [2, -12, 16], [2, -12, 10],
-      [-4, 16, -20], [-2, 4, -34], [3, 0, 0], [-2, -16, -24], [2, 12, 18],
-      [-2, 16, -30], [2, -16, 0], [3, -6, -9], [-2, 8, -16], [3, 12, 12],
-      [-2, 12, -26], [-2, -4, 6], [2, -4, -16], [-3, 6, 0], [2, -16, 24],
-      [-2, -8, 0], [2, -16, 14], [3, 6, -24], [-2, 4, 0], [3, 18, 15],
-      [2, -4, 2], [-2, 4, -2], [2, 12, -14], [2, 16, 40], [3, 24, 36],
-      [2, -16, 32], [-2, -12, 14], [4, 16, 12], [2, 8, 16], [-3, 12, 15],
-      [2, 4, -30], [4, 16, 0], [-3, -6, -3], [2, 0, 8], [3, -12, 12],
-      [4, 8, 8], [-3, -18, -24], [3, -12, 39], [-3, -12, -9], [3, 6, 3],
-      [-4, 0, 4], [-2, 4, 6], [3, -24, 36], [-3, -18, -30], [-2, -12, -26],
-      [3, 18, 39], [3, 6, 6], [2, -4, 34], [-3, 18, -39], [-4, 24, -36],
-      [3, 6, -9], [3, -12, 9], [2, -8, 40], [2, 8, -10], [-3, 18, 0],
-      [-3, 18, -30], [-4, -24, -36], [-3, -24, -21], [2, 12, 36], [3, 18, 30],
-      [3, -12, 15], [-2, 0, -18], [-2, 0, -8], [-2, -4, -10], [2, -8, -24],
-      [2, -8, 0], [2, -4, -6], [-2, 4, -4], [2, -12, 18], [2, -8, -10],
-      [-2, -12, -18], [2, -8, 8], [-3, -6, 24], [-4, -16, -12], [2, 0, -8],
-      [-2, -16, -32], [-3, 12, -9], [-3, 6, 9], [3, -6, 6], [4, 0, -4],
-      [3, -12, 0], [-3, 6, 24], [2, 0, 32], [-2, 4, 30], [-3, 18, -15]
+      [-3, 0, 0], [-0.5, -2, 6], [-2, 0, -18], [2, -4, 10], [2, 8, 40],
+      [3, 12, 24], [-0.5, 0, 8], [-2, 0, 2], [2, -12, 16], [-3, 12, 15],
+      [-2, -16, -34], [-3, 0, -12], [0.5, -2, 2], [2, 12, -14], [0.5, 4, 6],
+      [-4, -16, -32], [2, 4, 2], [2, 8, -10], [2, 0, 8], [2, 0, 2],
+      [-4, -16, -16], [4, 24, 40], [2, 12, 26], [3, 18, 39], [2, 12, 36],
+      [2, -8, 8], [2, -8, 0], [2, -4, -6], [3, -12, 9], [-0.5, 2, 0],
+      [2, -12, 26], [2, 16, 32], [2, 12, 16], [3, -18, 0], [-4, -16, 0],
+      [3, -12, 39], [3, 18, 15], [-0.5, -2, 0], [-2, -16, -30], [-0.5, 0, -2],
+      [-2, 8, -26], [3, -24, 21], [0.5, -2, 4], [3, -6, 6], [0.5, 2, -6],
+      [2, -12, 0], [2, 4, 20], [2, 0, -2], [4, -8, 4], [3, -18, 39],
+      [-0.5, -4, -8], [-3, -12, -15], [-2, 8, -8], [-2, 16, -30], [-0.5, 2, -2],
+      [0.5, 2, 0], [-2, -16, 0], [2, 8, 0], [2, -8, -10], [3, 0, 0],
+      [3, 12, 9], [3, 0, -12], [2, -12, 10], [0.5, -4, 6], [4, 8, -12],
+      [0.5, -2, -6], [2, 8, 16], [2, 8, -24], [0.5, 0, 8], [3, 0, -27],
+      [3, -12, 12], [-2, 0, -32], [3, -12, 24], [-3, 0, 3], [-2, -8, 0],
+      [-0.5, 0, 2], [2, -16, 14], [2, -4, 20], [2, -4, 34], [0.5, -2, 10],
+      [3, 24, 21], [-2, 0, 8], [-3, -12, -9], [2, 8, 8], [2, 4, -6],
+      [-0.5, 4, -6], [2, -8, 26], [-3, -12, 15], [4, -8, -12], [-3, -12, 0],
+      [2, -4, 2], [-4, 0, -4], [-2, -16, -40], [3, -6, 30], [3, 0, -3],
+      [-2, -16, -24], [-2, 16, -14], [0.5, -4, 10], [3, -12, 15], [-3, 12, -12]
     ] });
   </script>
 

@@ -20,6 +20,8 @@
   function qAdd(p, q) { return Q(p.n * q.d + q.n * p.d, p.d * q.d); }
   function qMul(p, q) { return Q(p.n * q.n, p.d * q.d); }
   function isSq(n) { var r = Math.round(Math.sqrt(n)); return n >= 0 && r * r === n; }
+  function aT(a) { return a === Math.round(a) ? sg(a) : (a < 0 ? M : '') + F(1, Math.round(1 / abs(a))); }   // a entera o ±1/2
+  function aPre(a) { return a === 1 ? '' : a === -1 ? M : aT(a); }                                          // a delante de x² o de (…)²
   function H(t) { return '<span class="ps-step">' + t + '</span>'; }
   function nw(t) { return '<span style="white-space:nowrap;">' + t + '</span>'; }
   // polinomio a x² + b x + c
@@ -28,20 +30,20 @@
     [[a, 'x²'], [b, 'x'], [c, '']].forEach(function (t) {
       var n = t[0], v = t[1];
       if (n === 0) return;
-      var body = (v && abs(n) === 1 ? '' : abs(n)) + v;
+      var body = (v && abs(n) === 1 ? '' : (n === Math.round(n) ? abs(n) : aT(abs(n)))) + v;
       s += s ? (n < 0 ? ' ' + M + ' ' : ' + ') + body : (n < 0 ? M : '') + body;
     });
     return s || '0';
   }
   function paren(h) { return h === 0 ? 'x' : '(x ' + (h > 0 ? M + ' ' + h : '+ ' + abs(h)) + ')'; }
   function vform(a, h, k) {
-    var s = (a === 1 ? '' : a === -1 ? M : sg(a)) + paren(h) + '²';
+    var s = aPre(a) + paren(h) + '²';
     if (k) s += (k < 0 ? ' ' + M + ' ' : ' + ') + abs(k);
     return s;
   }
   // sustituye x = v en a x² + b x + c, un cálculo por renglón
   function evalLines(name, a, b, c, v, L) {
-    var t1 = (a === 1 ? '' : a === -1 ? M : sg(a)) + par(v) + '²';
+    var t1 = aPre(a) + par(v) + '²';
     var t2 = b === 0 ? '' : (b < 0 ? ' ' + M + ' ' : ' + ') + (abs(b) === 1 ? '' : abs(b)) + par(v);
     var t3 = c === 0 ? '' : (c < 0 ? ' ' + M + ' ' : ' + ') + abs(c);
     L.push(name + ' = ' + t1 + t2 + t3);
@@ -66,7 +68,7 @@
     if (D >= 0 && isSq(D)) { var s = Math.round(Math.sqrt(D)); roots = [Q(-b - s, 2 * a), Q(-b + s, 2 * a)].sort(function (p, q) { return qv(p) - qv(q); }); }
     var num = D >= 0 ? [(-b - Math.sqrt(D)) / (2 * a), (-b + Math.sqrt(D)) / (2 * a)].sort(function (p, q) { return p - q; }) : null;
     return { form: form, r: r, a: a, b: b, c: c, h: h, k: k, D: D, tipo: tipo, roots: roots, num: num, cy: Q(c),
-             abre: a > 0 ? 'arriba' : 'abajo', ext: a > 0 ? 'minimo' : 'maximo' };
+             abre: a > 0 ? 'arriba' : 'abajo', ext: a > 0 ? 'minimo' : 'maximo', forma: abs(a) > 1 ? 'flaca' : abs(a) < 1 ? 'gorda' : 'igual' };
   }
   function fx(e) { return e.form === 'vertice' ? vform(e.a, e.r[1], e.r[2]) : poly(e.a, e.b, e.c); }
 
@@ -137,18 +139,23 @@
   // ---------- solución paso a paso ----------
   function pasos(e) {
     var L = [], a = e.a, b = e.b, c = e.c, hT = qTxt(e.h), kT = qTxt(e.k), h = qv(e.h), k = qv(e.k);
-    L.push(H('Hacia dónde abre: a = ' + sg(a) + (a > 0 ? ' es positivo, abre hacia arriba y el vértice es un mínimo.' : ' es negativo, abre hacia abajo y el vértice es un máximo.')));
+    L.push(H('Hacia dónde abre: a = ' + aT(a) + (a > 0 ? ' es positivo, abre hacia arriba y el vértice es un mínimo.' : ' es negativo, abre hacia abajo y el vértice es un máximo.')));
+    L.push(H('Forma: comparamos |a| con 1 (en x², a = 1).'));
+    L.push('|a| = |' + aT(a) + '| = ' + aT(abs(a)));
+    L.push(abs(a) > 1 ? abs(a) + ' &gt; 1: es más flaca que x²' : abs(a) < 1 ? aT(abs(a)) + ' &lt; 1: es más gorda que x²' : '|a| = 1: es igual de abierta que x²');
     if (e.form === 'vertice') {
       L.push(H('Vértice: en a(x − h)² + b el vértice es V(h, b).' + (e.r[1] < 0 ? ' Aquí ' + paren(e.r[1]) + ' = (x ' + M + ' ' + par(e.r[1]) + '), así que h = ' + hT + '.' : '')));
       L.push('h = ' + hT);
       L.push('b = ' + kT);
       L.push(nw('V(' + hT + ', ' + kT + ')'));
       L.push(H('Raíces: igualamos f(x) a cero y despejamos el paréntesis.'));
-      var P = paren(e.r[1]), K = e.r[2], q = Q(-K, a);
+      var P = paren(e.r[1]), K = e.r[2], q = null;
       L.push(vform(a, e.r[1], K) + ' = 0');
-      if (K !== 0) L.push((a === 1 ? '' : a === -1 ? M : sg(a)) + P + '² = ' + sg(-K));
-      if (a !== 1) L.push(P + '² = ' + F(sg(-K), sg(a)));
-      if (a !== 1 && !(q.d === 1 && q.n === -K)) L.push(P + '² = ' + qTxt(q));
+      if (K !== 0) L.push(aPre(a) + P + '² = ' + sg(-K));
+      if (a !== 1 && a === Math.round(a)) L.push(P + '² = ' + F(sg(-K), sg(a)));
+      if (a !== Math.round(a)) L.push(P + '² = ' + (a < 0 ? M : '') + '2' + par(-K));
+      q = Q(Math.round(-K / a));
+      if (a !== 1 && !(a === Math.round(a) && q.n === -K)) L.push(P + '² = ' + qTxt(q));
       if (e.form === 'vertice' && e.r[1] === 0) P = 'x';
       if (q.n === 0) {
         L.push(P + ' = 0');
@@ -173,9 +180,9 @@
       }
       L.push(H('Corte con el eje y: sustituimos x = 0.'));
       var in1 = 0 - e.r[1];
-      L.push('f(0) = ' + (a === 1 ? '' : a === -1 ? M : sg(a)) + '(0 ' + (e.r[1] >= 0 ? M + ' ' + abs(e.r[1]) : '+ ' + abs(e.r[1])) + ')²' + (K ? (K < 0 ? ' ' + M + ' ' : ' + ') + abs(K) : ''));
-      L.push('f(0) = ' + (a === 1 ? '' : a === -1 ? M : sg(a)) + par(in1) + '²' + (K ? (K < 0 ? ' ' + M + ' ' : ' + ') + abs(K) : ''));
-      if (a !== 1 || K) L.push('f(0) = ' + (a === 1 ? '' : a === -1 ? M : sg(a) + '·') + (in1 * in1) + (K ? (K < 0 ? ' ' + M + ' ' : ' + ') + abs(K) : ''));
+      L.push('f(0) = ' + aPre(a) + '(0 ' + (e.r[1] >= 0 ? M + ' ' + abs(e.r[1]) : '+ ' + abs(e.r[1])) + ')²' + (K ? (K < 0 ? ' ' + M + ' ' : ' + ') + abs(K) : ''));
+      L.push('f(0) = ' + aPre(a) + par(in1) + '²' + (K ? (K < 0 ? ' ' + M + ' ' : ' + ') + abs(K) : ''));
+      if (a !== 1 || K) L.push('f(0) = ' + (a === 1 ? '' : a === -1 ? M : aT(a) + '·') + (in1 * in1) + (K ? (K < 0 ? ' ' + M + ' ' : ' + ') + abs(K) : ''));
       if (a !== 1 && a !== -1 && K) L.push('f(0) = ' + sg(a * in1 * in1) + (K < 0 ? ' ' + M + ' ' : ' + ') + abs(K));
       L.push('f(0) = ' + sg(c));
       L.push('Corta al eje y en ' + nw('(0, ' + sg(c) + ')'));
@@ -183,16 +190,16 @@
     }
     // x² + bx + c  y  ax² + bx + c
     L.push(H('Identificamos los coeficientes:'));
-    L.push('a = ' + sg(a) + ',  b = ' + sg(b) + ',  c = ' + sg(c));
+    L.push('a = ' + aT(a) + ',  b = ' + sg(b) + ',  c = ' + sg(c));
     L.push(H('Vértice: la coordenada x es h = ' + F(M + 'b', '2a') + '.'));
-    L.push('h = ' + F(M + par(b), '2' + par(a)));
+    L.push('h = ' + F(M + par(b), '2(' + aT(a) + ')'));
     L.push('h = ' + F(sg(-b), sg(2 * a)));
     if (qTxt(e.h) !== F(sg(-b), sg(2 * a))) L.push('h = ' + hT);
     L.push(H('La coordenada y es k = f(h): sustituimos x = ' + hT + ' en f(x).'));
     if (e.h.d === 1) evalLines('k', a, b, c, h, L); else L.push('k = ' + kT);
     L.push(nw('V(' + hT + ', ' + kT + ')'));
     L.push(H('Raíces: calculamos el discriminante Δ = b² − 4ac.'));
-    L.push('Δ = ' + par(b) + '² ' + M + ' 4' + par(a) + par(c));
+    L.push('Δ = ' + par(b) + '² ' + M + ' 4(' + aT(a) + ')' + par(c));
     L.push('Δ = ' + (b * b) + ' ' + (4 * a * c < 0 ? '+ ' + abs(4 * a * c) : M + ' ' + 4 * a * c));
     L.push('Δ = ' + sg(e.D));
     if (e.D > 0) L.push(H('Δ &gt; 0: las raíces son reales y diferentes (la parábola corta al eje x en dos puntos).'));
@@ -213,7 +220,7 @@
       }
     } else {
       L.push(H('Usamos la fórmula general x = ' + F(M + 'b ± √Δ', '2a') + '.'));
-      L.push('x = ' + F(M + par(b) + ' ± √' + (e.D < 0 ? '(' + sg(e.D) + ')' : e.D), '2' + par(a)));
+      L.push('x = ' + F(M + par(b) + ' ± √' + (e.D < 0 ? '(' + sg(e.D) + ')' : e.D), '2(' + aT(a) + ')'));
       var sq = Math.round(Math.sqrt(abs(e.D))), rt = e.D < 0 ? sq + 'i' : '' + sq;
       L.push('x = ' + F(sg(-b) + ' ± ' + rt, sg(2 * a)));
       if (e.D < 0) {
@@ -234,7 +241,7 @@
       }
     }
     L.push(H('Corte con el eje y: sustituimos x = 0; queda el término sin x.'));
-    L.push('f(0) = ' + (a === 1 ? '' : a === -1 ? M : sg(a)) + '(0)²' + (b ? (b < 0 ? ' ' + M + ' ' : ' + ') + (abs(b) === 1 ? '' : abs(b)) + '(0)' : '') + (c ? (c < 0 ? ' ' + M + ' ' : ' + ') + abs(c) : ''));
+    L.push('f(0) = ' + aPre(a) + '(0)²' + (b ? (b < 0 ? ' ' + M + ' ' : ' + ') + (abs(b) === 1 ? '' : abs(b)) + '(0)' : '') + (c ? (c < 0 ? ' ' + M + ' ' : ' + ') + abs(c) : ''));
     L.push('f(0) = ' + sg(c));
     L.push('Corta al eje y en ' + nw('(0, ' + sg(c) + ')'));
     return L;
@@ -249,7 +256,8 @@
   }
   function eqQ(p, q) { return p.n * q.d === q.n * p.d; }
   var LABEL = { arriba: 'Hacia arriba', abajo: 'Hacia abajo', minimo: 'Un mínimo', maximo: 'Un máximo',
-                diferentes: 'Reales y diferentes', repetidas: 'Reales y repetidas', imaginarias: 'Imaginarias' };
+                diferentes: 'Reales y diferentes', repetidas: 'Reales y repetidas', imaginarias: 'Imaginarias',
+                gorda: 'Más gorda que x²', flaca: 'Más flaca que x²', igual: 'Igual que x²' };
 
   function practiceQuad(opt) {
     var BANK = opt.bank, N = 10, form = opt.form;
@@ -274,13 +282,14 @@
       card.innerHTML =
         '<div class="practice-head"><span class="enum">' + n + '</span><span class="practice-q">f(x) = ' + fx(e) + '</span></div>' +
         '<div class="practice-ask">1. ¿Hacia dónde abre?</div>' + opts('abre', ['arriba', 'abajo']) +
-        '<div class="practice-ask">2. ¿Tiene un máximo o un mínimo?</div>' + opts('ext', ['maximo', 'minimo']) +
-        '<div class="practice-ask">3. ¿Dónde está su vértice?</div>' +
+        '<div class="practice-ask">2. ¿Es más gorda, más flaca o igual que x²?</div>' + opts('forma', ['gorda', 'flaca', 'igual']) +
+        '<div class="practice-ask">3. ¿Tiene un máximo o un mínimo?</div>' + opts('ext', ['maximo', 'minimo']) +
+        '<div class="practice-ask">4. ¿Dónde está su vértice?</div>' +
         '<div class="practice-row"><span class="eq">V(</span>' + box('vx', 'Coordenada x del vértice, ejercicio ' + n) + '<span class="eq">,</span>' + box('vy', 'Coordenada y del vértice, ejercicio ' + n) + '<span class="eq">)</span></div>' +
-        '<div class="practice-ask">4. ¿Cómo son sus raíces?</div>' + opts('raices', ['diferentes', 'repetidas', 'imaginarias']) +
-        '<div class="practice-ask">5. ¿Cuánto valen sus raíces? (si son imaginarias, deja vacías las casillas)</div>' +
+        '<div class="practice-ask">5. ¿Cómo son sus raíces?</div>' + opts('raices', ['diferentes', 'repetidas', 'imaginarias']) +
+        '<div class="practice-ask">6. ¿Cuánto valen sus raíces? (si son imaginarias, deja vacías las casillas)</div>' +
         '<div class="practice-row"><span class="eq">x₁ =</span>' + box('r1', 'Primera raíz, ejercicio ' + n) + '<span class="eq">x₂ =</span>' + box('r2', 'Segunda raíz, ejercicio ' + n) + '</div>' +
-        '<div class="practice-ask">6. ¿Dónde corta al eje y?</div>' +
+        '<div class="practice-ask">7. ¿Dónde corta al eje y?</div>' +
         '<div class="practice-row"><span class="eq">(0,</span>' + box('cy', 'Corte con el eje y, ejercicio ' + n) + '<span class="eq">)</span></div>' +
         '<div class="practice-row" style="margin-top:0.7rem;"><button type="button" class="practice-check">Comprobar</button></div>' +
         '<div class="practice-fb" aria-live="polite"></div>';
@@ -299,7 +308,7 @@
       function check() {
         card.classList.remove('ok', 'bad');
         var t = {}; ['vx', 'vy', 'r1', 'r2', 'cy'].forEach(function (k) { t[k] = inp[k].value.trim(); });
-        if (!chosen.abre || !chosen.ext || !chosen.raices || !t.vx || !t.vy || !t.cy || (chosen.raices !== 'imaginarias' && (!t.r1 || !t.r2))) {
+        if (!chosen.abre || !chosen.forma || !chosen.ext || !chosen.raices || !t.vx || !t.vy || !t.cy || (chosen.raices !== 'imaginarias' && (!t.r1 || !t.r2))) {
           fb.innerHTML = 'Contesta <strong>todas</strong> las preguntas antes de comprobar (las raíces sólo se dejan vacías si son imaginarias).'; return;
         }
         var v = {}, badNum = false;
@@ -307,6 +316,7 @@
         if (badNum) { card.classList.add('bad'); fb.innerHTML = '<span class="no">No entendí algún número.</span> Escribe números enteros con su signo, por ejemplo <strong>−3</strong> o <strong>5</strong>.'; return; }
         var wrong = [];
         if (chosen.abre !== e.abre) wrong.push('hacia dónde abre');
+        if (chosen.forma !== e.forma) wrong.push('si es más gorda, más flaca o igual que x²');
         if (chosen.ext !== e.ext) wrong.push('máximo o mínimo');
         if (!eqQ(v.vx, e.h) || !eqQ(v.vy, e.k)) wrong.push('el vértice');
         if (chosen.raices !== e.tipo) wrong.push('cómo son las raíces');
@@ -321,7 +331,7 @@
           return;
         }
         card.classList.add('bad'); delete done[idx]; score();
-        fb.innerHTML = '<span class="no">✗ Tienes ' + (6 - wrong.length) + ' de 6 bien.</span> Revisa: ' + wrong.join(', ') + '. Mira la gráfica y el procedimiento:' + solution();
+        fb.innerHTML = '<span class="no">✗ Tienes ' + (7 - wrong.length) + ' de 7 bien.</span> Revisa: ' + wrong.join(', ') + '. Mira la gráfica y el procedimiento:' + solution();
       }
       card.querySelector('.practice-check').addEventListener('click', check);
       card.querySelectorAll('input').forEach(function (i) { i.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') check(); }); });
@@ -350,7 +360,7 @@
       if (msg) return;
       var e = datos(form, vals), tipo = { diferentes: 'reales y diferentes (corta al eje x en dos puntos)', repetidas: 'reales y repetidas (sólo toca al eje x en el vértice)', imaginarias: 'imaginarias (no corta al eje x)' }[e.tipo];
       out.innerHTML = graph(e) + '<div class="callout" style="text-align:left; margin-top:0.8rem;"><p>f(x) = ' + fx(e) + (e.form === 'vertice' ? '' : '') +
-        '<br>Abre hacia <strong>' + e.abre + '</strong> · tiene un <strong>' + (e.a > 0 ? 'mínimo' : 'máximo') + '</strong> · vértice <strong>' + nw('V(' + qTxt(e.h) + ', ' + qTxt(e.k) + ')') + '</strong>' +
+        '<br>Abre hacia <strong>' + e.abre + '</strong> · es <strong>' + { gorda: 'más gorda que x²', flaca: 'más flaca que x²', igual: 'igual que x²' }[e.forma] + '</strong> · tiene un <strong>' + (e.a > 0 ? 'mínimo' : 'máximo') + '</strong> · vértice <strong>' + nw('V(' + qTxt(e.h) + ', ' + qTxt(e.k) + ')') + '</strong>' +
         '<br>Raíces ' + tipo + (e.form !== 'vertice' ? ' · Δ = ' + sg(e.D) : '') + ' · corta al eje y en <strong>' + nw('(0, ' + sg(e.c) + ')') + '</strong></p></div>';
     }
     document.getElementById(p + '-go').addEventListener('click', draw);

@@ -2463,3 +2463,7 @@ Registro de lo que vamos haciendo, en orden cronológico.
   diferentes, 10–15 repetidas y 35 imaginarias. Se revisaron automáticamente los 300 ejercicios.
 - Rúbricas nuevas en `materiales-fuente/rubricas-por-actividad.json` (axhcuadb, x2bxc, ax2bxc); se regeneró la guía en Word.
 - La página de a(x − h)² ahora lleva como siguiente subtema a a(x − h)² + b.
+- Los ejercicios de las tres páginas ahora preguntan también **si la parábola es más gorda, más flaca o igual que x²**
+  (7 preguntas en total) y la solución lo explica comparando |a| con 1. Para que haya parábolas «más gordas», los bancos
+  de a(x − h)² + b y de ax² + bx + c incluyen ahora funciones con a = ½ o a = −½ (las respuestas siguen siendo enteras).
+  En x² + bx + c la respuesta siempre es «igual que x²» (a = 1). Se revisaron otra vez los 300 ejercicios.
