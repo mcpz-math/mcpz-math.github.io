@@ -75,24 +75,39 @@
 
   var gid = 0;
   function graph(a, b, op, c, p, q, v) {
-    var W = 280, Hh = 250, pad = 22, id = 'vaclip' + (++gid);
+    // Escala de la página: 1 unidad = |a| cuadros en los dos ejes (como en los ejemplos resueltos).
+    var A = abs(a), pad = 24, id = 'vaclip' + (++gid);
     var x0 = Math.floor(qv(p)) - 1, x1 = Math.ceil(qv(q)) + 1;
-    while (x1 - x0 < 6) { x0--; x1++; }
-    var y0 = -2, y1 = c + 2;
-    function X(x) { return pad + (x - x0) * (W - 2 * pad) / (x1 - x0); }
-    function Y(y) { return Hh - pad - (y - y0) * (Hh - 2 * pad) / (y1 - y0); }
+    while (x1 - x0 < 4) { x0--; x1++; }
+    var y0 = -2, y1 = c + 1;
+    var U = Math.min(264 / (x1 - x0), 330 / (y1 - y0), 16 * A);         // pixeles por unidad (cuadros de 16 px si cabe)
+    while ((x1 - x0 + 1) * U <= 270) { if ((x1 - x0) % 2) x1++; else x0--; } // llenar el ancho
+    var sq = U / A;                                                      // pixeles por cuadro
+    var W = 2 * pad + U * (x1 - x0), Hh = 2 * pad + U * (y1 - y0);
+    function X(x) { return pad + (x - x0) * U; }
+    function Y(y) { return Hh - pad - (y - y0) * U; }
     function f(x) { return a * x + b; }
-    var s = '<figure class="ps-graph"><svg viewBox="0 0 ' + W + ' ' + Hh + '" width="' + W + '" height="' + Hh + '" role="img" aria-label="Gráfica de la desigualdad">';
-    s += '<g stroke="#e3e7e1" stroke-width="1">';
-    var sx = x1 - x0 > 14 ? 2 : 1, sy = y1 - y0 > 12 ? 2 : 1;
-    for (var i = x0; i <= x1; i++) s += '<line x1="' + X(i) + '" y1="' + Y(y0) + '" x2="' + X(i) + '" y2="' + Y(y1) + '"/>';
-    for (var j = y0; j <= y1; j++) s += '<line x1="' + X(x0) + '" y1="' + Y(j) + '" x2="' + X(x1) + '" y2="' + Y(j) + '"/>';
-    s += '</g><g stroke="#56604f" stroke-width="1.3"><line x1="' + X(x0) + '" y1="' + Y(0) + '" x2="' + X(x1) + '" y2="' + Y(0) + '"/>';
+    var s = '<figure class="ps-graph va-graph"><svg viewBox="0 0 ' + W.toFixed(1) + ' ' + Hh.toFixed(1) + '" width="' + Math.round(W) + '" height="' + Math.round(Hh) +
+      '" role="img" aria-label="Gráfica de la desigualdad, escala 1 unidad = ' + A + ' cuadros">';
+    s += '<g stroke="#e6e9e3" stroke-width="1">';
+    for (var k = 0; k <= (x1 - x0) * A; k++) s += '<line x1="' + (pad + k * sq) + '" y1="' + Y(y1) + '" x2="' + (pad + k * sq) + '" y2="' + Y(y0) + '"/>';
+    for (k = 0; k <= (y1 - y0) * A; k++) s += '<line x1="' + X(x0) + '" y1="' + (Y(y0) - k * sq) + '" x2="' + X(x1) + '" y2="' + (Y(y0) - k * sq) + '"/>';
+    s += '</g>';
+    if (A > 1) { // líneas más marcadas en cada unidad
+      s += '<g stroke="#c9d2c4" stroke-width="1">';
+      for (var i = x0; i <= x1; i++) s += '<line x1="' + X(i) + '" y1="' + Y(y1) + '" x2="' + X(i) + '" y2="' + Y(y0) + '"/>';
+      for (var j = y0; j <= y1; j++) s += '<line x1="' + X(x0) + '" y1="' + Y(j) + '" x2="' + X(x1) + '" y2="' + Y(j) + '"/>';
+      s += '</g>';
+    }
+    s += '<g stroke="#56604f" stroke-width="1.3"><line x1="' + X(x0) + '" y1="' + Y(0) + '" x2="' + X(x1) + '" y2="' + Y(0) + '"/>';
     if (x0 < 0 && x1 > 0) s += '<line x1="' + X(0) + '" y1="' + Y(y0) + '" x2="' + X(0) + '" y2="' + Y(y1) + '"/>';
-    s += '</g><g font-family="IBM Plex Mono, monospace" font-size="8" fill="#56604f">';
-    for (i = x0 + 1; i < x1; i++) if (i !== 0 && i % sx === 0) s += '<text x="' + X(i) + '" y="' + (Y(0) + 10) + '" text-anchor="middle">' + sg(i) + '</text>';
+    var sx = U < 16 ? 2 : 1;
+    s += '</g><g font-family="IBM Plex Mono, monospace" font-size="9" fill="#56604f">';
+    for (i = x0 + 1; i < x1; i++) if (i !== 0 && i % sx === 0) s += '<text x="' + X(i) + '" y="' + (Y(0) - 3) + '" text-anchor="middle">' + sg(i) + '</text>';
     var yx = x0 < 0 && x1 > 0 ? X(0) - 3 : X(x0) + 10;
-    for (j = y0 + 1; j < y1; j++) if (j !== 0 && j % sy === 0) s += '<text x="' + yx + '" y="' + (Y(j) + 3) + '" text-anchor="end">' + sg(j) + '</text>';
+    for (j = y0 + 1; j < y1; j++) if (j !== 0 && j % sx === 0) s += '<text x="' + yx + '" y="' + (Y(j) + 3) + '" text-anchor="end">' + sg(j) + '</text>';
+    s += '</g><text x="' + X(x0) + '" y="' + (Y(y1) - 8) + '" font-family="IBM Plex Mono, monospace" font-size="10" fill="#56604f">Escala: 1 unidad = ' + A + (A === 1 ? ' cuadro' : ' cuadros') + '</text>';
+    s += '<g>';
     s += '</g><defs><clipPath id="' + id + '"><rect x="' + X(x0) + '" y="' + Y(y1) + '" width="' + (X(x1) - X(x0)) + '" height="' + (Y(y0) - Y(y1)) + '"/></clipPath></defs>';
     s += '<g clip-path="url(#' + id + ')">';
     s += '<line x1="' + X(x0) + '" y1="' + Y(f(x0)) + '" x2="' + X(x1) + '" y2="' + Y(f(x1)) + '" stroke="#3f6b4a" stroke-width="1.4" stroke-dasharray="5 4"/>';

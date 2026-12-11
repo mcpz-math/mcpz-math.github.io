@@ -2448,3 +2448,6 @@ Registro de lo que vamos haciendo, en orden cronológico.
   y sumados den b, escribir los binomios con (ax), sacar factor común para cancelar a, igualar cada factor a cero),
   tres ejemplos resueltos (2x² + 5x + 2, 6x² − 7x − 3, 3x² − 2x − 8) con un cálculo por renglón y un recuadro de
   cuándo conviene cada forma. En la explicación de la fórmula general se puso una liga a la sección nueva.
+- Las gráficas de la práctica de valor absoluto ahora se dibujan **con escala**, como en los ejemplos de la página:
+  1 unidad = |a| cuadros en los dos ejes, con líneas más marcadas en cada unidad y la leyenda «Escala: 1 unidad = …
+  cuadros». Así los extremos fraccionarios caen justo en una línea de la cuadrícula.
