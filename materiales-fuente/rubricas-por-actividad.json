@@ -1959,7 +1959,7 @@
         "Completa el TCP sin sacar antes a como factor común, o al final no multiplica por a el número que restó dentro del paréntesis.",
         "Pierde el signo de a al sacarlo como factor común: −2x² + 8x = −2(x² + 4x).",
         "Olvida a en el discriminante (b² − 4c) o se equivoca con el signo de −4ac cuando a o c son negativos.",
-        "Divide entre 2 en lugar de entre 2a en la fórmula general, o divide sólo un término del numerador.",
+        "Al factorizar olvida el factor común a o busca números que multipliquen c y sumen b sin haber sacado a primero.",
         "Dice que abre hacia arriba cuando a es negativo, o que tiene un mínimo cuando abre hacia abajo.",
         "Dice que corta al eje y en (c, 0) o en (0, a)."
       ],
@@ -1973,7 +1973,7 @@
           ],
           "n1": "No identifica a, b y c, junta los cálculos o escribe las fórmulas sin el 2a; sus respuestas no se entienden.",
           "n23": "Escribe el vértice, Δ y las raíces, pero omite signos o paréntesis al sustituir. Contesta sin explicar.",
-          "n4": "Escribe con simbología correcta h, k, Δ, la fórmula general y el corte con el eje y, con alguna deficiencia menor, y explica cada paso.",
+          "n4": "Escribe con simbología correcta el TCP, Δ, la factorización y el corte con el eje y, con alguna deficiencia menor, y explica cada paso.",
           "n5": "Escribe y explica con notación correcta todo el análisis por diferentes medios (fórmulas, gráfica y palabras) y reconstruye el análisis de una función nueva."
         },
         {
@@ -1993,11 +1993,11 @@
           "observar": [
             "Completa el TCP: saca a como factor común de los términos con x, suma y resta el cuadrado de la mitad del coeficiente de x, multiplica por a lo que restó y escribe f(x) = a(x − h)² + k.",
             "Calcula Δ = b² − 4ac con los signos correctos, también con a o c negativos.",
-            "Aplica la fórmula general dividiendo todo el numerador entre 2a, también con raíces imaginarias."
+            "Calcula las raíces factorizando (sacando a como factor común) y, si Δ < 0, con la fórmula general."
           ],
           "n1": "Conoce las fórmulas sólo de memoria y no las aplica; confunde a, b y c.",
           "n23": "Aplica las fórmulas con coeficientes positivos; le fallan los signos negativos, el 2a o la simplificación.",
-          "n4": "Completa correctamente el TCP (con a como factor común) y aplica Δ y la fórmula general en todos los casos.",
+          "n4": "Completa correctamente el TCP (con a como factor común), aplica Δ y calcula las raíces factorizando (o con la fórmula general si Δ < 0) en todos los casos.",
           "n5": "Generaliza: completa el TCP con letras para mostrar que el vértice está en x = −b/(2a) y de ahí sale la fórmula general."
         },
         {

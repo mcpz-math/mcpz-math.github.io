@@ -233,12 +233,25 @@
     if (e.D > 0) L.push(H('Δ &gt; 0: las raíces son reales y diferentes (la parábola corta al eje x en dos puntos).'));
     else if (e.D === 0) L.push(H('Δ = 0: las raíces son reales y repetidas (la parábola sólo toca al eje x en el vértice).'));
     else L.push(H('Δ &lt; 0: las raíces son imaginarias (la parábola no corta al eje x).'));
-    if (e.form === 'x2bxc' && e.D >= 0) {
-      var r1 = -qv(e.roots[0]), r2 = -qv(e.roots[1]);
-      L.push(H('Factorizamos: buscamos dos números que multiplicados den c = ' + sg(c) + ' y sumados den b = ' + sg(b) + '.'));
-      L.push(par(r1) + ' · ' + par(r2) + ' = ' + sg(c));
-      L.push(par(r1) + ' + ' + par(r2) + ' = ' + sg(b));
-      L.push(e.D === 0 ? paren(-r1) + '² = 0' : paren(-r1) + paren(-r2) + ' = 0');
+    if (e.D >= 0) {
+      var r1 = -qv(e.roots[0]), r2 = -qv(e.roots[1]), m = Math.round(b / a), n = Math.round(c / a), fa = a === 1 ? '' : aPre(a);
+      L.push(H('Calculamos las raíces factorizando: igualamos f(x) a cero.'));
+      L.push(poly(a, b, c) + ' = 0');
+      if (a !== 1) {
+        L.push(H('Sacamos a = ' + aT(a) + ' como factor común:'));
+        L.push(fa + '(' + poly(1, m, n) + ') = 0');
+      }
+      if (n === 0 && m !== 0) {
+        L.push(H(poly(1, m, n) + ' no tiene término sin x: sacamos x como factor común.'));
+        L.push(fa + 'x' + paren(-m) + ' = 0');
+      } else {
+        L.push(H('Factorizamos ' + poly(1, m, n) + ': buscamos dos números que multiplicados den ' + sg(n) + ' y sumados den ' + sg(m) + '.'));
+        L.push(par(r1) + ' · ' + par(r2) + ' = ' + sg(n));
+        L.push(par(r1) + ' + ' + par(r2) + ' = ' + sg(m));
+        L.push(fa + (e.D === 0 ? paren(-r1) + '² = 0' : paren(-r1) + paren(-r2) + ' = 0'));
+      }
+      if (a !== 1) L.push(H('Como ' + aT(a) + ' no es cero, el producto vale cero cuando ' + (e.D === 0 ? 'el binomio vale' : 'un factor vale') + ' cero:'));
+      else L.push(H(e.D === 0 ? 'El binomio al cuadrado vale cero cuando el binomio vale cero:' : 'Un producto vale cero cuando alguno de sus factores vale cero:'));
       if (e.D === 0) { L.push(paren(-r1).replace(/[()]/g, '') + ' = 0'); L.push('x₁ = x₂ = ' + sg(-r1)); }
       else {
         L.push(paren(-r1).replace(/[()]/g, '') + ' = 0');
@@ -247,7 +260,7 @@
         L.push('x₂ = ' + sg(-r2));
       }
     } else {
-      L.push(H('Usamos la fórmula general x = ' + F(M + 'b ± √Δ', '2a') + '.'));
+      L.push(H('Con Δ negativo el trinomio no se puede factorizar con números reales; usamos la fórmula general x = ' + F(M + 'b ± √Δ', '2a') + '.'));
       L.push('x = ' + F(M + par(b) + ' ± √' + (e.D < 0 ? '(' + sg(e.D) + ')' : e.D), '2(' + aT(a) + ')'));
       var sq = Math.round(Math.sqrt(abs(e.D))), rt = e.D < 0 ? sq + 'i' : '' + sq;
       L.push('x = ' + F(sg(-b) + ' ± ' + rt, sg(2 * a)));

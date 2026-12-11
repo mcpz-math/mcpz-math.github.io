@@ -2471,3 +2471,7 @@ Registro de lo que vamos haciendo, en orden cronológico.
   (en lugar de h = −b/2a y k = f(h)): mitad del coeficiente de x, su cuadrado, sumar y restar, y llegar a a(x − h)² + k.
   En ax² + bx + c primero se saca a como factor común. Se cambiaron la explicación, el ejemplo resuelto, «Para recordar»,
   la solución de los 200 ejercicios, las tarjetas del tema 5 y las rúbricas (con la guía en Word regenerada).
+- En f(x) = ax² + bx + c las **raíces se calculan factorizando**: igualar a cero, sacar a como factor común y factorizar el
+  trinomio x² + mx + n (dos números que multiplicados den n y sumados den m); si no hay término sin x se saca x como factor
+  común. Sólo cuando Δ < 0 se usa la fórmula general. Se cambiaron la explicación, el ejemplo resuelto, «Para recordar»,
+  la solución de los ejercicios (también en x² + bx + c) y la rúbrica.
