@@ -2433,3 +2433,11 @@ Registro de lo que vamos haciendo, en orden cronológico.
   El paso 3 de la lista dice «si hay fracciones, multiplica en cruz». Se regeneró la voz.
 - En `tema-01-cramer.html` se quitó la Serie 2 (10 sistemas sin respuesta), a pedido de Carmen. La práctica con
   revisión automática pasó a llamarse «Serie 2».
+
+## 2026-12-11 (valor absoluto: banco de 100 desigualdades)
+- En `matematicas-3/tema-03-valor-absoluto.html` se agregó la sección **Ejercicios · Práctica con revisión automática**
+  (antes de Tareas): 10 desigualdades |ax + b| &lt; c, ≤, &gt;, ≥ al azar de un banco de **100** (25 de cada signo).
+  El alumno escribe los extremos x₁ y x₂ (con casillas de numerador y denominador, sin diagonal) y elige la forma de la
+  solución. Al oprimir **Comprobar** aparece la gráfica (recta punteada, la «V», la horizontal y = c y la solución en el
+  eje x) y la solución paso a paso con el método gráfico de la página. Programa nuevo: `assets/practica-valor-absoluto.js`.
+  Se revisaron automáticamente los 100 ejercicios.
