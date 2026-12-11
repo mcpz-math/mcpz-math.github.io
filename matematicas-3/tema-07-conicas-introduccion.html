@@ -188,6 +188,116 @@
        <strong>dos rectas</strong> que se cruzan. En este curso trabajaremos con las cónicas “de verdad” (no degeneradas).</p>
   </div>
 
+  <!-- 7. Excentricidad -->
+  <p class="section-label" id="excentricidad">La excentricidad</p>
+  <div class="prose">
+    <p>Además de mirar A y C, hay un <strong>número</strong> que dice qué cónica es y qué forma tiene: la <strong>excentricidad</strong>,
+       que se escribe con la letra <strong>e</strong>. Mide qué tanto se <strong>aleja la cónica de ser una circunferencia</strong>:
+       mientras más grande es e, más alargada o más abierta es la curva.</p>
+  </div>
+
+  <div class="example-box">
+    <h2>¿Qué es?</h2>
+    <p>Toda cónica (menos la circunferencia) tiene un punto llamado <strong>foco</strong> y una recta llamada <strong>directriz</strong>.
+       Para <strong>cualquier punto P</strong> de la curva, la distancia de P al foco dividida entre la distancia de P a la directriz
+       da siempre el <strong>mismo número</strong>: ese número es la excentricidad.</p>
+    <span class="eq">e = <span class="frac frac-inline"><span class="num">distancia de P al foco</span><span class="den">distancia de P a la directriz</span></span></span>
+    <p style="margin-top:1rem;">Si e = 1, P está a la misma distancia del foco que de la directriz (así se definió la
+       <a href="tema-08-parabola.html">parábola</a>). Si e &lt; 1, P está más cerca del foco; si e &gt; 1, más cerca de la directriz.</p>
+  </div>
+
+  <div class="example-box">
+    <h2>¿Cómo se calcula?</h2>
+    <p>En la práctica se usa una fórmula más sencilla, con las distancias que se miden desde el <strong>centro</strong> de la cónica:</p>
+    <span class="eq">e = <span class="frac frac-inline"><span class="num">c</span><span class="den">a</span></span></span>
+    <ul class="def-list" style="margin-top:1rem;">
+      <li><strong>c</strong> es la distancia del centro a cada <strong>foco</strong>.</li>
+      <li><strong>a</strong> es la distancia del centro a cada <strong>vértice</strong> (el semieje mayor en la elipse, el semieje transverso en la hipérbola).</li>
+      <li>En la <strong>elipse</strong>: c² = a² − b², así que c es <strong>menor</strong> que a.</li>
+      <li>En la <strong>hipérbola</strong>: c² = a² + b², así que c es <strong>mayor</strong> que a.</li>
+      <li>En la <strong>circunferencia</strong> los focos están en el centro: c = 0 (y a es el radio).</li>
+      <li>La <strong>parábola</strong> no tiene centro: por su definición, siempre <strong>e = 1</strong>.</li>
+    </ul>
+  </div>
+
+  <p class="section-label no-caps">¿Qué cónica determina cada valor de e?</p>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr><th>Valor de la excentricidad</th><th>Por qué</th><th>Cónica</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>e = 0</strong></td><td>c = 0: los focos están en el centro</td><td><strong>Circunferencia</strong></td></tr>
+        <tr><td><strong>0 &lt; e &lt; 1</strong></td><td>c &lt; a</td><td><strong>Elipse</strong> (cerca de 0 casi redonda; cerca de 1 muy alargada)</td></tr>
+        <tr><td><strong>e = 1</strong></td><td>distancia al foco = distancia a la directriz</td><td><strong>Parábola</strong></td></tr>
+        <tr><td><strong>e &gt; 1</strong></td><td>c &gt; a</td><td><strong>Hipérbola</strong> (mientras más grande, más abiertas las ramas)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <style>
+    .exc-lab { text-align: center; }
+    .exc-lab svg { width: 100%; max-width: 420px; height: auto; background: #fff; border: 1px solid #c3dba3; border-radius: 8px; }
+    .exc-lab input[type=range] { width: 100%; max-width: 420px; accent-color: #14301f; }
+    .exc-lab .exc-out { font-family: 'IBM Plex Mono', monospace; font-size: 1.05rem; color: var(--forest); margin: 0.4rem 0; }
+  </style>
+  <div class="example-box exc-lab">
+    <h2>Prueba tú: mueve la excentricidad</h2>
+    <p>Todas las curvas que verás comparten el mismo <strong>foco F</strong> y el mismo <strong>vértice V</strong>. Mueve la barra y observa cómo la
+       circunferencia se alarga en elipse, se abre en parábola y luego en hipérbola (de la hipérbola sólo se ve la rama que está cerca del foco; la otra queda fuera del dibujo).</p>
+    <svg id="exc-svg" viewBox="0 0 420 300" role="img" aria-label="Cónica con foco y vértice fijos; su forma cambia con la excentricidad"></svg>
+    <div class="exc-out" id="exc-out"></div>
+    <input type="range" id="exc-e" min="0" max="2.5" step="0.05" value="0.6" aria-label="Valor de la excentricidad">
+    <p style="font-size:0.82rem; color:var(--ink-soft);">Atajos:
+      <button type="button" class="pg-btn" data-e="0">e = 0</button>
+      <button type="button" class="pg-btn" data-e="0.6">e = 0.6</button>
+      <button type="button" class="pg-btn" data-e="1">e = 1</button>
+      <button type="button" class="pg-btn" data-e="1.5">e = 1.5</button></p>
+  </div>
+
+  <p class="section-label no-caps">Ejemplos: calcular la excentricidad</p>
+  <div class="example-box">
+    <h2>Ejemplo 6: una elipse</h2>
+    <span class="eq"><span class="frac frac-inline"><span class="num">x²</span><span class="den">25</span></span> + <span class="frac frac-inline"><span class="num">y²</span><span class="den">9</span></span> = 1</span>
+    <p style="margin-top:1rem;">a² = 25 y b² = 9 (el número mayor es a²). En la elipse c² = a² − b²:</p>
+    <span class="calc">
+      <span>c² = 25 − 9</span>
+      <span>c² = 16</span>
+      <span>c = 4</span>
+      <span>a = 5</span>
+      <span>e = <span class="frac frac-inline"><span class="num">c</span><span class="den">a</span></span></span>
+      <span>e = <span class="frac frac-inline"><span class="num">4</span><span class="den">5</span></span></span>
+      <span>e = 0.8</span>
+    </span>
+    <p>Como 0 &lt; 0.8 &lt; 1, es una <strong>elipse</strong>, bastante alargada (0.8 está cerca de 1).</p>
+  </div>
+
+  <div class="example-box">
+    <h2>Ejemplo 7: una hipérbola</h2>
+    <span class="eq"><span class="frac frac-inline"><span class="num">x²</span><span class="den">16</span></span> − <span class="frac frac-inline"><span class="num">y²</span><span class="den">9</span></span> = 1</span>
+    <p style="margin-top:1rem;">a² = 16 (el que va con signo +) y b² = 9. En la hipérbola c² = a² + b²:</p>
+    <span class="calc">
+      <span>c² = 16 + 9</span>
+      <span>c² = 25</span>
+      <span>c = 5</span>
+      <span>a = 4</span>
+      <span>e = <span class="frac frac-inline"><span class="num">c</span><span class="den">a</span></span></span>
+      <span>e = <span class="frac frac-inline"><span class="num">5</span><span class="den">4</span></span></span>
+      <span>e = 1.25</span>
+    </span>
+    <p>Como 1.25 &gt; 1, es una <strong>hipérbola</strong>.</p>
+  </div>
+
+  <div class="example-box">
+    <h2>Ejemplo 8: circunferencia y parábola</h2>
+    <p>En <strong>x² + y² = 9</strong> los focos están en el centro, así que c = 0 y a = r = 3:</p>
+    <span class="calc">
+      <span>e = <span class="frac frac-inline"><span class="num">0</span><span class="den">3</span></span></span>
+      <span>e = 0</span>
+    </span>
+    <p>e = 0: <strong>circunferencia</strong>. En cambio, en <strong>y² = 8x</strong> (una parábola) no hay nada que calcular:
+       todos sus puntos están a la misma distancia del foco y de la directriz, así que <strong>e = 1</strong>.</p>
+  </div>
   <!-- 8. Ejercicios -->
   <p class="section-label" id="ejercicios-conicas">Ejercicios: ¿qué cónica es?</p>
   <div class="callout">
@@ -213,6 +323,7 @@
       <li><strong>B = 0, A y C del mismo signo y A ≠ C</strong> → elipse.</li>
       <li><strong>B = 0, A y C de signos contrarios</strong> → hipérbola.</li>
       <li><strong>B = 0 y A = 0 o C = 0</strong> (no los dos) → parábola.</li>
+      <li><strong>Excentricidad e = <span class="frac frac-inline"><span class="num">c</span><span class="den">a</span></span></strong>: e = 0 circunferencia; 0 &lt; e &lt; 1 elipse; e = 1 parábola; e &gt; 1 hipérbola.</li>
     </ul>
   </div>
 
@@ -276,6 +387,51 @@
     DTI. Maria del Carmen Pérez Zarate · Matemáticas · IEMS
   </footer>
 
+  <script>
+  // Laboratorio de excentricidad: foco F en el origen, vértice V a 1 unidad; r = (1 + e) / (1 + e cos θ)
+  (function () {
+    var svg = document.getElementById('exc-svg'), rng = document.getElementById('exc-e'), out = document.getElementById('exc-out');
+    if (!svg) return;
+    var S = 34, OX = 290, OY = 150;   // 1 unidad = 34 px; el foco queda en (290, 150)
+    function X(x) { return (OX + x * S).toFixed(1); }
+    function Y(y) { return (OY - y * S).toFixed(1); }
+    function draw() {
+      var e = parseFloat(rng.value), s = '', i, x;
+      s += '<defs><clipPath id="exc-clip"><rect x="0" y="0" width="420" height="300"/></clipPath></defs><g stroke="#e3e8df" stroke-width="1">';
+      for (i = -9; i <= 4; i++) s += '<line x1="' + X(i) + '" y1="0" x2="' + X(i) + '" y2="300"/>';
+      for (i = -5; i <= 5; i++) s += '<line x1="0" y1="' + Y(i) + '" x2="420" y2="' + Y(i) + '"/>';
+      s += '</g><line x1="0" y1="' + Y(0) + '" x2="420" y2="' + Y(0) + '" stroke="#56604f" stroke-width="1.2"/>';
+      if (e > 0) {
+        var d = (1 + e) / e;   // directriz x = d
+        if (d * S < 130) s += '<line x1="' + X(d) + '" y1="0" x2="' + X(d) + '" y2="300" stroke="#d9650b" stroke-width="2" stroke-dasharray="6 4"/>' +
+          '<text x="' + (+X(d) - 4) + '" y="16" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#d9650b">directriz</text>';
+      }
+      var pts = [], th, r, seg = [], paths = [];
+      for (i = 0; i <= 720; i++) {
+        th = Math.PI * (i / 360);
+        var den = 1 + e * Math.cos(th);
+        if (den <= 0.004) { if (seg.length) { paths.push(seg); seg = []; } continue; }
+        r = (1 + e) / den; if (r > 40) { if (seg.length) { paths.push(seg); seg = []; } continue; }
+        seg.push(X(r * Math.cos(th)) + ' ' + Y(r * Math.sin(th)));
+      }
+      if (seg.length) paths.push(seg);
+      // une el final con el principio si la curva es cerrada
+      if (e < 1 && paths.length === 1) paths[0].push(paths[0][0]);
+      paths.forEach(function (p) { s += '<path d="M' + p.join(' L') + '" fill="none" stroke="#14301f" stroke-width="2.8" clip-path="url(#exc-clip)"/>'; });
+      s += '<circle cx="' + X(0) + '" cy="' + Y(0) + '" r="5" fill="#c4e86b" stroke="#14301f" stroke-width="1.5"/>';
+      s += '<circle cx="' + X(1) + '" cy="' + Y(0) + '" r="4" fill="#14301f"/>';
+      s += '<g font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="#14301f" stroke="#fff" stroke-width="3" paint-order="stroke">' +
+           '<text x="' + X(0) + '" y="' + (+Y(0) - 10) + '" text-anchor="middle">F</text><text x="' + (+X(1) + 6) + '" y="' + (+Y(0) + 16) + '">V</text></g>';
+      svg.innerHTML = s;
+      var nom = e === 0 ? 'circunferencia' : e < 1 ? 'elipse' : e === 1 ? 'parábola' : 'hipérbola';
+      var rel = e === 0 ? 'e = 0' : e < 1 ? '0 < e < 1' : e === 1 ? 'e = 1' : 'e > 1';
+      out.textContent = 'e = ' + e.toFixed(2) + '  →  ' + rel + ': ' + nom;
+    }
+    rng.addEventListener('input', draw);
+    document.querySelectorAll('.exc-lab [data-e]').forEach(function (b) { b.addEventListener('click', function () { rng.value = b.dataset.e; draw(); }); });
+    draw();
+  })();
+  </script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="../assets/practica-tarjetas.js?v=20261030r"></script>
   <script>

@@ -2487,3 +2487,7 @@ Registro de lo que vamos haciendo, en orden cronológico.
   (un cálculo por renglón), con liga a «Binomio al cuadrado y TCP» (tema 6) para repasar.
 - Parábola, ecuación general: los pasos 3 y 4 (completar el cuadrado y binomio al cuadrado) y el ejemplo 14 llevan ligas
   de repaso a «Completar el trinomio cuadrado perfecto» y a «Binomio al cuadrado y TCP» (tema 6).
+- Matemáticas 3, introducción a las cónicas: nueva sección **La excentricidad** (qué es: razón distancia al foco / distancia
+  a la directriz; cómo se calcula: e = c/a con c² = a² − b² en la elipse y c² = a² + b² en la hipérbola; tabla e = 0
+  circunferencia, 0 < e < 1 elipse, e = 1 parábola, e > 1 hipérbola), gráfica interactiva con una barra para mover e,
+  tres ejemplos resueltos y un renglón en el resumen.
