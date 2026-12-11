@@ -2491,3 +2491,7 @@ Registro de lo que vamos haciendo, en orden cronológico.
   a la directriz; cómo se calcula: e = c/a con c² = a² − b² en la elipse y c² = a² + b² en la hipérbola; tabla e = 0
   circunferencia, 0 < e < 1 elipse, e = 1 parábola, e > 1 hipérbola), gráfica interactiva con una barra para mover e,
   tres ejemplos resueltos y un renglón en el resumen.
+- **Ligas de repaso en todos los cursos** (Matemáticas 1 a 4): en 38 páginas, la primera vez que la explicación usa algo
+  de un tema anterior (números enteros, ecuaciones de primer grado, fracciones, distancia, punto medio, intervalos,
+  funciones, binomio al cuadrado, completar el TCP, factorizar, dominio y rango…), esa palabra lleva liga a ese tema
+  (57 ligas). No se agregan en títulos, fórmulas, ejercicios ni rúbricas, ni donde la página ya tenía liga a ese tema.
