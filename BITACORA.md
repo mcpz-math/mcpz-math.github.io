@@ -2480,3 +2480,6 @@ Registro de lo que vamos haciendo, en orden cronológico.
 - En f(x) = a(x − h)² + b las **raíces reales también se calculan factorizando** la forma desarrollada (sacar a como factor
   común y buscar los dos números, o sacar x si no hay término sin x). Cuando a y b tienen el mismo signo (raíces imaginarias)
   se despeja el paréntesis. Se cambiaron el ejemplo, «Para recordar», la solución de los 100 ejercicios y la rúbrica.
+- Matemáticas 3, tema 8 (parábola con vértice en (h, k)): **todos los ejercicios piden además la ecuación general**
+  (desarrollar, igualar a cero y juntar los números, p. ej. y² − 4y − 8x − 4 = 0). La revisión acepta los términos en
+  cualquier orden (o la ecuación multiplicada por −1) y la solución lo muestra paso a paso. Se probaron los 100 ejercicios.

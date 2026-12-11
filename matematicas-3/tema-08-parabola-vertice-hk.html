@@ -154,7 +154,8 @@
        (o la tecla Enter) y la página te dirá si es correcta. Hay ejercicios de encontrar el <strong>vértice</strong>, hacia dónde
        abre y cuánto vale <strong>p</strong>; de encontrar el <strong>foco y la directriz</strong>; de encontrar el <strong>eje de simetría</strong>
        y el <strong>lado recto</strong> con sus extremos; y de escribir la <strong>ecuación</strong> a partir del vértice y el foco, del foco y la
-       directriz, o del vértice y la directriz. Al comprobar, la página te muestra la <strong>gráfica</strong> de la parábola.</p>
+       directriz, o del vértice y la directriz. En <strong>todos</strong> escribe además la <strong>ecuación general</strong>: desarrolla la ecuación,
+       pásala toda al lado izquierdo y junta los números (por ejemplo <strong>y² − 4y − 8x − 4 = 0</strong>; repasa la <a href="tema-08-parabola-ecuacion-general.html">ecuación general</a>). Al comprobar, la página te muestra la <strong>gráfica</strong> de la parábola.</p>
     <p>Las casillas llevan <strong>números enteros</strong>; para el signo menos usa el guion <strong>-</strong> o el botón <strong>−</strong>.
        La ecuación se escribe así: <strong>(y − 2)² = 8(x + 1)</strong> o <strong>(x + 3)² = −16(y − 1)</strong> (usa los botones que están
        debajo de la casilla, o ^2 para el exponente).</p>
@@ -289,6 +290,52 @@
       return { sq: A.v, cSq: A.c, lin: B.v, cLin: B.c, k: B.k };
     }
 
+    // ---- ecuación general: coeficientes {x2, y2, x, y, c} con todo igualado a cero ----
+    function genCoef(I) {
+      var g = { x2: 0, y2: 0, x: 0, y: 0, c: 0 }, P4 = 4 * I.p;
+      g[I.sq + '2'] = 1; g[I.sq] = -2 * I.cSq; g[I.lin] = -P4; g.c = I.cSq * I.cSq + P4 * I.cLin;
+      return g;
+    }
+    function terms(list) {   // [[coef, 'y²'], …] → «y² − 4y − 8x − 4»
+      var s = '';
+      list.forEach(function (q) {
+        var n = q[0], v = q[1]; if (n === 0) return;
+        var body = (v && Math.abs(n) === 1 ? '' : Math.abs(n)) + v;
+        s += s ? (n < 0 ? ' − ' : ' + ') + body : (n < 0 ? M : '') + body;
+      });
+      return s || '0';
+    }
+    function genTxt(I) { var g = genCoef(I); return terms([[1, I.sq + '²'], [g[I.sq], I.sq], [g[I.lin], I.lin], [g.c, '']]) + ' = 0'; }
+    function leeGen(s) {
+      s = String(s).replace(/[−–—]/g, '-').replace(/²/g, '^2').replace(/[·\s*]/g, '').toLowerCase();
+      var parts = s.split('='); if (parts.length !== 2) return null;
+      var g = { x2: 0, y2: 0, x: 0, y: 0, c: 0 }, ok = true;
+      [[parts[0], 1], [parts[1], -1]].forEach(function (side) {
+        var str = side[0]; if (!str) { ok = false; return; }
+        if (!/^[+-]/.test(str)) str = '+' + str;
+        var re = /([+-])(\d*)(x\^2|y\^2|x|y)?/g, m, used = 0;
+        while ((m = re.exec(str)) && m[0] !== '') {
+          used += m[0].length;
+          if (!m[2] && !m[3]) { ok = false; return; }
+          var n = (m[2] === '' ? 1 : parseInt(m[2], 10)) * (m[1] === '-' ? -1 : 1) * side[1];
+          g[m[3] ? m[3].replace('^2', '2') : 'c'] += n;
+        }
+        if (used !== str.length) ok = false;
+      });
+      return ok ? g : null;
+    }
+    function mismaGen(a, b) {   // igual o multiplicada por −1
+      var ks = ['x2', 'y2', 'x', 'y', 'c'];
+      return [1, -1].some(function (f) { return ks.every(function (k) { return a[k] === f * b[k]; }); });
+    }
+    function solGen(I) {
+      var c = I.cSq, P4 = 4 * I.p, g = genCoef(I);
+      return '<strong>Ecuación general: desarrolla el binomio y distribuye el ' + sg(P4) + ':</strong><br>' + ecu(I) +
+        '<br>' + terms([[1, I.sq + '²'], [-2 * c, I.sq], [c * c, '']]) + ' = ' + terms([[P4, I.lin], [-P4 * I.cLin, '']]) +
+        '<br><strong>Pasa todo al lado izquierdo, para que quede igualada a cero:</strong><br>' + terms([[1, I.sq + '²'], [-2 * c, I.sq], [c * c, ''], [-P4, I.lin], [P4 * I.cLin, '']]) + ' = 0' +
+        '<br><strong>Junta los números:</strong><br><strong>' + genTxt(I) + '</strong>';
+    }
+
     // ---- gráfica de la parábola (se muestra al comprobar, arriba de la solución) ----
     var nSvg = 0;
     function grafica(I) {
@@ -388,6 +435,13 @@
       for (i = 0; i < items.length; i++) {
         it = items[i];
         if (it.opt) { if (!ctx.chosen[it.opt]) return { msg: it.falta }; continue; }
+        if (it.gen) {
+          raw = ctx.inp[it.gen].value.trim();
+          if (!raw) return { msg: 'Escribe la ecuación general antes de comprobar.' };
+          vals[it.gen] = leeGen(raw);
+          if (!vals[it.gen]) return { bad: true, msg: '<span class="no">No pude leer tu ecuación general.</span> Escríbela así: <strong>y² − 4y − 8x − 4 = 0</strong> (puedes usar los botones de abajo, o ^2 para el exponente).' };
+          continue;
+        }
         if (it.eq) {
           raw = ctx.inp[it.eq].value.trim();
           if (!raw) return { msg: 'Escribe la ecuación antes de comprobar.' };
@@ -406,6 +460,7 @@
       items.forEach(function (it, i) {
         var bien, hint = it.hint;
         if (it.opt) bien = ctx.chosen[it.opt] === it.ans;
+        else if (it.gen) bien = mismaGen(vals[it.gen], genCoef(it.I));
         else if (it.eq) {
           var q = vals[it.eq], I = it.I;
           if (q.sq !== I.sq || q.lin !== I.lin) { bien = false; hint = 'La letra que va al cuadrado no es correcta: si el eje es horizontal va (y − k)² = 4p(x − h); si es vertical va (x − h)² = 4p(y − k).'; }
@@ -489,6 +544,11 @@
                 '<br><strong>La directriz es ' + I.dv + ' = ' + (I.horiz ? 'h' : 'k') + ' − p:</strong><br>' + sg(vC2) + ' − p = ' + sg(I.d) + '<br>−p = ' + sg(I.d) + ' − ' + pr(vC2) + '<br>−p = ' + sg(I.d - vC2) + '<br>p = ' + sg(I.p) +
                 ' (abre hacia ' + DIRS[I.dir] + ')<br>4p = ' + sg(4 * I.p) + '<br>' + solSust(I);
         }
+        body += ask(e.t >= 'D' ? 'Escribe también la ecuación general' : 'Escribe la ecuación general') +
+                fila('<span class="eq">General:</span>' + h.inputHTML('gg', 'Ecuación general de la parábola, ejercicio ' + n, 'flex:1 1 11rem; min-width:0;')) +
+                h.keysHTML(['x', 'y', '²', '+', M, '=', '0'], 'gg');
+        items.push({ gen: 'gg', I: I, hint: 'Ecuación general: desarrolla el binomio al cuadrado, distribuye el 4p, pasa todo al lado izquierdo y junta los números.' });
+        sol += '<br>' + solGen(I);
         return { head: head, body: body, check: function (ctx) { return revisa(ctx, items); }, sol: grafica(I) + sol };
       }
     });
