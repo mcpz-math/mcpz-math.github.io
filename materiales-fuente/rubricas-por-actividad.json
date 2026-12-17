@@ -4277,6 +4277,79 @@
       ]
     },
     {
+      "id": "funclineal3",
+      "titulo": "Matemáticas 3 · Tema 4 · Función lineal",
+      "file": "matematicas-3/tema-04-lineal.html",
+      "ocurrencia": 0,
+      "evidencia": [
+        "La tabla de la Actividad 1 completa y la gráfica de f(x) = 2x − 1 en hoja cuadriculada.",
+        "Las funciones de la Actividad 2 con m, b, cortes con los ejes, gráfica y si crecen o decrecen.",
+        "Las funciones de la Actividad 3 obtenidas a partir de dos puntos, con su comprobación.",
+        "Los problemas de la Actividad 4 con la variable definida, la función, la respuesta con unidades y la gráfica.",
+        "Los ejercicios con revisión automática resueltos en el cuaderno, con su procedimiento."
+      ],
+      "errores": [
+        "En f(x) = 5 − 3x toma m = 5 y b = −3 (confunde la pendiente con el número que va primero).",
+        "Evalúa f(−2) = 3(−2) − 1 como −6 + 1 o pierde el signo del producto.",
+        "Grafica la pendiente al revés: avanza lo que debía subir, o sube cuando m es negativa.",
+        "Al resolver mx + b = 0 deja x = b ÷ m sin cambiar el signo.",
+        "En la pendiente con dos puntos resta las y en un orden y las x en el otro.",
+        "En los problemas confunde el valor inicial (b) con lo que cambia por unidad (m)."
+      ],
+      "rows": [
+        { "id": "COM",
+          "observar": [
+            "Escribe la función con la notación f(x) = mx + b y los cortes con los ejes como puntos.",
+            "Rotula su gráfica (ejes, escala, puntos de corte y la función).",
+            "Usa el vocabulario adecuado (pendiente, ordenada al origen, raíz, creciente, decreciente, dominio, rango)."
+          ],
+          "n1": "Escribe números sueltos sin decir qué son; su gráfica no tiene ejes ni escala y casi no usa vocabulario matemático.",
+          "n23": "Escribe algunas funciones y puntos con notación correcta, pero omite los cortes, el dominio o el rango, no rotula la gráfica o usa poco el vocabulario.",
+          "n4": "Presenta con claridad la función, la tabla, los cortes, la gráfica rotulada, el dominio y el rango con el vocabulario adecuado; puede tener una omisión menor.",
+          "n5": "Expresa la función lineal por diferentes medios (situación, tabla, expresión y gráfica) y explica cómo se reconocen m y b en cada uno." },
+        { "id": "REP_GEO",
+          "observar": [
+            "Grafica la recta con la tabla, con los cortes o con la ordenada y la pendiente (avanza y sube o baja).",
+            "Lee en una gráfica la ordenada al origen y la pendiente.",
+            "Relaciona la inclinación de la recta con el signo de m (sube o baja)."
+          ],
+          "n1": "Marca puntos sueltos que no forman una recta o confunde el eje x con el eje y.",
+          "n23": "Grafica bien con pendientes enteras y positivas, pero se equivoca con pendientes negativas o fraccionarias, o al leer la pendiente en una gráfica.",
+          "n4": "Grafica correctamente cualquier función lineal, lee m y b en una gráfica e interpreta en ella los cortes y si crece o decrece.",
+          "n5": "Integra las representaciones: a partir de la gráfica escribe la función y predice cómo cambia la recta al cambiar m o b (incluido m = 0, la función constante)." },
+        { "id": "REP_ALG",
+          "observar": [
+            "Identifica m y b en la expresión, aunque los términos estén en otro orden (f(x) = 5 − 3x).",
+            "Evalúa la función y resuelve mx + b = 0 con un cálculo por renglón.",
+            "Obtiene m y b a partir de dos puntos y comprueba con el otro punto."
+          ],
+          "n1": "No distingue m de b o sustituye en el lugar equivocado.",
+          "n23": "Evalúa la función e identifica m y b en casos directos, pero falla al despejar, con los signos o al calcular la pendiente con números negativos.",
+          "n4": "Evalúa, encuentra los cortes con los ejes y obtiene la función a partir de dos puntos sin errores, un paso por renglón.",
+          "n5": "Dota de significado: explica que m es lo que cambia y por cada unidad que aumenta x, que b es el valor inicial, y por qué el corte con el eje x se obtiene igualando a cero." },
+        { "id": "MOD",
+          "observar": [
+            "En la Actividad 4 dice qué representa x y qué representa f(x).",
+            "Escribe la función de la situación (valor inicial y cambio por unidad) y la usa para responder.",
+            "Revisa que la respuesta tenga unidades y sea razonable en el contexto."
+          ],
+          "n1": "Opera con los números del enunciado sin decir qué es x ni plantear una función.",
+          "n23": "Plantea la función en situaciones donde algo aumenta, pero confunde el valor inicial con el cambio, no plantea bien cuando algo disminuye o no revisa su respuesta.",
+          "n45": "Define la variable, plantea la función (también cuando algo disminuye), responde con unidades y revisa que los valores sean razonables en la situación." },
+        { "id": "ARG",
+          "observar": [
+            "Justifica por qué la función es creciente o decreciente.",
+            "Comprueba la función sustituyendo los puntos o los datos del problema.",
+            "Explica por qué la función lineal sí es función (prueba de la recta vertical)."
+          ],
+          "n1": "Defiende su respuesta con «así se hace» o «así se ve», sin señalar nada.",
+          "n2": "Explica con sus palabras («la recta va para arriba»), con pocos términos matemáticos.",
+          "n3": "Valida con ejemplos: evalúa varios valores de x para mostrar que la función crece o que pasa por los puntos.",
+          "n4": "Explica la estructura del argumento: como m es positiva (hipótesis), al aumentar x aumenta f(x) y la función es creciente (conclusión).",
+          "n5": "Generaliza: explica para cualquier m ≠ 0 por qué la recta corta una sola vez a cada eje y por qué el rango son todos los reales, y distingue probar con valores de justificar para todos." }
+      ]
+    },
+    {
       "id": "xcuadrada",
       "titulo": "Matemáticas 3 · Tema 5 · La función f(x) = x²",
       "file": "matematicas-3/tema-05-x-cuadrada.html",

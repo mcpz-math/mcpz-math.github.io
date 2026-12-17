@@ -2500,3 +2500,17 @@ Registro de lo que vamos haciendo, en orden cronológico.
 - Resaltados: en elipse e hipérbola con centro en (h, k), «lo que no cambia al mover la cónica» (ejes, distancia focal,
   lado recto y excentricidad) va en negritas dentro de un recuadro; en la introducción a las cónicas, la frase sobre
   e = 1, e < 1 y e > 1 va en negritas.
+
+## 2026-12-17 (Matemáticas 3 · Tema 4: ejercicios de definición y función lineal)
+- **Definición y prueba de la recta vertical**: nueva sección «Ejercicios · ¿Función o relación?» con revisión
+  automática (10 al azar de un banco de más de 100): pares ordenados, tablas, diagramas sagitales, gráficas
+  (prueba de la recta vertical), situaciones y expresiones algebraicas. En pares, tablas y diagramas, si es
+  relación, el alumno escribe además el elemento con más de una imagen. Código en
+  `assets/practica-funcion-o-relacion.js`.
+- **Nueva página `matematicas-3/tema-04-lineal.html` (La función lineal f(x) = mx + b)**: para empezar, definición
+  y casos especiales (constante, identidad, pasa por el origen), tabla de valores, gráfica, controles para mover
+  m y b, por qué es función, características, 4 ejemplos resueltos (un cálculo por renglón), Actividades 2 a 4 con
+  respuestas, 100 ejercicios con revisión automática y rúbrica con la matriz de niveles (entrada `funclineal3`
+  en `materiales-fuente/rubricas-por-actividad.json`; se regeneraron las rúbricas y la guía en Word).
+- La función constante ahora lleva a la función lineal («Siguiente subtema») y el bloque «Lineal» del Tema 4 ya
+  está activo.
