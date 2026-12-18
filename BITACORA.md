@@ -2602,3 +2602,8 @@ Registro de lo que vamos haciendo, en orden cronológico.
   Logarítmica: lo de adentro > 0 (incluye casos donde el signo se voltea) y rango (−∞, ∞).
 - Proporciones directas: la sección 3 ahora es el «Teorema de las proporciones» (producto de extremos = producto de medios);
   los ejemplos ya no usan tablas: muestran la proporción y su solución. Las soluciones de los problemas empiezan con la proporción.
+
+## 2026-12-18 (Proporciones: sólo problemas y cómo acomodar los datos)
+- Proporciones directas: el banco de 300 ahora es sólo de problemas (12 situaciones, 25 de cada una, la mitad pregunta al revés).
+- Directas e inversas: se explica cómo acomodar los datos (directa: mismo orden en las dos razones; inversa: una razón volteada)
+  antes de aplicar el teorema; los ejemplos y las soluciones empiezan con la proporción.
