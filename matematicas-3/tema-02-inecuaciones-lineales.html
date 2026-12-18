@@ -61,6 +61,34 @@
     <p>En el extremo de −∞ o ∞, siempre va abierto, es decir, paréntesis redondo.</p>
   </div>
 
+  <p class="section-label" id="ejercicios-in">Ejercicios · Práctica con revisión automática</p>
+  <div class="callout">
+    <div class="k">Instrucciones</div>
+    <p>Resuelve cada inecuación en tu cuaderno, escribiendo un cálculo por renglón. Después escribe el
+       extremo <strong>x₀</strong> de la solución, elige la forma del <strong>intervalo</strong> y oprime
+       <strong>Comprobar</strong>: aparecerá la solución en la recta numérica y el procedimiento paso a paso
+       para que revises tu trabajo.</p>
+    <p>Si el extremo es fracción, escribe el numerador en la casilla de arriba y el denominador en la de abajo
+       (el signo menos va en el numerador). Si es entero, deja vacía la casilla de abajo.</p>
+    <p>¡Cuidado! Si divides o multiplicas entre un número <strong>negativo</strong>, el signo de la desigualdad
+       <strong>se invierte</strong>.</p>
+    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>300</strong>. Cuando termines,
+       oprime <strong>Otros 10 ejercicios</strong> para volver a intentar con ejercicios diferentes.</p>
+  </div>
+
+  <div class="practice-grid" id="in-grid"></div>
+  <p class="practice-score" id="in-score"></p>
+  <p style="text-align:center; margin:-1.6rem 0 2.5rem;">
+    <button type="button" class="pg-btn" id="in-new">Otros 10 ejercicios (volver a intentar)</button>
+  </p>
+
+  <script src="../assets/practica-inecuaciones.js?v=20261218"></script>
+  <script>
+    // Banco de 300 inecuaciones (siempre las mismas), de menor a mayor dificultad, 60 de cada tipo:
+    // ax + b op c (a positivo) · ax + b op c (a negativo) · ax + b op cx + d · k(ax + b) op cx + d · con solución fraccionaria.
+    practiceIneq({ prefix: 'in', anchorId: 'ejercicios-in' });
+  </script>
+
   <div class="page-next">
     <span class="lbl">Siguiente tema</span>
     <a href="tema-03-valor-absoluto.html">Valor absoluto →</a>

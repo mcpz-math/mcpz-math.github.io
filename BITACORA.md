@@ -2526,3 +2526,12 @@ Registro de lo que vamos haciendo, en orden cronológico.
 - Método de sustitución: se agregaron sistemas en los que ningún coeficiente es 1 ni −1 (se despeja
   con fracción y se multiplica toda la ecuación por el denominador); de cada 10 al azar, al menos 3
   son de este tipo.
+
+## 2026-12-18 (sistemas sin coeficiente 1 en todos los métodos; práctica de inecuaciones)
+- Igualación, suma y resta, Cramer y método gráfico: igual que en sustitución, ahora el banco incluye
+  sistemas en los que ningún coeficiente es 1 ni −1, y de cada 10 al azar al menos 3 son de ese tipo.
+  En igualación, esos despejes quedan como fracción y se multiplica en cruz; en el gráfico se divide
+  toda la ecuación entre el coeficiente de y.
+- Matemáticas 3 · Inecuaciones: nueva práctica con revisión automática (10 al azar de un banco de 300,
+  `assets/practica-inecuaciones.js`): el alumno escribe el extremo y elige el intervalo; al comprobar
+  se ve la solución en la recta numérica y el procedimiento paso a paso con comprobación.

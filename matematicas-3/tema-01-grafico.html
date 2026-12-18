@@ -218,6 +218,7 @@
        dos rectas y la solución paso a paso para que revises tu procedimiento.</p>
     <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>300</strong>. Cuando termines,
        oprime <strong>Otros 10 ejercicios</strong> para volver a intentar con ejercicios diferentes.</p>
+    <p>En cada juego salen <strong>al menos 3 sistemas donde ningún coeficiente es 1 ni −1</strong>. En ésos, al despejar y hay que dividir toda la ecuación entre el coeficiente de y para obtener la pendiente y la ordenada al origen.</p>
   </div>
 
   <div class="practice-grid" id="graf-grid"></div>
@@ -230,6 +231,7 @@
   <script>
     // Banco de 300 sistemas (100 escritos aquí y 200 que se generan, siempre los mismos) [a1, b1, c1, a2, b2, c2]: a1x + b1y = c1, a2x + b2y = c2. Soluciones enteras.
     // Rectas fáciles de graficar: pendiente entera o con denominador 2 o 3, ordenada al origen entera entre −8 y 8.
+    // Los últimos 100 no tienen ningún coeficiente 1 ni −1 (hay que despejar y dividir); en cada juego de 10 salen al menos 3.
     practiceSystems({ method: 'grafico', prefix: 'graf', anchorId: 'ejercicios-graf', bank: ampliarSistemas([
       [-2, -1, 6, -4, 1, 0], [4, -1, 8, -1, 1, 1], [-4, -1, -3, 1, 1, -3], [2, -1, -1, -2, -1, 3], [1, -1, -2, 1, 1, 4],
       [-3, 1, -2, 4, -1, 1], [4, 1, -8, 1, 1, 1], [2, -1, -2, 3, 2, -10], [1, 2, 6, 2, 1, 6], [1, -3, 18, 2, 1, 1],
@@ -251,7 +253,7 @@
       [-1, -1, -1, 2, 1, 3], [4, -1, -3, 1, 1, -2], [1, -1, -1, 1, -2, 0], [3, -2, 2, 2, 1, 6], [2, -1, 7, 3, -2, 10],
       [1, 1, 6, -2, -1, -7], [1, 1, 5, -3, 1, -7], [2, 1, 3, 3, -1, -8], [4, -1, 0, 1, 1, -5], [3, 1, -7, 3, -1, -5],
       [3, 1, -4, 1, 1, -2], [2, -1, 7, -1, 1, -6], [3, 1, 8, 1, -2, 12], [3, 1, 7, 3, -2, 4], [-1, -2, -6, 2, -1, 7]
-    ], [[200, 'grafico']], 1105) });
+    ], [[100, 'grafico'], [100, 'graficoSinUno']], 1105), minimo: { n: 3, es: sistemaSinUno } });
   </script>
 
   <p class="section-label">Método gráfico — Rúbrica</p>

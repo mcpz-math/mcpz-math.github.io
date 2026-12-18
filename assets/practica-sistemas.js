@@ -135,8 +135,46 @@
     evalDespeje(v, d.K, d.m, sol[w], L);
     return L;
   }
+  // Despeje con fracción: a·v + b·w = c  →  v = (K + m·w) / d   (d > 0)
+  function despejaFr(E, v, n, L) {
+    var w = v === 'x' ? 'y' : 'x', a = E[v], b = E[w], s = a < 0 ? -1 : 1, d = abs(a), K = E.c * s, m = -b * s;
+    var inner = join([T(K, ''), T(m, w)]);
+    L.push(eqH(E.x, E.y, E.c));
+    if (a === 1) { L.push(v + ' = ' + inner); return { K: K, m: m, d: 1, txt: inner }; }
+    L.push(join([T(a, v)]) + ' = ' + join([T(E.c, ''), T(-b, w)]));
+    if (a < 0 && d !== 1) L.push(d + v + ' = ' + inner);
+    var txt = d === 1 ? inner : FS(inner, d);
+    L.push(v + ' = ' + txt);
+    return { K: K, m: m, d: d, txt: txt };
+  }
+  // Igualación cuando la incógnita no tiene coeficiente 1 o −1 en las dos ecuaciones: los despejes son fracciones
+  function igualacionFraccion(E, sol) {
+    var v = abs(E[0].x * E[1].x) <= abs(E[0].y * E[1].y) ? 'x' : 'y', w = v === 'x' ? 'y' : 'x', L = [];
+    L.push(H('Paso 1. Despejamos ' + v + ' de la ecuación 1 (si su coeficiente no es 1, queda una fracción):'));
+    var p = despejaFr(E[0], v, 1, L);
+    L.push(H('Paso 2. Despejamos ' + v + ' de la ecuación 2:'));
+    var q = despejaFr(E[1], v, 2, L);
+    L.push(H('Paso 3. Igualamos los dos despejes:'));
+    L.push(p.txt + ' = ' + q.txt);
+    L.push(H('Multiplicamos en cruz para quitar los denominadores:'));
+    var it1 = join([T(p.K, ''), T(p.m, w)]), it2 = join([T(q.K, ''), T(q.m, w)]);
+    L.push((q.d === 1 ? '' : q.d) + '(' + it1 + ') = ' + (p.d === 1 ? '' : p.d) + '(' + it2 + ')');
+    L.push(join([T(q.d * p.K, ''), T(q.d * p.m, w)]) + ' = ' + join([T(p.d * q.K, ''), T(p.d * q.m, w)]));
+    var A = q.d * p.m - p.d * q.m, D = p.d * q.K - q.d * p.K;
+    L.push(join([T(q.d * p.m, w), T(-p.d * q.m, w)]) + ' = ' + join([T(p.d * q.K, ''), T(-q.d * p.K, '')]));
+    divide(A, D, w, L);
+    L.push(H('Paso 4. Sustituimos ' + w + ' = ' + sg(sol[w]) + ' en el primer despeje:'));
+    var items = []; if (p.K !== 0) items.push({ neg: p.K < 0, t: '' + abs(p.K) }); items.push({ neg: p.m < 0, t: coefTxt(p.m) + par(sol[w]) });
+    if (p.d === 1) { evalDespeje(v, p.K, p.m, sol[w], L); return L; }
+    L.push(v + ' = ' + FS(join(items), p.d));
+    L.push(v + ' = ' + FS(join([T(p.K, ''), T(p.m * sol[w], '')]), p.d));
+    L.push(v + ' = ' + F(p.K + p.m * sol[w], p.d));
+    L.push(v + ' = ' + sg(sol[v]));
+    return L;
+  }
   function igualacion(E, sol) {
-    var v = (abs(E[0].y) === 1 && abs(E[1].y) === 1) ? 'y' : 'x', w = v === 'x' ? 'y' : 'x', L = [];
+    if (!((abs(E[0].x) === 1 && abs(E[1].x) === 1) || (abs(E[0].y) === 1 && abs(E[1].y) === 1))) return igualacionFraccion(E, sol);
+    var v =(abs(E[0].y) === 1 && abs(E[1].y) === 1) ? 'y' : 'x', w = v === 'x' ? 'y' : 'x', L = [];
     L.push(H('Paso 1. Despejamos ' + v + ' de la ecuación 1:'));
     var d1 = despeja(E[0], v); L = L.concat(d1.lines);
     L.push(H('Paso 2. Despejamos ' + v + ' de la ecuación 2:'));
@@ -398,6 +436,13 @@
         var x = ri(-6, 6), y = ri(-6, 6), l1 = linea(x, y), l2 = linea(x, y);
         if (!l1 || !l2 || l1[3] * l2[4] === l2[3] * l1[4]) return null;     // misma pendiente
         return [l1[0], l1[1], l1[2], l2[0], l2[1], l2[2]];
+      },
+      graficoSinUno: function () { // como 'grafico', pero cada ecuación se multiplica por 2 o 3 si tiene un coeficiente 1 o −1
+        var r = hacer.grafico(); if (!r) return null;
+        [0, 3].forEach(function (i) {
+          if (abs(r[i]) === 1 || abs(r[i + 1]) === 1) { var f = ri(2, 3); r[i] *= f; r[i + 1] *= f; r[i + 2] *= f; }
+        });
+        return tieneUno(r) ? null : r;
       }
     };
     pedidos.forEach(function (p) {
