@@ -5545,6 +5545,146 @@
           "n5": "Generaliza: justifica las propiedades para cualquier base y distingue comprobar con números de demostrar para todos."
         }
       ]
+    },
+    {
+      "id": "m4limites",
+      "titulo": "Matemáticas 4 · Tema 15 · Límites",
+      "file": "matematicas-4/tema-15-limites.html",
+      "ocurrencia": 0,
+      "evidencia": [
+        "La Actividad 1: límites por sustitución, indeterminados (factorizando), laterales, infinitos y al infinito, con un cálculo por renglón.",
+        "La Actividad 2: la gráfica de la función a trozos y los límites leídos en ella, con su explicación.",
+        "Los ejercicios con revisión automática que resolvió en su cuaderno."
+      ],
+      "errores": [
+        "Escribe 0/0 como resultado del límite (o dice que vale 0 o 1).",
+        "Cancela términos sueltos en lugar de factores (tacha la x de x² + 3x entre x).",
+        "Factoriza mal el trinomio o la diferencia de cuadrados.",
+        "Calcula un solo límite lateral y concluye que el límite existe.",
+        "Se equivoca en el signo del límite infinito (no revisa si x − a es negativo o positivo).",
+        "En x → ∞ compara los términos independientes en lugar de los de mayor grado."
+      ],
+      "rows": [
+        {
+          "id": "COM",
+          "observar": [
+            "Escribe la notación lím con x → a (y los lados ⁻ y ⁺) en cada renglón.",
+            "Escribe un cálculo por renglón y señala cuándo sale 0/0.",
+            "Usa ∞ y «no existe» con su significado correcto."
+          ],
+          "n1": "Escribe resultados sueltos sin notación de límite; no se sabe qué calculó.",
+          "n23": "Usa la notación de límite en algunos renglones, pero mezcla el límite con f(a) o se salta pasos.",
+          "n4": "Presenta cada límite con su notación, un cálculo por renglón y conclusiones claras («no existe», «= ∞»); puede tener una omisión menor.",
+          "n5": "Explica qué significa el límite con tablas, con la gráfica y con palabras, y lo comunica con claridad a otros."
+        },
+        {
+          "id": "REP_ALG",
+          "observar": [
+            "Sustituye correctamente, cuidando los signos y las potencias.",
+            "Reconoce 0/0, factoriza, cancela el factor común y vuelve a sustituir.",
+            "Compara grados para los límites al infinito."
+          ],
+          "n1": "Sólo sustituye; cuando sale 0/0 se detiene o da un resultado sin sentido.",
+          "n23": "Resuelve límites directos y algunos indeterminados sencillos, pero falla al factorizar trinomios o al comparar grados.",
+          "n4": "Calcula sin errores límites directos, indeterminados, laterales y al infinito.",
+          "n5": "Dota de significado: explica por qué se puede cancelar el factor (x ≠ a cerca del punto) y por qué mandan los términos de mayor grado."
+        },
+        {
+          "id": "REP_GEO",
+          "observar": [
+            "Lee en una gráfica los límites laterales, los huecos y los saltos.",
+            "Relaciona un límite infinito con una asíntota vertical y uno al infinito con una asíntota horizontal.",
+            "Grafica una función a trozos con puntos rellenos y huecos."
+          ],
+          "n1": "No relaciona la gráfica con el límite; confunde el límite con el valor de f en el punto.",
+          "n23": "Lee límites en gráficas continuas, pero se confunde con huecos, saltos o asíntotas.",
+          "n4": "Lee e interpreta en la gráfica límites laterales, infinitos y al infinito, y dibuja funciones a trozos correctamente.",
+          "n5": "Integra las representaciones: pasa de la tabla a la gráfica y al cálculo, y dibuja una función que cumpla límites dados."
+        },
+        {
+          "id": "ARG",
+          "observar": [
+            "Justifica por qué 0/0 no es un resultado.",
+            "Explica por qué un límite no existe (laterales distintos).",
+            "Justifica el signo de un límite infinito con valores cercanos."
+          ],
+          "n1": "Defiende su respuesta con «así salió», sin dar razones.",
+          "n2": "Explica con sus palabras («se acerca a 2»), con pocos términos matemáticos.",
+          "n3": "Valida con ejemplos: hace una tabla con valores cada vez más cercanos para mostrar a qué se acerca la función.",
+          "n4": "Explica la estructura del argumento: como los límites laterales son distintos (hipótesis), el límite no existe (conclusión).",
+          "n5": "Generaliza: explica para cualquier fracción de polinomios cómo se obtiene el límite al infinito y distingue la tabla (evidencia) de la justificación."
+        }
+      ]
+    },
+    {
+      "id": "m4continuidad",
+      "titulo": "Matemáticas 4 · Tema 16 · Continuidad",
+      "file": "matematicas-4/tema-16-continuidad.html",
+      "ocurrencia": 0,
+      "evidencia": [
+        "La Actividad 1: las tres condiciones revisadas una por una, el tipo de discontinuidad y la gráfica.",
+        "La Actividad 2: la tabla y la gráfica del costo del estacionamiento, sus discontinuidades y su interpretación.",
+        "Los ejercicios con revisión automática que resolvió en su cuaderno."
+      ],
+      "errores": [
+        "Revisa sólo que f(a) exista y concluye que es continua.",
+        "Confunde la discontinuidad evitable con la de salto.",
+        "Dice que una racional es discontinua sólo donde se cancela el factor (o sólo donde no se cancela).",
+        "Calcula la altura del hueco en la función sin simplificar (le sale 0/0).",
+        "Al buscar k usa la misma fórmula de los dos lados.",
+        "Despeja k con errores de signo."
+      ],
+      "rows": [
+        {
+          "id": "COM",
+          "observar": [
+            "Escribe las tres condiciones numeradas y concluye con una frase.",
+            "Nombra el tipo de discontinuidad con el vocabulario adecuado.",
+            "Escribe la función a trozos con su llave y sus condiciones."
+          ],
+          "n1": "Responde «sí» o «no» sin revisar condiciones ni dar razones.",
+          "n23": "Revisa algunas condiciones, pero sin orden o sin nombrar el tipo de discontinuidad.",
+          "n4": "Presenta las tres condiciones, los cálculos en renglones y la conclusión con el tipo de discontinuidad; puede tener una omisión menor.",
+          "n5": "Explica la continuidad con la gráfica, con los límites y con un ejemplo de la vida diaria, y lo comunica con claridad."
+        },
+        {
+          "id": "REP_ALG",
+          "observar": [
+            "Calcula f(a) y los límites laterales con la fórmula correcta de cada lado.",
+            "Factoriza numerador y denominador para encontrar huecos y asíntotas.",
+            "Iguala los límites laterales y despeja k."
+          ],
+          "n1": "No calcula los límites; sólo sustituye en una fórmula.",
+          "n23": "Revisa la continuidad en funciones a trozos sencillas, pero falla al factorizar o al despejar k.",
+          "n4": "Decide la continuidad, encuentra huecos y asíntotas y calcula k sin errores.",
+          "n5": "Dota de significado: explica por qué el factor que se cancela da un hueco y el que no se cancela da una asíntota."
+        },
+        {
+          "id": "REP_GEO",
+          "observar": [
+            "Dibuja huecos (círculo vacío), puntos (círculo relleno), saltos y asíntotas.",
+            "Reconoce en una gráfica el tipo de discontinuidad.",
+            "Comprueba con la gráfica que con el valor de k los pedazos se unen."
+          ],
+          "n1": "Dibuja la gráfica de corrido, sin huecos ni saltos.",
+          "n23": "Dibuja huecos o saltos, pero no distingue el punto relleno del vacío o no marca la asíntota.",
+          "n4": "Representa y reconoce en la gráfica los tres tipos de discontinuidad.",
+          "n5": "Integra las representaciones: diseña una función con la discontinuidad pedida y la escribe con fórmula y gráfica."
+        },
+        {
+          "id": "ARG",
+          "observar": [
+            "Justifica cuál de las tres condiciones falla.",
+            "Explica por qué una discontinuidad es evitable o no.",
+            "Interpreta las discontinuidades en el problema del estacionamiento."
+          ],
+          "n1": "Afirma que es continua o discontinua sin dar razones.",
+          "n2": "Explica con sus palabras («se levanta el lápiz»), con pocos términos matemáticos.",
+          "n3": "Valida con ejemplos: calcula valores a los dos lados del punto para mostrar el salto o el hueco.",
+          "n4": "Explica la estructura del argumento: como el límite existe pero es distinto de f(a) (hipótesis), falla la tercera condición y la discontinuidad es evitable (conclusión).",
+          "n5": "Generaliza: explica qué funciones son continuas en todo su dominio y distingue mostrar un caso de justificar para todos."
+        }
+      ]
     }
   ]
 }

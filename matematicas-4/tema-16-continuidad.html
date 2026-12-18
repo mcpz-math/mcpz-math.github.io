@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Continuidad — Matemáticas 4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Karla:wght@400;700&family=IBM+Plex+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="../assets/style.css?v=20261218">
+</head>
+<body>
+
+  <nav class="site-nav">
+    <a class="brand" href="../index.html"><span class="mark"></span> DTI. Maria del Carmen Pérez Zarate</a>
+    <a class="back" href="index.html">← Temario</a>
+  </nav>
+
+  <div class="course-header">
+    <div class="k">Matemáticas 4 · Tema 16</div>
+    <h1>Continuidad</h1>
+  </div>
+
+  <div class="callout">
+    <div class="k">Objetivo</div>
+    <p>Decidir si una función es <strong>continua</strong> en un punto con las tres condiciones, reconocer los tipos de
+       <strong>discontinuidad</strong> (evitable, de salto e infinita) y encontrar el valor de una constante para que una función
+       a trozos sea continua. Antes repasa <a href="tema-15-limites.html">límites</a>.</p>
+  </div>
+
+  <p class="section-label">Para empezar</p>
+  <div class="prose">
+    <p>Una función es continua cuando su gráfica se puede trazar <strong>sin levantar el lápiz</strong>: no tiene huecos,
+       saltos ni asíntotas verticales. Por ejemplo, la temperatura durante un día cambia de manera continua; en cambio, la
+       tarifa de un estacionamiento que cobra por hora completa «salta» de un precio a otro.</p>
+  </div>
+
+  <p class="section-label">Definición</p>
+  <div class="example-box">
+    <p>Una función f es <strong>continua en x = a</strong> si se cumplen las <strong>tres condiciones</strong>:</p>
+    <ol class="def-list">
+      <li><strong>f(a) existe</strong> (a está en el dominio).</li>
+      <li><strong><span class="lim">lím<sub>x→a</sub></span> f(x) existe</strong> (los límites laterales son iguales).</li>
+      <li><strong><span class="lim">lím<sub>x→a</sub></span> f(x) = f(a)</strong>.</li>
+    </ol>
+    <p>Si falla alguna, f es <strong>discontinua</strong> en x = a.</p>
+  </div>
+
+  <p class="section-label">Tipos de discontinuidad</p>
+  <div class="example-box">
+    <h2>Evitable (un hueco)</h2>
+    <p>El límite existe, pero f(a) no existe o es distinto del límite. Se «arregla» redefiniendo un solo punto.</p>
+    <div id="fig-evitable"></div>
+  </div>
+  <div class="example-box">
+    <h2>De salto</h2>
+    <p>Los límites laterales existen pero son <strong>diferentes</strong>: la gráfica brinca.</p>
+    <div id="fig-salto"></div>
+  </div>
+  <div class="example-box">
+    <h2>Infinita (asíntota vertical)</h2>
+    <p>Al menos un límite lateral es ∞ o −∞. Pasa donde el denominador se hace cero y el numerador no.</p>
+    <div id="fig-infinita"></div>
+  </div>
+
+  <p class="section-label">¿Qué funciones son continuas?</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Función</th><th>Es continua…</th></tr></thead>
+      <tbody>
+        <tr><td><a href="tema-04-funcion-lineal.html">Lineal</a>, <a href="tema-05-funcion-cuadratica.html">cuadrática</a> y todos los polinomios</td><td>en todos los reales</td></tr>
+        <tr><td><a href="tema-07-funcion-racional.html">Racional</a></td><td>en todos los reales menos donde el denominador vale 0</td></tr>
+        <tr><td><a href="tema-13-funcion-exponencial.html">Exponencial</a>, seno y coseno</td><td>en todos los reales</td></tr>
+        <tr><td><a href="tema-12-funciones-trigonometricas.html">Tangente</a></td><td>menos en x = <span class="frac frac-inline"><span class="num">π</span><span class="den">2</span></span> + kπ</td></tr>
+        <tr><td><a href="tema-14-funcion-logaritmica.html">Logarítmica</a></td><td>en su dominio (lo de adentro positivo)</td></tr>
+        <tr><td>A trozos</td><td>hay que revisar los puntos donde cambia de fórmula</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="section-label">Ejemplos</p>
+  <div class="example-box">
+    <h2>Ejemplo 1 · ¿Es continua en x = 1?</h2>
+    <p><span class="trozos">f(x) = <span class="casos"><span>2x + 1<span class="si">si x &lt; 1</span></span><span>4 − x²<span class="si">si x ≥ 1</span></span></span></span></p>
+    <p><span class="calc">
+      <span>1) f(1) = 4 − (1)²</span><span>1) f(1) = 3: existe</span>
+      <span>2) <span class="lim">lím<sub>x→1⁻</sub></span> f(x) = 2(1) + 1</span><span>2) <span class="lim">lím<sub>x→1⁻</sub></span> f(x) = 3</span>
+      <span>2) <span class="lim">lím<sub>x→1⁺</sub></span> f(x) = 4 − (1)²</span><span>2) <span class="lim">lím<sub>x→1⁺</sub></span> f(x) = 3</span>
+      <span>2) Son iguales: <span class="lim">lím<sub>x→1</sub></span> f(x) = 3</span>
+      <span>3) <span class="lim">lím<sub>x→1</sub></span> f(x) = f(1) = 3</span>
+      <span>Se cumplen las tres: <strong>es continua en x = 1</strong>.</span>
+    </span></p>
+    <div id="fig-ej1"></div>
+  </div>
+  <div class="example-box">
+    <h2>Ejemplo 2 · Discontinuidad evitable</h2>
+    <p><span class="trozos">f(x) = <span class="casos"><span>x + 2<span class="si">si x &lt; 3</span></span><span>1<span class="si">si x = 3</span></span><span>2x − 1<span class="si">si x &gt; 3</span></span></span></span></p>
+    <p><span class="calc">
+      <span>1) f(3) = 1: existe</span>
+      <span>2) <span class="lim">lím<sub>x→3⁻</sub></span> f(x) = 3 + 2</span><span>2) <span class="lim">lím<sub>x→3⁻</sub></span> f(x) = 5</span>
+      <span>2) <span class="lim">lím<sub>x→3⁺</sub></span> f(x) = 2(3) − 1</span><span>2) <span class="lim">lím<sub>x→3⁺</sub></span> f(x) = 5</span>
+      <span>2) <span class="lim">lím<sub>x→3</sub></span> f(x) = 5: existe</span>
+      <span>3) 5 ≠ 1: falla la tercera condición</span>
+      <span>Es una <strong>discontinuidad evitable</strong>: si f(3) valiera 5, sería continua.</span>
+    </span></p>
+  </div>
+  <div class="example-box">
+    <h2>Ejemplo 3 · f(x) = <span class="frac frac-inline"><span class="num">x² − x − 6</span><span class="den">x² − 9</span></span></h2>
+    <p><span class="calc">
+      <span>Denominador igual a cero: x² − 9 = 0</span><span>(x + 3)(x − 3) = 0</span><span>x = −3 &nbsp;o&nbsp; x = 3</span>
+      <span>f(x) = <span class="frac frac-inline"><span class="num">(x − 3)(x + 2)</span><span class="den">(x − 3)(x + 3)</span></span></span>
+      <span>f(x) = <span class="frac frac-inline"><span class="num">x + 2</span><span class="den">x + 3</span></span> &nbsp;(para x ≠ 3)</span>
+      <span>En x = 3 se canceló el factor: <strong>evitable</strong> (hueco)</span>
+      <span>Altura del hueco: <span class="frac frac-inline"><span class="num">3 + 2</span><span class="den">3 + 3</span></span></span>
+      <span>Altura del hueco: <span class="frac frac-inline"><span class="num">5</span><span class="den">6</span></span></span>
+      <span>En x = −3 no se canceló: <strong>infinita</strong> (asíntota vertical x = −3)</span>
+    </span></p>
+    <div id="fig-ej3"></div>
+  </div>
+  <div class="example-box">
+    <h2>Ejemplo 4 · Encuentra k para que f sea continua</h2>
+    <p><span class="trozos">f(x) = <span class="casos"><span>3x − 1<span class="si">si x &lt; 2</span></span><span>kx + 1<span class="si">si x ≥ 2</span></span></span></span></p>
+    <p>Los dos pedazos deben llegar a la misma altura en x = 2:</p>
+    <p><span class="calc">
+      <span><span class="lim">lím<sub>x→2⁻</sub></span> f(x) = 3(2) − 1</span><span><span class="lim">lím<sub>x→2⁻</sub></span> f(x) = 5</span>
+      <span><span class="lim">lím<sub>x→2⁺</sub></span> f(x) = k(2) + 1</span><span><span class="lim">lím<sub>x→2⁺</sub></span> f(x) = 2k + 1</span>
+      <span>Igualamos: 2k + 1 = 5</span><span>2k = 5 − 1</span><span>2k = 4</span><span>k = 2</span>
+    </span></p>
+  </div>
+
+  <p class="section-label">Actividad 1 · ¿Continua o no?</p>
+  <div class="prose">
+    <p>Revisa las tres condiciones. Si es discontinua, di de qué tipo y haz la gráfica en tu hoja cuadriculada.</p>
+  </div>
+  <div class="exercise-grid">
+    <div class="exercise-card"><span class="enum">1</span><span class="eqs"><span class="trozos">f(x) = <span class="casos"><span>x²<span class="si">si x &lt; 2</span></span><span>x + 2<span class="si">si x ≥ 2</span></span></span></span> &nbsp;en x = 2</span></div>
+    <div class="exercise-card"><span class="enum">2</span><span class="eqs"><span class="trozos">f(x) = <span class="casos"><span>1 − x<span class="si">si x &lt; 0</span></span><span>x + 3<span class="si">si x ≥ 0</span></span></span></span> &nbsp;en x = 0</span></div>
+    <div class="exercise-card"><span class="enum">3</span><span class="eqs">f(x) = <span class="frac frac-inline"><span class="num">x² − 4</span><span class="den">x² + x − 6</span></span></span></div>
+    <div class="exercise-card"><span class="enum">4</span><span class="eqs">f(x) = <span class="frac frac-inline"><span class="num">x + 1</span><span class="den">x² − 5x + 4</span></span></span></div>
+  </div>
+
+  <p class="section-label">Actividad 2 · Problema</p>
+  <div class="prose">
+    <p>Un estacionamiento cobra $20 por la primera hora o fracción y $15 por cada hora o fracción adicional. Haz la tabla y la
+       gráfica del costo de 0 a 5 horas. ¿En qué tiempos es discontinua la función? ¿De qué tipo son las discontinuidades?
+       Explica qué significan para quien paga.</p>
+  </div>
+
+  <p class="section-label" id="ejercicios-cont">Ejercicios: continuidad</p>
+  <div class="prose">
+    <p>Cuando la respuesta sea una fracción, escribe el numerador arriba y el denominador abajo; si es entero, deja
+       vacío el cuadro de abajo.</p>
+    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>300</strong>. Al oprimir
+       <strong>Comprobar</strong> verás la solución paso a paso con la gráfica. Cuando termines,
+       oprime <strong>Otros 10 ejercicios</strong>.</p>
+  </div>
+  <div class="practice-grid" id="co-grid"></div>
+  <p class="practice-score" id="co-score"></p>
+  <div class="page-next">
+    <button type="button" class="pg-btn" id="co-new">Otros 10 ejercicios (volver a intentar)</button>
+  </div>
+
+  <p class="section-label no-caps" id="rubrica-continuidad">Rúbrica · Continuidad</p>
+  <details class="rubric rubric-matriz">
+    <summary>Ver rúbrica por competencias</summary>
+    <div class="table-scroll">
+      <table class="matriz">
+        <thead>
+          <tr>
+            <th>Criterio</th>
+            <th>Nivel 1<small>Insuficiente</small></th>
+            <th>Nivel 2<small>En desarrollo</small></th>
+            <th>Nivel 3<small>En desarrollo · mínimo indispensable</small></th>
+            <th>Nivel 4<small>Suficiente</small></th>
+            <th>Nivel 5<small>Satisfactorio</small></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="crit"><strong>Comunicación</strong><span class="sub">Expresión escrita y oral</span><span class="crit-desc">Transmite sus ideas utilizando vocabulario matemático y con una variedad de representaciones (escrito, oral, visual, electrónico, etc.).</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Escribe las tres condiciones numeradas y concluye con una frase.</li><li>Nombra el tipo de discontinuidad con el vocabulario adecuado.</li><li>Escribe la función a trozos con su llave y sus condiciones.</li></ul></div></td>
+            <td>Responde «sí» o «no» sin revisar condiciones ni dar razones.</td>
+            <td colspan="2">Revisa algunas condiciones, pero sin orden o sin nombrar el tipo de discontinuidad.</td>
+            <td>Presenta las tres condiciones, los cálculos en renglones y la conclusión con el tipo de discontinuidad; puede tener una omisión menor.</td>
+            <td>Explica la continuidad con la gráfica, con los límites y con un ejemplo de la vida diaria, y lo comunica con claridad.</td>
+          </tr>
+          <tr>
+            <td class="crit"><strong>Representación algebraica</strong><span class="crit-desc">Distingue, decodifica, selecciona e intercambia entre diferentes representaciones de objetos matemáticos.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Calcula f(a) y los límites laterales con la fórmula correcta de cada lado.</li><li>Factoriza numerador y denominador para encontrar huecos y asíntotas.</li><li>Iguala los límites laterales y despeja k.</li></ul></div></td>
+            <td>No calcula los límites; sólo sustituye en una fórmula.</td>
+            <td colspan="2">Revisa la continuidad en funciones a trozos sencillas, pero falla al factorizar o al despejar k.</td>
+            <td>Decide la continuidad, encuentra huecos y asíntotas y calcula k sin errores.</td>
+            <td>Dota de significado: explica por qué el factor que se cancela da un hueco y el que no se cancela da una asíntota.</td>
+          </tr>
+          <tr>
+            <td class="crit"><strong>Representación geométrica</strong><span class="crit-desc">Distingue, decodifica, selecciona e intercambia entre diferentes representaciones de objetos matemáticos.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Dibuja huecos (círculo vacío), puntos (círculo relleno), saltos y asíntotas.</li><li>Reconoce en una gráfica el tipo de discontinuidad.</li><li>Comprueba con la gráfica que con el valor de k los pedazos se unen.</li></ul></div></td>
+            <td>Dibuja la gráfica de corrido, sin huecos ni saltos.</td>
+            <td colspan="2">Dibuja huecos o saltos, pero no distingue el punto relleno del vacío o no marca la asíntota.</td>
+            <td>Representa y reconoce en la gráfica los tres tipos de discontinuidad.</td>
+            <td>Integra las representaciones: diseña una función con la discontinuidad pedida y la escribe con fórmula y gráfica.</td>
+          </tr>
+          <tr>
+            <td class="crit"><strong>Argumentación</strong><span class="sub">Pensamiento y razonamiento matemático</span><span class="crit-desc">Seguir y elaborar cadenas de argumentos.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Justifica cuál de las tres condiciones falla.</li><li>Explica por qué una discontinuidad es evitable o no.</li><li>Interpreta las discontinuidades en el problema del estacionamiento.</li></ul></div></td>
+            <td>Afirma que es continua o discontinua sin dar razones.</td>
+            <td>Explica con sus palabras («se levanta el lápiz»), con pocos términos matemáticos.</td>
+            <td>Valida con ejemplos: calcula valores a los dos lados del punto para mostrar el salto o el hueco.</td>
+            <td>Explica la estructura del argumento: como el límite existe pero es distinto de f(a) (hipótesis), falla la tercera condición y la discontinuidad es evitable (conclusión).</td>
+            <td>Generaliza: explica qué funciones son continuas en todo su dominio y distingue mostrar un caso de justificar para todos.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="rubric-note"><strong>Nivel 0 · No hay elementos:</strong> no existen evidencias suficientes para evaluar (no se presentó o asistió a menos del 20% del curso).</p>
+  </details>
+
+  <div class="page-next">
+    <span class="lbl">Fin del curso</span>
+    <a href="index.html">← Volver al temario</a>
+  </div>
+
+  <footer class="site-footer">
+    DTI. Maria del Carmen Pérez Zarate · Matemáticas · IEMS
+  </footer>
+
+  <script src="../assets/grafica-funcion.js?v=20261218"></script>
+  <script src="../assets/practica-tarjetas.js?v=20261129"></script>
+  <script src="../assets/practica-funciones4.js?v=20261218"></script>
+  <script>
+  (function () {
+    var M = '−', num = P4.num, poli = P4.poli, fr = GF.frac, q = GF.q, calc = P4.calc, sup = Practica.h.sup;
+    function LIM(a, lado) { return '<span class="lim">lím<sub>x→' + a + (lado || '') + '</sub></span> '; }
+    function fx(r) { return r === 0 ? 'x' : 'x ' + (r > 0 ? M + ' ' : '+ ') + Math.abs(r); }
+    function ev(cs, a) { return cs.reduce(function (s, c) { return s * a + c; }, 0); }
+    function sust(cs, a) {
+      var g = cs.length - 1, s = '';
+      cs.forEach(function (c, i) {
+        var e = g - i; if (c === 0) return;
+        var A = Math.abs(c), body = e === 0 ? '' + A : (A === 1 ? '' : A) + '(' + num(a) + ')' + (e > 1 ? sup(e) : '');
+        s += s ? (c < 0 ? ' ' + M + ' ' : ' + ') + body : (c < 0 ? M : '') + body;
+      });
+      return s || '0';
+    }
+    function mas(b) { return b === 0 ? '' : (b > 0 ? ' + ' : ' ' + M + ' ') + Math.abs(b); }
+    function trozos(casos) { return '<span class="trozos">f(x) = <span class="casos">' + casos.map(function (c) { return '<span>' + c[0] + '<span class="si">si x ' + c[1] + '</span></span>'; }).join('') + '</span></span>'; }
+
+    document.getElementById('fig-evitable').innerHTML = GF.dibujo({ v: [-3, 5, -2, 5], f: [{ f: function (x) { return x / 2 + 1; } }], huecos: [[2, 2]], puntos: [[2, 4]], nombre: 'Discontinuidad evitable' });
+    document.getElementById('fig-salto').innerHTML = GF.dibujo({ v: [-3, 5, -2, 5], f: [{ f: function (x) { return x < 1 ? x + 1 : NaN; } }, { f: function (x) { return x >= 1 ? 4 - x / 2 : NaN; } }], huecos: [[1, 2]], puntos: [[1, 3.5]], nombre: 'Discontinuidad de salto' });
+    document.getElementById('fig-infinita').innerHTML = GF.dibujo({ v: [-3, 5, -4, 5], f: [{ f: function (x) { return 1 / (x - 1); } }], av: [1], nombre: 'Discontinuidad infinita' });
+    document.getElementById('fig-ej1').innerHTML = GF.dibujo({ v: [-3, 4, -4, 5], f: [{ f: function (x) { return x < 1 ? 2 * x + 1 : NaN; } }, { f: function (x) { return x >= 1 ? 4 - x * x : NaN; } }], puntos: [[1, 3]], nombre: 'Gráfica del Ejemplo 1' });
+    document.getElementById('fig-ej3').innerHTML = GF.dibujo({ v: [-8, 6, -6, 6], f: [{ f: function (x) { return (x + 2) / (x + 3); } }], av: [-3], huecos: [[3, 5 / 6]], nombre: 'Gráfica del Ejemplo 3' });
+
+    // ---- banco de 300 (siempre el mismo) ----
+    var BANK = P4.banco(1616, [
+      ['tres', 75, function (i, R) {
+        var a = R.entre(-3, 3), m1 = R.noCero(-3, 3), b1 = R.entre(-5, 5), m2 = R.noCero(-3, 3), L = m1 * a + b1, tipo = ['c', 'e', 's'][i % 3];
+        var b2 = tipo === 's' ? R.entre(-6, 6) : L - m2 * a, Rv = m2 * a + b2, c = tipo === 'c' ? L : tipo === 'e' ? R.entre(-6, 6) : R.de([L, Rv]);
+        if ((tipo === 's' && Rv === L) || (tipo === 'e' && c === L) || Math.abs(L) > 7 || Math.abs(Rv) > 7 || Math.abs(b2) > 9 || Math.abs(c) > 7) return null;
+        return { a: a, m1: m1, b1: b1, m2: m2, b2: b2, c: c, k: tipo };
+      }],
+      ['racional', 75, function (i, R) { var r = R.entre(-5, 5), s = R.entre(-6, 6), t = R.entre(-5, 5); if (s === r || t === r || t === s) return null; return { r: r, s: s, t: t }; }],
+      ['k', 75, function (i, R) {
+        var v = i % 3, a = R.entre(-3, 3), m = R.noCero(-4, 4), b1 = R.entre(-6, 6), b2 = R.entre(-6, 6);
+        if (v !== 1 && a === 0) return null;
+        return { v: v, a: a, m: m, b1: b1, b2: b2 };
+      }],
+      ['denominador', 75, function (i, R) {
+        var p = R.entre(-6, 5), s = R.entre(p + 1, 6), m = R.noCero(-4, 4), n = R.entre(-9, 9);
+        if (m * p + n === 0 || m * s + n === 0) return null;
+        return { p: p, s: s, m: m, n: n };
+      }]
+    ]);
+
+    var CARD = {
+      tres: function (e, n) {
+        var a = e.a, A = num(a), p1 = poli([e.m1, e.b1]), p2 = poli([e.m2, e.b2]), L = e.m1 * a + e.b1, Rv = e.m2 * a + e.b2, tipo = e.k;
+        var g = GF.dibujo({ v: [a - 5, a + 5, -9, 9], uy: 16, f: [{ f: function (x) { return x < a ? e.m1 * x + e.b1 : NaN; } }, { f: function (x) { return x > a ? e.m2 * x + e.b2 : NaN; } }],
+          puntos: [[a, e.c]], huecos: [[a, L], [a, Rv]].filter(function (h) { return h[1] !== e.c; }), nombre: 'Gráfica de la función a trozos' });
+        var S = ['1) f(' + A + ') = ' + num(e.c) + ': existe',
+          '2) ' + LIM(A, '⁻') + 'f(x) = ' + sust([e.m1, e.b1], a), '2) ' + LIM(A, '⁻') + 'f(x) = ' + num(L),
+          '2) ' + LIM(A, '⁺') + 'f(x) = ' + sust([e.m2, e.b2], a), '2) ' + LIM(A, '⁺') + 'f(x) = ' + num(Rv)];
+        if (tipo === 's') S.push('2) Son diferentes: el límite no existe', 'Es una <strong>discontinuidad de salto</strong>');
+        else {
+          S.push('2) Son iguales: ' + LIM(A) + 'f(x) = ' + num(L));
+          if (tipo === 'c') S.push('3) ' + LIM(A) + 'f(x) = f(' + A + ') = ' + num(L), 'Se cumplen las tres: <strong>es continua</strong>');
+          else S.push('3) ' + num(L) + ' ≠ ' + num(e.c) + ': falla la tercera condición', 'Es una <strong>discontinuidad evitable</strong>');
+        }
+        return {
+          head: trozos([[p1, '&lt; ' + A], [num(e.c), '= ' + A], [p2, '&gt; ' + A]]) + '<br>¿Es continua en x = ' + A + '?',
+          body: P4.fila('f(' + A + ') =', P4.caja('f', 'Valor de f, ejercicio ' + n, '5rem')) + P4.fila(LIM(A, '⁻') + 'f(x) =', P4.caja('i', 'Límite por la izquierda, ejercicio ' + n, '5rem')) +
+                P4.fila(LIM(A, '⁺') + 'f(x) =', P4.caja('d', 'Límite por la derecha, ejercicio ' + n, '5rem')) +
+                '<div class="practice-row" style="margin-top:0.4rem; flex-wrap:wrap;">' + Practica.h.optsHTML('t', [['c', 'Continua'], ['e', 'Discontinuidad evitable'], ['s', 'Discontinuidad de salto']]) + '</div>',
+          check: function (ctx) {
+            var f = P4.leeNum(ctx, 'f'), i = P4.leeNum(ctx, 'i'), d = P4.leeNum(ctx, 'd'), t = ctx.chosen.t; if (P4.falta([f, i, d, t])) return P4.FALTA;
+            return P4.califica([[f === e.c, 'f(' + A + ')', 'usa el renglón «si x = ' + A + '».'], [i === L, 'Por la izquierda'], [d === Rv, 'Por la derecha'],
+              [t === tipo, 'Tipo', 'si los laterales son distintos es de salto; si son iguales pero distintos de f(' + A + '), es evitable.']]);
+          },
+          sol: g + calc(S)
+        };
+      },
+      racional: function (e, n) {
+        var r = e.r, s = e.s, t = e.t, N = [1, -(r + s), r * s], D = [1, -(r + t), r * t], top = r - s, bot = r - t, hy = top / bot;
+        var g = GF.dibujo({ v: [Math.min(r, t) - 4, Math.max(r, t) + 4, -6, 6], uy: 20, f: [{ f: function (x) { return (x - s) / (x - t); } }], av: [t], huecos: Math.abs(hy) <= 6 ? [[r, hy]] : [], nombre: 'Gráfica de la función racional' });
+        var S = ['Denominador igual a cero: ' + poli(D) + ' = 0', '(' + fx(r) + ')(' + fx(t) + ') = 0', 'x = ' + num(r) + '  o  x = ' + num(t),
+          'f(x) = ' + fr('(' + fx(r) + ')(' + fx(s) + ')', '(' + fx(r) + ')(' + fx(t) + ')'), 'f(x) = ' + fr(fx(s), fx(t)) + '   (para x ≠ ' + num(r) + ')',
+          'En x = ' + num(r) + ' se canceló el factor: <strong>evitable</strong> (hueco)',
+          'Altura del hueco: ' + fr(num(r) + mas(-s), num(r) + mas(-t)), 'Altura del hueco: ' + fr(num(top), num(bot))];
+        if (GF.gcd(top, bot) !== 1 || bot < 0) S.push('Altura del hueco: ' + q(top, bot));
+        S.push('En x = ' + num(t) + ' no se canceló: <strong>infinita</strong> (asíntota vertical x = ' + num(t) + ')');
+        return {
+          head: 'f(x) = ' + fr(poli(N), poli(D)) + '. Encuentra la discontinuidad evitable (el hueco) y la infinita (la asíntota vertical).',
+          body: P4.fila('Hueco en x =', P4.caja('hx', 'Coordenada x del hueco, ejercicio ' + n, '4rem')) + P4.fila('a la altura y =', P4.cajaFrac('hy', 'Altura del hueco, ejercicio ' + n)) +
+                P4.fila('Asíntota vertical: x =', P4.caja('av', 'Asíntota vertical, ejercicio ' + n, '4rem')),
+          check: function (ctx) {
+            var a = P4.leeNum(ctx, 'hx'), b = P4.leeFrac(ctx, 'hy'), c = P4.leeNum(ctx, 'av'); if (P4.falta([a, b, c])) return P4.FALTA;
+            return P4.califica([[a === r, 'Hueco', 'factoriza numerador y denominador: el factor que se cancela da el hueco.'], [P4.igual(b, hy), 'Altura del hueco', 'sustituye en la función ya simplificada.'], [c === t, 'Asíntota vertical', 'es el factor del denominador que no se cancela.']]);
+          },
+          sol: g + calc(S)
+        };
+      },
+      k: function (e, n) {
+        var a = e.a, A = num(a), v = e.v, p1, p2, S, k, L, Rv, ka;
+        if (v === 0) {        // izquierda conocida, derecha k x + b2
+          L = e.m * a + e.b1; p1 = poli([e.m, e.b1]); p2 = 'kx' + mas(e.b2); k = (L - e.b2) / a;
+          S = [LIM(A, '⁻') + 'f(x) = ' + sust([e.m, e.b1], a), LIM(A, '⁻') + 'f(x) = ' + num(L), LIM(A, '⁺') + 'f(x) = k(' + A + ')' + mas(e.b2), LIM(A, '⁺') + 'f(x) = ' + (a === 1 ? '' : a === -1 ? M : A) + 'k' + mas(e.b2),
+            'Igualamos: ' + (a === 1 ? '' : a === -1 ? M : A) + 'k' + mas(e.b2) + ' = ' + num(L)];
+          ka = L - e.b2;
+          if (e.b2) S.push((a === 1 ? '' : a === -1 ? M : A) + 'k = ' + num(L) + mas(-e.b2), (a === 1 ? '' : a === -1 ? M : A) + 'k = ' + num(ka));
+          if (a !== 1) S.push('k = ' + fr(num(ka), A));
+          if (a !== 1 && (GF.gcd(ka, a) !== 1 || a < 0)) S.push('k = ' + q(ka, a));
+        } else if (v === 1) { // derecha x² + k
+          L = e.m * a + e.b1; p1 = poli([e.m, e.b1]); p2 = 'x² + k'; k = L - a * a;
+          S = [LIM(A, '⁻') + 'f(x) = ' + sust([e.m, e.b1], a), LIM(A, '⁻') + 'f(x) = ' + num(L), LIM(A, '⁺') + 'f(x) = (' + A + ')² + k', LIM(A, '⁺') + 'f(x) = ' + (a * a) + ' + k',
+            'Igualamos: ' + (a * a) + ' + k = ' + num(L), 'k = ' + num(L) + ' ' + M + ' ' + (a * a), 'k = ' + num(k)];
+        } else {              // izquierda k x + b1, derecha conocida
+          Rv = e.m * a + e.b2; p1 = 'kx' + mas(e.b1); p2 = poli([e.m, e.b2]); k = (Rv - e.b1) / a; ka = Rv - e.b1;
+          var kt = (a === 1 ? '' : a === -1 ? M : A) + 'k';
+          S = [LIM(A, '⁻') + 'f(x) = k(' + A + ')' + mas(e.b1), LIM(A, '⁻') + 'f(x) = ' + kt + mas(e.b1), LIM(A, '⁺') + 'f(x) = ' + sust([e.m, e.b2], a), LIM(A, '⁺') + 'f(x) = ' + num(Rv),
+            'Igualamos: ' + kt + mas(e.b1) + ' = ' + num(Rv)];
+          if (e.b1) S.push(kt + ' = ' + num(Rv) + mas(-e.b1), kt + ' = ' + num(ka));
+          if (a !== 1) S.push('k = ' + fr(num(ka), A));
+          if (a !== 1 && (GF.gcd(ka, a) !== 1 || a < 0)) S.push('k = ' + q(ka, a));
+        }
+        var fk = function (x) { return v === 0 ? (x < a ? e.m * x + e.b1 : k * x + e.b2) : v === 1 ? (x < a ? e.m * x + e.b1 : x * x + k) : (x < a ? k * x + e.b1 : e.m * x + e.b2); };
+        var yA = fk(a), g = GF.dibujo({ v: [a - 5, a + 5, Math.floor(Math.min(-4, yA - 7)), Math.ceil(Math.max(4, yA + 7))], uy: 14, f: [{ f: fk }], puntos: [[a, yA]], nombre: 'Gráfica de la función ya continua' });
+        return {
+          head: trozos([[p1, '&lt; ' + A], [p2, '≥ ' + A]]) + '<br>Encuentra el valor de k para que f sea continua en x = ' + A + '.',
+          body: P4.fila('k =', P4.cajaFrac('k', 'Valor de k, ejercicio ' + n)),
+          check: function (ctx) { var x = P4.leeFrac(ctx, 'k'); if (x === null) return P4.FALTA; return P4.califica([[P4.igual(x, k), 'Valor de k', 'iguala los límites por la izquierda y por la derecha en x = ' + A + ' y despeja k.']]); },
+          sol: g + calc(S)
+        };
+      },
+      denominador: function (e, n) {
+        var p = e.p, s = e.s, D = [1, -(p + s), p * s], Nc = [e.m, e.n];
+        var g = GF.dibujo({ v: [p - 3, s + 3, -8, 8], uy: 16, f: [{ f: function (x) { return ev(Nc, x) / ev(D, x); } }], av: [p, s], nombre: 'Gráfica de la función racional' });
+        var S = ['Denominador igual a cero: ' + poli(D) + ' = 0', '(' + fx(p) + ')(' + fx(s) + ') = 0', 'x = ' + num(p) + '  o  x = ' + num(s),
+          'Numerador en x = ' + num(p) + ': ' + sust(Nc, p), 'Numerador en x = ' + num(p) + ': ' + num(ev(Nc, p)) + ' (no es cero)',
+          'Numerador en x = ' + num(s) + ': ' + sust(Nc, s), 'Numerador en x = ' + num(s) + ': ' + num(ev(Nc, s)) + ' (no es cero)',
+          'Las dos son <strong>discontinuidades infinitas</strong> (asíntotas verticales)'];
+        return {
+          head: 'f(x) = ' + fr(poli(Nc), poli(D)) + '. ¿En qué valores de x es discontinua?',
+          body: P4.fila('Menor: x =', P4.caja('a', 'Discontinuidad menor, ejercicio ' + n, '4rem')) + P4.fila('Mayor: x =', P4.caja('b', 'Discontinuidad mayor, ejercicio ' + n, '4rem')),
+          check: function (ctx) {
+            var a = P4.leeNum(ctx, 'a'), b = P4.leeNum(ctx, 'b'); if (P4.falta([a, b])) return P4.FALTA;
+            return P4.califica([[a === p, 'Menor', 'iguala el denominador a cero y factoriza.'], [b === s, 'Mayor', 'iguala el denominador a cero y factoriza.']]);
+          },
+          sol: g + calc(S)
+        };
+      }
+    };
+    Practica.setup({ id: 'co', bank: BANK, anchor: 'ejercicios-cont', card: function (e, n) { return CARD[e.tipo](e, n); } });
+  })();
+  </script>
+</body>
+</html>

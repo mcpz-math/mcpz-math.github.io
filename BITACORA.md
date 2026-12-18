@@ -2550,3 +2550,16 @@ Registro de lo que vamos haciendo, en orden cronológico.
   de π) y `assets/practica-funciones4.js` (herramientas comunes para las prácticas de Matemáticas 4).
 - Rúbricas nuevas en `materiales-fuente/rubricas-por-actividad.json` (m4operaciones, m4composicion,
   m4trigonometricas, m4exponencial, m4logaritmica); también se actualizó la guía en Word en `IEMS`.
+
+## 2026-12-18 (Matemáticas 4: Límites y Continuidad)
+- Tema 15 · Límites (`tema-15-limites.html`): idea con tabla y gráfica, notación, límites directos,
+  indeterminados 0/0 (factorizando), laterales y funciones a trozos, límites infinitos (asíntota vertical)
+  y límites al infinito (comparando grados). Actividades, práctica de 300 (10 al azar) y rúbrica.
+- Tema 16 · Continuidad (`tema-16-continuidad.html`): las tres condiciones, discontinuidad evitable, de
+  salto e infinita (con gráficas), qué funciones son continuas, encontrar k en funciones a trozos.
+  Actividades (incluye el problema del estacionamiento), práctica de 300 y rúbrica.
+- Matemáticas 4 ya no tiene temas en «Próximamente» salvo 8 y 9 (raíz cuadrada). Los subtemas de Límites
+  quedaron: directos, indeterminados, laterales, infinitos y al infinito.
+- Nuevo estilo `.trozos` en `assets/style.css` para escribir funciones a trozos con su llave.
+- Los materiales de `D:\prepa\Mate_IV` no estaban disponibles (unidad D desconectada); el contenido es
+  el estándar del tema.

@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Límites — Matemáticas 4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Karla:wght@400;700&family=IBM+Plex+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="../assets/style.css?v=20261218">
+</head>
+<body>
+
+  <nav class="site-nav">
+    <a class="brand" href="../index.html"><span class="mark"></span> DTI. Maria del Carmen Pérez Zarate</a>
+    <a class="back" href="index.html">← Temario</a>
+  </nav>
+
+  <div class="course-header">
+    <div class="k">Matemáticas 4 · Tema 15</div>
+    <h1>Límites</h1>
+  </div>
+
+  <div class="callout">
+    <div class="k">Objetivo</div>
+    <p>Entender qué es el <strong>límite</strong> de una función y calcularlo: por sustitución directa, quitando la
+       indeterminación <span class="frac frac-inline"><span class="num">0</span><span class="den">0</span></span> con factorización,
+       con límites laterales, y cuando x o la función se van al infinito.</p>
+  </div>
+
+  <div class="callout">
+    <div class="k">Repasa</div>
+    <p>Para los límites indeterminados necesitas factorizar:
+       <a href="../matematicas-3/tema-06-trinomio-x2-bx-c.html">trinomio x² + bx + c</a>,
+       <a href="../matematicas-3/tema-06-binomios-conjugados.html">diferencia de cuadrados</a> y
+       <a href="../matematicas-3/tema-06-binomio-factor-comun.html">factor común</a>. Para los límites infinitos,
+       las asíntotas de la <a href="tema-07-funcion-racional.html">función racional</a>.</p>
+  </div>
+
+  <p class="section-label">Para empezar</p>
+  <div class="prose">
+    <p>La función f(x) = <span class="frac frac-inline"><span class="num">x² − 1</span><span class="den">x − 1</span></span> <strong>no existe en x = 1</strong>
+       (el denominador vale 0). Pero, ¿qué pasa <strong>cerca</strong> de 1? Hagamos una tabla con valores cada vez más cercanos:</p>
+  </div>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>x</th><th>0.9</th><th>0.99</th><th>0.999</th><th>1</th><th>1.001</th><th>1.01</th><th>1.1</th></tr></thead>
+      <tbody><tr><td><strong>f(x)</strong></td><td>1.9</td><td>1.99</td><td>1.999</td><td>no existe</td><td>2.001</td><td>2.01</td><td>2.1</td></tr></tbody>
+    </table>
+  </div>
+  <div class="example-box" style="text-align:center;">
+    <div id="fig-intro"></div>
+    <p>Cuando x se acerca a 1 (por los dos lados), f(x) se acerca a <strong>2</strong>. En la gráfica hay un «hueco» en (1, 2).
+       Decimos que <strong>el límite de f(x) cuando x tiende a 1 es 2</strong>.</p>
+  </div>
+
+  <p class="section-label">Definición y notación</p>
+  <div class="example-box">
+    <span class="eq"><span class="lim">lím<sub>x→a</sub></span> f(x) = L</span>
+    <ul class="def-list" style="margin-top:1rem;">
+      <li>Se lee «el límite de f(x) cuando x tiende a a es L»: si x se acerca a a, f(x) se acerca a L.</li>
+      <li>No importa lo que pase <strong>exactamente en</strong> x = a (puede que f(a) ni exista): importa lo que pasa <strong>cerca</strong>.</li>
+      <li><strong>Límite por la izquierda</strong> <span class="lim">lím<sub>x→a⁻</sub></span> f(x): x se acerca con valores menores que a.
+          <strong>Por la derecha</strong> <span class="lim">lím<sub>x→a⁺</sub></span> f(x): con valores mayores que a.</li>
+      <li>El límite <strong>existe</strong> sólo si los dos límites laterales existen y son <strong>iguales</strong>.</li>
+    </ul>
+  </div>
+
+  <p class="section-label">1 · Límites directos (sustitución)</p>
+  <div class="prose">
+    <p>En los polinomios, y en las fracciones cuando el denominador <strong>no</strong> se hace cero, el límite se obtiene
+       <strong>sustituyendo</strong> x = a.</p>
+  </div>
+  <div class="example-box">
+    <h2>Ejemplo 1 · <span class="lim">lím<sub>x→3</sub></span> (2x² − 5x + 1)</h2>
+    <p><span class="calc"><span>L = 2(3)² − 5(3) + 1</span><span>L = 2(9) − 15 + 1</span><span>L = 18 − 15 + 1</span><span>L = 4</span></span></p>
+  </div>
+  <div class="example-box">
+    <h2>Ejemplo 2 · <span class="lim">lím<sub>x→−2</sub></span> <span class="frac frac-inline"><span class="num">3x + 1</span><span class="den">x + 4</span></span></h2>
+    <p><span class="calc"><span>L = <span class="frac frac-inline"><span class="num">3(−2) + 1</span><span class="den">−2 + 4</span></span></span><span>L = <span class="frac frac-inline"><span class="num">−6 + 1</span><span class="den">2</span></span></span><span>L = −<span class="frac frac-inline"><span class="num">5</span><span class="den">2</span></span></span></span></p>
+  </div>
+
+  <p class="section-label">2 · Límites indeterminados <span class="frac frac-inline"><span class="num">0</span><span class="den">0</span></span></p>
+  <div class="prose">
+    <p>Si al sustituir sale <span class="frac frac-inline"><span class="num">0</span><span class="den">0</span></span>, eso <strong>no es el resultado</strong>:
+       es una <strong>indeterminación</strong>. Quiere decir que numerador y denominador tienen un factor común (x − a).
+       Se <strong>factoriza</strong>, se <strong>cancela</strong> ese factor y se vuelve a sustituir.</p>
+  </div>
+  <div class="example-box">
+    <h2>Ejemplo 3 · <span class="lim">lím<sub>x→2</sub></span> <span class="frac frac-inline"><span class="num">x² + 3x − 10</span><span class="den">x − 2</span></span></h2>
+    <p><span class="calc">
+      <span>Numerador en x = 2: (2)² + 3(2) − 10</span><span>Numerador en x = 2: 4 + 6 − 10</span><span>Numerador en x = 2: 0</span>
+      <span>Denominador en x = 2: 2 − 2</span><span>Denominador en x = 2: 0</span>
+      <span>Sale <span class="frac frac-inline"><span class="num">0</span><span class="den">0</span></span>: factorizamos</span>
+      <span>L = <span class="lim">lím<sub>x→2</sub></span> <span class="frac frac-inline"><span class="num">(x − 2)(x + 5)</span><span class="den">x − 2</span></span></span>
+      <span>L = <span class="lim">lím<sub>x→2</sub></span> (x + 5)</span>
+      <span>L = 2 + 5</span><span>L = 7</span>
+    </span></p>
+  </div>
+  <div class="example-box">
+    <h2>Ejemplo 4 · <span class="lim">lím<sub>x→−3</sub></span> <span class="frac frac-inline"><span class="num">x² − 9</span><span class="den">x² + x − 6</span></span></h2>
+    <p><span class="calc">
+      <span>Numerador en x = −3: (−3)² − 9</span><span>Numerador en x = −3: 0</span>
+      <span>Denominador en x = −3: (−3)² + (−3) − 6</span><span>Denominador en x = −3: 9 − 3 − 6</span><span>Denominador en x = −3: 0</span>
+      <span>L = <span class="lim">lím<sub>x→−3</sub></span> <span class="frac frac-inline"><span class="num">(x + 3)(x − 3)</span><span class="den">(x + 3)(x − 2)</span></span></span>
+      <span>L = <span class="lim">lím<sub>x→−3</sub></span> <span class="frac frac-inline"><span class="num">x − 3</span><span class="den">x − 2</span></span></span>
+      <span>L = <span class="frac frac-inline"><span class="num">−3 − 3</span><span class="den">−3 − 2</span></span></span>
+      <span>L = <span class="frac frac-inline"><span class="num">−6</span><span class="den">−5</span></span></span>
+      <span>L = <span class="frac frac-inline"><span class="num">6</span><span class="den">5</span></span></span>
+    </span></p>
+  </div>
+
+  <p class="section-label">3 · Límites laterales y funciones a trozos</p>
+  <div class="prose">
+    <p>Cuando una función cambia de fórmula en x = a, se calcula el límite por la izquierda con la fórmula de la izquierda y
+       el de la derecha con la de la derecha. Si salen iguales, el límite existe; si no, <strong>no existe</strong>.</p>
+  </div>
+  <div class="example-box">
+    <h2>Ejemplo 5</h2>
+    <p><span class="trozos">f(x) = <span class="casos"><span>x + 1<span class="si">si x &lt; 2</span></span><span>5 − x<span class="si">si x ≥ 2</span></span></span></span></p>
+    <p><span class="calc">
+      <span><span class="lim">lím<sub>x→2⁻</sub></span> f(x) = <span class="lim">lím<sub>x→2⁻</sub></span> (x + 1)</span><span><span class="lim">lím<sub>x→2⁻</sub></span> f(x) = 2 + 1</span><span><span class="lim">lím<sub>x→2⁻</sub></span> f(x) = 3</span>
+      <span><span class="lim">lím<sub>x→2⁺</sub></span> f(x) = <span class="lim">lím<sub>x→2⁺</sub></span> (5 − x)</span><span><span class="lim">lím<sub>x→2⁺</sub></span> f(x) = 5 − 2</span><span><span class="lim">lím<sub>x→2⁺</sub></span> f(x) = 3</span>
+      <span>Son iguales: <span class="lim">lím<sub>x→2</sub></span> f(x) = 3</span>
+    </span></p>
+    <div id="fig-ej5"></div>
+    <p>Si la segunda fórmula fuera 6 − x, por la derecha saldría 4 ≠ 3 y el límite <strong>no existiría</strong> (la gráfica «salta»).</p>
+  </div>
+
+  <p class="section-label">4 · Límites infinitos (el resultado es ∞)</p>
+  <div class="prose">
+    <p>En f(x) = <span class="frac frac-inline"><span class="num">1</span><span class="den">x − 2</span></span>, al sustituir x = 2 sale
+       <span class="frac frac-inline"><span class="num">1</span><span class="den">0</span></span>: un número entre algo <strong>casi cero</strong>
+       da un resultado <strong>enorme</strong>. El signo depende del lado:</p>
+  </div>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>x</th><th>1.9</th><th>1.99</th><th>1.999</th><th>2</th><th>2.001</th><th>2.01</th><th>2.1</th></tr></thead>
+      <tbody><tr><td><strong>f(x)</strong></td><td>−10</td><td>−100</td><td>−1000</td><td>no existe</td><td>1000</td><td>100</td><td>10</td></tr></tbody>
+    </table>
+  </div>
+  <div class="example-box" style="text-align:center;">
+    <div id="fig-inf"></div>
+    <p><span class="lim">lím<sub>x→2⁻</sub></span> <span class="frac frac-inline"><span class="num">1</span><span class="den">x − 2</span></span> = −∞ &nbsp;y&nbsp;
+       <span class="lim">lím<sub>x→2⁺</sub></span> <span class="frac frac-inline"><span class="num">1</span><span class="den">x − 2</span></span> = ∞.
+       La recta x = 2 es una <strong>asíntota vertical</strong>. El símbolo ∞ no es un número: dice que la función crece sin parar.</p>
+  </div>
+  <div class="example-box">
+    <h2>Ejemplo 6 · <span class="lim">lím<sub>x→−1</sub></span> <span class="frac frac-inline"><span class="num">3</span><span class="den">(x + 1)²</span></span></h2>
+    <p><span class="calc">
+      <span>Cerca de −1, (x + 1)² es casi cero y siempre positivo</span>
+      <span>Por ejemplo, x = −0.99: (x + 1)² = 0.0001</span>
+      <span>f(−0.99) = <span class="frac frac-inline"><span class="num">3</span><span class="den">0.0001</span></span></span>
+      <span>f(−0.99) = 30 000</span>
+      <span>Por los dos lados crece sin parar: L = ∞</span>
+    </span></p>
+  </div>
+
+  <p class="section-label">5 · Límites al infinito (x → ∞)</p>
+  <div class="prose">
+    <p>Ahora x crece sin parar. Por ejemplo, <span class="frac frac-inline"><span class="num">1</span><span class="den">x</span></span> vale
+       0.1, 0.01, 0.001… cuando x = 10, 100, 1000…: se acerca a 0. En una fracción de polinomios <strong>mandan los términos de
+       mayor grado</strong>; por eso basta comparar los grados:</p>
+  </div>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Grados</th><th><span class="lim">lím<sub>x→∞</sub></span> <span class="frac frac-inline"><span class="num">axⁿ + …</span><span class="den">bxᵐ + …</span></span></th><th>En la gráfica</th></tr></thead>
+      <tbody>
+        <tr><td>n &lt; m (abajo es mayor)</td><td>0</td><td>asíntota horizontal y = 0</td></tr>
+        <tr><td>n = m (iguales)</td><td><span class="frac frac-inline"><span class="num">a</span><span class="den">b</span></span> (cociente de los coeficientes principales)</td><td>asíntota horizontal y = <span class="frac frac-inline"><span class="num">a</span><span class="den">b</span></span></td></tr>
+        <tr><td>n &gt; m (arriba es mayor)</td><td>∞ o −∞ (según el signo de <span class="frac frac-inline"><span class="num">a</span><span class="den">b</span></span>)</td><td>no hay asíntota horizontal</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="example-box">
+    <h2>Ejemplo 7 · <span class="lim">lím<sub>x→∞</sub></span> <span class="frac frac-inline"><span class="num">6x² − x + 4</span><span class="den">3x² + 5</span></span></h2>
+    <p><span class="calc"><span>Grado del numerador: 2</span><span>Grado del denominador: 2</span><span>Grados iguales: cociente de coeficientes principales</span><span>L = <span class="frac frac-inline"><span class="num">6</span><span class="den">3</span></span></span><span>L = 2</span></span></p>
+  </div>
+  <div class="example-box">
+    <h2>Ejemplo 8 · <span class="lim">lím<sub>x→∞</sub></span> <span class="frac frac-inline"><span class="num">4x + 7</span><span class="den">x³ − 2</span></span></h2>
+    <p><span class="calc"><span>Para x muy grande mandan <span class="frac frac-inline"><span class="num">4x</span><span class="den">x³</span></span></span><span><span class="frac frac-inline"><span class="num">4x</span><span class="den">x³</span></span> = <span class="frac frac-inline"><span class="num">4</span><span class="den">x²</span></span></span><span>El denominador crece sin parar: L = 0</span></span></p>
+  </div>
+  <div class="example-box">
+    <h2>Ejemplo 9 · <span class="lim">lím<sub>x→∞</sub></span> <span class="frac frac-inline"><span class="num">−2x³ + x</span><span class="den">5x + 1</span></span></h2>
+    <p><span class="calc"><span>Para x muy grande mandan <span class="frac frac-inline"><span class="num">−2x³</span><span class="den">5x</span></span></span><span><span class="frac frac-inline"><span class="num">−2x³</span><span class="den">5x</span></span> = <span class="frac frac-inline"><span class="num">−2x²</span><span class="den">5</span></span></span><span>x² crece sin parar y el signo es negativo: L = −∞</span></span></p>
+  </div>
+
+  <p class="section-label">Actividad 1 · Calcula los límites en tu cuaderno</p>
+  <div class="exercise-grid">
+    <div class="exercise-card"><span class="enum">1</span><span class="eqs"><span class="lim">lím<sub>x→−1</sub></span> (x³ − 4x + 2)</span></div>
+    <div class="exercise-card"><span class="enum">2</span><span class="eqs"><span class="lim">lím<sub>x→4</sub></span> <span class="frac frac-inline"><span class="num">x² − 16</span><span class="den">x − 4</span></span></span></div>
+    <div class="exercise-card"><span class="enum">3</span><span class="eqs"><span class="lim">lím<sub>x→1</sub></span> <span class="frac frac-inline"><span class="num">x² + 2x − 3</span><span class="den">x² − 1</span></span></span></div>
+    <div class="exercise-card"><span class="enum">4</span><span class="eqs"><span class="lim">lím<sub>x→0</sub></span> <span class="frac frac-inline"><span class="num">x² + 5x</span><span class="den">2x</span></span></span></div>
+    <div class="exercise-card"><span class="enum">5</span><span class="eqs"><span class="lim">lím<sub>x→∞</sub></span> <span class="frac frac-inline"><span class="num">5x³ − 2</span><span class="den">2x³ + x</span></span></span></div>
+    <div class="exercise-card"><span class="enum">6</span><span class="eqs"><span class="lim">lím<sub>x→3⁺</sub></span> <span class="frac frac-inline"><span class="num">−2</span><span class="den">x − 3</span></span></span></div>
+  </div>
+
+  <p class="section-label">Actividad 2 · Lee los límites en una gráfica</p>
+  <div class="prose">
+    <p>Dibuja en tu hoja cuadriculada la gráfica de la función y con ella contesta: ¿cuánto valen
+       <span class="lim">lím<sub>x→1⁻</sub></span> f(x), <span class="lim">lím<sub>x→1⁺</sub></span> f(x) y f(1)? ¿Existe <span class="lim">lím<sub>x→1</sub></span> f(x)?
+       Explica con tus palabras por qué.</p>
+    <p><span class="trozos">f(x) = <span class="casos"><span>x² + 1<span class="si">si x &lt; 1</span></span><span>2x + 3<span class="si">si x ≥ 1</span></span></span></span></p>
+  </div>
+
+  <p class="section-label" id="ejercicios-lim">Ejercicios: límites</p>
+  <div class="prose">
+    <p>Cuando la respuesta sea una fracción, escribe el numerador arriba y el denominador abajo; si es entero, deja
+       vacío el cuadro de abajo. Si el resultado es ∞ o −∞, elige esa opción.</p>
+    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>300</strong>. Al oprimir
+       <strong>Comprobar</strong> verás la solución paso a paso (y la gráfica en los límites laterales e infinitos). Cuando termines,
+       oprime <strong>Otros 10 ejercicios</strong>.</p>
+  </div>
+  <div class="practice-grid" id="li-grid"></div>
+  <p class="practice-score" id="li-score"></p>
+  <div class="page-next">
+    <button type="button" class="pg-btn" id="li-new">Otros 10 ejercicios (volver a intentar)</button>
+  </div>
+
+  <p class="section-label no-caps" id="rubrica-limites">Rúbrica · Límites</p>
+  <details class="rubric rubric-matriz">
+    <summary>Ver rúbrica por competencias</summary>
+    <div class="table-scroll">
+      <table class="matriz">
+        <thead>
+          <tr>
+            <th>Criterio</th>
+            <th>Nivel 1<small>Insuficiente</small></th>
+            <th>Nivel 2<small>En desarrollo</small></th>
+            <th>Nivel 3<small>En desarrollo · mínimo indispensable</small></th>
+            <th>Nivel 4<small>Suficiente</small></th>
+            <th>Nivel 5<small>Satisfactorio</small></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="crit"><strong>Comunicación</strong><span class="sub">Expresión escrita y oral</span><span class="crit-desc">Transmite sus ideas utilizando vocabulario matemático y con una variedad de representaciones (escrito, oral, visual, electrónico, etc.).</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Escribe la notación lím con x → a (y los lados ⁻ y ⁺) en cada renglón.</li><li>Escribe un cálculo por renglón y señala cuándo sale 0/0.</li><li>Usa ∞ y «no existe» con su significado correcto.</li></ul></div></td>
+            <td>Escribe resultados sueltos sin notación de límite; no se sabe qué calculó.</td>
+            <td colspan="2">Usa la notación de límite en algunos renglones, pero mezcla el límite con f(a) o se salta pasos.</td>
+            <td>Presenta cada límite con su notación, un cálculo por renglón y conclusiones claras («no existe», «= ∞»); puede tener una omisión menor.</td>
+            <td>Explica qué significa el límite con tablas, con la gráfica y con palabras, y lo comunica con claridad a otros.</td>
+          </tr>
+          <tr>
+            <td class="crit"><strong>Representación algebraica</strong><span class="crit-desc">Distingue, decodifica, selecciona e intercambia entre diferentes representaciones de objetos matemáticos.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Sustituye correctamente, cuidando los signos y las potencias.</li><li>Reconoce 0/0, factoriza, cancela el factor común y vuelve a sustituir.</li><li>Compara grados para los límites al infinito.</li></ul></div></td>
+            <td>Sólo sustituye; cuando sale 0/0 se detiene o da un resultado sin sentido.</td>
+            <td colspan="2">Resuelve límites directos y algunos indeterminados sencillos, pero falla al factorizar trinomios o al comparar grados.</td>
+            <td>Calcula sin errores límites directos, indeterminados, laterales y al infinito.</td>
+            <td>Dota de significado: explica por qué se puede cancelar el factor (x ≠ a cerca del punto) y por qué mandan los términos de mayor grado.</td>
+          </tr>
+          <tr>
+            <td class="crit"><strong>Representación geométrica</strong><span class="crit-desc">Distingue, decodifica, selecciona e intercambia entre diferentes representaciones de objetos matemáticos.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Lee en una gráfica los límites laterales, los huecos y los saltos.</li><li>Relaciona un límite infinito con una asíntota vertical y uno al infinito con una asíntota horizontal.</li><li>Grafica una función a trozos con puntos rellenos y huecos.</li></ul></div></td>
+            <td>No relaciona la gráfica con el límite; confunde el límite con el valor de f en el punto.</td>
+            <td colspan="2">Lee límites en gráficas continuas, pero se confunde con huecos, saltos o asíntotas.</td>
+            <td>Lee e interpreta en la gráfica límites laterales, infinitos y al infinito, y dibuja funciones a trozos correctamente.</td>
+            <td>Integra las representaciones: pasa de la tabla a la gráfica y al cálculo, y dibuja una función que cumpla límites dados.</td>
+          </tr>
+          <tr>
+            <td class="crit"><strong>Argumentación</strong><span class="sub">Pensamiento y razonamiento matemático</span><span class="crit-desc">Seguir y elaborar cadenas de argumentos.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Justifica por qué 0/0 no es un resultado.</li><li>Explica por qué un límite no existe (laterales distintos).</li><li>Justifica el signo de un límite infinito con valores cercanos.</li></ul></div></td>
+            <td>Defiende su respuesta con «así salió», sin dar razones.</td>
+            <td>Explica con sus palabras («se acerca a 2»), con pocos términos matemáticos.</td>
+            <td>Valida con ejemplos: hace una tabla con valores cada vez más cercanos para mostrar a qué se acerca la función.</td>
+            <td>Explica la estructura del argumento: como los límites laterales son distintos (hipótesis), el límite no existe (conclusión).</td>
+            <td>Generaliza: explica para cualquier fracción de polinomios cómo se obtiene el límite al infinito y distingue la tabla (evidencia) de la justificación.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="rubric-note"><strong>Nivel 0 · No hay elementos:</strong> no existen evidencias suficientes para evaluar (no se presentó o asistió a menos del 20% del curso).</p>
+  </details>
+
+  <div class="page-next">
+    <span class="lbl">Siguiente tema</span>
+    <a href="tema-16-continuidad.html">Continuidad →</a>
+  </div>
+
+  <footer class="site-footer">
+    DTI. Maria del Carmen Pérez Zarate · Matemáticas · IEMS
+  </footer>
+
+  <script src="../assets/grafica-funcion.js?v=20261218"></script>
+  <script src="../assets/practica-tarjetas.js?v=20261129"></script>
+  <script src="../assets/practica-funciones4.js?v=20261218"></script>
+  <script>
+  (function () {
+    var M = '−', num = P4.num, poli = P4.poli, fr = GF.frac, q = GF.q, calc = P4.calc, sup = Practica.h.sup;
+    function LIM(a, lado) { return '<span class="lim">lím<sub>x→' + a + (lado || '') + '</sub></span> '; }
+    function fx(r) { return r === 0 ? 'x' : 'x ' + (r > 0 ? M + ' ' : '+ ') + Math.abs(r); }          // x − r
+    function ev(cs, a) { return cs.reduce(function (s, c) { return s * a + c; }, 0); }
+    function sust(cs, a) {                                                                        // 2(3)² − 5(3) + 1
+      var g = cs.length - 1, s = '';
+      cs.forEach(function (c, i) {
+        var e = g - i; if (c === 0) return;
+        var A = Math.abs(c), body = e === 0 ? '' + A : (A === 1 ? '' : A) + '(' + num(a) + ')' + (e > 1 ? sup(e) : '');
+        s += s ? (c < 0 ? ' ' + M + ' ' : ' + ') + body : (c < 0 ? M : '') + body;
+      });
+      return s || '0';
+    }
+    function terminos(cs, a) {                                                                    // 18 − 15 + 1
+      var g = cs.length - 1, s = '';
+      cs.forEach(function (c, i) { var e = g - i; if (c === 0) return; var v = c * Math.pow(a, e); s += s ? (v < 0 ? ' ' + M + ' ' : ' + ') + num(Math.abs(v)) : num(v); });
+      return s || '0';
+    }
+    function expand(r, s) { return [1, -(r + s), r * s]; }
+    function mono(c, e) { return (c === 1 ? '' : c === -1 ? M : num(c)) + (e === 0 ? (Math.abs(c) === 1 ? '1' : '') : 'x' + (e > 1 ? sup(e) : '')); }
+    function opts(k) { return '<div class="practice-row" style="margin-top:0.4rem;">' + Practica.h.optsHTML(k, [['mas', '∞'], ['menos', M + '∞']]) + '</div>'; }
+    function trozos(p1, p2, a) { return '<span class="trozos">f(x) = <span class="casos"><span>' + p1 + '<span class="si">si x &lt; ' + num(a) + '</span></span><span>' + p2 + '<span class="si">si x ≥ ' + num(a) + '</span></span></span></span>'; }
+
+    document.getElementById('fig-intro').innerHTML = GF.dibujo({ v: [-3, 4, -2, 5], f: [{ f: function (x) { return x + 1; } }], huecos: [[1, 2]], nombre: 'Gráfica de x² − 1 entre x − 1, con un hueco en (1, 2)' });
+    document.getElementById('fig-ej5').innerHTML = GF.dibujo({ v: [-2, 6, -2, 5], f: [{ f: function (x) { return x < 2 ? x + 1 : NaN; } }, { f: function (x) { return x >= 2 ? 5 - x : NaN; } }], puntos: [[2, 3]], nombre: 'Gráfica del Ejemplo 5' });
+    document.getElementById('fig-inf').innerHTML = GF.dibujo({ v: [-3, 7, -5, 5], f: [{ f: function (x) { return 1 / (x - 2); } }], av: [2], ah: [0], nombre: 'Gráfica de 1 entre x − 2' });
+
+    // ---- banco de 300 (siempre el mismo) ----
+    var BANK = P4.banco(1515, [
+      ['directo', 60, function (i, R) {
+        var a = R.entre(-4, 4);
+        if (i % 2 === 0) { var cs = [R.noCero(-3, 3), R.entre(-6, 6), R.entre(-9, 9)]; if (i % 6 === 0) cs = [R.noCero(-2, 2), 0, R.entre(-5, 5), R.entre(-6, 6)]; if (Math.abs(ev(cs, a)) > 80) return null; return { a: a, cs: cs }; }
+        var m = R.noCero(-5, 5), n = R.entre(-9, 9), c = R.entre(-6, 6); if (a + c === 0 || (m * a + n) === 0) return null; return { a: a, m: m, n: n, c: c };
+      }],
+      ['indet', 60, function (i, R) {
+        var r = R.entre(-5, 5), s = R.entre(-6, 6), t = i % 3 === 0 ? null : R.entre(-6, 6);
+        if (s === r || (t !== null && (t === r || t === s))) return null;
+        return { r: r, s: s, t: t };
+      }],
+      ['infinito', 60, function (i, R) {
+        var n = R.entre(1, 3), m = i % 3 === 0 ? n : R.entre(1, 3), a = R.noCero(-6, 6), b = R.noCero(-5, 5);
+        var N = [a], D = [b]; for (var k = 0; k < n; k++) N.push(R.entre(-6, 6)); for (k = 0; k < m; k++) D.push(R.entre(-6, 6));
+        return { N: N, D: D };
+      }],
+      ['infinitos', 60, function (i, R) {
+        var a = R.entre(-5, 5), p = R.de([1, 1, 2]), lin = i % 2 === 1, k = R.noCero(-6, 6), b = R.entre(-6, 6);
+        if (lin && a + b === 0) return null;
+        return { a: a, p: p, lin: lin, k: lin ? null : k, b: lin ? b : null };
+      }],
+      ['lateral', 60, function (i, R) {
+        var a = R.entre(-3, 3), m1 = R.noCero(-3, 3), b1 = R.entre(-5, 5), cuad = i % 3 === 2, m2 = R.noCero(-3, 3), b2 = R.entre(-6, 6);
+        var L = m1 * a + b1, Rv;
+        if (i % 2 === 0) { b2 = cuad ? L - a * a : L - m2 * a; }
+        Rv = cuad ? a * a + b2 : m2 * a + b2;
+        if (Math.abs(L) > 7 || Math.abs(Rv) > 7 || Math.abs(b2) > 9) return null;
+        return { a: a, m1: m1, b1: b1, cuad: cuad, m2: cuad ? null : m2, b2: b2 };
+      }]
+    ]);
+
+    var CARD = {
+      directo: function (e, n) {
+        var a = e.a, L, res, head;
+        if (e.cs) {
+          res = ev(e.cs, a); head = LIM(num(a)) + '(' + poli(e.cs) + ')';
+          L = ['L = ' + head, 'L = ' + sust(e.cs, a), 'L = ' + terminos(e.cs, a), 'L = ' + num(res)];
+          if (L[2] === L[3] || L[1].replace(/[()]/g, '') === L[2]) L.splice(2, 1);
+        } else {
+          var Nn = e.m * a + e.n, Dd = a + e.c; res = Nn / Dd;
+          head = LIM(num(a)) + fr(poli([e.m, e.n]), poli([1, e.c]));
+          L = ['El denominador en x = ' + num(a) + ' no es cero: sustituimos', 'L = ' + fr(sust([e.m, e.n], a), sust([1, e.c], a)), 'L = ' + fr(num(Nn), num(Dd))];
+          if (GF.gcd(Nn, Dd) !== 1 || Dd < 0) L.push('L = ' + q(Nn, Dd));
+        }
+        return {
+          head: 'Calcula ' + head + '.',
+          body: P4.fila('L =', P4.cajaFrac('r', 'Límite, ejercicio ' + n)),
+          check: function (ctx) { var v = P4.leeFrac(ctx, 'r'); if (v === null) return P4.FALTA; return P4.califica([[P4.igual(v, res), 'Límite', 'sustituye x = ' + num(a) + ' y opera con cuidado los signos.']]); },
+          sol: calc(L)
+        };
+      },
+      indet: function (e, n) {
+        var r = e.r, N = expand(r, e.s), D = e.t === null ? [1, -r] : expand(r, e.t), Nt = poli(N), Dt = poli(D);
+        var res = e.t === null ? r - e.s : (r - e.s) / (r - e.t);
+        var L = ['Numerador en x = ' + num(r) + ': ' + sust(N, r), 'Numerador en x = ' + num(r) + ': 0', 'Denominador en x = ' + num(r) + ': ' + sust(D, r), 'Denominador en x = ' + num(r) + ': 0',
+          'Sale ' + fr(0, 0) + ': factorizamos y cancelamos (' + fx(r) + ')'];
+        var f1 = '(' + fx(r) + ')(' + fx(e.s) + ')';
+        if (e.t === null) {
+          L.push('L = ' + LIM(num(r)) + fr(f1, fx(r)), 'L = ' + LIM(num(r)) + '(' + fx(e.s) + ')', 'L = ' + num(r) + (e.s > 0 ? ' ' + M + ' ' + e.s : e.s < 0 ? ' + ' + (-e.s) : ''), 'L = ' + num(res));
+          if (e.s === 0) L.splice(-2, 1);
+        } else {
+          var top = r - e.s, bot = r - e.t;
+          L.push('L = ' + LIM(num(r)) + fr(f1, '(' + fx(r) + ')(' + fx(e.t) + ')'), 'L = ' + LIM(num(r)) + fr(fx(e.s), fx(e.t)),
+            'L = ' + fr(num(r) + (e.s ? (e.s > 0 ? ' ' + M + ' ' : ' + ') + Math.abs(e.s) : ''), num(r) + (e.t ? (e.t > 0 ? ' ' + M + ' ' : ' + ') + Math.abs(e.t) : '')),
+            'L = ' + fr(num(top), num(bot)));
+          if (GF.gcd(top, bot) !== 1 || bot < 0) L.push('L = ' + q(top, bot));
+        }
+        return {
+          head: 'Calcula ' + LIM(num(r)) + fr(Nt, Dt) + '.',
+          body: P4.fila('L =', P4.cajaFrac('r', 'Límite, ejercicio ' + n)),
+          check: function (ctx) { var v = P4.leeFrac(ctx, 'r'); if (v === null) return P4.FALTA; return P4.califica([[P4.igual(v, res), 'Límite', 'al sustituir sale 0 entre 0: factoriza, cancela (' + fx(r) + ') y vuelve a sustituir.']]); },
+          sol: calc(L)
+        };
+      },
+      infinito: function (e, n) {
+        var gN = e.N.length - 1, gD = e.D.length - 1, a = e.N[0], b = e.D[0], res, L = ['Grado del numerador: ' + gN, 'Grado del denominador: ' + gD];
+        if (gN === gD) {
+          res = a / b; L.push('Grados iguales: cociente de los coeficientes principales', 'L = ' + fr(num(a), num(b)));
+          if (GF.gcd(a, b) !== 1 || b < 0) L.push('L = ' + q(a, b));
+        } else {
+          var top = mono(a, gN), bot = mono(b, gD);
+          L.push('Para x muy grande mandan ' + fr(top, bot));
+          if (gN < gD) { res = 0; L.push(fr(top, bot) + ' = ' + fr(num(a), mono(b, gD - gN)), 'El denominador crece sin parar: L = 0'); }
+          else { res = a / b > 0 ? Infinity : -Infinity; L.push(fr(top, bot) + ' = ' + fr(mono(a, gN - gD), num(b)), 'x' + (gN - gD > 1 ? sup(gN - gD) : '') + ' crece sin parar y el signo de ' + fr(num(a), num(b)) + ' es ' + (res > 0 ? 'positivo: L = ∞' : 'negativo: L = ' + M + '∞')); }
+        }
+        return {
+          head: 'Calcula ' + LIM('∞') + fr(poli(e.N), poli(e.D)) + '.',
+          body: '<div class="practice-row" style="margin-top:0.4rem;">' + Practica.h.optsHTML('t', [['num', 'Es un número'], ['mas', '∞'], ['menos', M + '∞']]) + '</div>' + P4.fila('Si es un número, L =', P4.cajaFrac('r', 'Límite, ejercicio ' + n)),
+          check: function (ctx) {
+            var t = ctx.chosen.t; if (!t) return P4.FALTA;
+            var esp = res === Infinity ? 'mas' : res === -Infinity ? 'menos' : 'num';
+            if (esp !== 'num') return P4.califica([[t === esp, 'Límite', 'compara los grados del numerador y del denominador.']]);
+            var v = P4.leeFrac(ctx, 'r'); if (t === 'num' && v === null) return P4.FALTA;
+            return P4.califica([[t === 'num' && P4.igual(v, res), 'Límite', 'compara los grados del numerador y del denominador.']]);
+          },
+          sol: calc(L)
+        };
+      },
+      infinitos: function (e, n) {
+        var a = e.a, K = e.lin ? a + e.b : e.k, Nt = e.lin ? poli([1, e.b]) : num(e.k), Dt = e.p === 1 ? fx(a) : '(' + fx(a) + ')²';
+        function f(x) { return (e.lin ? x + e.b : e.k) / Math.pow(x - a, e.p); }
+        function lado(sg) {
+          var x = a + sg * 0.01, d = Math.pow(sg * 0.01, e.p), dT = e.p === 2 ? '0.0001' : num(sg * 0.01), v = K / d, nom = sg < 0 ? 'izquierda' : 'derecha';
+          return [P4.H('Por la ' + nom + ':') + ' x un poco ' + (sg < 0 ? 'menor' : 'mayor') + ' que ' + num(a) + ', por ejemplo x = ' + num(x),
+            fx(a) + ' = ' + num(sg * 0.01) + (e.p === 2 ? '   y   (' + fx(a) + ')² = 0.0001' : ''),
+            'El numerador vale casi ' + num(K),
+            'f(' + num(x) + ') ≈ ' + fr(num(K), dT), 'f(' + num(x) + ') ≈ ' + num(Math.round(v)),
+            LIM(num(a), sg < 0 ? '⁻' : '⁺') + 'f(x) = ' + (v > 0 ? '∞' : M + '∞')];
+        }
+        var izq = K / Math.pow(-0.01, e.p) > 0 ? 'mas' : 'menos', der = K > 0 ? 'mas' : 'menos';
+        var g = GF.dibujo({ v: [a - 5, a + 5, -8, 8], uy: 18, f: [{ f: f }], av: [a], nombre: 'Gráfica de la función' });
+        return {
+          head: 'f(x) = ' + fr(Nt, Dt) + '. Calcula ' + LIM(num(a), '⁻') + 'f(x) y ' + LIM(num(a), '⁺') + 'f(x).',
+          body: P4.fila(LIM(num(a), '⁻') + 'f(x) =', '') + opts('iz') + P4.fila(LIM(num(a), '⁺') + 'f(x) =', '') + opts('de'),
+          check: function (ctx) {
+            var i = ctx.chosen.iz, d = ctx.chosen.de; if (P4.falta([i, d])) return P4.FALTA;
+            return P4.califica([[i === izq, 'Por la izquierda', 'prueba con x = ' + num(a - 0.01) + ' y fíjate en el signo.'], [d === der, 'Por la derecha', 'prueba con x = ' + num(a + 0.01) + ' y fíjate en el signo.']]);
+          },
+          sol: g + calc(['Al sustituir x = ' + num(a) + ' el denominador vale 0 y el numerador ' + num(K) + ': el resultado se hace enorme'].concat(lado(-1), lado(1), ['Asíntota vertical: x = ' + num(a)]))
+        };
+      },
+      lateral: function (e, n) {
+        var a = e.a, p1 = poli([e.m1, e.b1]), c2 = e.cuad ? [1, 0, e.b2] : [e.m2, e.b2], p2 = poli(c2), Lv = e.m1 * a + e.b1, Rv = ev(c2, a), existe = Lv === Rv;
+        var g = GF.dibujo({ v: [a - 5, a + 5, -9, 9], uy: 16, f: [{ f: function (x) { return x < a ? e.m1 * x + e.b1 : NaN; } }, { f: function (x) { return x >= a ? ev(c2, x) : NaN; } }], puntos: [[a, Rv]], huecos: existe ? [] : [[a, Lv]], nombre: 'Gráfica de la función a trozos' });
+        var L = [LIM(num(a), '⁻') + 'f(x) = ' + LIM(num(a), '⁻') + '(' + p1 + ')', LIM(num(a), '⁻') + 'f(x) = ' + sust([e.m1, e.b1], a), LIM(num(a), '⁻') + 'f(x) = ' + num(Lv),
+          LIM(num(a), '⁺') + 'f(x) = ' + LIM(num(a), '⁺') + '(' + p2 + ')', LIM(num(a), '⁺') + 'f(x) = ' + sust(c2, a), LIM(num(a), '⁺') + 'f(x) = ' + num(Rv),
+          existe ? 'Son iguales: ' + LIM(num(a)) + 'f(x) = ' + num(Lv) : 'Son diferentes: ' + LIM(num(a)) + 'f(x) <strong>no existe</strong>'];
+        return {
+          head: trozos(p1, p2, a) + '<br>Calcula los límites laterales en x = ' + num(a) + ' y di si existe el límite.',
+          body: P4.fila(LIM(num(a), '⁻') + 'f(x) =', P4.caja('i', 'Límite por la izquierda, ejercicio ' + n, '5rem')) + P4.fila(LIM(num(a), '⁺') + 'f(x) =', P4.caja('d', 'Límite por la derecha, ejercicio ' + n, '5rem')) +
+                '<div class="practice-row" style="margin-top:0.4rem;">' + Practica.h.optsHTML('ex', [['si', 'El límite existe'], ['no', 'No existe']]) + '</div>',
+          check: function (ctx) {
+            var i = P4.leeNum(ctx, 'i'), d = P4.leeNum(ctx, 'd'), x = ctx.chosen.ex; if (P4.falta([i, d, x])) return P4.FALTA;
+            return P4.califica([[i === Lv, 'Por la izquierda', 'usa la fórmula de x &lt; ' + num(a) + '.'], [d === Rv, 'Por la derecha', 'usa la fórmula de x ≥ ' + num(a) + '.'], [x === (existe ? 'si' : 'no'), '¿Existe?', 'existe sólo si los dos laterales son iguales.']]);
+          },
+          sol: g + calc(L)
+        };
+      }
+    };
+    Practica.setup({ id: 'li', bank: BANK, anchor: 'ejercicios-lim', card: function (e, n) { return CARD[e.tipo](e, n); } });
+  })();
+  </script>
+</body>
+</html>
