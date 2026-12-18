@@ -5891,6 +5891,76 @@
           "n5": "Generaliza: construye situaciones directas, inversas y no proporcionales y justifica cada una."
         }
       ]
+    },
+    {
+      "id": "m2general",
+      "titulo": "Matemáticas 2 · Tema 4 · Ecuación general de la recta",
+      "file": "matematicas-2/tema-04-ecuacion-general-de-la-recta.html",
+      "ocurrencia": 0,
+      "evidencia": [
+        "La Actividad: conversiones de la forma general a la ordinaria y al revés, los cortes con los ejes con su gráfica y la revisión de los puntos.",
+        "Las gráficas trazadas en hoja cuadriculada.",
+        "Los ejercicios con revisión automática que resolvió en su cuaderno."
+      ],
+      "errores": [
+        "Al pasar un término al otro lado no le cambia el signo.",
+        "Divide sólo un término entre B al despejar y.",
+        "Multiplica por el denominador sólo el término que tiene fracción.",
+        "Deja la forma general con fracciones o con algo distinto de 0 del lado derecho.",
+        "Confunde los cortes: pone x = 0 para el corte con el eje x.",
+        "Al sustituir un punto olvida los paréntesis con números negativos."
+      ],
+      "rows": [
+        {
+          "id": "COM",
+          "observar": [
+            "Escribe cada paso del despeje en su propio renglón.",
+            "Escribe la forma general con A, B y C enteros y = 0.",
+            "Nombra m, b y los cortes con los ejes como parejas ordenadas."
+          ],
+          "n1": "Escribe sólo el resultado o números sueltos sin decir qué son.",
+          "n23": "Presenta los pasos, pero salta renglones o no nombra m, b o los cortes.",
+          "n4": "Presenta cada paso en un renglón, nombra m, b y los cortes y escribe la forma general correcta; puede tener una omisión menor.",
+          "n5": "Explica con claridad qué información da cada forma de la ecuación y cuándo conviene usar cada una."
+        },
+        {
+          "id": "REP_ALG",
+          "observar": [
+            "Despeja y correctamente (cambia de signo al pasar términos y divide todo entre B).",
+            "Quita fracciones multiplicando toda la ecuación.",
+            "Sustituye puntos con paréntesis y respeta la jerarquía de operaciones."
+          ],
+          "n1": "No logra despejar y ni quitar fracciones.",
+          "n23": "Hace las conversiones con coeficientes sencillos, pero se equivoca con signos o con fracciones.",
+          "n4": "Convierte entre las dos formas, encuentra los cortes y sustituye puntos sin errores.",
+          "n5": "Dota de significado: explica por qué m = −A/B y b = −C/B a partir del despeje."
+        },
+        {
+          "id": "REP_GEO",
+          "observar": [
+            "Ubica los cortes con los ejes en el plano.",
+            "Traza la recta con los cortes o con m y b.",
+            "Comprueba que el punto dado está o no sobre la recta."
+          ],
+          "n1": "No ubica los puntos en el plano.",
+          "n23": "Ubica los cortes, pero la recta no pasa por ellos o la escala es incorrecta.",
+          "n4": "Traza la recta correcta a partir de los cortes o de m y b.",
+          "n5": "Relaciona la gráfica con la ecuación: explica qué pasa con la recta si cambian A, B o C."
+        },
+        {
+          "id": "ARG",
+          "observar": [
+            "Justifica por qué un punto está (o no) en la recta.",
+            "Comprueba la conversión regresando a la otra forma.",
+            "Explica por qué se pone y = 0 o x = 0 para los cortes."
+          ],
+          "n1": "Afirma resultados sin comprobarlos.",
+          "n2": "Explica con sus palabras («el punto sí queda en la línea»), con pocos términos matemáticos.",
+          "n3": "Valida con ejemplos: sustituye el punto o un corte en la ecuación para comprobar.",
+          "n4": "Explica la estructura del argumento: si al sustituir el punto la ecuación se cumple (hipótesis), el punto pertenece a la recta (conclusión).",
+          "n5": "Generaliza: explica por qué todos los múltiplos de Ax + By + C = 0 representan la misma recta."
+        }
+      ]
     }
   ]
 }

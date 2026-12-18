@@ -2589,3 +2589,8 @@ Registro de lo que vamos haciendo, en orden cronológico.
   (a la derecha si h es positivo, a la izquierda si es negativo) y un ejemplo.
 - Tres presentaciones interactivas (seno, coseno y tangente) con deslizadores a, b, h y d; muestran la función sin mover
   en línea punteada, y amplitud, periodo, desplazamientos, máximo, mínimo, rango y (en la tangente) asíntotas.
+
+## 2026-12-18 (Matemáticas 2: ecuación general de la recta)
+- `tema-04-ecuacion-general-de-la-recta.html`: además del video, ahora tiene explicación (forma Ax + By + C = 0, de la general
+  a la ordinaria y al revés, cortes con los ejes, si un punto está en la recta), cuatro ejemplos, actividad para el cuaderno,
+  práctica de 300 (10 al azar; tipos: a ordinaria, a general, cortes, pertenece), evaluación de 10 y rúbrica (m2general).

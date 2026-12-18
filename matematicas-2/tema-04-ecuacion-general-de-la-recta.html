@@ -6,7 +6,7 @@
   <title>Ecuación general de la recta — Matemáticas 2</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Karla:wght@400;700&family=IBM+Plex+Mono:wght@500&display=swap">
-  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/style.css?v=20261218c">
 </head>
 <body>
 
@@ -38,6 +38,121 @@
      gráfica trazada a partir de m y b (en el segundo, b es una fracción y su denominador dicta la escala),
      errores comunes y un ejercicio para resolver.</p>
 
+  <p class="section-label">1 · La ecuación general</p>
+  <div class="example-box">
+    <span class="eq">Ax + By + C = 0</span>
+    <ul class="def-list" style="margin-top:1rem;">
+      <li>A, B y C son números enteros (sin fracciones) y se acostumbra que A sea positivo.</li>
+      <li>Todos los términos están del lado izquierdo y del lado derecho queda 0.</li>
+      <li>Si B ≠ 0, la pendiente y la ordenada al origen son m = −<span class="frac frac-inline"><span class="num">A</span><span class="den">B</span></span> y
+          b = −<span class="frac frac-inline"><span class="num">C</span><span class="den">B</span></span>; pero es mejor despejar y que memorizar las fórmulas.</li>
+    </ul>
+  </div>
+
+  <p class="section-label">2 · De la general a la ordinaria</p>
+  <div class="prose"><p>Se <strong>despeja y</strong>: los términos sin y pasan al otro lado cambiando de signo y después se divide entre B.</p></div>
+  <div class="example-box">
+    <h2>Ejemplo 1 · 2x + 3y − 6 = 0</h2>
+    <p><span class="calc"><span>3y = −2x + 6</span><span>y = <span class="frac frac-inline"><span class="num">−2x + 6</span><span class="den">3</span></span></span><span>y = −<span class="frac frac-inline"><span class="num">2</span><span class="den">3</span></span>x + 2</span><span>m = −<span class="frac frac-inline"><span class="num">2</span><span class="den">3</span></span></span><span>b = 2</span></span></p>
+  </div>
+
+  <p class="section-label">3 · De la ordinaria a la general</p>
+  <div class="prose"><p>Si hay fracciones, se multiplica <strong>toda</strong> la ecuación por el denominador (o el mínimo común múltiplo de los denominadores) y después se pasa todo al lado izquierdo.</p></div>
+  <div class="example-box">
+    <h2>Ejemplo 2 · y = <span class="frac frac-inline"><span class="num">3</span><span class="den">4</span></span>x − <span class="frac frac-inline"><span class="num">1</span><span class="den">2</span></span></h2>
+    <p><span class="calc"><span>Multiplicamos todo por 4</span><span>4y = 3x − 2</span><span>0 = 3x − 4y − 2</span><span>3x − 4y − 2 = 0</span></span></p>
+  </div>
+
+  <p class="section-label">4 · Cortes con los ejes y puntos de la recta</p>
+  <div class="example-box">
+    <h2>Ejemplo 3 · Cortes de 3x − 2y + 12 = 0</h2>
+    <p><span class="calc"><span>Corte con el eje x: y = 0</span><span>3x + 12 = 0</span><span>3x = −12</span><span>x = −4  →  (−4, 0)</span><span>Corte con el eje y: x = 0</span><span>−2y + 12 = 0</span><span>−2y = −12</span><span>y = 6  →  (0, 6)</span></span></p>
+    <p>Con esos dos puntos ya se puede trazar la recta.</p>
+    <div id="fig-cortes"></div>
+  </div>
+  <div class="example-box">
+    <h2>Ejemplo 4 · ¿El punto (2, 9) está en la recta 3x − 2y + 12 = 0?</h2>
+    <p><span class="calc"><span>3(2) − 2(9) + 12</span><span>6 − 18 + 12</span><span>0</span><span>Da 0: <strong>sí está</strong> en la recta</span></span></p>
+    <p>Si el resultado no es 0, el punto no está en la recta.</p>
+  </div>
+
+  <p class="section-label">Actividad · Resuelve en tu cuaderno</p>
+  <div class="prose">
+    <ol>
+      <li>Pasa a la forma ordinaria, escribe m y b y grafica: a) 4x + 2y − 8 = 0; b) x − 3y + 6 = 0; c) 5x + 2y + 4 = 0.</li>
+      <li>Pasa a la forma general: a) y = 3x − 5; b) y = −<span class="frac frac-inline"><span class="num">2</span><span class="den">5</span></span>x + 1; c) y = <span class="frac frac-inline"><span class="num">1</span><span class="den">2</span></span>x + <span class="frac frac-inline"><span class="num">2</span><span class="den">3</span></span>.</li>
+      <li>Encuentra los cortes con los ejes de 2x − 5y + 10 = 0 y traza la recta con ellos.</li>
+      <li>Di si los puntos (1, 4) y (3, −2) están en la recta 3x + y − 7 = 0.</li>
+    </ol>
+  </div>
+
+  <p class="section-label" id="ejercicios-general">Ejercicios: ecuación general de la recta</p>
+  <div class="prose">
+    <p>Hay cuatro tipos de ejercicios: pasar de la forma general a la ordinaria, pasar de la ordinaria a la general, encontrar
+       los cortes con los ejes y decidir si un punto está en la recta. Cuando la respuesta sea una fracción, escribe el
+       numerador arriba y el denominador abajo; si es entero, deja vacío el cuadro de abajo. En la forma general escribe
+       A, B y C enteros.</p>
+    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>300</strong>. Al oprimir
+       <strong>Comprobar</strong> verás la gráfica y la solución paso a paso. Cuando termines, oprime
+       <strong>Otros 10 ejercicios</strong>.</p>
+  </div>
+  <div class="practice-grid" id="ge-grid"></div>
+  <p class="practice-score" id="ge-score"></p>
+  <div class="page-next">
+    <button type="button" class="pg-btn" id="ge-new">Otros 10 ejercicios (volver a intentar)</button>
+  </div>
+
+  <p class="section-label no-caps" id="rubrica-general">Rúbrica · Ecuación general de la recta</p>
+  <details class="rubric rubric-matriz">
+    <summary>Ver rúbrica por competencias</summary>
+    <div class="table-scroll">
+      <table class="matriz">
+        <thead>
+          <tr>
+            <th>Criterio</th>
+            <th>Nivel 1<small>Insuficiente</small></th>
+            <th>Nivel 2<small>En desarrollo</small></th>
+            <th>Nivel 3<small>En desarrollo · mínimo indispensable</small></th>
+            <th>Nivel 4<small>Suficiente</small></th>
+            <th>Nivel 5<small>Satisfactorio</small></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="crit"><strong>Comunicación</strong><span class="sub">Expresión escrita y oral</span><span class="crit-desc">Transmite sus ideas utilizando vocabulario matemático y con una variedad de representaciones (escrito, oral, visual, electrónico, etc.).</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Escribe cada paso del despeje en su propio renglón.</li><li>Escribe la forma general con A, B y C enteros y = 0.</li><li>Nombra m, b y los cortes con los ejes como parejas ordenadas.</li></ul></div></td>
+            <td>Escribe sólo el resultado o números sueltos sin decir qué son.</td>
+            <td colspan="2">Presenta los pasos, pero salta renglones o no nombra m, b o los cortes.</td>
+            <td>Presenta cada paso en un renglón, nombra m, b y los cortes y escribe la forma general correcta; puede tener una omisión menor.</td>
+            <td>Explica con claridad qué información da cada forma de la ecuación y cuándo conviene usar cada una.</td>
+          </tr>
+          <tr>
+            <td class="crit"><strong>Representación algebraica</strong><span class="crit-desc">Distingue, decodifica, selecciona e intercambia entre diferentes representaciones de objetos matemáticos.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Despeja y correctamente (cambia de signo al pasar términos y divide todo entre B).</li><li>Quita fracciones multiplicando toda la ecuación.</li><li>Sustituye puntos con paréntesis y respeta la jerarquía de operaciones.</li></ul></div></td>
+            <td>No logra despejar y ni quitar fracciones.</td>
+            <td colspan="2">Hace las conversiones con coeficientes sencillos, pero se equivoca con signos o con fracciones.</td>
+            <td>Convierte entre las dos formas, encuentra los cortes y sustituye puntos sin errores.</td>
+            <td>Dota de significado: explica por qué m = −A/B y b = −C/B a partir del despeje.</td>
+          </tr>
+          <tr>
+            <td class="crit"><strong>Representación geométrica</strong><span class="crit-desc">Distingue, decodifica, selecciona e intercambia entre diferentes representaciones de objetos matemáticos.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Ubica los cortes con los ejes en el plano.</li><li>Traza la recta con los cortes o con m y b.</li><li>Comprueba que el punto dado está o no sobre la recta.</li></ul></div></td>
+            <td>No ubica los puntos en el plano.</td>
+            <td colspan="2">Ubica los cortes, pero la recta no pasa por ellos o la escala es incorrecta.</td>
+            <td>Traza la recta correcta a partir de los cortes o de m y b.</td>
+            <td>Relaciona la gráfica con la ecuación: explica qué pasa con la recta si cambian A, B o C.</td>
+          </tr>
+          <tr>
+            <td class="crit"><strong>Argumentación</strong><span class="sub">Pensamiento y razonamiento matemático</span><span class="crit-desc">Seguir y elaborar cadenas de argumentos.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Justifica por qué un punto está (o no) en la recta.</li><li>Comprueba la conversión regresando a la otra forma.</li><li>Explica por qué se pone y = 0 o x = 0 para los cortes.</li></ul></div></td>
+            <td>Afirma resultados sin comprobarlos.</td>
+            <td>Explica con sus palabras («el punto sí queda en la línea»), con pocos términos matemáticos.</td>
+            <td>Valida con ejemplos: sustituye el punto o un corte en la ecuación para comprobar.</td>
+            <td>Explica la estructura del argumento: si al sustituir el punto la ecuación se cumple (hipótesis), el punto pertenece a la recta (conclusión).</td>
+            <td>Generaliza: explica por qué todos los múltiplos de Ax + By + C = 0 representan la misma recta.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="rubric-note"><strong>Nivel 0 · No hay elementos:</strong> no existen evidencias suficientes para evaluar (no se presentó o asistió a menos del 20% del curso).</p>
+  </details>
+
   <div class="page-next">
     <span class="lbl">Siguiente subtema</span>
     <a href="tema-04-distancia-entre-dos-puntos.html">Distancia entre dos puntos →</a>
@@ -46,6 +161,127 @@
   <footer class="site-footer">
     DTI. Maria del Carmen Pérez Zarate · Matemáticas · IEMS
   </footer>
+
+  <script src="../assets/grafica-funcion.js?v=20261218"></script>
+  <script src="../assets/practica-tarjetas.js?v=20261129"></script>
+  <script src="../assets/practica-funciones4.js?v=20261218"></script>
+  <script>
+  (function () {
+    var M = '−', num = P4.num, fr = GF.frac, q = GF.q, calc = P4.calc, gcd = GF.gcd;
+    function lcm(a, b) { return a * b / gcd(a, b); }
+    document.getElementById('fig-cortes').innerHTML = GF.dibujo({ v: [-7, 7, -7, 7], uy: 20, f: [{ f: function (x) { return 1.5 * x + 6; } }], puntos: [[-4, 0], [0, 6]], nombre: 'Recta 3x − 2y + 12 = 0' });
+    // coeficiente con letra: 1 → «x», −1 → «−x»; primer término sin «+»
+    function term(c, v, primero) {
+      if (c === 0) return '';
+      var a = Math.abs(c), t = (a === 1 && v ? '' : a) + v;
+      return primero ? (c < 0 ? M : '') + t : (c < 0 ? ' ' + M + ' ' : ' + ') + t;
+    }
+    function gen(A, B, C) { var s = term(A, 'x', true); s += term(B, 'y', s === ''); s += term(C, '', false); return s + ' = 0'; }
+    // fracción con signo como coeficiente: «−2/3 x», «x», «−x»
+    function coefFrac(n, d, v) {
+      var g = gcd(n, d); n /= g; d /= g; if (d < 0) { n = -n; d = -d; }
+      if (d === 1) return (n === 1 && v ? '' : n === -1 && v ? M : num(n)) + v;
+      return (n < 0 ? M : '') + fr(Math.abs(n), d) + v;
+    }
+    function sumaFrac(n, d) { if (n === 0) return ''; var g = gcd(n, d); n /= g; d /= g; if (d < 0) { n = -n; d = -d; } return (n < 0 ? ' ' + M + ' ' : ' + ') + (d === 1 ? Math.abs(n) : fr(Math.abs(n), d)); }
+    function graf(A, B, C, pts) { return GF.dibujo({ v: [-7, 7, -7, 7], uy: 20, f: [{ f: function (x) { return (-A * x - C) / B; } }], puntos: pts || [], nombre: 'Gráfica de la recta' }); }
+    function linea(R) {   // A > 0, B ≠ 0, mcd(A, B, C) = 1
+      var A = R.entre(1, 6), B = R.noCero(-6, 6), C = R.entre(-12, 12);
+      if (gcd(gcd(A, Math.abs(B)), Math.abs(C)) !== 1) return null;
+      return { A: A, B: B, C: C };
+    }
+    var BANK = P4.banco(2042, [
+      ['aOrdinaria', 75, function (i, R) { var e = linea(R); if (!e || Math.abs(e.C / e.B) > 6.5) return null; if (i % 3 === 0 && Math.abs(e.B) === 1) return null; return e; }],
+      ['aGeneral', 75, function (i, R) {
+        var run = R.entre(1, 5), rise = R.noCero(-6, 6), g = gcd(Math.abs(rise), run); rise /= g; run /= g;
+        var bd = i % 2 ? R.de([2, 3, 4]) : 1, bn = bd === 1 ? R.entre(-6, 6) : R.noCero(-9, 9);
+        if (bd > 1 && gcd(Math.abs(bn), bd) !== 1) return null;
+        if (run === 1 && bd === 1 && i % 4 !== 0) return null;
+        return { rise: rise, run: run, bn: bn, bd: bd };
+      }],
+      ['cortes', 75, function (i, R) { var e = linea(R); if (!e || e.C === 0 || Math.abs(e.C / e.A) > 7 || Math.abs(e.C / e.B) > 7) return null; return e; }],
+      ['pertenece', 75, function (i, R) {
+        var e = linea(R); if (!e) return null;
+        var xs = []; for (var x = -6; x <= 6; x++) if ((-e.C - e.A * x) % e.B === 0 && Math.abs((-e.C - e.A * x) / e.B) <= 9) xs.push(x);
+        if (!xs.length) return null;
+        e.x = R.de(xs); e.y = (-e.C - e.A * e.x) / e.B; if (i % 2) e.y += R.de([-2, -1, 1, 2]);
+        return e;
+      }]
+    ]);
+
+    var CARD = {
+      aOrdinaria: function (e, n) {
+        var A = e.A, B = e.B, C = e.C, L = [gen(A, B, C)];
+        L.push(term(B, 'y', true) + ' = ' + (term(-A, 'x', true) + term(-C, '', false)));
+        if (B !== 1) L.push('y = ' + coefFrac(-A, B, 'x') + sumaFrac(-C, B));
+        L.push('m = ' + q(-A, B)); L.push('b = ' + q(-C, B));
+        return {
+          head: 'Pasa a la forma ordinaria y = mx + b la recta ' + gen(A, B, C) + '. Escribe m y b.',
+          body: P4.fila('m =', P4.cajaFrac('m', 'Pendiente, ejercicio ' + n)) + P4.fila('b =', P4.cajaFrac('b', 'Ordenada al origen, ejercicio ' + n)),
+          check: function (ctx) {
+            var m = P4.leeFrac(ctx, 'm'), b = P4.leeFrac(ctx, 'b'); if (P4.falta([m, b])) return P4.FALTA;
+            return P4.califica([[P4.igual(m, -A / B), 'Pendiente', 'despeja y: pasa los términos sin y al otro lado cambiando de signo y divide entre ' + num(B) + '.'], [P4.igual(b, -C / B), 'Ordenada al origen', 'es el número que queda sumando al despejar y.']]);
+          },
+          sol: graf(A, B, C, [[0, -C / B]]) + calc(L)
+        };
+      },
+      aGeneral: function (e, n) {
+        var Lc = lcm(e.run, e.bd), mA = Lc * e.rise / e.run, bC = Lc * e.bn / e.bd, A = mA, B = -Lc, C = bC;
+        var ord = 'y = ' + coefFrac(e.rise, e.run, 'x') + sumaFrac(e.bn, e.bd), L = [ord];
+        if (Lc > 1) { L.push('Multiplicamos todo por ' + Lc); L.push(Lc + 'y = ' + term(mA, 'x', true) + term(bC, '', false)); }
+        L.push('0 = ' + term(mA, 'x', true) + term(-Lc, 'y', false) + term(bC, '', false));
+        if (A < 0) { A = -A; B = -B; C = -C; L.push('Multiplicamos por −1 para que A sea positivo'); }
+        var g = gcd(gcd(Math.abs(A), Math.abs(B)), Math.abs(C)); if (g > 1) { A /= g; B /= g; C /= g; L.push('Dividimos entre ' + g); }
+        L.push(gen(A, B, C));
+        return {
+          head: 'Escribe en forma general Ax + By + C = 0 (con A, B y C enteros) la recta ' + ord + '.',
+          body: P4.fila('A =', P4.caja('a', 'A, ejercicio ' + n, '4rem')) + P4.fila('B =', P4.caja('b', 'B, ejercicio ' + n, '4rem')) + P4.fila('C =', P4.caja('c', 'C, ejercicio ' + n, '4rem')),
+          check: function (ctx) {
+            var a = P4.leeNum(ctx, 'a'), b = P4.leeNum(ctx, 'b'), c = P4.leeNum(ctx, 'c'); if (P4.falta([a, b, c])) return P4.FALTA;
+            var ok = (a !== 0 || b !== 0) && a * B === b * A && a * C === c * A && b * C === c * B;
+            return P4.califica([[ok, 'Forma general', 'multiplica todo por ' + Lc + ' para quitar las fracciones y pasa todos los términos al lado izquierdo.']]);
+          },
+          sol: graf(A, B, C, [[0, -C / B]]) + calc(L)
+        };
+      },
+      cortes: function (e, n) {
+        var A = e.A, B = e.B, C = e.C;
+        var L = ['Corte con el eje x: y = 0', term(A, 'x', true) + term(C, '', false) + ' = 0', term(A, 'x', true) + ' = ' + num(-C)];
+        if (A !== 1 && gcd(Math.abs(C), A) > 1) L.push('x = ' + fr(num(-C), A));
+        L.push('x = ' + q(-C, A) + '  →  (' + q(-C, A) + ', 0)');
+        L.push('Corte con el eje y: x = 0', term(B, 'y', true) + term(C, '', false) + ' = 0', term(B, 'y', true) + ' = ' + num(-C));
+        if (B > 1 && gcd(Math.abs(C), B) > 1) L.push('y = ' + fr(num(-C), B));
+        L.push('y = ' + q(-C, B) + '  →  (0, ' + q(-C, B) + ')');
+        return {
+          head: 'Encuentra los cortes con los ejes de la recta ' + gen(A, B, C) + '.',
+          body: P4.fila('Corte con el eje x: (', P4.cajaFrac('x', 'Abscisa del corte con el eje x, ejercicio ' + n) + ', 0)') + P4.fila('Corte con el eje y: (0,', P4.cajaFrac('y', 'Ordenada del corte con el eje y, ejercicio ' + n) + ')'),
+          check: function (ctx) {
+            var x = P4.leeFrac(ctx, 'x'), y = P4.leeFrac(ctx, 'y'); if (P4.falta([x, y])) return P4.FALTA;
+            return P4.califica([[P4.igual(x, -C / A), 'Corte con el eje x', 'pon y = 0 y despeja x.'], [P4.igual(y, -C / B), 'Corte con el eje y', 'pon x = 0 y despeja y.']]);
+          },
+          sol: graf(A, B, C, [[-C / A, 0], [0, -C / B]]) + calc(L)
+        };
+      },
+      pertenece: function (e, n) {
+        var A = e.A, B = e.B, C = e.C, v = A * e.x + B * e.y + C, si = v === 0;
+        var par = function (k) { return k < 0 ? '(' + num(k) + ')' : '(' + k + ')'; };
+        var sus = (A === 1 ? '' : num(A)) + par(e.x) + (B < 0 ? ' ' + M + ' ' : ' + ') + (Math.abs(B) === 1 ? '' : Math.abs(B)) + par(e.y) + term(C, '', false);
+        var p2 = num(A * e.x) + (B * e.y < 0 ? ' ' + M + ' ' : ' + ') + Math.abs(B * e.y) + term(C, '', false);
+        return {
+          head: '¿El punto (' + num(e.x) + ', ' + num(e.y) + ') está en la recta ' + gen(A, B, C) + '? Sustituye y escribe cuánto da el lado izquierdo.',
+          body: P4.fila('Lado izquierdo =', P4.caja('v', 'Resultado de sustituir, ejercicio ' + n, '5rem')) + '<div class="practice-row" style="margin-top:0.4rem;">' + Practica.h.optsHTML('r', [['si', 'Sí está'], ['no', 'No está']]) + '</div>',
+          check: function (ctx) {
+            var r = P4.leeNum(ctx, 'v'), s = ctx.chosen.r; if (P4.falta([r, s])) return P4.FALTA;
+            return P4.califica([[r === v, 'Sustitución', 'cambia x por ' + num(e.x) + ' y y por ' + num(e.y) + ', y respeta la jerarquía de operaciones.'], [s === (si ? 'si' : 'no'), '¿Está en la recta?', 'está sólo si el resultado es 0.']]);
+          },
+          sol: graf(A, B, C, [[e.x, e.y, si ? '#14301f' : '#d9650b']]) + calc([sus, p2, num(v), si ? 'Da 0: <strong>sí está</strong> en la recta' : 'No da 0: <strong>no está</strong> en la recta'])
+        };
+      }
+    };
+    Practica.setup({ id: 'ge', bank: BANK, anchor: 'ejercicios-general', card: function (e, n) { return CARD[e.tipo](e, n); } });
+  })();
+  </script>
+  <script src="../assets/evaluacion.js?v=20261218"></script>
 
 </body>
 </html>
