@@ -1169,3 +1169,11 @@ details.rubric .interval-card svg { display: block; width: 100%; max-width: 260p
 .ev-final { margin-top: 0.7rem; padding: 0.8rem 1rem; border-radius: 0.8rem; font-weight: 700; }
 .ev-final.ev-si { background: #e3f1d0; color: #1f5b2c; }
 .ev-final.ev-no { background: #fbe3dc; color: #8a2b14; }
+
+/* Tarjetas de ejercicios: que una tabla o gráfica ancha no estire la columna */
+.practice-grid { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 620px) { .practice-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.practice-card { min-width: 0; }
+.practice-card .table-scroll { width: 100%; margin: 0.6rem 0 0.4rem; }
+.practice-head, .practice-q { min-width: 0; }
+.practice-q { flex: 1 1 auto; }

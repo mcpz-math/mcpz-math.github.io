@@ -2575,3 +2575,11 @@ Registro de lo que vamos haciendo, en orden cronológico.
   sin solución y sin poder corregir); la leyenda dice que se aprueba con 9 de 10; al terminar dice si aprobó; el
   botón «Otra evaluación» da otros 10 en las mismas condiciones. Ya está en las 56 páginas con práctica y será la
   regla para todo lo nuevo (anotado en CLAUDE.md).
+
+## 2026-12-18 (Matemáticas 2: proporciones directas e inversas)
+- Nuevos subtemas del Tema 2: `tema-02-proporciones-directas.html` (razón, proporción, productos cruzados,
+  constante de proporcionalidad, gráfica, regla de tres directa, conversión de grados a radianes) y
+  `tema-02-proporciones-inversas.html` (producto constante, hipérbola, directa o inversa, regla de tres inversa).
+  Cada uno con actividad, práctica de 300 (10 al azar), evaluación de 10 y rúbrica. Porcentajes sigue en «Próximamente».
+- Matemáticas 4 · Funciones trigonométricas: en «Radianes» se agregó un recuadro «Repasa» con liga a proporciones directas.
+- Estilo: las tarjetas de ejercicio ya no se estiran cuando traen una tabla ancha.

@@ -5754,6 +5754,143 @@
           "n5": "Generaliza: explica para cualquier m y b cómo es la recta y distingue comprobar un punto de justificar para todos."
         }
       ]
+    },
+    {
+      "id": "m2propdirectas",
+      "titulo": "Matemáticas 2 · Tema 2 · Proporciones directas",
+      "file": "matematicas-2/tema-02-proporciones-directas.html",
+      "ocurrencia": 0,
+      "evidencia": [
+        "La Actividad: productos cruzados, el término que falta, la tabla con su constante y su gráfica, y los problemas con regla de tres.",
+        "El problema inventado por el alumno, con su solución.",
+        "Los ejercicios con revisión automática que resolvió en su cuaderno."
+      ],
+      "errores": [
+        "Suma o resta en lugar de multiplicar en cruz.",
+        "Acomoda los datos en columnas cruzadas (litros abajo de kilómetros).",
+        "Divide entre el número equivocado al despejar x.",
+        "Calcula la constante como x entre y en lugar de y entre x.",
+        "Usa regla de tres directa en una situación que no es proporcional.",
+        "Da la respuesta sin unidades."
+      ],
+      "rows": [
+        {
+          "id": "COM",
+          "observar": [
+            "Acomoda los datos en una tabla con sus unidades.",
+            "Escribe la proporción y un cálculo por renglón.",
+            "Responde con una frase y con unidades."
+          ],
+          "n1": "Escribe sólo números sueltos; no se sabe qué representa cada uno.",
+          "n23": "Acomoda los datos, pero sin unidades o sin escribir la proporción; la respuesta no tiene unidades.",
+          "n4": "Presenta tabla, proporción, cálculos en renglones y respuesta con unidades; puede tener una omisión menor.",
+          "n5": "Explica la relación entre las cantidades con tabla, gráfica y palabras, y lo comunica con claridad a otros."
+        },
+        {
+          "id": "REP_ARI",
+          "observar": [
+            "Calcula productos cruzados y divide correctamente.",
+            "Obtiene la constante y = k x, también como fracción.",
+            "Simplifica fracciones y convierte a decimal cuando hace falta."
+          ],
+          "n1": "No multiplica en cruz; las operaciones tienen errores graves.",
+          "n23": "Resuelve proporciones con números enteros, pero falla con fracciones o al dividir.",
+          "n4": "Resuelve proporciones, constantes y regla de tres sin errores.",
+          "n5": "Dota de significado: explica por qué los productos cruzados son iguales en una proporción."
+        },
+        {
+          "id": "MOD",
+          "observar": [
+            "Reconoce si las cantidades son directamente proporcionales.",
+            "Plantea la regla de tres con los datos en su lugar.",
+            "Revisa si el resultado tiene sentido (más litros, más kilómetros)."
+          ],
+          "n1": "No identifica las cantidades del problema ni su relación.",
+          "n23": "Plantea la regla de tres en problemas guiados, pero acomoda mal los datos o no revisa el resultado.",
+          "n45": "Identifica la proporcionalidad, plantea y resuelve la regla de tres, responde con unidades y explica si el resultado es razonable."
+        },
+        {
+          "id": "ARG",
+          "observar": [
+            "Justifica por qué una situación es (o no) directamente proporcional.",
+            "Usa la constante o los productos cruzados para validar.",
+            "Explica cómo se ve la proporcionalidad en la gráfica."
+          ],
+          "n1": "Dice que es proporcional «porque sí» o porque ambas aumentan, sin revisar.",
+          "n2": "Explica con sus palabras («si compro el doble pago el doble»), con pocos términos matemáticos.",
+          "n3": "Valida con ejemplos: calcula el cociente en varias columnas para mostrar que es constante.",
+          "n4": "Explica la estructura del argumento: como el cociente y entre x es constante (hipótesis), las cantidades son directamente proporcionales y la gráfica pasa por el origen (conclusión).",
+          "n5": "Generaliza: distingue situaciones que aumentan juntas pero no son proporcionales y explica por qué."
+        }
+      ]
+    },
+    {
+      "id": "m2propinversas",
+      "titulo": "Matemáticas 2 · Tema 2 · Proporciones inversas",
+      "file": "matematicas-2/tema-02-proporciones-inversas.html",
+      "ocurrencia": 0,
+      "evidencia": [
+        "La Actividad: la tabla completada con su constante y su gráfica, la clasificación de situaciones con su explicación y los problemas con regla de tres inversa.",
+        "Los dos problemas inventados (uno directo y uno inverso) con su solución.",
+        "Los ejercicios con revisión automática que resolvió en su cuaderno."
+      ],
+      "errores": [
+        "Usa la regla de tres directa en un problema inverso (multiplica en cruz).",
+        "Piensa que basta que una aumente y la otra disminuya para que sea inversa.",
+        "Calcula la constante como cociente en lugar de producto.",
+        "Divide k entre el número equivocado.",
+        "Dibuja la gráfica como una recta."
+      ],
+      "rows": [
+        {
+          "id": "COM",
+          "observar": [
+            "Acomoda los datos en una tabla con sus unidades.",
+            "Escribe si es directa o inversa y por qué.",
+            "Escribe un cálculo por renglón y responde con unidades."
+          ],
+          "n1": "Escribe números sueltos sin decir si es directa o inversa.",
+          "n23": "Dice el tipo de proporción, pero sin explicar o sin unidades en la respuesta.",
+          "n4": "Presenta tabla, tipo de proporción con su razón, cálculos en renglones y respuesta con unidades.",
+          "n5": "Explica con tabla, gráfica y palabras la diferencia entre proporción directa e inversa, y lo comunica con claridad."
+        },
+        {
+          "id": "REP_ARI",
+          "observar": [
+            "Calcula el producto constante k = x · y.",
+            "Divide k entre el valor conocido para obtener el que falta.",
+            "Opera con fracciones cuando el resultado no es entero."
+          ],
+          "n1": "No sabe qué operación hacer con los datos.",
+          "n23": "Calcula el producto, pero se equivoca al dividir o con resultados fraccionarios.",
+          "n4": "Obtiene la constante y los valores que faltan sin errores.",
+          "n5": "Dota de significado: explica por qué en la inversa el producto se mantiene igual."
+        },
+        {
+          "id": "MOD",
+          "observar": [
+            "Decide si la situación es directa, inversa o ninguna.",
+            "Plantea la regla de tres inversa multiplicando en línea.",
+            "Revisa si el resultado tiene sentido (más trabajadores, menos días)."
+          ],
+          "n1": "Usa siempre la misma regla sin pensar en la situación.",
+          "n23": "Resuelve problemas inversos guiados, pero confunde el tipo cuando se mezclan directos e inversos.",
+          "n45": "Identifica el tipo de proporción, plantea y resuelve, responde con unidades y explica si el resultado es razonable."
+        },
+        {
+          "id": "ARG",
+          "observar": [
+            "Justifica el tipo de proporción con el cociente o el producto.",
+            "Da contraejemplos de situaciones que no son proporcionales.",
+            "Explica la forma de la gráfica."
+          ],
+          "n1": "Clasifica al azar, sin razones.",
+          "n2": "Explica con sus palabras («si son más, terminan antes»), con pocos términos matemáticos.",
+          "n3": "Valida con ejemplos: calcula el producto en varias columnas para mostrar que es constante.",
+          "n4": "Explica la estructura del argumento: como el producto x · y es constante (hipótesis), las cantidades son inversamente proporcionales (conclusión).",
+          "n5": "Generaliza: construye situaciones directas, inversas y no proporcionales y justifica cada una."
+        }
+      ]
     }
   ]
 }

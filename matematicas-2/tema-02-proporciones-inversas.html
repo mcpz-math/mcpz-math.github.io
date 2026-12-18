@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proporciones inversas — Matemáticas 2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Karla:wght@400;700&family=IBM+Plex+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="../assets/style.css?v=20261218c">
+</head>
+<body>
+
+  <nav class="site-nav">
+    <a class="brand" href="../index.html"><span class="mark"></span> DTI. Maria del Carmen Pérez Zarate</a>
+    <a class="back" href="tema-02-proporcionalidad-y-porcentajes.html">← Tema 2</a>
+  </nav>
+
+  <div class="course-header">
+    <div class="k">Matemáticas 2 · Tema 2 · Subtema</div>
+    <h1>Proporciones inversas</h1>
+  </div>
+
+  <div class="callout">
+    <div class="k">Objetivo</div>
+    <p>Identificar cantidades <strong>inversamente proporcionales</strong>, distinguirlas de las directas y resolver problemas con la
+       <strong>regla de tres inversa</strong>. Antes repasa las <a href="tema-02-proporciones-directas.html">proporciones directas</a>.</p>
+  </div>
+
+  <p class="section-label">Para empezar</p>
+  <div class="prose">
+    <p>Dos trabajadores pintan una casa en 6 días. Si fueran 4 trabajadores, ¿tardarían 12 días? ¡No! Con más trabajadores se
+       tarda <strong>menos</strong>: con el <strong>doble</strong> de trabajadores se tarda la <strong>mitad</strong>, 3 días. El número de
+       trabajadores y los días son cantidades <strong>inversamente proporcionales</strong>.</p>
+  </div>
+
+  <p class="section-label">1 · Cantidades inversamente proporcionales</p>
+  <div class="prose">
+    <p>Dos cantidades son <strong>inversamente proporcionales</strong> si al <strong>multiplicar</strong> una por un número, la otra queda
+       <strong>dividida</strong> entre ese mismo número. Entonces su <strong>producto</strong> x · y siempre es el mismo: es la
+       <strong>constante de proporcionalidad inversa</strong> k, y se cumple y = <span class="frac frac-inline"><span class="num">k</span><span class="den">x</span></span>.</p>
+  </div>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Trabajadores (x)</th><th>1</th><th>2</th><th>3</th><th>4</th><th>6</th><th>12</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Días (y)</strong></td><td>12</td><td>6</td><td>4</td><td>3</td><td>2</td><td>1</td></tr>
+        <tr><td><strong>x · y</strong></td><td>12</td><td>12</td><td>12</td><td>12</td><td>12</td><td>12</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="example-box" style="text-align:center;">
+    <div id="fig-inversa"></div>
+    <p>La gráfica no es una recta: es una curva que baja (una <strong>hipérbola</strong>, y = <span class="frac frac-inline"><span class="num">12</span><span class="den">x</span></span>).
+       Nunca toca los ejes.</p>
+  </div>
+
+  <p class="section-label">2 · ¿Directa o inversa?</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th></th><th>Directa</th><th>Inversa</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Si una aumenta…</strong></td><td>la otra aumenta</td><td>la otra disminuye</td></tr>
+        <tr><td><strong>Lo constante es…</strong></td><td>el cociente <span class="frac frac-inline"><span class="num">y</span><span class="den">x</span></span></td><td>el producto x · y</td></tr>
+        <tr><td><strong>Fórmula</strong></td><td>y = kx</td><td>y = <span class="frac frac-inline"><span class="num">k</span><span class="den">x</span></span></td></tr>
+        <tr><td><strong>Gráfica</strong></td><td>recta por el origen</td><td>hipérbola</td></tr>
+        <tr><td><strong>Ejemplos</strong></td><td>kilos y precio, litros y kilómetros</td><td>trabajadores y días, velocidad y tiempo</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout">
+    <div class="k">Cuidado</div>
+    <p>No basta con que una aumente y la otra disminuya: el <strong>producto</strong> debe mantenerse igual. Por ejemplo, la edad de una
+       persona y los años que le faltan para cumplir 100 no son inversamente proporcionales (10 · 90 ≠ 20 · 80).</p>
+  </div>
+
+  <p class="section-label">3 · Regla de tres inversa</p>
+  <ol class="steps">
+    <li data-step="1"><span><strong>Acomoda los datos</strong> en dos renglones, cada cantidad en su columna; la incógnita es x.</span></li>
+    <li data-step="2"><span><strong>Comprueba que es inversa</strong>: si una aumenta, ¿la otra disminuye en la misma proporción?</span></li>
+    <li data-step="3"><span><strong>Multiplica en línea</strong> (en el mismo renglón) los dos números conocidos: ése es el producto constante k.</span></li>
+    <li data-step="4"><span><strong>Divide k</strong> entre el número que está en el renglón de la x.</span></li>
+  </ol>
+  <div class="example-box">
+    <h2>Ejemplo 1 · Trabajadores</h2>
+    <p>3 trabajadores construyen una barda en 8 días. ¿Cuántos días tardan 6 trabajadores?</p>
+    <div class="table-scroll"><table><thead><tr><th>Trabajadores</th><th>Días</th></tr></thead><tbody><tr><td>3</td><td>8</td></tr><tr><td>6</td><td>x</td></tr></tbody></table></div>
+    <p><span class="calc"><span>Más trabajadores, menos días: es inversa</span><span>6x = 3 · 8</span><span>6x = 24</span><span>x = <span class="frac frac-inline"><span class="num">24</span><span class="den">6</span></span></span><span>x = 4</span><span>Tardan 4 días.</span></span></p>
+  </div>
+  <div class="example-box">
+    <h2>Ejemplo 2 · Velocidad y tiempo</h2>
+    <p>A 80 km/h un viaje dura 3 horas. ¿Cuánto dura a 120 km/h?</p>
+    <p><span class="calc"><span>Más velocidad, menos tiempo: es inversa</span><span>120x = 80 · 3</span><span>120x = 240</span><span>x = <span class="frac frac-inline"><span class="num">240</span><span class="den">120</span></span></span><span>x = 2</span><span>Dura 2 horas.</span></span></p>
+  </div>
+  <div class="example-box">
+    <h2>Ejemplo 3 · Comida en un campamento</h2>
+    <p>La comida alcanza para 20 personas durante 15 días. Si llegan 5 personas más, ¿para cuántos días alcanza?</p>
+    <p><span class="calc"><span>Ahora son 20 + 5 = 25 personas</span><span>Más personas, menos días: es inversa</span><span>25x = 20 · 15</span><span>25x = 300</span><span>x = <span class="frac frac-inline"><span class="num">300</span><span class="den">25</span></span></span><span>x = 12</span><span>Alcanza para 12 días.</span></span></p>
+  </div>
+
+  <p class="section-label">Actividad · Resuelve en tu cuaderno</p>
+  <div class="prose">
+    <ol>
+      <li>Completa la tabla si x y y son inversamente proporcionales: x = 2, 4, 5, 10 y y = 30, ?, ?, ?. Calcula k y dibuja la gráfica.</li>
+      <li>Di si cada situación es directa, inversa o ninguna, y explica por qué: a) número de llaves y tiempo para llenar una alberca;
+          b) metros de tela y precio; c) estatura y edad; d) número de amigos que se reparten una pizza y rebanadas para cada uno.</li>
+      <li>4 máquinas hacen un pedido en 9 horas. ¿Cuánto tardan 6 máquinas? ¿Cuántas máquinas se necesitan para hacerlo en 3 horas?</li>
+      <li>Inventa un problema de proporción inversa y otro de directa con los mismos números, y resuélvelos.</li>
+    </ol>
+  </div>
+
+  <p class="section-label" id="ejercicios-inversas">Ejercicios: proporciones inversas</p>
+  <div class="prose">
+    <p>Cuando la respuesta sea una fracción, escribe el numerador arriba y el denominador abajo; si es entero, deja vacío el cuadro de abajo.</p>
+    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>300</strong>. Al oprimir <strong>Comprobar</strong> verás la
+       solución paso a paso. Cuando termines, oprime <strong>Otros 10 ejercicios</strong>.</p>
+  </div>
+  <div class="practice-grid" id="pi-grid"></div>
+  <p class="practice-score" id="pi-score"></p>
+  <div class="page-next">
+    <button type="button" class="pg-btn" id="pi-new">Otros 10 ejercicios (volver a intentar)</button>
+  </div>
+
+  <p class="section-label no-caps" id="rubrica-inversas">Rúbrica · Proporciones inversas</p>
+  <details class="rubric rubric-matriz">
+    <summary>Ver rúbrica por competencias</summary>
+    <div class="table-scroll">
+      <table class="matriz">
+        <thead>
+          <tr>
+            <th>Criterio</th>
+            <th>Nivel 1<small>Insuficiente</small></th>
+            <th>Nivel 2<small>En desarrollo</small></th>
+            <th>Nivel 3<small>En desarrollo · mínimo indispensable</small></th>
+            <th>Nivel 4<small>Suficiente</small></th>
+            <th>Nivel 5<small>Satisfactorio</small></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="crit"><strong>Comunicación</strong><span class="sub">Expresión escrita y oral</span><span class="crit-desc">Transmite sus ideas utilizando vocabulario matemático y con una variedad de representaciones (escrito, oral, visual, electrónico, etc.).</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Acomoda los datos en una tabla con sus unidades.</li><li>Escribe si es directa o inversa y por qué.</li><li>Escribe un cálculo por renglón y responde con unidades.</li></ul></div></td>
+            <td>Escribe números sueltos sin decir si es directa o inversa.</td>
+            <td colspan="2">Dice el tipo de proporción, pero sin explicar o sin unidades en la respuesta.</td>
+            <td>Presenta tabla, tipo de proporción con su razón, cálculos en renglones y respuesta con unidades.</td>
+            <td>Explica con tabla, gráfica y palabras la diferencia entre proporción directa e inversa, y lo comunica con claridad.</td>
+          </tr>
+          <tr>
+            <td class="crit"><strong>Representación aritmética</strong><span class="crit-desc">Distingue, decodifica, selecciona e intercambia entre diferentes representaciones de objetos matemáticos.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Calcula el producto constante k = x · y.</li><li>Divide k entre el valor conocido para obtener el que falta.</li><li>Opera con fracciones cuando el resultado no es entero.</li></ul></div></td>
+            <td>No sabe qué operación hacer con los datos.</td>
+            <td colspan="2">Calcula el producto, pero se equivoca al dividir o con resultados fraccionarios.</td>
+            <td>Obtiene la constante y los valores que faltan sin errores.</td>
+            <td>Dota de significado: explica por qué en la inversa el producto se mantiene igual.</td>
+          </tr>
+          <tr>
+            <td class="crit"><strong>Modelación y resolución de problemas</strong><span class="crit-desc">Formulación del problema y sistematización · Matematización y análisis del sistema matemático · Interpretación, evaluación y validación.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Decide si la situación es directa, inversa o ninguna.</li><li>Plantea la regla de tres inversa multiplicando en línea.</li><li>Revisa si el resultado tiene sentido (más trabajadores, menos días).</li></ul></div></td>
+            <td>Usa siempre la misma regla sin pensar en la situación.</td>
+            <td colspan="2">Resuelve problemas inversos guiados, pero confunde el tipo cuando se mezclan directos e inversos.</td>
+            <td colspan="2">Identifica el tipo de proporción, plantea y resuelve, responde con unidades y explica si el resultado es razonable.</td>
+          </tr>
+          <tr>
+            <td class="crit"><strong>Argumentación</strong><span class="sub">Pensamiento y razonamiento matemático</span><span class="crit-desc">Seguir y elaborar cadenas de argumentos.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Justifica el tipo de proporción con el cociente o el producto.</li><li>Da contraejemplos de situaciones que no son proporcionales.</li><li>Explica la forma de la gráfica.</li></ul></div></td>
+            <td>Clasifica al azar, sin razones.</td>
+            <td>Explica con sus palabras («si son más, terminan antes»), con pocos términos matemáticos.</td>
+            <td>Valida con ejemplos: calcula el producto en varias columnas para mostrar que es constante.</td>
+            <td>Explica la estructura del argumento: como el producto x · y es constante (hipótesis), las cantidades son inversamente proporcionales (conclusión).</td>
+            <td>Generaliza: construye situaciones directas, inversas y no proporcionales y justifica cada una.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="rubric-note"><strong>Nivel 0 · No hay elementos:</strong> no existen evidencias suficientes para evaluar (no se presentó o asistió a menos del 20% del curso).</p>
+  </details>
+
+  <div class="page-next">
+    <span class="lbl">Volver</span>
+    <a href="tema-02-proporcionalidad-y-porcentajes.html">← Tema 2: Proporcionalidad y porcentajes</a>
+  </div>
+
+  <footer class="site-footer">
+    DTI. Maria del Carmen Pérez Zarate · Matemáticas · IEMS
+  </footer>
+
+  <script src="../assets/grafica-funcion.js?v=20261218"></script>
+  <script src="../assets/practica-tarjetas.js?v=20261129"></script>
+  <script src="../assets/practica-funciones4.js?v=20261218"></script>
+  <script>
+  (function () {
+    var num = P4.num, fr = GF.frac, q = GF.q, calc = P4.calc, gcd = GF.gcd;
+    document.getElementById('fig-inversa').innerHTML = GF.dibujo({ v: [-1, 13, -1, 13], uy: 20, f: [{ f: function (x) { return x > 0 ? 12 / x : NaN; } }], puntos: [[1, 12], [2, 6], [3, 4], [4, 3], [6, 2], [12, 1]], nombre: 'Gráfica de los días contra los trabajadores' });
+
+    // [cantidad A, cantidad B, femenino A, femenino B]
+    var INV = [['trabajadores', 'días en terminar una barda'], ['llaves abiertas', 'horas en llenar un tanque', 1, 1], ['km/h de velocidad', 'horas de viaje', 0, 1],
+      ['personas', 'días que dura la comida', 1], ['máquinas', 'horas en hacer un pedido', 1, 1], ['pintores', 'días en pintar una casa'], ['camiones', 'viajes para mover la arena']];
+    var DIR = [['kilos de manzana', 'pesos'], ['litros de gasolina', 'kilómetros'], ['horas de trabajo', 'pesos de pago', 1], ['cuadernos', 'pesos'], ['metros de tela', 'pesos'], ['minutos', 'litros que llena una llave']];
+    function cuantos(fem) { return fem ? '¿cuántas ' : '¿cuántos '; }
+    function divisores(k) { var d = []; for (var i = 1; i <= k; i++) if (k % i === 0) d.push(i); return d; }
+
+    var BANK = P4.banco(2022, [
+      ['tabla', 75, function (i, R) {
+        var k = R.de([12, 18, 24, 30, 36, 48, 60, 72, 90, 120]), ds = divisores(k).filter(function (d) { return d < k; });
+        var xs = []; while (xs.length < 4) { var d = R.de(ds); if (xs.indexOf(d) < 0) xs.push(d); }
+        xs.sort(function (a, b) { return a - b; });
+        return { k: k, xs: xs, falta: R.entre(1, 3) };
+      }],
+      ['problema', 75, function (i, R) {
+        var c = R.entre(0, INV.length - 1), r = R.entre(2, 20), cc = R.entre(2, 15), k = r * cc, ds = divisores(k).filter(function (d) { return d > 1 && d !== cc && d < 60 && k / d < 60 && k / d > 1; });
+        if (!ds.length) return null;
+        var a = R.de(ds); return { c: c, a: a, b: k / a, cc: cc };
+      }],
+      ['mixto', 75, function (i, R) {
+        var inv = i % 2 === 0, a = R.entre(2, 12), cc = R.entre(2, 15), b;
+        if (inv) { var r = R.entre(2, 20), k = r * cc; if (k % a) return null; b = k / a; if (a === cc || b < 2) return null; return { inv: 1, c: R.entre(0, INV.length - 1), a: a, b: b, cc: cc }; }
+        b = a * R.de([2, 3, 4, 5, 6, 10, 12, 15, 20, 25]); if (a === cc) return null;
+        return { inv: 0, c: R.entre(0, DIR.length - 1), a: a, b: b, cc: cc };
+      }],
+      ['tipoTabla', 75, function (i, R) {
+        var t = ['d', 'i', 'n'][i % 3], xs = [], x = R.entre(1, 3);
+        while (xs.length < 4) { xs.push(x); x += R.entre(1, 3); }
+        var k = t === 'i' ? R.de([12, 24, 36, 48, 60, 72, 120]) : R.entre(2, 9), c = R.entre(1, 6);
+        if (t === 'i') { xs = divisores(k).filter(function (d) { return d < k; }); var s = []; while (s.length < 4) { var d = R.de(xs); if (s.indexOf(d) < 0) s.push(d); } xs = s.sort(function (a, b) { return a - b; }); }
+        return { t: t, xs: xs, k: k, c: c };
+      }]
+    ]);
+
+    function tablaHTML(xs, ys, falta) {
+      return '<div class="table-scroll"><table><thead><tr><th>x</th>' + xs.map(function (x) { return '<th>' + x + '</th>'; }).join('') + '</tr></thead><tbody><tr><td><strong>y</strong></td>' +
+        ys.map(function (y, i) { return '<td>' + (i === falta ? '?' : num(y)) + '</td>'; }).join('') + '</tr></tbody></table></div>';
+    }
+    var CARD = {
+      tabla: function (e, n) {
+        var ys = e.xs.map(function (x) { return e.k / x; }), j = e.falta === 0 ? 1 : 0, xf = e.xs[e.falta];
+        var G = GF.dibujo({ v: [-1, Math.max.apply(null, e.xs) + 1, -1, Math.max.apply(null, ys) + 1], uy: Math.max(3, Math.min(24, 220 / Math.max.apply(null, ys))), pasoY: Math.max(1, Math.round(Math.max.apply(null, ys) / 8)),
+          f: [{ f: function (x) { return x > 0 ? e.k / x : NaN; } }], puntos: e.xs.map(function (x, i) { return [x, ys[i]]; }), nombre: 'Gráfica de la tabla' });
+        return {
+          head: 'Las cantidades de la tabla son inversamente proporcionales. Encuentra la constante k = x · y y el valor que falta.' + tablaHTML(e.xs, ys, e.falta),
+          body: P4.fila('k =', P4.caja('k', 'Constante, ejercicio ' + n, '5rem')) + P4.fila('Falta y =', P4.cajaFrac('y', 'Valor que falta, ejercicio ' + n)),
+          check: function (ctx) {
+            var a = P4.leeNum(ctx, 'k'), b = P4.leeFrac(ctx, 'y'); if (P4.falta([a, b])) return P4.FALTA;
+            return P4.califica([[a === e.k, 'Constante', 'multiplica x por y en una columna completa.'], [P4.igual(b, e.k / xf), 'Valor que falta', 'divide k entre el valor de x de esa columna.']]);
+          },
+          sol: G + calc(['k = ' + e.xs[j] + ' · ' + num(ys[j]), 'k = ' + e.k, 'y = ' + fr('k', 'x'), 'y = ' + fr(e.k, xf), 'y = ' + q(e.k, xf)])
+        };
+      },
+      problema: function (e, n) {
+        var C = INV[e.c], res = e.a * e.b / e.cc;
+        return {
+          head: 'Si con ' + e.a + ' ' + C[0] + ' se necesitan ' + e.b + ' ' + C[1] + ', ' + cuantos(C[3]) + C[1].split(' ')[0] + ' se necesitan con ' + e.cc + ' ' + C[0] + '?',
+          body: P4.fila('x =', P4.cajaFrac('x', 'Respuesta, ejercicio ' + n)),
+          check: function (ctx) { var x = P4.leeFrac(ctx, 'x'); if (x === null) return P4.FALTA; return P4.califica([[P4.igual(x, res), 'Respuesta', 'es inversa: multiplica en línea los datos conocidos y divide entre ' + e.cc + '.']]); },
+          sol: calc(['Más ' + C[0] + ', menos ' + C[1].split(' ')[0] + ': es inversa', e.cc + 'x = ' + e.a + ' · ' + e.b, e.cc + 'x = ' + (e.a * e.b), 'x = ' + fr(e.a * e.b, e.cc), 'x = ' + q(e.a * e.b, e.cc)])
+        };
+      },
+      mixto: function (e, n) {
+        var C = e.inv ? INV[e.c] : DIR[e.c], res = e.inv ? e.a * e.b / e.cc : e.cc * e.b / e.a, p1 = C[1].split(' ')[0], L;
+        var head = e.inv ? 'Si con ' + e.a + ' ' + C[0] + ' se necesitan ' + e.b + ' ' + C[1] + ', ' + cuantos(C[3]) + p1 + ' se necesitan con ' + e.cc + ' ' + C[0] + '?'
+                         : 'Si ' + e.a + ' ' + C[0] + ' corresponden a ' + e.b + ' ' + C[1] + ', ' + cuantos(0) + p1 + ' corresponden a ' + e.cc + ' ' + C[0] + '?';
+        if (e.inv) L = ['Más ' + C[0] + ', menos ' + p1 + ': es <strong>inversa</strong>', e.cc + 'x = ' + e.a + ' · ' + e.b, e.cc + 'x = ' + (e.a * e.b), 'x = ' + fr(e.a * e.b, e.cc), 'x = ' + q(e.a * e.b, e.cc)];
+        else L = ['Más ' + C[0] + ', más ' + p1 + ': es <strong>directa</strong>', e.a + 'x = ' + e.cc + ' · ' + e.b, e.a + 'x = ' + (e.cc * e.b), 'x = ' + fr(e.cc * e.b, e.a), 'x = ' + q(e.cc * e.b, e.a)];
+        if (res !== Math.round(res)) L.push('x = ' + num(res));
+        return {
+          head: head + ' Primero decide si es directa o inversa.',
+          body: '<div class="practice-row" style="margin-top:0.4rem;">' + Practica.h.optsHTML('t', [['d', 'Directa'], ['i', 'Inversa']]) + '</div>' + P4.fila('x =', P4.cajaFrac('x', 'Respuesta, ejercicio ' + n)),
+          check: function (ctx) {
+            var t = ctx.chosen.t, x = P4.leeFrac(ctx, 'x'); if (P4.falta([t, x])) return P4.FALTA;
+            return P4.califica([[t === (e.inv ? 'i' : 'd'), 'Tipo', 'pregúntate: si una cantidad aumenta, ¿la otra aumenta o disminuye?'], [P4.igual(x, res), 'Respuesta', e.inv ? 'en la inversa se multiplica en línea.' : 'en la directa se multiplica en cruz.']]);
+          },
+          sol: calc(L)
+        };
+      },
+      tipoTabla: function (e, n) {
+        var ys = e.xs.map(function (x) { return e.t === 'd' ? e.k * x : e.t === 'i' ? e.k / x : x + e.c; });
+        var L = ['Cocientes ' + fr('y', 'x') + ': ' + e.xs.map(function (x, i) { return q(ys[i], x); }).join(', '), 'Productos x · y: ' + e.xs.map(function (x, i) { return num(x * ys[i]); }).join(', ')];
+        L.push(e.t === 'd' ? 'El cociente es siempre ' + e.k + ': es <strong>directa</strong>' : e.t === 'i' ? 'El producto es siempre ' + e.k + ': es <strong>inversa</strong>' : 'Ni el cociente ni el producto son constantes: <strong>no es proporcional</strong>');
+        return {
+          head: '¿Las cantidades de la tabla son directamente proporcionales, inversamente proporcionales o ninguna de las dos?' + tablaHTML(e.xs, ys, -1),
+          body: '<div class="practice-row" style="margin-top:0.4rem; flex-wrap:wrap;">' + Practica.h.optsHTML('t', [['d', 'Directa'], ['i', 'Inversa'], ['n', 'Ninguna']]) + '</div>',
+          check: function (ctx) { var t = ctx.chosen.t; if (!t) return P4.FALTA; return P4.califica([[t === e.t, 'Tipo', 'calcula y entre x (directa) y x por y (inversa) en cada columna.']]); },
+          sol: calc(L)
+        };
+      }
+    };
+    Practica.setup({ id: 'pi', bank: BANK, anchor: 'ejercicios-inversas', card: function (e, n) { return CARD[e.tipo](e, n); } });
+  })();
+  </script>
+  <script src="../assets/evaluacion.js?v=20261218"></script>
+</body>
+</html>
