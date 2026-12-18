@@ -6,7 +6,7 @@
   <title>Proporciones inversas — Matemáticas 2</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Karla:wght@400;700&family=IBM+Plex+Mono:wght@500&display=swap">
-  <link rel="stylesheet" href="../assets/style.css?v=20261218c">
+  <link rel="stylesheet" href="../assets/style.css?v=20261218d">
 </head>
 <body>
 
@@ -22,7 +22,7 @@
 
   <div class="callout">
     <div class="k">Objetivo</div>
-    <p>Identificar cantidades <strong>inversamente proporcionales</strong>, distinguirlas de las directas y resolver problemas con la
+    <p>Identificar cantidades <strong>inversamente proporcionales</strong>, distinguirlas de las directas y resolver problemas con el
        <strong>teorema de las proporciones</strong> (con una razón volteada). Antes repasa las <a href="tema-02-proporciones-directas.html">proporciones directas</a>.</p>
   </div>
 
@@ -150,7 +150,7 @@
             <td>Dota de significado: explica por qué en la inversa el producto se mantiene igual.</td>
           </tr>
           <tr>
-            <td class="crit"><strong>Modelación y resolución de problemas</strong><span class="crit-desc">Formulación del problema y sistematización · Matematización y análisis del sistema matemático · Interpretación, evaluación y validación.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Decide si la situación es directa, inversa o ninguna.</li><li>Plantea la regla de tres inversa multiplicando en línea.</li><li>Revisa si el resultado tiene sentido (más trabajadores, menos días).</li></ul></div></td>
+            <td class="crit"><strong>Modelación y resolución de problemas</strong><span class="crit-desc">Formulación del problema y sistematización · Matematización y análisis del sistema matemático · Interpretación, evaluación y validación.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Decide si la situación es directa, inversa o ninguna.</li><li>Plantea la proporción con una de las razones volteada.</li><li>Revisa si el resultado tiene sentido (más trabajadores, menos días).</li></ul></div></td>
             <td>Usa siempre la misma regla sin pensar en la situación.</td>
             <td colspan="2">Resuelve problemas inversos guiados, pero confunde el tipo cuando se mezclan directos e inversos.</td>
             <td colspan="2">Identifica el tipo de proporción, plantea y resuelve, responde con unidades y explica si el resultado es razonable.</td>
@@ -170,8 +170,8 @@
   </details>
 
   <div class="page-next">
-    <span class="lbl">Volver</span>
-    <a href="tema-02-proporcionalidad-y-porcentajes.html">← Tema 2: Proporcionalidad y porcentajes</a>
+    <span class="lbl">Siguiente subtema</span>
+    <a href="tema-02-porcentajes.html">Porcentajes →</a>
   </div>
 
   <footer class="site-footer">
@@ -244,23 +244,23 @@
         return {
           head: 'Si con ' + e.a + ' ' + C[0] + ' se necesitan ' + e.b + ' ' + C[1] + ', ' + cuantos(C[3]) + C[1].split(' ')[0] + ' se necesitan con ' + e.cc + ' ' + C[0] + '?',
           body: P4.fila('x =', P4.cajaFrac('x', 'Respuesta, ejercicio ' + n)),
-          check: function (ctx) { var x = P4.leeFrac(ctx, 'x'); if (x === null) return P4.FALTA; return P4.califica([[P4.igual(x, res), 'Respuesta', 'es inversa: multiplica en línea los datos conocidos y divide entre ' + e.cc + '.']]); },
-          sol: calc(['Más ' + C[0] + ', menos ' + C[1].split(' ')[0] + ': es inversa', e.cc + 'x = ' + e.a + ' · ' + e.b, e.cc + 'x = ' + (e.a * e.b), 'x = ' + fr(e.a * e.b, e.cc), 'x = ' + q(e.a * e.b, e.cc)])
+          check: function (ctx) { var x = P4.leeFrac(ctx, 'x'); if (x === null) return P4.FALTA; return P4.califica([[P4.igual(x, res), 'Respuesta', 'es inversa: escribe una de las razones volteada y aplica el teorema de las proporciones.']]); },
+          sol: calc(['Más ' + C[0] + ', menos ' + C[1].split(' ')[0] + ': es inversa', fr(e.a, e.cc) + ' = ' + fr('x', e.b), e.cc + 'x = ' + e.a + ' · ' + e.b, e.cc + 'x = ' + (e.a * e.b), 'x = ' + fr(e.a * e.b, e.cc), 'x = ' + q(e.a * e.b, e.cc)])
         };
       },
       mixto: function (e, n) {
         var C = e.inv ? INV[e.c] : DIR[e.c], res = e.inv ? e.a * e.b / e.cc : e.cc * e.b / e.a, p1 = C[1].split(' ')[0], L;
         var head = e.inv ? 'Si con ' + e.a + ' ' + C[0] + ' se necesitan ' + e.b + ' ' + C[1] + ', ' + cuantos(C[3]) + p1 + ' se necesitan con ' + e.cc + ' ' + C[0] + '?'
                          : 'Si ' + e.a + ' ' + C[0] + ' corresponden a ' + e.b + ' ' + C[1] + ', ' + cuantos(0) + p1 + ' corresponden a ' + e.cc + ' ' + C[0] + '?';
-        if (e.inv) L = ['Más ' + C[0] + ', menos ' + p1 + ': es <strong>inversa</strong>', e.cc + 'x = ' + e.a + ' · ' + e.b, e.cc + 'x = ' + (e.a * e.b), 'x = ' + fr(e.a * e.b, e.cc), 'x = ' + q(e.a * e.b, e.cc)];
-        else L = ['Más ' + C[0] + ', más ' + p1 + ': es <strong>directa</strong>', e.a + 'x = ' + e.cc + ' · ' + e.b, e.a + 'x = ' + (e.cc * e.b), 'x = ' + fr(e.cc * e.b, e.a), 'x = ' + q(e.cc * e.b, e.a)];
+        if (e.inv) L = ['Más ' + C[0] + ', menos ' + p1 + ': es <strong>inversa</strong>', fr(e.a, e.cc) + ' = ' + fr('x', e.b), e.cc + 'x = ' + e.a + ' · ' + e.b, e.cc + 'x = ' + (e.a * e.b), 'x = ' + fr(e.a * e.b, e.cc), 'x = ' + q(e.a * e.b, e.cc)];
+        else L = ['Más ' + C[0] + ', más ' + p1 + ': es <strong>directa</strong>', fr(e.a, e.b) + ' = ' + fr(e.cc, 'x'), e.a + 'x = ' + e.b + ' · ' + e.cc, e.a + 'x = ' + (e.cc * e.b), 'x = ' + fr(e.cc * e.b, e.a), 'x = ' + q(e.cc * e.b, e.a)];
         if (res !== Math.round(res)) L.push('x = ' + num(res));
         return {
           head: head + ' Primero decide si es directa o inversa.',
           body: '<div class="practice-row" style="margin-top:0.4rem;">' + Practica.h.optsHTML('t', [['d', 'Directa'], ['i', 'Inversa']]) + '</div>' + P4.fila('x =', P4.cajaFrac('x', 'Respuesta, ejercicio ' + n)),
           check: function (ctx) {
             var t = ctx.chosen.t, x = P4.leeFrac(ctx, 'x'); if (P4.falta([t, x])) return P4.FALTA;
-            return P4.califica([[t === (e.inv ? 'i' : 'd'), 'Tipo', 'pregúntate: si una cantidad aumenta, ¿la otra aumenta o disminuye?'], [P4.igual(x, res), 'Respuesta', e.inv ? 'en la inversa se multiplica en línea.' : 'en la directa se multiplica en cruz.']]);
+            return P4.califica([[t === (e.inv ? 'i' : 'd'), 'Tipo', 'pregúntate: si una cantidad aumenta, ¿la otra aumenta o disminuye?'], [P4.igual(x, res), 'Respuesta', e.inv ? 'en la inversa una de las razones se escribe volteada.' : 'en la directa las dos razones van en el mismo orden.']]);
           },
           sol: calc(L)
         };

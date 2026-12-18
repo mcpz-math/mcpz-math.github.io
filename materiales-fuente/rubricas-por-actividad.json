@@ -5770,7 +5770,7 @@
         "Acomoda los datos en columnas cruzadas (litros abajo de kilómetros).",
         "Divide entre el número equivocado al despejar x.",
         "Calcula la constante como x entre y en lugar de y entre x.",
-        "Usa regla de tres directa en una situación que no es proporcional.",
+        "Usa una proporción directa en una situación que no es proporcional.",
         "Da la respuesta sin unidades."
       ],
       "rows": [
@@ -5830,12 +5830,12 @@
       "file": "matematicas-2/tema-02-proporciones-inversas.html",
       "ocurrencia": 0,
       "evidencia": [
-        "La Actividad: la tabla completada con su constante y su gráfica, la clasificación de situaciones con su explicación y los problemas con regla de tres inversa.",
+        "La Actividad: la tabla completada con su constante y su gráfica, la clasificación de situaciones con su explicación y los problemas resueltos con la proporción (una razón volteada).",
         "Los dos problemas inventados (uno directo y uno inverso) con su solución.",
         "Los ejercicios con revisión automática que resolvió en su cuaderno."
       ],
       "errores": [
-        "Usa la regla de tres directa en un problema inverso (multiplica en cruz).",
+        "Olvida voltear una de las razones y resuelve un problema inverso como si fuera directo.",
         "Piensa que basta que una aumente y la otra disminuya para que sea inversa.",
         "Calcula la constante como cociente en lugar de producto.",
         "Divide k entre el número equivocado.",
@@ -5870,7 +5870,7 @@
           "id": "MOD",
           "observar": [
             "Decide si la situación es directa, inversa o ninguna.",
-            "Plantea la regla de tres inversa multiplicando en línea.",
+            "Plantea la proporción con una de las razones volteada.",
             "Revisa si el resultado tiene sentido (más trabajadores, menos días)."
           ],
           "n1": "Usa siempre la misma regla sin pensar en la situación.",
@@ -5959,6 +5959,75 @@
           "n3": "Valida con ejemplos: sustituye el punto o un corte en la ecuación para comprobar.",
           "n4": "Explica la estructura del argumento: si al sustituir el punto la ecuación se cumple (hipótesis), el punto pertenece a la recta (conclusión).",
           "n5": "Generaliza: explica por qué todos los múltiplos de Ax + By + C = 0 representan la misma recta."
+        }
+      ]
+    },
+    {
+      "id": "m2porcentajes",
+      "titulo": "Matemáticas 2 · Tema 2 · Porcentajes",
+      "file": "matematicas-2/tema-02-porcentajes.html",
+      "ocurrencia": 0,
+      "evidencia": [
+        "La Actividad: porcentajes escritos como fracción y decimal, y los problemas resueltos con su proporción.",
+        "La explicación del problema del pantalón (sube 10% y después baja 10%).",
+        "Los ejercicios con revisión automática que resolvió en su cuaderno."
+      ],
+      "errores": [
+        "Confunde la parte con el total al acomodar los datos.",
+        "Calcula el descuento y lo da como el precio final, sin restarlo.",
+        "Suma o resta el porcentaje como si fueran pesos (800 − 15 en lugar de restar el 15% de 800).",
+        "Para encontrar el precio normal, suma el porcentaje del precio ya rebajado.",
+        "Escribe 5% como 0.5 en lugar de 0.05.",
+        "Da la respuesta sin unidades o sin el signo %."
+      ],
+      "rows": [
+        {
+          "id": "COM",
+          "observar": [
+            "Señala cuál dato es la parte, cuál el total y cuál el porcentaje.",
+            "Escribe la proporción y un cálculo por renglón.",
+            "Responde con unidades: pesos, alumnos, %."
+          ],
+          "n1": "Escribe sólo números sueltos; no se sabe cuál es la parte ni cuál el total.",
+          "n23": "Hace los cálculos, pero no escribe la proporción o la respuesta no tiene unidades.",
+          "n4": "Presenta la proporción, los cálculos en renglones y la respuesta con unidades; puede tener una omisión menor.",
+          "n5": "Explica con claridad, con la proporción, una gráfica y palabras, qué cantidad es el 100% y por qué."
+        },
+        {
+          "id": "REP_ARI",
+          "observar": [
+            "Pasa de porcentaje a fracción y a decimal.",
+            "Aplica el teorema de las proporciones y divide correctamente.",
+            "Suma o resta el porcentaje calculado cuando es aumento o descuento."
+          ],
+          "n1": "No relaciona el porcentaje con una parte de 100; las operaciones tienen errores graves.",
+          "n23": "Calcula porcentajes sencillos (50%, 10%), pero se equivoca al despejar o al pasar a decimal.",
+          "n4": "Calcula la parte, el porcentaje y el total sin errores, y convierte entre fracción, decimal y porcentaje.",
+          "n5": "Dota de significado: explica por qué pagar con 20% de descuento es lo mismo que pagar el 80%."
+        },
+        {
+          "id": "MOD",
+          "observar": [
+            "Identifica qué cantidad es el 100%.",
+            "Pone la x en el lugar correcto de la proporción.",
+            "Revisa si el resultado tiene sentido (con descuento se paga menos)."
+          ],
+          "n1": "No identifica la parte, el total ni el porcentaje en el problema.",
+          "n23": "Encuentra la parte en problemas guiados, pero confunde los datos cuando se pide el porcentaje o el total.",
+          "n45": "Reconoce qué se pide, plantea la proporción, resuelve descuentos, aumentos e IVA (también el precio original) y explica si el resultado es razonable."
+        },
+        {
+          "id": "ARG",
+          "observar": [
+            "Justifica qué cantidad tomó como 100%.",
+            "Comprueba su resultado calculando el porcentaje al revés.",
+            "Explica por qué subir 10% y bajar 10% no regresa al precio inicial."
+          ],
+          "n1": "Da resultados sin razones.",
+          "n2": "Explica con sus palabras («el 50% es la mitad»), con pocos términos matemáticos.",
+          "n3": "Valida con ejemplos: prueba con una cantidad concreta que $500 sube a $550 y baja a $495.",
+          "n4": "Explica la estructura del argumento: como el segundo porcentaje se calcula sobre otro total (hipótesis), el resultado no es el precio inicial (conclusión).",
+          "n5": "Generaliza: muestra que subir y bajar el mismo porcentaje siempre deja un precio menor, para cualquier precio y cualquier porcentaje."
         }
       ]
     }

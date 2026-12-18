@@ -1177,3 +1177,6 @@ details.rubric .interval-card svg { display: block; width: 100%; max-width: 260p
 .practice-card .table-scroll { width: 100%; margin: 0.6rem 0 0.4rem; }
 .practice-head, .practice-q { min-width: 0; }
 .practice-q { flex: 1 1 auto; }
+
+/* Renglones seguidos con fracciones: que no queden pegados */
+.calc .frac-inline, .practice-fb .frac-inline { margin-top: 0.25rem; margin-bottom: 0.25rem; }

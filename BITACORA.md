@@ -2607,3 +2607,10 @@ Registro de lo que vamos haciendo, en orden cronológico.
 - Proporciones directas: el banco de 300 ahora es sólo de problemas (12 situaciones, 25 de cada una, la mitad pregunta al revés).
 - Directas e inversas: se explica cómo acomodar los datos (directa: mismo orden en las dos razones; inversa: una razón volteada)
   antes de aplicar el teorema; los ejemplos y las soluciones empiezan con la proporción.
+
+## 2026-12-18 (Matemáticas 2: Porcentajes)
+- Nuevo subtema `tema-02-porcentajes.html`: qué es un porcentaje, cómo acomodar los datos (parte / total = porcentaje / 100),
+  los tres problemas (parte, porcentaje y total), descuentos, aumentos, IVA y precio original. Con actividad, práctica de 300
+  problemas (10 al azar), evaluación de 10 y rúbrica (`m2porcentajes`). Con esto el Tema 2 queda completo.
+- Proporciones inversas: las soluciones de los ejercicios ya muestran la proporción con una razón volteada; rúbrica ajustada.
+- Estilo: más espacio entre renglones seguidos con fracciones.
