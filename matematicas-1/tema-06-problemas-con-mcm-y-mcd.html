@@ -109,7 +109,7 @@
     <p>Lee cada problema y contesta:</p>
     <p><strong>1.</strong> ¿Se resuelve con el <strong>mcm</strong> o con el <strong>MCD</strong>? (usa las pistas de arriba)<br>
        <strong>2.</strong> Escribe la <strong>respuesta</strong> (un número). Calcúlala con la descomposición en números primos.</p>
-    <p>Después oprime <strong>Comprobar</strong> (o la tecla Enter). Te tocan <strong>10 problemas al azar</strong> de un banco de <strong>100</strong> (la mitad con mcm y la mitad con MCD),
+    <p>Después oprime <strong>Comprobar</strong> (o la tecla Enter). Te tocan <strong>10 problemas al azar</strong> de un banco de <strong>300</strong> (la mitad con mcm y la mitad con MCD),
        de los números más sencillos a los más grandes. Oprime <strong>Otros 10 ejercicios</strong> para volver a intentar con problemas diferentes.</p>
   </div>
 
@@ -123,7 +123,7 @@
   <script>
   (function () {
     var h = Practica.h;
-    // 10 problemas con mcm y 10 con MCD; cada uno se usa con 5 parejas de números (de menores a mayores): 5 · 20 = 100
+    // 10 problemas con mcm y 10 con MCD; cada uno se usa con 15 parejas de números (de menores a mayores): 15 · 20 = 300
     var PROBLEMAS_COINCIDEN = [
       ['Dos autobuses salen de la misma terminal al mismo tiempo. Uno sale cada {a} minutos y el otro cada {b} minutos. ¿Cada cuántos minutos salen juntos otra vez?', 'minutos'],
       ['Una luz roja parpadea cada {a} segundos y una azul cada {b} segundos. Si acaban de parpadear juntas, ¿en cuántos segundos volverán a parpadear juntas?', 'segundos'],
@@ -148,8 +148,9 @@
       ['Un terreno de {a} m por {b} m se divide en cuadrados iguales, lo más grandes posible. ¿Cuánto mide el lado de cada cuadrado?', 'm'],
       ['Hay {a} sillas rojas y {b} sillas azules para acomodar en filas iguales, con la mayor cantidad posible de sillas por fila y sin mezclar los colores. ¿Cuántas sillas hay en cada fila?', 'sillas']
     ];
-    var PM = [[6, 8], [10, 15], [12, 18], [20, 30], [24, 36]], PD = [[12, 18], [24, 36], [20, 30], [30, 45], [48, 72]], BANK = [];
-    for (var g = 0; g < 5; g++) {
+    var PM = [[4, 6], [6, 8], [4, 10], [6, 9], [8, 12], [10, 15], [9, 12], [6, 15], [12, 18], [12, 16], [15, 20], [14, 21], [20, 30], [16, 24], [24, 36]],
+        PD = [[12, 18], [16, 24], [18, 24], [24, 36], [20, 30], [28, 42], [30, 45], [36, 48], [32, 48], [40, 60], [42, 56], [48, 72], [45, 60], [54, 72], [60, 90]], BANK = [];
+    for (var g = 0; g < 15; g++) {
       PROBLEMAS_COINCIDEN.forEach(function (t) { BANK.push({ tipo: 'mcm', txt: t[0], unit: t[1], a: PM[g][0], b: PM[g][1] }); });
       MCD.forEach(function (t) { BANK.push({ tipo: 'MCD', txt: t[0], unit: t[1], a: PD[g][0], b: PD[g][1] }); });
     }

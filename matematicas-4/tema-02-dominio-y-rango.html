@@ -119,7 +119,7 @@
   <div class="prose">
     <p>Escribe el dominio y el rango de cada gráfica en forma de intervalos, por ejemplo
        <strong>[−3, 2) ∪ (4, ∞)</strong>. Usa los botones para los símbolos. Cada cuadro de la cuadrícula vale 1.</p>
-    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>100</strong>. Al oprimir
+    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>300</strong>. Al oprimir
        <strong>Comprobar</strong> verás las sombras sobre los ejes y la solución. Cuando termines, oprime
        <strong>Otros 10 ejercicios</strong>.</p>
   </div>
@@ -209,21 +209,21 @@
     function pon(tramos, extra) { var g = { v: V, t: tramos }; if (extra) for (var k in extra) g[k] = extra[k]; BANK.push({ g: g }); }
     function distinto(y, a, b) { var z; do { z = entre(a, b); } while (z === y); return z; }
 
-    // 18 con un segmento (recto o curvo)
-    for (i = 0; i < 18; i++) {
+    // 54 con un segmento (recto o curvo)
+    for (i = 0; i < 54; i++) {
       var x1 = entre(-6, 0), x2 = entre(x1 + 2, 6), y1 = entre(-5, 5), y2 = distinto(y1, -5, 5);
       pon([T(E(x1, y1, marca()), E(x2, y2, marca()), ['l', 'h1', 'h2'][i % 3])]);
     }
-    // 16 con una flecha
-    for (i = 0; i < 16; i++) {
+    // 48 con una flecha
+    for (i = 0; i < 48; i++) {
       var x0 = entre(-3, 3), y0 = entre(-3, 3), s = i % 4 < 2 ? signo() : 0, m = marca();
       var yf = s === 0 ? y0 : (s > 0 ? entre(y0 + 1, 5) : entre(-5, y0 - 1));
       var lyf = s === 0 ? y0 : s * INF;
       if (i % 2) pon([T(E(x0, y0, m), E(6.6, yf, 'f', INF, lyf))]);
       else pon([T(E(-6.6, yf, 'f', -INF, lyf), E(x0, y0, m))]);
     }
-    // 22 con dos tramos
-    for (i = 0; i < 22; i++) {
+    // 66 con dos tramos
+    for (i = 0; i < 66; i++) {
       var a1 = entre(-6, -4), b1 = entre(a1 + 2, 0), a2 = i % 3 === 0 ? b1 : entre(b1, 2), b2 = entre(a2 + 2, 6);
       var c1 = entre(-5, 5), d1 = i % 4 === 1 ? c1 : distinto(c1, -5, 5), c2 = entre(-5, 5), d2 = i % 4 === 3 ? c2 : distinto(c2, -5, 5);
       var fin = marca(), ini = marca();
@@ -231,8 +231,8 @@
       if (c1 === d1) { c1 = d1 = c1; }
       pon([T(E(a1, c1, c1 === d1 ? 'c' : marca()), E(b1, d1, fin)), T(E(a2, c2, ini), E(b2, d2, marca()))]);
     }
-    // 16 parábolas
-    for (i = 0; i < 16; i++) {
+    // 48 parábolas
+    for (i = 0; i < 48; i++) {
       var hx = entre(-2, 2), k = entre(-2, 2), up = signo();
       if (i % 2) {   // completa, con flechas
         var ext = k + up * 4;
@@ -242,8 +242,8 @@
         pon([T(E(hx - entre(1, 3), k + up * iz, marca()), E(hx, k, ''), 'v2'), T(E(hx, k, ''), E(hx + entre(1, 3), k + up * de, marca()), 'v1')]);
       }
     }
-    // 16 con asíntotas
-    for (i = 0; i < 16; i++) {
+    // 48 con asíntotas
+    for (i = 0; i < 48; i++) {
       var av = entre(-2, 2), ah = entre(-2, 2);
       if (i % 4 === 0) {        // dos ramas
         pon([T(E(-6.6, ah + 0.2, 'f', -INF, ah), E(av - 0.2, -6, 'f', av, -INF), 'h1'), T(E(av + 0.2, 6, 'f', av, INF), E(6.6, ah + 0.2, 'f', INF, ah), 'h2')], { av: [av], ah: [[ah]] });
@@ -258,8 +258,8 @@
         pon([T(E(av + 0.2, -6, 'f', av, -INF), E(rx, ry, marca()), 'h2')], { av: [av] });
       }
     }
-    // 12 con un tramo y un punto suelto
-    for (i = 0; i < 12; i++) {
+    // 36 con un tramo y un punto suelto
+    for (i = 0; i < 36; i++) {
       var s1 = entre(-6, -2), s2 = entre(s1 + 3, 3), t1 = entre(-4, 4), t2 = i % 3 === 0 ? t1 : distinto(t1, -4, 4);
       var sx = entre(s2 + 1, 6), sy = distinto(t1, -5, 5), m1 = t1 === t2 ? 'c' : marca();
       pon([T(E(s1, t1, m1), E(s2, t2, t1 === t2 ? 'c' : marca())), P(sx, sy)]);

@@ -141,7 +141,7 @@
        (por ejemplo <strong>3/4</strong> o <strong>−5/12</strong>) o como número entero, y oprime <strong>Comprobar</strong> (o la tecla Enter).
        Las fracciones negativas van entre paréntesis.</p>
     <p>Resuélvelo primero en tu cuaderno, paso a paso. Si te equivocas, la página te muestra cómo va quedando toda la operación en cada paso.
-       Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>100</strong>, de los más sencillos a los más largos
+       Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>300</strong>, de los más sencillos a los más largos
        (dos operaciones, tres con potencias o paréntesis, y grupos dentro de grupos). Oprime <strong>Otros 10 ejercicios</strong> para volver a intentar.</p>
   </div>
 
@@ -350,7 +350,7 @@
       return mx;
     }
 
-    // ---- banco de 100 ejercicios (30 sencillos, 40 medios, 30 con grupos dentro de grupos) ----
+    // ---- banco de 300 ejercicios (90 sencillos, 120 medios, 90 con grupos dentro de grupos) ----
     var P = '+', M = MINUS;
     var L1 = [
       function (a, b, c) { return S(a, P, b, DOT, c); }, function (a, b, c) { return S(a, M, b, DOT, c); },
@@ -406,9 +406,9 @@
       throw new Error('no se pudo generar');
     }
     var BANK = [], q, t;
-    for (q = 0; q < 30; q++) BANK.push(build(L1[q % L1.length], 120));
-    for (q = 0; q < 40; q++) BANK.push(build(L2[q % L2.length], 200));
-    for (q = 0; q < 30; q++) BANK.push(build(L3[q % L3.length], 300));
+    for (q = 0; q < 90; q++) BANK.push(build(L1[q % L1.length], 120));
+    for (q = 0; q < 120; q++) BANK.push(build(L2[q % L2.length], 200));
+    for (q = 0; q < 90; q++) BANK.push(build(L3[q % L3.length], 300));
 
     function solution(e) {
       var s = rSeq(e.seq0);

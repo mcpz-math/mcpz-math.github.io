@@ -2514,3 +2514,15 @@ Registro de lo que vamos haciendo, en orden cronológico.
   en `materiales-fuente/rubricas-por-actividad.json`; se regeneraron las rúbricas y la guía en Word).
 - La función constante ahora lleva a la función lineal («Siguiente subtema») y el bloque «Lineal» del Tema 4 ya
   está activo.
+
+## 2026-12-18 (bancos de 300 ejercicios)
+- Todas las prácticas con revisión automática del sitio (47 páginas de Matemáticas 1 a 4) pasaron de
+  un banco de 100 a uno de **300 ejercicios**; se siguen mostrando **10 al azar**. Los nuevos ejercicios
+  son del mismo tipo y dificultad que los de cada grupo. Será la regla para todo lo nuevo.
+- Nuevos archivos de apoyo: `assets/jerarquia-pasos.js` (genera ejercicios de jerarquía de operaciones
+  con su procedimiento paso a paso) y `assets/conjugados-variar.js` (binomios conjugados).
+- Matemáticas 3 · Sistemas: se quitaron las Series 1 y 2 del método gráfico y la Serie 1 de Cramer;
+  quedan sólo los ejercicios de práctica.
+- Método de sustitución: se agregaron sistemas en los que ningún coeficiente es 1 ni −1 (se despeja
+  con fracción y se multiplica toda la ecuación por el denominador); de cada 10 al azar, al menos 3
+  son de este tipo.

@@ -71,7 +71,7 @@
     <div class="k">Instrucciones</div>
     <p>Para cada número, <strong>marca todos</strong> los números entre los que se puede dividir exacto (2, 3, 4, 5, 6, 8, 9, 10 y 11), usando los criterios, <strong>sin hacer la división</strong>.
        Si no es divisible entre ninguno, marca <strong>Ninguno</strong>. Después oprime <strong>Comprobar</strong>.</p>
-    <p>Si te equivocas, la página te muestra la razón de cada criterio con las cifras de tu número. Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>100</strong>
+    <p>Si te equivocas, la página te muestra la razón de cada criterio con las cifras de tu número. Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>300</strong>
        (los primeros tienen 3 cifras y los últimos 5). Oprime <strong>Otros 10 ejercicios</strong> para volver a intentar con ejercicios diferentes.</p>
   </div>
 
@@ -85,12 +85,12 @@
   <script>
   (function () {
     var h = Practica.h, DIV = [2, 3, 4, 5, 6, 8, 9, 10, 11];
-    // Banco de 100 números: 3 cifras (1–30), 4 cifras (31–70) y 5 cifras (71–100). Algunos son múltiplos de varios de los números y otros no.
+    // Banco de 300 números: 3 cifras (1–90), 4 cifras (91–210) y 5 cifras (211–300). Algunos son múltiplos de varios de los números y otros no.
     var seed = 20261030;
     function rnd() { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
     var BANK = [], seen = {}, mults = [2, 3, 4, 5, 6, 8, 9, 10, 11, 7];
-    for (var i = 0; BANK.length < 100; i++) {
-      var m = mults[i % 10], digits = BANK.length < 30 ? 3 : (BANK.length < 70 ? 4 : 5), lo = Math.pow(10, digits - 1), hi = Math.pow(10, digits) - 1;
+    for (var i = 0; BANK.length < 300; i++) {
+      var m = mults[i % 10], digits = BANK.length < 90 ? 3 : (BANK.length < 210 ? 4 : 5), lo = Math.pow(10, digits - 1), hi = Math.pow(10, digits) - 1;
       var k = Math.floor(lo / m) + Math.floor(rnd() * ((hi - lo) / m)), n = k * m;
       if (i % 3 === 2) n += 1 + Math.floor(rnd() * (m - 1));
       if (n < lo || n > hi || seen[n]) continue;

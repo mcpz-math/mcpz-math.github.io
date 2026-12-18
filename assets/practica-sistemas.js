@@ -1,8 +1,9 @@
-/* Ejercicios de sistemas de ecuaciones 2×2 con revisión automática: 10 al azar de un banco de 100.
+/* Ejercicios de sistemas de ecuaciones 2×2 con revisión automática: 10 al azar de un banco de 300.
    Cada ejercicio del banco: [a1, b1, c1, a2, b2, c2]  →  a1x + b1y = c1,  a2x + b2y = c2  (solución entera).
    Al oprimir «Comprobar» se muestra la gráfica de las dos rectas y, debajo, la solución paso a paso
    con el método de la página (sustitución, igualación o suma y resta), un cálculo por renglón.
-   Uso: practiceSystems({ bank: BANK, method: 'sustitucion' | 'igualacion' | 'sumaresta', prefix: 'sus', anchorId: 'ejercicios' }) */
+   Uso: practiceSystems({ bank: BANK, method: 'sustitucion' | 'igualacion' | 'sumaresta' | 'grafico' | 'cramer', prefix: 'sus', anchorId: 'ejercicios' })
+        opcional  minimo: { n: 3, es: function (r) { … } }  → en cada juego de 10 salen al menos n que cumplan es(r). */
 (function () {
   var M = '−';
   function abs(n) { return Math.abs(n); }
@@ -74,7 +75,46 @@
   function H(t) { return '<span class="ps-step">' + t + '</span>'; }
 
   // ---------- métodos ----------
+  function FS(num, den) { // fracción con una expresión arriba
+    return '<span class="frac frac-inline"><span class="num">' + num + '</span><span class="den">' + den + '</span></span>';
+  }
+  // Sustitución cuando ningún coeficiente es 1 o −1: el despeje queda como fracción
+  function sustitucionFraccion(E, sol) {
+    var ei = 0, v = 'x', best = 99;
+    [[0, 'x'], [0, 'y'], [1, 'x'], [1, 'y']].forEach(function (o) { var a = abs(E[o[0]][o[1]]); if (a < best) { best = a; ei = o[0]; v = o[1]; } });
+    var w = v === 'x' ? 'y' : 'x', A1 = E[ei], O = E[1 - ei], L = [];
+    var a = A1[v], b = A1[w], s = a < 0 ? -1 : 1, den = abs(a), K = A1.c * s, m = -b * s;
+    var inner = join([T(K, ''), T(m, w)]);
+    L.push(H('Paso 1. Despejamos ' + v + ' de la ecuación ' + (ei + 1) + ' (su coeficiente no es 1, así que queda una fracción):'));
+    L.push(eqH(A1.x, A1.y, A1.c));
+    L.push(join([T(a, v)]) + ' = ' + join([T(A1.c, ''), T(-b, w)]));
+    if (a < 0) L.push(den + v + ' = ' + inner);
+    L.push(v + ' = ' + FS(inner, den));
+    L.push(H('Paso 2. Sustituimos ' + v + ' = ' + FS(inner, den) + ' en la ecuación ' + (2 - ei) + ':'));
+    var p = O[v], q = O[w];
+    L.push(eqH(O.x, O.y, O.c));
+    var vt = { neg: p < 0, t: coefTxt(p) + '(' + FS(inner, den) + ')' }, wt = T(q, w);
+    L.push(join(v === 'x' ? [vt, wt] : [wt, vt]) + ' = ' + sg(O.c));
+    L.push(H('Multiplicamos toda la ecuación por ' + den + ' para quitar el denominador:'));
+    var vt2 = { neg: p < 0, t: coefTxt(p) + '(' + inner + ')' }, wt2 = T(den * q, w);
+    L.push(join(v === 'x' ? [vt2, wt2] : [wt2, vt2]) + ' = ' + sg(den * O.c));
+    var dist = [T(p * K, ''), T(p * m, w)];
+    L.push(join(v === 'x' ? dist.concat([wt2]) : [wt2].concat(dist)) + ' = ' + sg(den * O.c));
+    var A = p * m + den * q, B = p * K, C = den * O.c;
+    L.push(join([T(A, w), T(B, '')]) + ' = ' + sg(C));
+    if (B !== 0) L.push(join([T(A, w)]) + ' = ' + join([T(C, ''), T(-B, '')]));
+    divide(A, C - B, w, L);
+    L.push(H('Paso 3. Sustituimos ' + w + ' = ' + sg(sol[w]) + ' en el despeje:'));
+    var items = []; if (K !== 0) items.push({ neg: K < 0, t: '' + abs(K) }); items.push({ neg: m < 0, t: coefTxt(m) + par(sol[w]) });
+    L.push(v + ' = ' + FS(join(items), den));
+    L.push(v + ' = ' + FS(join([T(K, ''), T(m * sol[w], '')]), den));
+    L.push(v + ' = ' + F(K + m * sol[w], den));
+    L.push(v + ' = ' + sg(sol[v]));
+    return L;
+  }
+  function tieneUno(r) { return abs(r[0]) === 1 || abs(r[1]) === 1 || abs(r[3]) === 1 || abs(r[4]) === 1; }
   function sustitucion(E, sol) {
+    if (!tieneUno([E[0].x, E[0].y, 0, E[1].x, E[1].y])) return sustitucionFraccion(E, sol);
     var order = [[0, 'y'], [0, 'x'], [1, 'y'], [1, 'x']], ei = 0, v = 'y';
     for (var i = 0; i < 4; i++) if (abs(E[order[i][0]][order[i][1]]) === 1) { ei = order[i][0]; v = order[i][1]; break; }
     var w = v === 'x' ? 'y' : 'x', A1 = E[ei], O = E[1 - ei], L = [];
@@ -245,10 +285,18 @@
       var n = Object.keys(done).length;
       scoreEl.innerHTML = 'Llevas <strong>' + n + ' de ' + N + '</strong> correctas' + (n === N ? ' — ¡excelente trabajo! 🎉' : '');
     }
-    function pick() { // 10 al azar, en el orden del banco
-      var idx = BANK.map(function (e, i) { return i; });
+    function mezcla(idx) {
       for (var i = idx.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = idx[i]; idx[i] = idx[j]; idx[j] = t; }
-      return idx.slice(0, N).sort(function (p, q) { return p - q; });
+      return idx;
+    }
+    function pick() { // 10 al azar, en el orden del banco (con opt.minimo: al menos n que cumplan opt.minimo.es)
+      var idx = mezcla(BANK.map(function (e, i) { return i; })), elegidos;
+      if (opt.minimo) {
+        var si = idx.filter(function (i) { return opt.minimo.es(BANK[i]); }).slice(0, opt.minimo.n), usados = {};
+        si.forEach(function (i) { usados[i] = 1; });
+        elegidos = si.concat(idx.filter(function (i) { return !usados[i]; }).slice(0, N - si.length));
+      } else elegidos = idx.slice(0, N);
+      return elegidos.sort(function (p, q) { return p - q; });
     }
     function makeCard(bi, idx) {
       var r = BANK[bi], E = [{ x: r[0], y: r[1], c: r[2] }, { x: r[3], y: r[4], c: r[5] }];
@@ -308,4 +356,61 @@
     newSet();
   }
   window.practiceSystems = practiceSystems;
+
+  // ---------- más sistemas con las mismas reglas de cada método ----------
+  // ampliarSistemas(BANCO, 'sustitucion', [[cuántos, tipo], …], semilla) agrega sistemas nuevos (siempre los mismos).
+  // Tipos: 'uno' (alguna incógnita con coeficiente ±1) · 'sinUno' (ningún coeficiente es 1 ni −1) ·
+  //        'igual' (la misma incógnita con ±1 en las dos) · 'suma' (coeficientes opuestos) · 'resta' (coeficientes iguales) ·
+  //        'multiplica' (hay que multiplicar) · 'cramer' · 'grafico' (rectas fáciles de graficar)
+  function ampliarSistemas(BANCO, pedidos, semilla) {
+    var s = semilla | 0;
+    function rnd() { s = (s + 0x6D2B79F5) | 0; var t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
+    function ri(a, b) { return a + Math.floor(rnd() * (b - a + 1)); }
+    function nz(a, b) { var v; do { v = ri(-b, b); } while (abs(v) < a); return v; }
+    var visto = {}, nuevos = [];
+    function clave(r) { return r.join(','); }
+    BANCO.forEach(function (r) { visto[clave(r)] = 1; });
+    function conSol(a1, b1, a2, b2, x, y) { return [a1, b1, a1 * x + b1 * y, a2, b2, a2 * x + b2 * y]; }
+    function linea(x, y) { // recta y = (n/d)x + k que pasa por (x, y), con d = 1, 2 o 3 y k entero entre −8 y 8
+      for (var t = 0; t < 200; t++) {
+        var d = [1, 1, 2, 3][ri(0, 3)], n = nz(1, 4);
+        if (gcd(n, d) !== 1) continue;
+        if ((n * x) % d) continue;
+        var k = y - n * x / d;
+        if (abs(k) > 8) continue;
+        var f = ri(0, 1) ? 1 : -1;                     // −n x + d y = d k  (a veces con todos los signos cambiados)
+        return [f * -n, f * d, f * d * k, n, d];
+      }
+      return null;
+    }
+    var hacer = {
+      uno: function () { var r = conSol(nz(1, 6), nz(1, 6), nz(1, 6), nz(1, 6), ri(-8, 8), ri(-8, 8)); return tieneUno(r) ? r : null; },
+      sinUno: function () { return conSol(nz(2, 7), nz(2, 7), nz(2, 7), nz(2, 7), ri(-7, 7), ri(-7, 7)); },
+      igual: function () {
+        var x = ri(-8, 8), y = ri(-8, 8);
+        return ri(0, 1) ? conSol(nz(1, 6), ri(0, 1) ? 1 : -1, nz(1, 6), ri(0, 1) ? 1 : -1, x, y) : conSol(ri(0, 1) ? 1 : -1, nz(1, 6), ri(0, 1) ? 1 : -1, nz(1, 6), x, y);
+      },
+      suma: function () { var a = nz(1, 7), b = nz(1, 7), c = nz(1, 7), x = ri(-8, 8), y = ri(-8, 8); return ri(0, 1) ? conSol(a, b, -a, c, x, y) : conSol(b, a, c, -a, x, y); },
+      resta: function () { var a = nz(1, 7), b = nz(1, 7), c = nz(1, 7), x = ri(-8, 8), y = ri(-8, 8); return ri(0, 1) ? conSol(a, b, a, c, x, y) : conSol(b, a, c, a, x, y); },
+      multiplica: function () { var r = conSol(nz(1, 7), nz(1, 7), nz(1, 7), nz(1, 7), ri(-8, 8), ri(-8, 8)); return abs(r[0]) === abs(r[3]) || abs(r[1]) === abs(r[4]) ? null : r; },
+      cramer: function () { return conSol(nz(1, 7), nz(1, 7), nz(1, 7), nz(1, 7), ri(-8, 8), ri(-8, 8)); },
+      grafico: function () {
+        var x = ri(-6, 6), y = ri(-6, 6), l1 = linea(x, y), l2 = linea(x, y);
+        if (!l1 || !l2 || l1[3] * l2[4] === l2[3] * l1[4]) return null;     // misma pendiente
+        return [l1[0], l1[1], l1[2], l2[0], l2[1], l2[2]];
+      }
+    };
+    pedidos.forEach(function (p) {
+      var hechos = 0, tope = 0;
+      while (hechos < p[0] && tope++ < 200000) {
+        var r = hacer[p[1]]();
+        if (!r || r[0] * r[4] - r[3] * r[1] === 0 || abs(r[2]) > 60 || abs(r[5]) > 60 || visto[clave(r)]) continue;
+        if (p[1] === 'uno' && !tieneUno(r)) continue;
+        visto[clave(r)] = 1; nuevos.push(r); hechos++;
+      }
+    });
+    return BANCO.concat(nuevos);
+  }
+  window.ampliarSistemas = ampliarSistemas;
+  window.sistemaSinUno = function (r) { return !tieneUno(r); };
 })();

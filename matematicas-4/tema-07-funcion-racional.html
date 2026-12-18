@@ -187,7 +187,7 @@
   <div class="prose">
     <p>Cuando la respuesta sea una fracción, escribe el numerador arriba y el denominador abajo; si es un
        número entero, deja vacío el cuadro de abajo.</p>
-    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>100</strong>. Al oprimir
+    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>300</strong>. Al oprimir
        <strong>Comprobar</strong> verás la solución paso a paso y la gráfica. Cuando termines, oprime
        <strong>Otros 10 ejercicios</strong>.</p>
   </div>
@@ -326,7 +326,7 @@
     document.getElementById('fig-ej3').innerHTML = grafica(funcion([3, -6], [1, 1]), { v: [-8, 8, -8, 12], av: [-1], ah: 3, puntos: [[2, 0], [0, -6]] });
     document.getElementById('fig-ej4').innerHTML = grafica(function (x) { return 1 / (x + 1); }, { v: [-6, 6, -5, 5], av: [-1], ah: 0, puntos: [[0, 1]], hueco: [2, 1 / 3] });
 
-    // ---- banco de 100 ejercicios (siempre el mismo) ----
+    // ---- banco de 300 ejercicios (siempre el mismo) ----
     var semilla = 71;
     function azar(n) { semilla = (semilla * 16807) % 2147483647; return semilla % n; }
     function entre(a, b) { return a + azar(b - a + 1); }
@@ -335,7 +335,8 @@
     var BANK = [], vistos = {};
     function llena(tipo, cuantos, crea) {
       var i = 0;
-      while (i < cuantos) {
+      var tope = 0;
+      while (i < cuantos && tope++ < 100000) {
         var e = crea(i), key = tipo + JSON.stringify(e);
         if (vistos[key]) continue;
         vistos[key] = 1; e.tipo = tipo; BANK.push(e); i++;
@@ -350,7 +351,7 @@
       return D === 0 ? [r[0]] : r;
     }
 
-    llena('dominio', 18, function (i) {
+    llena('dominio', 54, function (i) {
       var m1 = 1, n1, m2 = 1, n2, caso = i % 4, p;
       do {
         if (caso === 1) { n1 = entre(2, 8); n2 = -n1; }                    // diferencia de cuadrados
@@ -361,31 +362,31 @@
       } while (n1 / m1 === n2 / m2 || -p[1] / p[0] === n1 / m1 || -p[1] / p[0] === n2 / m2);
       return { p: p, m1: m1, n1: n1, m2: m2, n2: n2 };
     });
-    llena('horizontal', 18, function (i) {
+    llena('horizontal', 54, function (i) {
       var caso = ['cero', 'num', 'no'][i % 3], g = 1 + azar(2), p, d;
       function pol(grado) { var c = [grado ? entre(1, 6) * (azar(4) ? 1 : -1) : noCero(-9, 9)]; for (var j = 0; j < grado; j++) c.push(entre(-9, 9)); return c; }
       do { d = pol(g); p = pol(caso === 'cero' ? g - 1 : caso === 'num' ? g : g + 1); }
       while (ceros(d).some(function (r) { return Math.abs(valor(p, r)) < 1e-6; }));     // sin factores que se cancelen
       return { caso: caso, p: p, d: d };
     });
-    llena('signo', 18, function (i) {
+    llena('signo', 54, function (i) {
       var k = de([1, -1, 2, -2, 3]), r1, r2, z, doble = i % 6 === 5;
       do { r1 = entre(-6, 5); r2 = doble ? r1 : entre(r1 + 2, 7); z = entre(-8, 8); } while (Math.abs(z - r1) < 1 || Math.abs(z - r2) < 1);
       return { k: k, z: z, r1: r1, r2: r2, a: azar(2) ? r1 : r2 };
     });
-    llena('cortes', 14, function () {
+    llena('cortes', 42, function () {
       var a, b, r1, r2;
       do { a = entre(1, 5); b = noCero(-9, 9); r1 = noCero(-6, 6); r2 = noCero(-6, 6); } while (r1 === r2 || -b / a === r1 || -b / a === r2);
       return { a: a, b: b, r1: r1, r2: r2 };
     });
-    llena('grafica', 18, function (i) {
+    llena('grafica', 54, function (i) {
       var e;
       if (i % 2) { var r, z; do { r = entre(-3, 3); z = entre(-4, 4); } while (r === z); e = { fam: 1, b: de([1, -1, 2, -2]), r: r, z: z }; }
       else { var s = entre(-3, 1); e = { fam: 2, k: de([4, -4, 6, -6]), r: s, z: s + de([2, 4]) }; }
       e.giro = azar(3);
       return e;
     });
-    llena('hueco', 14, function (i) {
+    llena('hueco', 42, function (i) {
       var s, r, z, k;
       do { s = noCero(-5, 5); r = entre(-5, 5); z = entre(-6, 6); k = i % 2 ? de([1, 2, 3]) : 1; } while (s === r || (i % 2 && (z === r || z === s)));
       return { s: s, r: r, z: i % 2 ? z : null, k: k };

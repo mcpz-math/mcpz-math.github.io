@@ -448,7 +448,7 @@
        para que revises tu procedimiento.</p>
     <p>Si un extremo es fracción, escribe el numerador en la casilla de arriba y el denominador en la de abajo
        (el signo menos va en el numerador). Si es entero, deja vacía la casilla de abajo.</p>
-    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>100</strong>. Cuando termines,
+    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>300</strong>. Cuando termines,
        oprime <strong>Otros 10 ejercicios</strong> para volver a intentar con ejercicios diferentes.</p>
   </div>
 
@@ -460,8 +460,8 @@
 
   <script src="../assets/practica-valor-absoluto.js?v=20261211c"></script>
   <script>
-    // Banco de 100 desigualdades [a, b, op, c]:  |ax + b| op c.
-    practiceAbs({ prefix: 'va', anchorId: 'ejercicios-va', bank: [
+    // Banco de 300 desigualdades (100 escritas aquí y 200 que se generan, siempre las mismas) [a, b, op, c]:  |ax + b| op c.
+    practiceAbs({ prefix: 'va', anchorId: 'ejercicios-va', bank: ampliarAbs([
       [-1, 4, '<', 5], [-2, -3, '≤', 6], [3, -8, '>', 5], [2, -7, '≥', 1], [-3, 6, '<', 8],
       [1, -7, '≤', 2], [2, -2, '>', 4], [3, -4, '≥', 1], [2, -6, '<', 5], [3, -8, '≤', 8],
       [-1, -8, '>', 1], [5, 1, '≥', 6], [4, -5, '<', 6], [3, -4, '≤', 7], [2, 6, '>', 5],
@@ -482,7 +482,7 @@
       [1, 7, '≤', 2], [-4, -5, '>', 3], [2, 5, '≥', 1], [2, 2, '<', 6], [2, -8, '≤', 7],
       [1, -6, '>', 2], [-4, -4, '≥', 7], [5, 8, '<', 8], [3, -8, '≤', 4], [-2, 2, '>', 6],
       [-1, 2, '≥', 3], [5, 6, '<', 1], [4, -4, '≤', 4], [-2, -4, '>', 8], [-2, -7, '≥', 4]
-    ] });
+    ], 3301) });
   </script>
 
   <p class="section-label">Tareas</p>

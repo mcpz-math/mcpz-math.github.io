@@ -188,7 +188,7 @@
     <p>Las casillas llevan <strong>números enteros</strong>; para el signo menos usa el guion <strong>-</strong> o el botón <strong>−</strong>.
        La ecuación se escribe así: <strong>(y − 2)² = 8(x + 1)</strong> o <strong>(x + 3)² = −16(y − 1)</strong> (usa los botones que están
        debajo de la casilla, o ^2 para el exponente).</p>
-    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>100</strong>. Cuando termines, oprime
+    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>300</strong>. Cuando termines, oprime
        <strong>Otros 10 ejercicios</strong> para volver a intentar con ejercicios diferentes.</p>
   </div>
 
@@ -275,7 +275,7 @@
 
   <script src="../assets/practica-tarjetas.js?v=20261129"></script>
   <script>
-  // Ejercicios de la parábola con vértice en (h,k): 10 al azar de un banco de 100 (de menor a mayor dificultad)
+  // Ejercicios de la parábola con vértice en (h,k): 10 al azar de un banco de 300 (de menor a mayor dificultad)
   (function () {
     var h = Practica.h, M = '−';
     function ri(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
@@ -451,10 +451,10 @@
     }
     function solSust(I) { return '<strong>Sustituye h = ' + sg(I.h) + ', k = ' + sg(I.k) + ' y 4p = ' + sg(4 * I.p) + ':</strong><br><strong>' + ecu(I) + '</strong>'; }
 
-    // ---- banco de 100 ejercicios (cada tipo reparte las cuatro direcciones) ----
+    // ---- banco de 300 ejercicios (cada tipo reparte las cuatro direcciones) ----
     var BANK = [], i;
     function nuevo(t, i) { var d = i % 4, a = ri(1, 4); return { t: t, horiz: d < 2, p: d % 2 ? -a : a, h: riNo0(-5, 5), k: riNo0(-5, 5) }; }
-    [['A', 20], ['B', 20], ['C', 15], ['D', 15], ['E', 15], ['F', 15]].forEach(function (q) { for (i = 0; i < q[1]; i++) BANK.push(nuevo(q[0], i)); });
+    [['A', 60], ['B', 60], ['C', 45], ['D', 45], ['E', 45], ['F', 45]].forEach(function (q) { for (i = 0; i < q[1]; i++) BANK.push(nuevo(q[0], i)); });
     // A: ecuación → vértice, hacia dónde abre y p · B: ecuación → foco y directriz · C: ecuación → eje y lado recto
     // D: vértice y foco → ecuación · E: foco y directriz → ecuación · F: vértice y directriz → ecuación
 

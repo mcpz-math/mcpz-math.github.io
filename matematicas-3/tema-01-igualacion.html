@@ -160,7 +160,7 @@
        cuadriculadas, escribiendo un cálculo por renglón. Después escribe el valor de
        <strong>x</strong> y el de <strong>y</strong> y oprime <strong>Comprobar</strong>: aparecerá la
        gráfica de las dos rectas y la solución paso a paso para que revises tu procedimiento.</p>
-    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>100</strong>. Cuando termines,
+    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>300</strong>. Cuando termines,
        oprime <strong>Otros 10 ejercicios</strong> para volver a intentar con ejercicios diferentes.</p>
   </div>
 
@@ -172,9 +172,9 @@
 
   <script src="../assets/practica-sistemas.js"></script>
   <script>
-    // Banco de 100 sistemas [a1, b1, c1, a2, b2, c2]: a1x + b1y = c1, a2x + b2y = c2.
+    // Banco de 300 sistemas (100 escritos aquí y 200 que se generan, siempre los mismos) [a1, b1, c1, a2, b2, c2]: a1x + b1y = c1, a2x + b2y = c2.
     // En cada uno, la misma incógnita tiene coeficiente 1 o −1 en las dos ecuaciones. Soluciones enteras.
-    practiceSystems({ method: 'igualacion', prefix: 'igu', anchorId: 'ejercicios-igu', bank: [
+    practiceSystems({ method: 'igualacion', prefix: 'igu', anchorId: 'ejercicios-igu', bank: ampliarSistemas([
       [-3, -1, 5, 6, -1, -22], [-2, 1, 4, -3, 1, 7], [-3, -1, -16, -5, -1, -26], [1, 2, -13, 1, -4, 17], [1, -2, -5, 1, 6, 19],
       [-4, -1, 25, 6, -1, -35], [2, -1, 13, -6, 1, -29], [5, 1, 16, 6, 1, 18], [-1, 2, -9, 1, -5, 21], [1, 5, 27, -1, 1, 9],
       [4, 1, 14, 5, -1, 13], [-4, 1, 23, -5, -1, 22], [-3, 1, 22, 3, 1, -14], [1, -5, -15, 1, 5, 25], [-1, -4, -11, 1, 1, -1],
@@ -195,7 +195,7 @@
       [-2, 1, 13, 5, 1, -15], [-3, -1, 2, -2, 1, -7], [-2, -1, 0, -4, 1, 18], [1, -1, -7, -1, 4, 13], [1, -3, -1, -1, -6, -8],
       [4, -1, 5, -1, 1, 1], [5, 1, -32, -3, 1, 16], [-5, 1, -27, -3, -1, -13], [1, 5, 16, -1, -4, -13], [1, -4, -22, 1, -1, -10],
       [5, 1, -24, 3, -1, -16], [-1, 1, -2, 2, -1, 6], [1, 1, 4, -4, 1, -1], [1, -6, -16, 1, -4, -10], [1, 6, 31, 1, -2, -17]
-    ] });
+    ], [[200, 'igual']], 1102) });
   </script>
 
   <p class="section-label">Método de igualación — Rúbrica</p>

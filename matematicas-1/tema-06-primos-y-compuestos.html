@@ -122,7 +122,7 @@
     <p><strong>1.</strong> Elige si es <strong>primo</strong>, <strong>compuesto</strong> o <strong>ninguno de los dos</strong>.<br>
        <strong>2.</strong> Escribe su <strong>descomposición en números primos</strong>, por ejemplo <strong>2^2 · 3</strong> (también puedes usar los botones <strong>²</strong> y <strong>·</strong>). Si el número es primo, escribe el mismo número;
        el 1 no se descompone: escribe 1. La descomposición te ayuda a comprobar tu respuesta del paso 1: un número es primo si sólo se puede escribir como él mismo.</p>
-    <p>Después oprime <strong>Comprobar</strong> (o la tecla Enter). Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>100</strong>, de los más sencillos a los más difíciles.
+    <p>Después oprime <strong>Comprobar</strong> (o la tecla Enter). Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>300</strong>, de los más sencillos a los más difíciles.
        Oprime <strong>Otros 10 ejercicios</strong> para volver a intentar con ejercicios diferentes.</p>
   </div>
 
@@ -140,11 +140,16 @@
     var cr = document.getElementById('criba');
     for (var i = 1; i <= 100; i++) { var s = document.createElement('span'); s.textContent = i; s.className = i === 1 ? 'u' : (h.isPrime(i) ? 'p' : ''); cr.appendChild(s); }
 
-    // Banco de 100 números, de menor a mayor dificultad: 2–26 · 27–50 y el 1 · impares hasta 99 · de 101 a 169 (con compuestos que parecen primos)
+    // Banco de 300 números, de menor a mayor dificultad: 2–26 · 27–50 y el 1 · del 51 al 169 · impares de 171 en adelante que no terminan en 5 (con compuestos que parecen primos)
     var BANK = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26,
                 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 1,
                 51, 53, 55, 57, 59, 61, 63, 65, 67, 69, 71, 73, 75, 77, 79, 81, 83, 85, 87, 89, 91, 93, 95, 97, 99,
                 101, 103, 105, 107, 109, 111, 113, 115, 119, 121, 123, 127, 129, 131, 133, 137, 139, 143, 147, 149, 151, 157, 161, 163, 169]
+      // 200 más: todos los del 51 al 169, y de 171 en adelante los impares que no terminan en 5
+      .filter(function (n) { return n <= 50; });
+    for (var q = 51; q <= 169; q++) BANK.push(q);
+    for (q = 171; BANK.length < 300; q += 2) if (q % 5) BANK.push(q);
+    BANK = BANK
       .map(function (n) { var d = h.divisors(n); return { n: n, div: d, tipo: n === 1 ? 'ninguno' : (d.length === 2 ? 'primo' : 'compuesto') }; });
     var NOMBRE = { primo: 'primo', compuesto: 'compuesto', ninguno: 'ninguno de los dos' };
 

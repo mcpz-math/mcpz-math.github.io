@@ -140,7 +140,7 @@
        y de escribir la <strong>ecuación</strong> a partir del centro, un vértice y un foco, o de los vértices y los focos. Al comprobar,
        la página te muestra la <strong>gráfica</strong> de la hipérbola.</p>
     <p>Las casillas llevan <strong>números enteros</strong>; para el signo menos usa el guion <strong>-</strong> o el botón <strong>−</strong>.</p>
-    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>100</strong>. Cuando termines, oprime
+    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>300</strong>. Cuando termines, oprime
        <strong>Otros 10 ejercicios</strong> para volver a intentar con ejercicios diferentes.</p>
   </div>
 
@@ -230,7 +230,7 @@
   <script src="../assets/practica-tarjetas.js?v=20261129"></script>
   <script src="../assets/hiperbola-comun.js?v=20261129b"></script>
   <script>
-  // Ejercicios de la hipérbola con centro en (h,k): 10 al azar de un banco de 100 (de menor a mayor dificultad)
+  // Ejercicios de la hipérbola con centro en (h,k): 10 al azar de un banco de 300 (de menor a mayor dificultad)
   (function () {
     var H = Hip, h = Practica.h, M = H.M, fr = H.fr, sg = H.sg, pr = H.pr, pt = H.pt;
     var DIR = ['la izquierda y la derecha', 'arriba y abajo'];
@@ -261,17 +261,18 @@
     }
     function solEc(I) { return '<strong>Ecuación:</strong><br>' + H.ecuOrd(I); }
 
-    // ---- banco de 100 ejercicios ----
+    // ---- banco de 300 ejercicios ----
     var BANK = [];
+    function TRIPLE(l) { return l.concat(l, l); }   // cada lista se usa tres veces (con otro centro al azar): 300
     var PARES = [[4, 3], [3, 4], [2, 5], [5, 2], [6, 4], [4, 6], [3, 3], [5, 3], [3, 5], [2, 3], [3, 2], [6, 5], [5, 6], [4, 1], [1, 4], [2, 2], [7, 3], [3, 7], [5, 4], [4, 5]];
     var TERNAS = [[3, 4], [4, 3], [6, 8], [8, 6], [5, 12], [12, 5], [3, 4], [4, 3], [6, 8], [8, 6], [9, 12], [12, 9], [3, 4], [4, 3], [6, 8], [8, 6], [5, 12], [12, 5], [3, 4], [4, 3]];
     function nuevo(t, e, i) { return H.info({ t: t, a: e[0], b: e[1], v: i % 2, h: H.riNo0(-5, 5), k: H.riNo0(-5, 5), lado: H.ri(0, 1) }); }
-    PARES.forEach(function (e, i) { BANK.push(nuevo('A', e, i)); });                       // A: centro, hacia dónde abre, a y b (20)
-    TERNAS.forEach(function (e, i) { BANK.push(nuevo('B', e, i + 1)); });                  // B: vértice y foco (20)
-    PARES.slice(0, 15).forEach(function (e, i) { BANK.push(nuevo('C', e, i >> 1)); });     // C: asíntotas (15)
-    PARES.slice(5, 20).forEach(function (e, i) { BANK.push(nuevo('D', e, i)); });          // D: extremos del eje conjugado (15)
-    TERNAS.slice(0, 15).forEach(function (e, i) { BANK.push(nuevo('E', e, i)); });         // E: centro, vértice y foco → ecuación (15)
-    TERNAS.slice(5, 20).forEach(function (e, i) { BANK.push(nuevo('F', e, i + 1)); });    // F: vértices y focos → ecuación (15)
+    TRIPLE(PARES).forEach(function (e, i) { BANK.push(nuevo('A', e, i)); });                       // A: centro, hacia dónde abre, a y b (20)
+    TRIPLE(TERNAS).forEach(function (e, i) { BANK.push(nuevo('B', e, i + 1)); });                  // B: vértice y foco (20)
+    TRIPLE(PARES.slice(0, 15)).forEach(function (e, i) { BANK.push(nuevo('C', e, i >> 1)); });     // C: asíntotas (15)
+    TRIPLE(PARES.slice(5, 20)).forEach(function (e, i) { BANK.push(nuevo('D', e, i)); });          // D: extremos del eje conjugado (15)
+    TRIPLE(TERNAS.slice(0, 15)).forEach(function (e, i) { BANK.push(nuevo('E', e, i)); });         // E: centro, vértice y foco → ecuación (15)
+    TRIPLE(TERNAS.slice(5, 20)).forEach(function (e, i) { BANK.push(nuevo('F', e, i + 1)); });    // F: vértices y focos → ecuación (15)
 
     function plantilla(n) {   // la ecuación se pide por partes: qué término es positivo, el centro, a² y b²
       return H.ask('Escribe la ecuación ordinaria: elige qué término es el positivo y escribe el centro, a² y b²') +

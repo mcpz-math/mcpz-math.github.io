@@ -70,7 +70,7 @@
     <p>Aplica el algoritmo de Euclides a cada pareja de números:</p>
     <p><strong>1.</strong> Completa <strong>cada división</strong> con su cociente y su residuo. (Los números de cada fila ya están puestos, para que sigas el camino correcto.)<br>
        <strong>2.</strong> Escribe el <strong>MCD</strong> (el último divisor, cuando el residuo es 0).</p>
-    <p>Después oprime <strong>Comprobar</strong> (o la tecla Enter). Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>100</strong>, con menos pasos y números más pequeños primero.
+    <p>Después oprime <strong>Comprobar</strong> (o la tecla Enter). Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>300</strong>, con menos pasos y números más pequeños primero.
        Oprime <strong>Otros 10 ejercicios</strong> para volver a intentar con ejercicios diferentes.</p>
   </div>
 
@@ -87,7 +87,7 @@
     <p><strong>1.</strong> En cada fila completa el <strong>dividendo</strong>, el <strong>divisor</strong>, el <strong>cociente</strong> y el <strong>residuo</strong> (<strong>dividendo = divisor · cociente + residuo</strong>).
        Recuerda: el divisor de una fila pasa a ser el dividendo de la siguiente, y el residuo pasa a ser el nuevo divisor.<br>
        <strong>2.</strong> Escribe el <strong>MCD</strong> (el último divisor, cuando el residuo es 0).</p>
-    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>100</strong> parejas distintas a las de la serie anterior. Oprime <strong>Otros 10 ejercicios</strong> para volver a intentar con ejercicios diferentes.</p>
+    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>300</strong> parejas distintas a las de la serie anterior. Oprime <strong>Otros 10 ejercicios</strong> para volver a intentar con ejercicios diferentes.</p>
   </div>
 
   <div class="practice-grid" id="eu2-grid"></div>
@@ -101,13 +101,13 @@
   (function () {
     var h = Practica.h;
     function euclid(a, b) { var rows = []; while (b) { var q = Math.floor(a / b), r = a % b; rows.push({ A: a, B: b, q: q, r: r }); a = b; b = r; } return rows; }
-    // Bancos de 100 parejas (a > b) con 2 a 6 divisiones, ordenadas de menos a más pasos y de números menores a mayores.
+    // Bancos de 300 parejas (a > b) con 2 a 6 divisiones, ordenadas de menos a más pasos y de números menores a mayores.
     // La serie 2 usa otras parejas (no se repite ninguna de la serie 1).
     var seen = {};
     function makeBank(seedStart, maxA) {
       var seed = seedStart, bank = [];
       function rnd() { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
-      for (var tries = 0; bank.length < 100 && tries < 200000; tries++) {
+      for (var tries = 0; bank.length < 300 && tries < 200000; tries++) {
         var a = 24 + Math.floor(rnd() * (maxA - 24)), b = 8 + Math.floor(rnd() * (a - 8)), key = a + ',' + b;
         if (b >= a || a % b === 0 || seen[key]) continue;
         var rows = euclid(a, b);

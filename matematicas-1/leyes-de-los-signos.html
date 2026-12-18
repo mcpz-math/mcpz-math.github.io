@@ -123,7 +123,7 @@
        Para el signo menos usa el guion <strong>-</strong> del teclado.</p>
     <p>Hay tres tipos: multiplicar y dividir, potencias, y sumar y restar.
        Si te equivocas, la página te muestra el procedimiento paso a paso.</p>
-    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>100</strong>. Cuando termines,
+    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>300</strong>. Cuando termines,
        oprime <strong>Otros 10 ejercicios</strong> para volver a intentar con ejercicios diferentes.</p>
   </div>
 
@@ -136,8 +136,8 @@
   <script src="../assets/practica.js"></script>
   <script>
   (function () {
-    // Banco de 100 ejercicios: [operación, resultado, procedimiento, tipo]
-    // Signos: 34 multiplicar y dividir · 30 potencias · 36 sumar y restar
+    // Banco de 300 ejercicios: [operación, resultado, procedimiento, tipo]
+    // Signos: 102 multiplicar y dividir · 90 potencias · 108 sumar y restar (los primeros 100 escritos aquí; los otros 200 se generan abajo)
     var SIGNOS = [
       ["(−7)(−6)", 42, "7 · 6 = 42; menos por menos da <strong>más</strong> → <strong>42</strong>", "Multiplica o divide"],
       ["(−4)(−5)", 20, "4 · 5 = 20; menos por menos da <strong>más</strong> → <strong>20</strong>", "Multiplica o divide"],
@@ -240,6 +240,67 @@
       ["1 − (−12)", 13, "Restar un negativo es sumar: 1 − (−12) = 1 + 12 = <strong>13</strong>", "Suma o resta"],
       ["−13 − (−12)", -1, "Dos signos menos seguidos dan más: −13 + 12. Signos diferentes: 13 − 12 = 1, queda el signo del número más grande sin contar el signo (−13) → <strong>−1</strong>", "Suma o resta"]
     ];
+
+    // ---- 200 ejercicios más (siempre los mismos): el banco queda de 300 ----
+    (function () {
+      var s = 20261218; function rnd() { s = (s + 0x6D2B79F5) | 0; var t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
+      function ri(a, b) { return a + Math.floor(rnd() * (b - a + 1)); }
+      function m(n) { return n < 0 ? '−' + (-n) : '' + n; }
+      var SUP = { 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' }, B = '<strong>', E = '</strong>';
+      var visto = {}; SIGNOS.forEach(function (e) { visto[e[0]] = 1; });
+      var MD = [], PO = [], SR = [];
+      function add(lista, e) { if (!visto[e[0]]) { visto[e[0]] = 1; lista.push(e); } }
+      function rr(n) { var t = []; for (var i = 0; i < n; i++) t.push(i); return t; }
+      // multiplicar y dividir
+      while (MD.length < 68) {
+        var a = ri(2, 12), b = ri(2, 12), p = a * b, t = ri(0, 5), op, res, regla;
+        if (t === 0) { op = '(−' + a + ')(−' + b + ')'; res = p; }
+        else if (t === 1) { op = '(−' + a + ')(' + b + ')'; res = -p; }
+        else if (t === 2) { op = a + ' · (−' + b + ')'; res = -p; }
+        else if (t === 3) { op = '−' + p + ' ÷ (−' + b + ')'; res = a; }
+        else if (t === 4) { op = '−' + p + ' ÷ ' + b; res = -a; }
+        else { op = p + ' ÷ (−' + b + ')'; res = -a; }
+        var cuenta = t < 3 ? a + ' · ' + b + ' = ' + p : p + ' ÷ ' + b + ' = ' + a;
+        regla = res > 0 ? (t < 3 ? 'menos por menos' : 'menos entre menos') + ' da ' + B + 'más' + E : 'signos diferentes dan ' + B + 'menos' + E;
+        add(MD, [op, res, cuenta + '; ' + regla + ' → ' + B + m(res) + E, 'Multiplica o divide']);
+      }
+      // potencias
+      var C = [], a2;
+      function pot(b, n) { return Math.pow(b, n); }
+      function mult(b, n) { return rr(n).map(function () { return '(' + m(b) + ')'; }).join(''); }
+      function multp(b, n) { return rr(n).map(function () { return b; }).join(' · '); }
+      for (a2 = 2; a2 <= 20; a2++) {
+        C.push(['(−' + a2 + ')²', a2 * a2, '(−' + a2 + ')² = (−' + a2 + ')(−' + a2 + '); menos por menos da más → ' + B + a2 * a2 + E]);
+        C.push(['−' + a2 + '²', -a2 * a2, 'Sin paréntesis, el exponente sólo afecta al ' + a2 + ': −' + a2 + '² = −(' + a2 + ' · ' + a2 + ') = ' + B + '−' + a2 * a2 + E]);
+        C.push(['−(−' + a2 + ')²', -a2 * a2, 'Primero la potencia: (−' + a2 + ')² = ' + a2 * a2 + '. Después el signo de afuera: −(' + a2 * a2 + ') = ' + B + '−' + a2 * a2 + E]);
+      }
+      for (a2 = 2; a2 <= 10; a2++) {
+        var c3 = a2 * a2 * a2;
+        C.push(['(−' + a2 + ')³', -c3, '(−' + a2 + ')³ = ' + mult(-a2, 3) + ': tres signos menos (impar) → ' + B + '−' + c3 + E]);
+        C.push(['−' + a2 + '³', -c3, 'Sin paréntesis, el exponente sólo afecta al ' + a2 + ': −' + a2 + '³ = −(' + multp(a2, 3) + ') = ' + B + '−' + c3 + E]);
+        if (a2 <= 6) C.push(['−(−' + a2 + ')³', c3, 'Primero la potencia: (−' + a2 + ')³ = −' + c3 + '. Después el signo de afuera: −(−' + c3 + ') = ' + B + c3 + E]);
+      }
+      [2, 3, 4].forEach(function (b) { var v = pot(b, 4); C.push(['(−' + b + ')⁴', v, '(−' + b + ')⁴ = ' + mult(-b, 4) + ': cuatro signos menos (par) → ' + B + v + E]); });
+      for (var n = 2; n <= 9; n++) C.push(['(−1)' + SUP[n], n % 2 ? -1 : 1, '(−1)' + SUP[n] + ': ' + n + ' signos menos (' + (n % 2 ? 'impar' : 'par') + ') → ' + B + m(n % 2 ? -1 : 1) + E]);
+      for (var i = C.length - 1; i > 0; i--) { var j = ri(0, i), tt = C[i]; C[i] = C[j]; C[j] = tt; }
+      C.forEach(function (e) { if (PO.length < 60) add(PO, [e[0], e[1], e[2], 'Potencia']); });
+      // sumar y restar
+      while (MD.length + PO.length + SR.length < 200) {
+        var x = ri(1, 20), y = ri(1, 20), k = ri(0, 3), o, r, txt;
+        if (k === 0) { o = '−' + x + ' + ' + y; r = y - x; if (x === y) continue;
+          txt = 'Signos diferentes: se restan ' + Math.max(x, y) + ' − ' + Math.min(x, y) + ' = ' + Math.abs(r) + ' y queda el signo del número más grande sin contar el signo (' + (x > y ? '−' + x : y) + ') → ' + B + m(r) + E; }
+        else if (k === 1) { o = '−' + x + ' − ' + y; r = -x - y;
+          txt = 'Mismo signo (los dos negativos): se suman ' + x + ' + ' + y + ' = ' + (x + y) + ' y se conserva el signo menos → ' + B + m(r) + E; }
+        else if (k === 2) { o = '−' + x + ' − (−' + y + ')'; r = y - x; if (x === y) continue;
+          txt = 'Dos signos menos seguidos dan más: −' + x + ' + ' + y + '. Signos diferentes: ' + Math.max(x, y) + ' − ' + Math.min(x, y) + ' = ' + Math.abs(r) + ', queda el signo del número más grande sin contar el signo (' + (x > y ? '−' + x : y) + ') → ' + B + m(r) + E; }
+        else { o = x + ' − (−' + y + ')'; r = x + y;
+          txt = 'Restar un negativo es sumar: ' + x + ' − (−' + y + ') = ' + x + ' + ' + y + ' = ' + B + r + E; }
+        add(SR, [o, r, txt, 'Suma o resta']);
+      }
+      // cada grupo nuevo va junto a los de su tipo
+      var orden = ['Multiplica o divide', 'Potencia', 'Suma o resta'], nuevos = { 'Multiplica o divide': MD, 'Potencia': PO, 'Suma o resta': SR };
+      SIGNOS = [].concat.apply([], orden.map(function (tp) { return SIGNOS.filter(function (e) { return e[3] === tp; }).concat(nuevos[tp]); }));
+    })();
 
     practice(SIGNOS, 'sg', 'ejercicios-signos');
   })();

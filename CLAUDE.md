@@ -54,6 +54,15 @@ y Karla (texto). Estilos compartidos en `assets/style.css`.
 - **La gráfica de un ejercicio se muestra al oprimir Comprobar**, arriba de la solución paso a paso; nunca
   antes (no poner botones tipo «Ver la gráfica» que la enseñen antes de resolver). Pedido de Carmen (2026-11-29).
 
+## Bancos de ejercicios de práctica
+- **Cada práctica con revisión automática tiene un banco de 300 ejercicios y muestra 10 al azar**
+  (antes eran 100). Vale para todo lo que ya está en el sitio y para todo lo nuevo. Pedido de Carmen
+  (2026-12-18). Los bancos se generan con JS con semilla fija (siempre los mismos 300), conservando
+  el orden de dificultad por grupos; el texto de la página dice «banco de <strong>300</strong>».
+- En las páginas de métodos de sistemas (gráfico, Cramer, etc.) ya no hay «Series» fijas: sólo la
+  práctica con revisión automática.
+- En sustitución, de cada 10 ejercicios al menos 3 tienen todos los coeficientes distintos de 1 y −1.
+
 ## Geometría plana
 - Todas las construcciones se hacen **con regla y compás, sin medir**: la regla sólo sirve para
   trazar rectas. No se dan medidas de los lados (no hace falta conocerlas). Por ejemplo, el punto

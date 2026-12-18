@@ -241,7 +241,7 @@
        El centro se escribe con sus <strong>coordenadas</strong>, por ejemplo Centro: ( 3 , −2 ).
        Las demás casillas llevan <strong>números enteros</strong>; para el signo menos usa el guion <strong>-</strong> o el botón <strong>−</strong>.
        Al comprobar, la página te muestra <strong>cómo queda la circunferencia</strong> dibujada.</p>
-    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>100</strong>; en cada ronda siempre hay
+    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>300</strong>; en cada ronda siempre hay
        <strong>3 en los que te dan los extremos de un diámetro</strong>. Cuando termines, oprime
        <strong>Otros 10 ejercicios</strong> para volver a intentar con ejercicios diferentes.</p>
   </div>
@@ -398,9 +398,9 @@
       return '<div style="text-align:center; margin:0.5rem 0 0.2rem;">' + s + '<div style="font-size:0.78rem; color:#56604f;">Así queda la circunferencia (cada cuadrito mide 1 unidad)</div></div>';
     }
 
-    // ---- banco de 100 ejercicios ----
+    // ---- banco de 300 ejercicios ----
     var BANK = [], i, hc, kc, r, a, b, dx, dy;
-    for (i = 0; i < 25; i++) {      // A: centro y radio → ecuación general (25)
+    for (i = 0; i < 75; i++) {      // A: centro y radio → ecuación general (75)
       hc = ri(-6, 6); kc = ri(-6, 6); r = ri(1, 9);
       if (i % 5 === 0) hc = 0; if (i % 7 === 0) kc = 0; if (hc === 0 && kc === 0) kc = 3;
       BANK.push({ t: 'A', h: hc, k: kc, r: r });
@@ -409,20 +409,20 @@
     var TERNAS = [[3, 4], [4, 3], [5, 12], [12, 5], [6, 8], [8, 6], [0, 2], [2, 0], [0, 3], [3, 0], [0, 4], [4, 0], [0, 5], [5, 0], [0, 6], [6, 0]];
     var MEDIAS = [[3, 4], [4, 3], [6, 8], [8, 6], [0, 3], [3, 0], [0, 4], [4, 0], [0, 5], [5, 0], [0, 6], [6, 0]];   // medio diámetro (los extremos son enteros)
     function conSigno(p) { return [p[0] * (ri(0, 1) ? 1 : -1), p[1] * (ri(0, 1) ? 1 : -1)]; }
-    for (i = 0; i < 20; i++) {      // B: centro y un punto → r² y ecuación general (20)
+    for (i = 0; i < 60; i++) {      // B: centro y un punto → r² y ecuación general (60)
       hc = ri(-5, 5); kc = ri(-5, 5); var v = conSigno(TERNAS[ri(0, TERNAS.length - 1)]);
       BANK.push({ t: 'B', h: hc, k: kc, a: hc + v[0], b: kc + v[1] });
     }
-    for (i = 0; i < 20; i++) {      // C: extremos de un diámetro → centro, radio y ecuación general (20)
+    for (i = 0; i < 60; i++) {      // C: extremos de un diámetro → centro, radio y ecuación general (60)
       hc = ri(-4, 4); kc = ri(-4, 4); var w = conSigno(MEDIAS[ri(0, MEDIAS.length - 1)]);
       BANK.push({ t: 'C', h: hc, k: kc, dx: w[0], dy: w[1] });
     }
-    for (i = 0; i < 15; i++) {      // D: ecuación ordinaria → centro y radio (15)
+    for (i = 0; i < 45; i++) {      // D: ecuación ordinaria → centro y radio (45)
       hc = ri(-6, 6); kc = ri(-6, 6); r = ri(1, 9);
       if (i % 4 === 0) hc = 0; if (i % 6 === 0) kc = 0; if (hc === 0 && kc === 0) hc = -2;
       BANK.push({ t: 'D', h: hc, k: kc, r: r });
     }
-    for (i = 0; i < 20; i++) {      // E: ecuación ordinaria → ecuación general (20)
+    for (i = 0; i < 60; i++) {      // E: ecuación ordinaria → ecuación general (60)
       hc = ri(-6, 6); kc = ri(-6, 6); r = ri(1, 9);
       if (i % 5 === 0) hc = 0; if (i % 6 === 0) kc = 0; if (hc === 0 && kc === 0) kc = -3;
       BANK.push({ t: 'E', h: hc, k: kc, r: r });

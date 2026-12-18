@@ -226,7 +226,7 @@
     <p>Las casillas llevan <strong>números enteros</strong>; para el signo menos usa el guion <strong>-</strong> o el botón <strong>−</strong>.
        La ecuación se escribe así: <strong>y² = 12x</strong> o <strong>x² = −8y</strong> (usa los botones que están debajo de la casilla,
        o ^2 para el exponente).</p>
-    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>100</strong>. Cuando termines, oprime
+    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>300</strong>. Cuando termines, oprime
        <strong>Otros 10 ejercicios</strong> para volver a intentar con ejercicios diferentes.</p>
   </div>
 
@@ -314,7 +314,7 @@
 
   <script src="../assets/practica-tarjetas.js?v=20261129"></script>
   <script>
-  // Ejercicios de la parábola con vértice en (0,0): 10 al azar de un banco de 100 (de menor a mayor dificultad)
+  // Ejercicios de la parábola con vértice en (0,0): 10 al azar de un banco de 300 (de menor a mayor dificultad)
   (function () {
     var h = Practica.h, M = '−';
     function ri(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
@@ -417,17 +417,19 @@
     }
     function solSust(I) { return '<strong>Sustituye p = ' + sg(I.p) + ':</strong><br>' + I.sq + '² = 4' + pr(I.p) + I.lin + '<br><strong>' + ecu(I) + '</strong>'; }
 
-    // ---- banco de 100 ejercicios (cada tipo reparte las cuatro direcciones) ----
-    var BANK = [], i;
-    function nuevo(t, i, extra) { var d = i % 4, a = ri(1, 6), e = { t: t, horiz: d < 2, p: d % 2 ? -a : a }; for (var k in extra) e[k] = extra[k]; return e; }
-    for (i = 0; i < 20; i++) BANK.push(nuevo('A', i));   // A: ecuación → hacia dónde abre y p (20)
-    for (i = 0; i < 20; i++) BANK.push(nuevo('B', i));   // B: ecuación → foco y directriz (20)
-    for (i = 0; i < 15; i++) BANK.push(nuevo('C', i));   // C: ecuación → lado recto y sus extremos (15)
-    for (i = 0; i < 15; i++) BANK.push(nuevo('D', i));   // D: foco → ecuación (15)
-    for (i = 0; i < 15; i++) BANK.push(nuevo('E', i));   // E: directriz → ecuación (15)
-    for (i = 0; i < 15; i++) {                           // F: hacia dónde abre y un punto → ecuación (15)
+    // ---- banco de 300 ejercicios (cada tipo reparte las cuatro direcciones) ----
+    var BANK = [], i, tope, vistoP = {};
+    function nuevo(t, i, extra) { var d = i % 4, a = ri(1, 15), e = { t: t, horiz: d < 2, p: d % 2 ? -a : a }; for (var k in extra) e[k] = extra[k]; return e; }
+    function mete(e) { var c = JSON.stringify(e); if (vistoP[c]) return false; vistoP[c] = 1; BANK.push(e); return true; }
+    function llena(t, n) { for (var i = 0, tope = 0; i < n && tope < 5000; tope++) if (mete(nuevo(t, i))) i++; }   // sin repetir
+    llena('A', 60);   // A: ecuación → hacia dónde abre y p (60)
+    llena('B', 60);   // B: ecuación → foco y directriz (60)
+    llena('C', 45);   // C: ecuación → lado recto y sus extremos (45)
+    llena('D', 45);   // D: foco → ecuación (45)
+    llena('E', 45);   // E: directriz → ecuación (45)
+    for (i = 0, tope = 0; i < 45 && tope < 5000; tope++) {   // F: hacia dónde abre y un punto → ecuación (45)
       var d = i % 4, a = ri(1, 3), t = a === 1 ? ri(1, 3) : ri(1, 2), s = ri(0, 1) ? 1 : -1, p = d % 2 ? -a : a;
-      BANK.push({ t: 'F', horiz: d < 2, p: p, P: d < 2 ? [p * t * t, 2 * a * t * s] : [2 * a * t * s, p * t * t] });
+      if (mete({ t: 'F', horiz: d < 2, p: p, P: d < 2 ? [p * t * t, 2 * a * t * s] : [2 * a * t * s, p * t * t] })) i++;
     }
 
     // ---- revisión ----

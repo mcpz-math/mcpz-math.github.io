@@ -117,7 +117,7 @@
        y de pasar de la ordinaria a la <strong>general</strong>. Al comprobar, la página te muestra la <strong>gráfica</strong> cuando es una hipérbola.</p>
     <p>Las casillas llevan <strong>números enteros</strong>; para el signo menos usa el guion <strong>-</strong> o el botón <strong>−</strong>.
        En la ecuación general se vale escribirla multiplicada o dividida entre un mismo número.</p>
-    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>100</strong>. Cuando termines, oprime
+    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>300</strong>. Cuando termines, oprime
        <strong>Otros 10 ejercicios</strong> para volver a intentar con ejercicios diferentes.</p>
   </div>
 
@@ -199,7 +199,7 @@
   <script src="../assets/practica-tarjetas.js?v=20261129"></script>
   <script src="../assets/hiperbola-comun.js?v=20261129b"></script>
   <script>
-  // Ejercicios de la ecuación general de la hipérbola: 10 al azar de un banco de 100 (de menor a mayor dificultad)
+  // Ejercicios de la ecuación general de la hipérbola: 10 al azar de un banco de 300 (de menor a mayor dificultad)
   (function () {
     var H = Hip, h = Practica.h, M = H.M, fr = H.fr, sg = H.sg, pr = H.pr, pt = H.pt;
     var DIR = ['la izquierda y la derecha', 'arriba y abajo'];
@@ -222,17 +222,18 @@
       return s;
     }
 
-    // ---- banco de 100 ejercicios ----
+    // ---- banco de 300 ejercicios ----
     var BANK = [];
+    function TRIPLE(l) { return l.concat(l, l); }   // cada lista se usa tres veces (con otro centro al azar): 300
     var PARES = [[4, 3], [3, 4], [2, 3], [3, 2], [2, 1], [1, 2], [3, 5], [5, 3], [4, 2], [2, 4], [3, 1], [1, 3], [5, 4], [4, 5], [2, 5], [5, 2], [6, 4], [4, 6], [3, 3], [2, 2]];
     var TERNAS = [[3, 4], [4, 3], [6, 8], [8, 6], [3, 4], [4, 3], [5, 12], [12, 5], [3, 4], [4, 3], [6, 8], [8, 6], [3, 4], [4, 3], [6, 8], [8, 6], [9, 12], [12, 9], [3, 4], [4, 3], [6, 8], [8, 6], [3, 4], [4, 3], [5, 12]];
     function nuevo(t, e, i) { return H.info({ t: t, a: e[0], b: e[1], v: i % 2, h: H.ri(-4, 4), k: H.ri(-4, 4) }); }
-    // A: ¿qué cónica es? (15): 6 hipérbolas, 3 circunferencias, 3 parábolas y 3 elipses
+    // A: ¿qué cónica es? (45): 18 hipérbolas, 9 circunferencias, 9 parábolas y 9 elipses
     var CON = [];
-    for (var i = 0; i < 6; i++) CON.push({ t: 'A', tipo: 'hip', A: (i % 2 ? -1 : 1) * H.ri(1, 9), C: 0 });
-    for (i = 0; i < 3; i++) CON.push({ t: 'A', tipo: 'cir', A: H.ri(1, 5) });
-    for (i = 0; i < 3; i++) CON.push({ t: 'A', tipo: 'par', A: H.ri(1, 6) });
-    for (i = 0; i < 3; i++) CON.push({ t: 'A', tipo: 'eli', A: H.ri(1, 4) });
+    for (var i = 0; i < 18; i++) CON.push({ t: 'A', tipo: 'hip', A: (i % 2 ? -1 : 1) * H.ri(1, 9), C: 0 });
+    for (i = 0; i < 9; i++) CON.push({ t: 'A', tipo: 'cir', A: H.ri(1, 5) });
+    for (i = 0; i < 9; i++) CON.push({ t: 'A', tipo: 'par', A: H.ri(1, 6) });
+    for (i = 0; i < 9; i++) CON.push({ t: 'A', tipo: 'eli', A: H.ri(1, 4) });
     CON.forEach(function (e, j) {
       var A = e.A, C;
       if (e.tipo === 'hip') C = (A > 0 ? -1 : 1) * H.ri(1, 9);
@@ -243,10 +244,10 @@
       if (e.tipo === 'par') { if (A === 0) e.D = H.riNo0(-9, 9); else e.E = H.riNo0(-9, 9); }
       BANK.push(e);
     });
-    PARES.forEach(function (e, j) { BANK.push(nuevo('B', e, j)); });                       // B: centro, hacia dónde abre (20)
-    PARES.slice(0, 15).forEach(function (e, j) { BANK.push(nuevo('C', e, j + 1)); });      // C: centro, a y b (15)
-    TERNAS.forEach(function (e, j) { BANK.push(nuevo('D', e, j)); });                      // D: centro y c (25)
-    TERNAS.forEach(function (e, j) { BANK.push(nuevo('E', e, j + 1)); });                  // E: de la ordinaria a la general (25)
+    TRIPLE(PARES).forEach(function (e, j) { BANK.push(nuevo('B', e, j)); });                       // B: centro, hacia dónde abre (20)
+    TRIPLE(PARES.slice(0, 15)).forEach(function (e, j) { BANK.push(nuevo('C', e, j + 1)); });      // C: centro, a y b (15)
+    TRIPLE(TERNAS).forEach(function (e, j) { BANK.push(nuevo('D', e, j)); });                      // D: centro y c (25)
+    TRIPLE(TERNAS).forEach(function (e, j) { BANK.push(nuevo('E', e, j + 1)); });                  // E: de la ordinaria a la general (25)
 
     Practica.setup({
       id: 'hg', bank: BANK, anchor: 'ejercicios-hiperbola-general',

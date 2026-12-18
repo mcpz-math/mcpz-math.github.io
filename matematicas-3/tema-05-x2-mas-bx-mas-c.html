@@ -111,7 +111,7 @@
        Todas las respuestas son números enteros; escríbelos con su signo, por ejemplo <strong>−3</strong>. Si las raíces son
        <strong>imaginarias</strong>, deja vacías las casillas de x₁ y x₂.</p>
     <p>Oprime <strong>Comprobar</strong>: aparecerá la gráfica de la parábola y la solución paso a paso para que revises tu procedimiento.</p>
-    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>100</strong>. Cuando termines,
+    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>300</strong>. Cuando termines,
        oprime <strong>Otros 10 ejercicios</strong> para volver a intentar con ejercicios diferentes.</p>
   </div>
 
@@ -124,8 +124,8 @@
   <script src="../assets/practica-cuadraticas.js?v=20261211h"></script>
   <script>
     quadLab({ form: 'x2bxc', prefix: 'qb' });
-    // Banco de 100 funciones [b, c]: f(x) = x² + bx + c. 50 o 55 con raíces reales y diferentes, 10 o 15 repetidas y 35 imaginarias.
-    practiceQuad({ form: 'x2bxc', prefix: 'qb', anchorId: 'ejercicios-qb', bank: [
+    // Banco de 300 funciones (100 escritas aquí y 200 que se generan, siempre las mismas) [b, c]: f(x) = x² + bx + c. las nuevas: 100 con raíces reales y diferentes, 30 repetidas y 70 imaginarias.
+    practiceQuad({ form: 'x2bxc', prefix: 'qb', anchorId: 'ejercicios-qb', bank: ampliarCuadraticas([
       [4, -21], [6, 10], [-8, 32], [8, 0], [6, 8],
       [10, 34], [2, -3], [0, 9], [8, 15], [-2, -24],
       [-6, 13], [6, -16], [8, 20], [8, 16], [-10, 21],
@@ -146,7 +146,7 @@
       [-4, -5], [6, 5], [4, 3], [-6, 10], [0, 16],
       [-10, 26], [6, 0], [-4, 20], [0, -4], [10, 24],
       [-10, 9], [8, 25], [6, -7], [0, 1], [0, -9]
-    ] });
+    ], 'x2bxc', 3304) });
   </script>
 
   <p class="section-label no-caps" id="rubrica-qb">Rúbrica · f(x) = x² + bx + c</p>

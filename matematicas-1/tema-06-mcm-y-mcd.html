@@ -105,7 +105,7 @@
     <p>Para cada grupo de números, usa la <strong>tabla de descomposición</strong> (en tu cuaderno) y escribe:</p>
     <p><strong>1.</strong> El <strong>mcm</strong>: se divide hasta que todos sean 1 y se multiplican todos los primos de la derecha.<br>
        <strong>2.</strong> El <strong>MCD</strong>: con la misma tabla, sólo se multiplican los primos que dividen a todos los números a la vez. Al comprobar verás las dos tablas.</p>
-    <p>Después oprime <strong>Comprobar</strong> (o la tecla Enter). Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>100</strong>, de menos a más difíciles
+    <p>Después oprime <strong>Comprobar</strong> (o la tecla Enter). Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>300</strong>, de menos a más difíciles
        (los últimos tienen tres números). Oprime <strong>Otros 10 ejercicios</strong> para volver a intentar con ejercicios diferentes.</p>
   </div>
 
@@ -145,16 +145,43 @@
     function powText(p, k) { return p + (k > 1 ? sup(k) : ''); }
     function primeText(n) { var f = primeFactors(n); return sorted(f).map(function (p) { return powText(p, f[p]); }).join(' · '); }
 
-    // Banco de 100 ejercicios, de menor a mayor dificultad: 90 de dos números y 10 de tres números
-    //  1–20 números pequeños · 21–35 uno es múltiplo del otro · 36–50 sin primos comunes · 51–75 números más grandes · 76–90 con potencias de primos · 91–100 tres números
-    var BANK = [
+    // Banco de 300 ejercicios, de menor a mayor dificultad: 270 de dos números y 30 de tres números
+    //  grupos: números pequeños · uno es múltiplo del otro · sin primos comunes · números más grandes · con potencias de primos · tres números
+    // A los 100 escritos abajo se agregan 200 más (siempre los mismos), cada uno en su grupo:
+    // 60 pequeños · 45 múltiplo · 45 sin primos comunes · 75 más grandes · 45 con potencias de primos · 30 de tres números
+    function ampliarMM(B) {
+      var s = 6128; function rnd() { s = (s + 0x6D2B79F5) | 0; var t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
+      function ri(a, b) { return a + Math.floor(rnd() * (b - a + 1)); }
+      function isP(n) { if (n < 2) return false; for (var d = 2; d * d <= n; d++) if (n % d === 0) return false; return true; }
+      function potencia(n) { var f = primeFactors(n); return Object.keys(f).some(function (p) { return f[p] >= 3 || (f[p] >= 2 && p >= 5); }); }
+      var visto = {}; B.forEach(function (x) { visto[x.slice().sort(function (p, q) { return p - q; }).join(',')] = 1; });
+      function nuevos(cuantos, hazUno) {
+        var out = [], guard = 0;
+        while (out.length < cuantos && guard++ < 100000) {
+          var x = hazUno(); if (!x) continue;
+          var k = x.slice().sort(function (p, q) { return p - q; }).join(',');
+          if (visto[k]) continue; visto[k] = 1; out.push(x);
+        }
+        return out;
+      }
+      var grupos = [
+        [0, 20, function () { var a = ri(4, 24), b = ri(a + 1, 36); return gcd(a, b) > 1 && b % a ? [a, b] : null; }],
+        [20, 35, function () { var a = ri(3, 25), b = a * ri(2, 5); return b <= 100 ? [a, b] : null; }],
+        [35, 50, function () { var a = ri(4, 30), b = ri(4, 36); return a !== b && gcd(a, b) === 1 && !(isP(a) && isP(b)) ? [a, b] : null; }],
+        [50, 75, function () { var a = ri(24, 120), b = ri(a + 1, 160); return gcd(a, b) >= 4 && b % a ? [a, b] : null; }],
+        [75, 90, function () { var a = ri(8, 128), b = ri(8, 128); return a !== b && gcd(a, b) > 1 && a % b && b % a && (potencia(a) || potencia(b)) ? [a, b] : null; }],
+        [90, 100, function () { var a = ri(4, 30), b = ri(a + 1, 45), c = ri(b + 1, 60); return gcd(gcd(a, b), c) > 1 && b % a && c % b && c % a ? [a, b, c] : null; }]
+      ];
+      return [].concat.apply([], grupos.map(function (g) { return B.slice(g[0], g[1]).concat(nuevos(2 * (g[1] - g[0]), g[2])); }));
+    }
+    var BANK = ampliarMM([
       [4, 6], [6, 9], [8, 12], [10, 15], [12, 18], [9, 12], [6, 8], [10, 25], [14, 21], [15, 20], [8, 20], [12, 16], [18, 24], [20, 30], [16, 24], [9, 15], [14, 35], [21, 28], [25, 30], [16, 20],
       [3, 12], [5, 15], [4, 16], [6, 18], [7, 21], [8, 24], [9, 27], [10, 40], [12, 36], [5, 25], [6, 30], [8, 32], [15, 45], [11, 33], [20, 60],
       [4, 9], [8, 15], [7, 10], [9, 16], [5, 12], [14, 15], [8, 21], [10, 27], [11, 12], [13, 15], [16, 25], [9, 20], [6, 35], [22, 15], [18, 35],
       [24, 36], [30, 45], [36, 48], [42, 63], [40, 60], [28, 42], [45, 75], [48, 72], [54, 90], [56, 84], [60, 90], [72, 108], [64, 80], [36, 60], [84, 126], [100, 150], [90, 120], [75, 100], [96, 144], [66, 99], [50, 75], [44, 66], [52, 78], [81, 108], [120, 180],
       [32, 48], [27, 45], [49, 63], [121, 33], [16, 40], [18, 30], [24, 40], [63, 84], [60, 100], [72, 96], [28, 98], [45, 50], [80, 100], [56, 70], [88, 110],
       [6, 8, 12], [4, 6, 10], [12, 18, 30], [10, 15, 25], [8, 12, 20], [9, 15, 21], [18, 24, 36], [30, 45, 60], [14, 21, 35], [24, 36, 60]
-    ].map(function (nums) {
+    ]).map(function (nums) {
       return { nums: nums, g: nums.reduce(gcd), l: nums.reduce(lcm), prod: nums.reduce(function (a, b) { return a * b; }, 1) };
     });
 

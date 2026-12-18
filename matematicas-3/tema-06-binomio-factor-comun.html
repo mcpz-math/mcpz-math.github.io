@@ -147,7 +147,7 @@
        <strong>sin paréntesis</strong>, con los términos ya reducidos. Después oprime <strong>Comprobar</strong> (o la tecla Enter).</p>
     <p>Para el exponente usa el signo <strong>^</strong> (por ejemplo <strong>x^2</strong>) o el botón <strong>²</strong>. No importa el orden de los términos.
        Si falla, la página te dice si el problema está en el término de en medio (la suma), en el último término (el producto) o en los signos.</p>
-    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>100</strong>. Cuando termines, oprime
+    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>300</strong>. Cuando termines, oprime
        <strong>Otros 10 ejercicios</strong> para volver a intentar con ejercicios diferentes.</p>
   </div>
 
@@ -163,17 +163,38 @@
     var MINUS = '−', parse = Algebra.parse, padd = Algebra.padd, pmul = Algebra.pmul, same = Algebra.same;
     function sgn(n) { return n < 0 ? MINUS : '+'; }
 
-    // Banco de 100 ejercicios {p, q}: (x + p)(x + q), de menor a mayor dificultad
-    //   1–25 los dos números positivos · 26–50 los dos negativos · 51–75 signos diferentes · 76–85 números más grandes ·
-    //   86–100 números opuestos (b = 0) y números iguales o más grandes
+    // Banco de 300 ejercicios {p, q}: (x + p)(x + q), de menor a mayor dificultad
+    //   abajo los primeros 100: 25 los dos números positivos · 25 los dos negativos · 25 signos diferentes · 10 números más grandes ·
+    //   15 números opuestos (b = 0) y números iguales o más grandes. Después cada grupo se triplica (75 · 75 · 75 · 30 · 45).
     var A = [[1, 2], [1, 3], [2, 3], [1, 4], [2, 4], [3, 4], [1, 5], [2, 5], [3, 5], [1, 6], [2, 6], [3, 6], [4, 5], [1, 7], [2, 7], [3, 7], [4, 6], [1, 8], [2, 8], [5, 6], [3, 3], [2, 2], [4, 4], [5, 5], [6, 6]];
     var B = [[-1, -3], [-2, -3], [-1, -4], [-3, -4], [-2, -5], [-1, -5], [-3, -5], [-2, -6], [-4, -5], [-1, -6], [-3, -6], [-2, -7], [-4, -6], [-1, -7], [-3, -7], [-5, -6], [-2, -8], [-4, -7], [-3, -8], [-1, -9], [-3, -3], [-2, -2], [-4, -4], [-5, -5], [-7, -7]];
     var C = [[3, -2], [-3, 2], [5, -1], [-5, 1], [4, -2], [-4, 2], [6, -1], [-6, 1], [5, -2], [-5, 2], [7, -3], [-7, 3], [2, -1], [-2, 1], [4, -3], [-4, 3], [6, -4], [-6, 4], [8, -3], [-8, 3], [9, -2], [-9, 2], [7, -5], [-7, 5], [5, -5]];
     var D = [[12, 3], [9, 4], [-12, -3], [-9, -4], [15, -4], [-15, 4], [11, -7], [-11, 7], [10, -8], [-10, 8]];
     var E = [[1, -1], [2, -2], [3, -3], [4, -4], [6, -6], [7, -7], [8, -8], [9, -9], [10, -10], [10, 2], [-10, -2], [12, -5], [-12, 5], [11, 3], [-11, -3]];
+    // 200 más (siempre los mismos): cada grupo se triplica; el banco queda de 300
+    (function () {
+      var s = 6061; function rnd() { s = (s + 0x6D2B79F5) | 0; var t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
+      function ri(a, b) { return a + Math.floor(rnd() * (b - a + 1)); }
+      var visto = {};
+      A.concat(B, C, D, E).forEach(function (pq) { visto[pq.join(',')] = visto[[pq[1], pq[0]].join(',')] = 1; });
+      function mas(lista, cuantos, haz, orden) {
+        var nuevos = [], tope = 0;
+        while (nuevos.length < cuantos && tope++ < 50000) {
+          var pq = haz(); if (!pq || visto[pq.join(',')]) continue;
+          visto[pq.join(',')] = visto[[pq[1], pq[0]].join(',')] = 1; nuevos.push(pq);
+        }
+        if (orden) nuevos.sort(function (u, v) { return Math.abs(u[0]) + Math.abs(u[1]) - Math.abs(v[0]) - Math.abs(v[1]); });
+        return lista.concat(nuevos);
+      }
+      A = mas(A, 50, function () { var p = ri(1, 13), q = ri(1, 13); return p <= q ? [p, q] : [q, p]; }, true);
+      B = mas(B, 50, function () { var p = ri(1, 13), q = ri(1, 13); return p <= q ? [-p, -q] : [-q, -p]; }, true);
+      C = mas(C, 50, function () { var p = ri(1, 12), q = ri(1, 12); if (p === q) return null; return ri(0, 1) ? [p, -q] : [-p, q]; }, true);
+      D = mas(D, 20, function () { var p = ri(9, 20), q = ri(2, 15), sp = ri(0, 1) ? 1 : -1, sq = ri(0, 1) ? 1 : -1; return p === q && sp !== sq ? null : [sp * p, sq * q]; }, true);
+      E = mas(E, 30, function () { var n = ri(5, 30); return ri(0, 2) ? [n, -n] : [n, n]; }, false);
+    })();
     var LETTERS = ['y', 'a', 'x', 'm', 'n', 'x', 'p', 't', 'z', 'w'];
     var BANK = A.concat(B, C, D, E).map(function (pq, i) {
-      var L = i < 50 ? 'x' : LETTERS[i % LETTERS.length], b = pq[0] + pq[1], c = pq[0] * pq[1], X = parse(L).P;
+      var L = i < 150 ? 'x' : LETTERS[i % LETTERS.length], b = pq[0] + pq[1], c = pq[0] * pq[1], X = parse(L).P;
       var constP = function (n) { return n === 0 ? {} : { '': [n, 1] }; };
       return { L: L, p: pq[0], q: pq[1], b: b, c: c,
                tri: padd(padd(pmul(X, X), pmul(constP(b), X), 1), constP(c), 1), nTerms: b === 0 ? 2 : 3 };
@@ -300,7 +321,7 @@
     <p>Multiplica los binomios y escribe el resultado <strong>sin paréntesis</strong>, con los términos reducidos y las fracciones simplificadas. Las fracciones
        se escriben con <strong>/</strong> (por ejemplo <strong>5/6x^2</strong>) y los exponentes con <strong>^</strong> o con los botones <strong>²</strong>, <strong>³</strong>…
        No importa el orden de los términos.</p>
-    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>100</strong>. Oprime
+    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>300</strong>. Oprime
        <strong>Otros 10 ejercicios</strong> para volver a intentar con ejercicios diferentes.</p>
   </div>
 
@@ -329,14 +350,40 @@
     function pF(f) { return f.n < 0 ? '(' + fracHTML(f) + ')' : fracHTML(f); }
     function pc(f) { return f.n === 0 ? {} : { '': [f.n, f.d] }; }
 
-    // Banco de 100 ejercicios (xⁿ + p)(xⁿ + q) con n distinto de 1 y p, q fracciones, de menor a mayor dificultad:
+    // Banco de 300 ejercicios (xⁿ + p)(xⁿ + q) con n distinto de 1 y p, q fracciones, de menor a mayor dificultad:
     //   1–20 n = 2, fracciones positivas · 21–40 n = 2, negativas · 41–60 n = 2, signos diferentes ·
     //   61–80 n = 3 (de los anteriores) · 81–100 n = 2 a 5, otras letras y otras fracciones
+    //   (abajo los primeros 100; después cada grupo se triplica con otras fracciones: 60 de cada uno)
     var G1 = [['1/2', '1/3'], ['1/2', '1/4'], ['1/3', '1/6'], ['1/4', '1/4'], ['1/2', '1/6'], ['2/3', '1/3'], ['1/5', '2/5'], ['3/4', '1/4'], ['1/2', '1/5'], ['1/3', '1/4'], ['2/5', '1/2'], ['1/6', '1/3'], ['3/2', '1/2'], ['1/4', '3/4'], ['2/3', '1/6'], ['1/3', '2/3'], ['1/2', '2/3'], ['3/5', '1/5'], ['1/8', '1/4'], ['5/2', '1/2']];
     var G2 = [['-1/2', '-1/3'], ['-1/2', '-1/4'], ['-1/3', '-1/6'], ['-1/4', '-1/4'], ['-2/3', '-1/3'], ['-1/5', '-2/5'], ['-3/4', '-1/4'], ['-1/2', '-1/5'], ['-1/3', '-1/4'], ['-2/5', '-1/2'], ['-3/2', '-1/2'], ['-1/6', '-1/3'], ['-2/3', '-1/6'], ['-1/2', '-2/3'], ['-3/5', '-1/5'], ['-5/2', '-1/2'], ['-1/8', '-1/4'], ['-3/4', '-1/2'], ['-1/3', '-5/6'], ['-1/2', '-1/2']];
     var G3 = [['1/2', '-1/3'], ['-1/2', '1/3'], ['3/4', '-1/4'], ['-3/4', '1/4'], ['1/2', '-1/4'], ['-1/2', '1/4'], ['2/3', '-1/3'], ['-2/3', '1/3'], ['1/5', '-2/5'], ['-1/5', '2/5'], ['3/2', '-1/2'], ['-3/2', '1/2'], ['1/2', '-1/6'], ['-1/2', '1/6'], ['5/6', '-1/3'], ['-5/6', '1/3'], ['1/3', '-1/4'], ['-1/3', '1/4'], ['1/2', '-1/2'], ['2/5', '-3/5']];
     var G5 = [['7/2', '1/2'], ['1/2', '-3/2'], ['2/3', '-5/3'], ['4/3', '1/3'], ['-4/3', '-1/3'], ['5/3', '-2/3'], ['1/7', '2/7'], ['-3/7', '1/7'], ['7/4', '-1/4'], ['9/2', '-1/2'], ['3/8', '1/8'], ['-5/8', '1/8'], ['1/9', '2/9'], ['-4/9', '-1/9'], ['5/6', '1/6'], ['-7/6', '1/6'], ['3/10', '1/10'], ['-1/10', '-3/10'], ['5/4', '3/4'], ['-5/4', '-3/4']];
-    var G4 = G1.slice(0, 7).concat(G2.slice(0, 7), G3.slice(0, 6));
+    var G4N;
+    // 200 más (siempre los mismos): cada grupo de 20 se triplica con otras fracciones; el banco queda de 300
+    (function () {
+      var s = 6062; function rnd() { s = (s + 0x6D2B79F5) | 0; var t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
+      function g(a, b) { while (b) { var t = b; b = a % b; a = t; } return a; }
+      function fr(dens, max) { var l = []; dens.forEach(function (d) { for (var n = 1; n <= max * d; n++) if (n % d && g(n, d) === 1) l.push(n + '/' + d); }); return l; }
+      function de(l) { return l[Math.floor(rnd() * l.length)]; }
+      var P1 = fr([2, 3, 4, 5, 6], 2), P5 = fr([7, 8, 9, 10, 3, 2], 3), visto = {};
+      G1.concat(G2, G3, G5).forEach(function (pq) { visto[pq.join(',')] = 1; });
+      function mas(lista, cuantos, haz) {
+        var nuevos = [], tope = 0;
+        while (nuevos.length < cuantos && tope++ < 50000) {
+          var pq = haz(); if (pq[0] === pq[1].replace(/^-/, '') || pq[1] === pq[0].replace(/^-/, '') || visto[pq.join(',')] || visto[[pq[1], pq[0]].join(',')]) continue;
+          visto[pq.join(',')] = 1; nuevos.push(pq);
+        }
+        return lista.concat(nuevos);
+      }
+      function neg(x) { return '-' + x; }
+      var n1 = mas([], 40, function () { return [de(P1), de(P1)]; });
+      var n2 = mas([], 40, function () { return [neg(de(P1)), neg(de(P1))]; });
+      var n3 = mas([], 40, function () { return rnd() < 0.5 ? [de(P1), neg(de(P1))] : [neg(de(P1)), de(P1)]; });
+      var n4 = mas([], 40, function () { var k = Math.floor(rnd() * 3), a = de(P1), b = de(P1); return k === 0 ? [a, b] : k === 1 ? [neg(a), neg(b)] : [a, neg(b)]; });
+      var n5 = mas([], 40, function () { var a = de(P5), b = de(P5); return [rnd() < 0.5 ? a : neg(a), rnd() < 0.5 ? b : neg(b)]; });
+      G1 = G1.concat(n1); G2 = G2.concat(n2); G3 = G3.concat(n3); G5 = G5.concat(n5); G4N = n4;
+    })();
+    var G4 = G1.slice(0, 7).concat(G2.slice(0, 7), G3.slice(0, 6), G4N);
     var BANK = [];
     function add(list, nf, lf) { list.forEach(function (pq, i) { BANK.push({ n: nf(i), L: lf(i), p: parseF(pq[0]), q: parseF(pq[1]) }); }); }
     add(G1, function () { return 2; }, function () { return 'x'; });

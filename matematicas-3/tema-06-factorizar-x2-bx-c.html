@@ -169,7 +169,7 @@
     <p>Si no se puede, la página te explica por qué (y más abajo aprenderás a encontrar sus soluciones con la <a href="#formula-general" style="color:var(--forest); font-weight:700;">fórmula general</a>). <strong>Sólo si sí se puede</strong>, aparece un cuadro para escribir la factorización como dos binomios,
        por ejemplo <strong>(x + 3)(x + 4)</strong>; no importa el orden de los binomios. Debajo de cada cuadro hay botones para escribir los paréntesis,
        la letra y los signos. Cuando termines, oprime <strong>Comprobar</strong> (o la tecla Enter).</p>
-    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>100</strong>. Oprime
+    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>300</strong>. Oprime
        <strong>Otros 10 ejercicios</strong> para volver a intentar con ejercicios diferentes.</p>
   </div>
 
@@ -185,7 +185,7 @@
     var MINUS = '−', parse = Algebra.parse, padd = Algebra.padd, pmul = Algebra.pmul, same = Algebra.same;
     function sgn(n) { return n < 0 ? MINUS : '+'; }
 
-    // Banco de 100 ejercicios, de menor a mayor dificultad: [p, q] = el trinomio sí se factoriza como (x + p)(x + q);
+    // Banco de 300 ejercicios, de menor a mayor dificultad: [p, q] = el trinomio sí se factoriza como (x + p)(x + q);
     // [b, c] con 'no' = no se factoriza con enteros. Después de cada 6 que sí se factorizan va uno que no.
     //   A positivos (p y q > 0) · B negativos (p y q < 0) · C signos diferentes · D números más grandes
     var A = [[1, 2], [1, 3], [2, 3], [1, 4], [2, 4], [3, 4], [1, 5], [2, 5], [3, 5], [1, 6], [2, 6], [3, 6], [4, 5], [1, 7], [2, 7], [3, 7], [4, 6], [1, 8], [2, 8], [5, 6], [3, 3], [2, 2], [4, 4], [5, 5], [6, 6]];
@@ -193,8 +193,39 @@
     var C = [[3, -2], [-3, 2], [5, -1], [-5, 1], [4, -2], [-4, 2], [6, -1], [-6, 1], [5, -2], [-5, 2], [7, -3], [-7, 3], [2, -1], [-2, 1], [4, -3], [-4, 3], [6, -4], [-6, 4], [8, -3], [-8, 3], [9, -2], [-9, 2], [7, -5], [-7, 5], [5, -5]];
     var D = [[12, 3], [9, 4], [-12, -3], [-9, -4], [15, -4], [-15, 4], [11, -7], [-11, 7], [10, -8], [-10, 8]];
     var NO = [[1, 1], [3, 1], [2, 3], [-2, 2], [4, 5], [-3, 4], [5, 7], [1, -1], [-3, -1], [2, -2], [6, 10], [-5, 8], [1, 5], [-4, -6], [7, 8]];
+    // 200 más (siempre los mismos): cada grupo se triplica; el banco queda de 300
+    (function () {
+      var s = 6071; function rnd() { s = (s + 0x6D2B79F5) | 0; var t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
+      function ri(a, b) { return a + Math.floor(rnd() * (b - a + 1)); }
+      var visto = {};
+      A.concat(B, C, D).forEach(function (pq) { visto[pq.join(',')] = visto[[pq[1], pq[0]].join(',')] = 1; });
+      function mas(lista, cuantos, haz, orden) {
+        var nuevos = [], tope = 0;
+        while (nuevos.length < cuantos && tope++ < 50000) {
+          var pq = haz(); if (!pq || visto[pq.join(',')]) continue;
+          visto[pq.join(',')] = visto[[pq[1], pq[0]].join(',')] = 1; nuevos.push(pq);
+        }
+        if (orden) nuevos.sort(function (u, v) { return Math.abs(u[0]) + Math.abs(u[1]) - Math.abs(v[0]) - Math.abs(v[1]); });
+        return lista.concat(nuevos);
+      }
+      A = mas(A, 50, function () { var p = ri(1, 13), q = ri(1, 13); return p <= q ? [p, q] : [q, p]; }, true);
+      B = mas(B, 50, function () { var p = ri(1, 13), q = ri(1, 13); return p <= q ? [-p, -q] : [-q, -p]; }, true);
+      C = mas(C, 50, function () { var p = ri(1, 12), q = ri(1, 12); if (p === q) return null; return ri(0, 1) ? [p, -q] : [-p, q]; }, true);
+      D = mas(D, 20, function () { var p = ri(9, 20), q = ri(2, 15), sp = ri(0, 1) ? 1 : -1, sq = ri(0, 1) ? 1 : -1; return p === q && sp !== sq ? null : [sp * p, sq * q]; }, true);
+    })();
+    // y 30 trinomios más que no se factorizan con enteros (b² − 4c no es un cuadrado perfecto)
+    (function () {
+      var s = 6072; function rnd() { s = (s + 0x6D2B79F5) | 0; var t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
+      function ri(a, b) { return a + Math.floor(rnd() * (b - a + 1)); }
+      var visto = {}; NO.forEach(function (bc) { visto[bc.join(',')] = 1; });
+      while (NO.length < 45) {
+        var b = ri(-9, 9), c = ri(-12, 15), D = b * b - 4 * c, r = Math.round(Math.sqrt(Math.abs(D)));
+        if (c === 0 || (D >= 0 && r * r === D) || visto[b + ',' + c]) continue;
+        visto[b + ',' + c] = 1; NO.push([b, c]);
+      }
+    })();
     var SI = A.concat(B, C, D), BANK = [], nNo = 0, LETTERS = ['y', 'a', 'x', 'm', 'n', 'x', 'p', 't', 'z', 'w'];
-    function letter() { return BANK.length < 50 ? 'x' : LETTERS[BANK.length % LETTERS.length]; }
+    function letter() { return BANK.length < 150 ? 'x' : LETTERS[BANK.length % LETTERS.length]; }
     SI.forEach(function (pq, i) {
       BANK.push({ L: letter(), p: pq[0], q: pq[1] });
       if ((i + 1) % 6 === 0 && nNo < NO.length) { BANK.push({ L: letter(), no: true, b: NO[nNo][0], c: NO[nNo][1] }); nNo++; }
@@ -407,7 +438,7 @@
        (haz el cálculo de Δ en tu cuaderno) y escribe las <strong>dos soluciones</strong>, en cualquier orden. <strong>No hace falta simplificar la raíz</strong>: √12 se puede dejar así. Si Δ es negativo, usa la <strong>i</strong>.</p>
     <p>Escribe la raíz con el botón <strong>√</strong> (por ejemplo <strong>(−4 + √12)/2</strong>) y las fracciones con <strong>/</strong> (por ejemplo <strong>(−3 + √5)/2</strong>);
        con i: <strong>−2 + i</strong>. Debajo de las casillas hay botones para escribir la raíz, la i, los paréntesis y los signos. Oprime <strong>Comprobar</strong> (o la tecla Enter).</p>
-    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>100</strong>. Oprime <strong>Otros 10 ejercicios</strong> para volver a intentar con ejercicios diferentes.</p>
+    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>300</strong>. Oprime <strong>Otros 10 ejercicios</strong> para volver a intentar con ejercicios diferentes.</p>
   </div>
 
   <div class="practice-grid" id="fg-grid"></div>
@@ -422,7 +453,7 @@
     var MINUS = '−', N = 10;
     var LB = window.FGLIB, C = LB.C, close = LB.close, parseExpr = LB.parseExpr, isSq = LB.isSq, simp = LB.simp, sg = LB.sg, frac = LB.frac; // utilidades compartidas (assets/practica-formula-general.js)
 
-    // ---------- banco de 100 ejercicios: x² + bx + c = 0 sin soluciones enteras, de menor a mayor dificultad ----------
+    // ---------- banco de 300 ejercicios: x² + bx + c = 0 sin soluciones enteras, de menor a mayor dificultad ----------
     var cand = [], LETTERS = ['x', 'y', 'a', 'x', 'm', 'n', 'x', 'p', 't', 'z'], BANK = [];
     for (var b = -10; b <= 10; b++) {
       for (var c = -12; c <= 20; c++) {
@@ -433,7 +464,7 @@
       }
     }
     cand.sort(function (p, q) { return p.score - q.score || Math.abs(p.b) - Math.abs(q.b) || p.c - q.c; });
-    for (var i = 0; i < 100; i++) { var ex = cand[Math.floor(i * cand.length / 100)]; ex.L = i < 50 ? 'x' : LETTERS[i % LETTERS.length]; BANK.push(ex); }
+    for (var i = 0; i < 300; i++) { var ex = cand[Math.floor(i * cand.length / 300)]; ex.L = i < 150 ? 'x' : LETTERS[i % LETTERS.length]; BANK.push(ex); }
 
     function roots(e) {
       var sd = e.D > 0 ? C(Math.sqrt(e.D)) : C(0, Math.sqrt(-e.D));

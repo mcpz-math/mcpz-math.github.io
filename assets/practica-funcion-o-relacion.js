@@ -231,9 +231,10 @@
   /* ---------- Banco ---------- */
   function banco() {
     var B = [], i;
-    for (i = 0; i < 20; i++) { var p = datos('par', i % 2 === 1); p.letra = LETRAS.charAt(i % LETRAS.length); B.push(p); }
-    for (i = 0; i < 20; i++) B.push(datos('tab', i % 2 === 1));
-    for (i = 0; i < 20; i++) B.push(sagital(i % 2 === 1));
+    // 80 de pares, 80 de tablas y 82 diagramas (con datos al azar) más las gráficas, situaciones y expresiones de arriba: 300
+    for (i = 0; i < 80; i++) { var p = datos('par', i % 2 === 1); p.letra = LETRAS.charAt(i % LETRAS.length); B.push(p); }
+    for (i = 0; i < 80; i++) B.push(datos('tab', i % 2 === 1));
+    for (i = 0; i < 82; i++) B.push(sagital(i % 2 === 1));
     GRAF.forEach(function (g) { B.push({ k: 'gra', ans: g.ans, g: g }); });
     SIT.forEach(function (s) { B.push({ k: 'sit', e: s[0], s: s[1], ans: s[2], x: s[3] }); });
     EXP.forEach(function (e) { B.push({ k: 'exp', e: e[0], ans: e[1], L: e[2] }); });

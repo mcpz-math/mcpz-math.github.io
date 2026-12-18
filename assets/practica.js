@@ -1,4 +1,4 @@
-// Ejercicios con revisión automática: 10 al azar de un banco de 100.
+// Ejercicios con revisión automática: 10 al azar de un banco de 300.
 // Cada ejercicio del banco: [operación, resultado (entero), procedimiento, tipo].
 (function () {
   function parseInt2(txt) { // acepta "-8", "−8", "+8", "8"

@@ -192,7 +192,7 @@
        c, los vértices, los focos y las asíntotas, de igualar la ecuación a 1, de escribir la ecuación a partir de sus elementos y de
        calcular el lado recto y la excentricidad. Al comprobar, la página te muestra la <strong>gráfica</strong> de la hipérbola.
        Recuerda: <strong>a² va con el término positivo</strong> y <strong>c² = a² + b²</strong>.</p>
-    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>100</strong>. Cuando termines, oprime
+    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>300</strong>. Cuando termines, oprime
        <strong>Otros 10 ejercicios</strong> para volver a intentar con ejercicios diferentes.</p>
   </div>
 
@@ -281,7 +281,7 @@
 
   <script src="../assets/practica-tarjetas.js?v=20261129"></script>
   <script>
-  // Ejercicios de la hipérbola con centro en (0,0): 10 al azar de un banco de 100 (de menor a mayor dificultad)
+  // Ejercicios de la hipérbola con centro en (0,0): 10 al azar de un banco de 300 (de menor a mayor dificultad)
   (function () {
     var h = Practica.h, M = '−', NUM = 'inputmode="numeric" ';
     function fr(n, d) { return '<span class="frac frac-inline"><span class="num">' + n + '</span><span class="den">' + d + '</span></span>'; }
@@ -333,7 +333,7 @@
       return s;
     }
 
-    // ---- banco de 100 ejercicios ----
+    // ---- banco de 300 ejercicios ----
     var BANK = [];
     var PARES = [[4, 3], [3, 4], [2, 5], [5, 2], [6, 4], [4, 6], [3, 3], [5, 3], [3, 5], [2, 3], [3, 2], [6, 5], [5, 6], [4, 1], [1, 4], [2, 2], [7, 3], [3, 7], [5, 4], [4, 5]];
     var TERNAS = [[3, 4, 5], [4, 3, 5], [6, 8, 10], [8, 6, 10], [5, 12, 13], [12, 5, 13], [9, 12, 15], [12, 9, 15], [8, 15, 17], [15, 8, 17], [3, 4, 5], [4, 3, 5], [6, 8, 10], [8, 6, 10], [5, 12, 13]];
@@ -345,6 +345,29 @@
       .forEach(function (e, i) { BANK.push({ t: 'E', a: e[0], b: e[1], v: i % 2 }); });                       // E: igualar a 1 (10)
     TERNAS.forEach(function (e, i) { BANK.push({ t: 'F', a: e[0], b: e[1], c: e[2], v: i % 2, k: (i >> 1) % 2 ? 'vb' : 'vf' }); }); // F: ecuación (15)
     TERNAS.slice(0, 10).forEach(function (e, i) { BANK.push({ t: 'G', a: e[0], b: e[1], c: e[2], v: i % 2 }); }); // G: lado recto y excentricidad (10)
+    // 200 más, sin repetir (al azar cada vez): A 60 · B 45 · C 45 · D 45 · E 30 · F 45 · G 30 = 300
+    (function () {
+      var R = function (a, b) { return a + Math.floor(Math.random() * (b - a + 1)); };
+      var TER = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [9, 12, 15], [8, 15, 17], [12, 16, 20], [7, 24, 25], [15, 20, 25], [10, 24, 26], [20, 21, 29], [18, 24, 30], [16, 30, 34], [12, 35, 37], [15, 36, 39], [24, 32, 40], [9, 40, 41]];
+      TER = TER.concat(TER.map(function (t) { return [t[1], t[0], t[2]]; }));
+      var visto = {}, cuenta = {};
+      function clave(e) { return JSON.stringify(e); }
+      BANK.forEach(function (e) { visto[clave(e)] = 1; cuenta[e.t] = (cuenta[e.t] || 0) + 1; });
+      function llena(t, meta, haz) {
+        for (var tope = 0; (cuenta[t] || 0) < meta && tope < 20000; tope++) {
+          var e = haz(); if (!e || visto[clave(e)]) continue;
+          visto[clave(e)] = 1; cuenta[t] = (cuenta[t] || 0) + 1; BANK.push(e);
+        }
+      }
+      function ter() { return TER[R(0, TER.length - 1)]; }
+      llena('A', 60, function () { return { t: 'A', a: R(1, 9), b: R(1, 9), v: R(0, 1) }; });
+      llena('B', 45, function () { var e = ter(); return { t: 'B', a: e[0], b: e[1], c: e[2], v: R(0, 1) }; });
+      llena('C', 45, function () { var e = ter(); return { t: 'C', a: e[0], b: e[1], c: e[2], v: R(0, 1) }; });
+      llena('D', 45, function () { return { t: 'D', a: R(1, 9), b: R(1, 9), v: R(0, 1) }; });
+      llena('E', 30, function () { var a = R(1, 7), b = R(1, 7); return a === b ? null : { t: 'E', a: a, b: b, v: R(0, 1) }; });
+      llena('F', 45, function () { var e = ter(); return { t: 'F', a: e[0], b: e[1], c: e[2], v: R(0, 1), k: R(0, 1) ? 'vb' : 'vf' }; });
+      llena('G', 30, function () { var e = ter(); return { t: 'G', a: e[0], b: e[1], c: e[2], v: R(0, 1) }; });
+    })();
 
     // ---- gráfica de la hipérbola (se muestra al comprobar, arriba de la solución) ----
     var nSvg = 0;

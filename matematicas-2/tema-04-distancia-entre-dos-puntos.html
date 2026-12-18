@@ -220,7 +220,7 @@
        <a href="tema-01-operaciones-con-fracciones.html"><strong>Operaciones con fracciones</strong></a> (Tema 1):
        <a href="tema-01-operaciones-con-fracciones.html#sumar-y-restar">sumar y restar</a>,
        <a href="tema-01-operaciones-con-fracciones.html#multiplicar">multiplicar</a> y
-       <a href="tema-01-operaciones-con-fracciones.html#dividir">dividir</a>. Ahí hay pasos con colores, ejemplos y 100 ejercicios.</p>
+       <a href="tema-01-operaciones-con-fracciones.html#dividir">dividir</a>. Ahí hay pasos con colores, ejemplos y 300 ejercicios.</p>
   </div>
   <div class="prose"><p>Estas son las operaciones con fracciones que vas a necesitar:</p></div>
   <div class="table-scroll">
@@ -293,7 +293,7 @@
        entra a <a href="tema-01-operaciones-con-fracciones.html"><strong>Operaciones con fracciones</strong></a>.</p>
     <p>Las respuestas son números. Para escribir una fracción usa <strong>/</strong> (por ejemplo 3/2) o un decimal con punto (por ejemplo 1.5);
        cuando la respuesta es una fracción, escríbela como fracción.
-       Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>100</strong>; cuando termines, oprime <strong>Otros 10 ejercicios</strong> para volver a intentar.</p>
+       Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>300</strong>; cuando termines, oprime <strong>Otros 10 ejercicios</strong> para volver a intentar.</p>
   </div>
 
   <div class="practice-grid" id="dd-grid"></div>
@@ -447,22 +447,22 @@
       return s;
     }
 
-    // ---- banco de 100 ejercicios ----
+    // ---- banco de 300 ejercicios ----
     var TERNAS = [[3, 4], [4, 3], [3, 4], [4, 3], [6, 8], [8, 6], [5, 12], [12, 5], [9, 12], [12, 9], [8, 15], [15, 8]];
     var BANK = [], i, x1, y1, v;
-    for (i = 0; i < 18; i++) {      // A: distancia con resultado entero (18)
+    for (i = 0; i < 54; i++) {      // A: distancia con resultado entero (54)
       x1 = ri(-7, 7); y1 = ri(-7, 7); v = pick(TERNAS);
       BANK.push({ t: 'A', x1: x1, y1: y1, x2: x1 + sg() * v[0], y2: y1 + sg() * v[1] });
     }
-    for (i = 0; i < 12; i++) {      // B: raíz no exacta → número dentro de la raíz (12)
+    for (i = 0; i < 36; i++) {      // B: raíz no exacta → número dentro de la raíz (36)
       var dx, dy; do { dx = ri(1, 9); dy = ri(1, 9); } while (isSq(dx * dx + dy * dy));
       x1 = ri(-7, 7); y1 = ri(-7, 7); BANK.push({ t: 'B', x1: x1, y1: y1, x2: x1 + sg() * dx, y2: y1 + sg() * dy });
     }
-    for (i = 0; i < 8; i++) {       // C: recta horizontal o vertical (8)
+    for (i = 0; i < 24; i++) {      // C: recta horizontal o vertical (24)
       x1 = ri(-8, 8); y1 = ri(-8, 8); var len = ri(2, 12) * sg();
       if (i % 2) BANK.push({ t: 'C', x1: x1, y1: y1, x2: x1 + len, y2: y1 }); else BANK.push({ t: 'C', x1: x1, y1: y1, x2: x1, y2: y1 + len });
     }
-    for (i = 0; i < 5; i++) {       // D: perímetro de un triángulo rectángulo (5)
+    for (i = 0; i < 15; i++) {      // D: perímetro de un triángulo rectángulo (15)
       x1 = ri(-6, 6); y1 = ri(-6, 6); v = pick(TERNAS); var a = sg() * v[0], b = sg() * v[1];
       BANK.push({ t: 'D', ax: x1, ay: y1, bx: x1 + a, by: y1, cx: x1 + a, cy: y1 + b });
     }
@@ -479,29 +479,29 @@
       while (area2(P3[0], P3[1], P3[2]) === 0 || l2(P3[0], P3[1]) === l2(P3[1], P3[2]) || l2(P3[1], P3[2]) === l2(P3[0], P3[2]) || l2(P3[0], P3[1]) === l2(P3[0], P3[2]));
       return P3;
     }
-    for (i = 0; i < 20; i++) {      // E: clasificar un triángulo por la longitud de sus lados (20: 4 equiláteros, 8 isósceles, 8 escalenos)
-      if (i < 4) BANK.push({ t: 'E', k: 'equi', m: [1, 2, 2, 3][i], a0: ri(-5, 5), b0: ri(-5, 5) });
-      else if (i < 12) BANK.push({ t: 'E', k: 'isos', P: mkIsos() });
+    for (i = 0; i < 60; i++) {      // E: clasificar un triángulo por la longitud de sus lados (60: 12 equiláteros, 24 isósceles, 24 escalenos)
+      if (i < 12) BANK.push({ t: 'E', k: 'equi', m: [1, 2, 2, 3][i % 4], a0: ri(-5, 5), b0: ri(-5, 5) });
+      else if (i < 36) BANK.push({ t: 'E', k: 'isos', P: mkIsos() });
       else BANK.push({ t: 'E', k: 'esca', P: mkEsca() });
     }
     // ---- ejercicios con coordenadas fraccionarias (37) ----
     var TERN3 = [[3, 4, 5], [4, 3, 5], [5, 12, 13], [12, 5, 13], [8, 15, 17], [15, 8, 17]], DENS = [2, 3, 4, 5, 6];
-    for (i = 0; i < 15; i++) {      // F: distancia exacta con coordenadas fraccionarias (15)
+    for (i = 0; i < 45; i++) {      // F: distancia exacta con coordenadas fraccionarias (45)
       v = pick(TERN3); var qf = pick([2, 2, 3, 3, 4, 5, 6]), fx1 = rf(pick(DENS)), fy1 = rf(pick(DENS));
       BANK.push({ t: 'F', p: [fx1, fy1], q: [fadd(fx1, F(sg() * v[0], qf)), fadd(fy1, F(sg() * v[1], qf))] });
     }
-    for (i = 0; i < 10; i++) {      // G: raíz no exacta con fracciones → fracción dentro de la raíz (10)
+    for (i = 0; i < 30; i++) {      // G: raíz no exacta con fracciones → fracción dentro de la raíz (30)
       var ga, gb, gq = pick([2, 2, 3, 4]); do { ga = ri(1, 5); gb = ri(1, 5); } while (isSq(ga * ga + gb * gb));
       var gx1 = rf(pick(DENS)), gy1 = rf(pick(DENS));
       BANK.push({ t: 'G', p: [gx1, gy1], q: [fadd(gx1, F(sg() * ga, gq)), fadd(gy1, F(sg() * gb, gq))] });
     }
-    for (i = 0; i < 5; i++) {       // H: recta horizontal o vertical con fracciones (5)
+    for (i = 0; i < 15; i++) {      // H: recta horizontal o vertical con fracciones (15)
       var hx1 = rf(pick(DENS)), hy1 = rf(pick(DENS)), hl = F(sg() * ri(1, 11), pick(DENS));
       BANK.push(i % 2 ? { t: 'H', p: [hx1, hy1], q: [fadd(hx1, hl), hy1] } : { t: 'H', p: [hx1, hy1], q: [hx1, fadd(hy1, hl)] });
     }
-    for (i = 0; i < 7; i++) {       // I: clasificar un triángulo con vértices fraccionarios (7: 4 isósceles, 3 escalenos)
-      var Pi = i < 4 ? mkIsos() : mkEsca(), qi = pick([2, 3, 4]);
-      BANK.push({ t: 'I', k: i < 4 ? 'isos' : 'esca', P: Pi.map(function (pp) { return [F(pp[0], qi), F(pp[1], qi)]; }) });
+    for (i = 0; i < 21; i++) {      // I: clasificar un triángulo con vértices fraccionarios (21: 12 isósceles, 9 escalenos)
+      var Pi = i < 12 ? mkIsos() : mkEsca(), qi = pick([2, 3, 4]);
+      BANK.push({ t: 'I', k: i < 12 ? 'isos' : 'esca', P: Pi.map(function (pp) { return [F(pp[0], qi), F(pp[1], qi)]; }) });
     }
     for (i = BANK.length - 1; i > 0; i--) { var j = ri(0, i), tmp = BANK[i]; BANK[i] = BANK[j]; BANK[j] = tmp; } // mezclar
 

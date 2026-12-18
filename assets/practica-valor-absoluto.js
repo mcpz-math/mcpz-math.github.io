@@ -1,4 +1,4 @@
-/* Desigualdades con valor absoluto con revisión automática: 10 al azar de un banco de 100.
+/* Desigualdades con valor absoluto con revisión automática: 10 al azar de un banco de 300.
    Cada ejercicio del banco: [a, b, op, c]  →  |ax + b| op c   (op: '<', '≤', '>', '≥';  c > 0).
    El alumno escribe los dos extremos (como fracción si hace falta) y elige la forma de la solución.
    Al oprimir «Comprobar» se muestra la gráfica (la recta, la «V», la horizontal y = c y la solución en el eje x)
@@ -230,4 +230,22 @@
     newSet();
   }
   window.practiceAbs = practiceAbs;
+
+  // ---------- 200 desigualdades más (siempre las mismas): el banco queda de 300 ----------
+  // |ax + b| op c  con a entre −5 y 5 (no 0), b entre −8 y 8, c entre 1 y 8; los cuatro signos por igual.
+  function ampliarAbs(BANCO, semilla) {
+    var s = semilla | 0;
+    function rnd() { s = (s + 0x6D2B79F5) | 0; var t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
+    function ri(a, b) { return a + Math.floor(rnd() * (b - a + 1)); }
+    function de(lista) { return lista[ri(0, lista.length - 1)]; }
+    var visto = {}, nuevos = [], OPS = ['<', '≤', '>', '≥'];
+    BANCO.forEach(function (r) { visto[r.join(',')] = 1; });
+    while (nuevos.length < 200) {
+      var a = ri(1, 5) * (rnd() < 0.75 ? 1 : -1), r = [a, ri(-8, 8), OPS[nuevos.length % 4], ri(1, 8)];
+      if (visto[r.join(',')]) continue;
+      visto[r.join(',')] = 1; nuevos.push(r);
+    }
+    return BANCO.concat(nuevos);
+  }
+  window.ampliarAbs = ampliarAbs;
 })();

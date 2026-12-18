@@ -82,7 +82,7 @@
        <strong>No hace falta simplificar la raíz</strong>: √24 se puede dejar así. Si Δ = 0, escribe <strong>la misma solución en las dos casillas</strong>. Si Δ es negativo, usa la <strong>i</strong>.</p>
     <p>Las fracciones se escriben con <strong>/</strong> (por ejemplo <strong>−1/2</strong> o <strong>(4 + √24)/4</strong>) y la raíz con el botón <strong>√</strong> (por ejemplo <strong>(4 + √24)/4</strong>).
        Si Δ es un cuadrado perfecto, las soluciones son números enteros o fracciones, sin raíz. Oprime <strong>Comprobar</strong> (o la tecla Enter).</p>
-    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>100</strong>. Oprime <strong>Otros 10 ejercicios</strong> para volver a intentar con ejercicios diferentes.</p>
+    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>300</strong>. Oprime <strong>Otros 10 ejercicios</strong> para volver a intentar con ejercicios diferentes.</p>
   </div>
 
   <div class="practice-grid" id="fa-grid"></div>
@@ -97,8 +97,8 @@
     function gcd(x, y) { x = Math.abs(x); y = Math.abs(y); while (y) { var t = x % y; x = y; y = t; } return x; }
     function isSq(n) { var r = Math.round(Math.sqrt(n)); return r * r === n; }
 
-    // ---------- banco de 100 ejercicios ax² + bx + c = 0 con a ≠ 1: 25 con Δ cuadrado perfecto, 5 con Δ = 0, 40 con raíz y 30 imaginarias ----------
-    var AS = [2, 3, 4, 5, 6, -1, -2, -3, -4], LETTERS = ['x', 'y', 'a', 'x', 'm', 'n', 'x', 'p', 't', 'z'], groups = { rac: [], cero: [], irr: [], imag: [] }, QUOTA = { rac: 25, cero: 5, irr: 40, imag: 30 }, BANK = [];
+    // ---------- banco de 300 ejercicios ax² + bx + c = 0 con a ≠ 1: 75 con Δ cuadrado perfecto, hasta 15 con Δ = 0 (los que falten, con raíz), 120 con raíz y 90 imaginarias ----------
+    var AS = [2, 3, 4, 5, 6, -1, -2, -3, -4], LETTERS = ['x', 'y', 'a', 'x', 'm', 'n', 'x', 'p', 't', 'z'], groups = { rac: [], cero: [], irr: [], imag: [] }, QUOTA = { rac: 75, cero: 15, irr: 120, imag: 90 }, BANK = [];
     AS.forEach(function (a) {
       for (var b = -10; b <= 10; b++) {
         for (var c = -8; c <= 8; c++) {
@@ -108,12 +108,13 @@
         }
       }
     });
+    QUOTA.irr += QUOTA.cero - Math.min(QUOTA.cero, groups.cero.length); QUOTA.cero = Math.min(QUOTA.cero, groups.cero.length);
     Object.keys(groups).forEach(function (kd) {
       var g = groups[kd].sort(function (p, q) { return p.score - q.score || Math.abs(p.b) - Math.abs(q.b) || p.c - q.c || p.a - q.a; });
       for (var i = 0; i < QUOTA[kd]; i++) BANK.push(g[Math.floor(i * g.length / QUOTA[kd])]);
     });
     BANK.sort(function (p, q) { return p.score - q.score || Math.abs(p.b) - Math.abs(q.b) || p.c - q.c || p.a - q.a; });
-    BANK.forEach(function (e, i) { e.L = i < 50 ? 'x' : LETTERS[i % LETTERS.length]; });
+    BANK.forEach(function (e, i) { e.L = i < 150 ? 'x' : LETTERS[i % LETTERS.length]; });
 
     function roots(e) {
       var sd = e.D >= 0 ? C(Math.sqrt(e.D)) : C(0, Math.sqrt(-e.D));

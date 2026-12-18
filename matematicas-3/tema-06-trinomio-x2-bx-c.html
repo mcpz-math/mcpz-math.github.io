@@ -123,7 +123,7 @@
        <strong>3.</strong> <strong>Factoriza</strong> el trinomio completo: escribe el binomio al cuadrado, por ejemplo <strong>(x + 3)^2</strong>.</p>
     <p>Los números pueden ser enteros, fracciones (por ejemplo <strong>5/2</strong>) o decimales. Debajo de cada casilla hay botones para escribir
        la letra, los paréntesis, el ², el signo menos y la fracción; también puedes usar <strong>^2</strong> con el teclado.</p>
-    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>100</strong>. Cuando termines, oprime
+    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>300</strong>. Cuando termines, oprime
        <strong>Otros 10 ejercicios</strong> para volver a intentar con ejercicios diferentes.</p>
   </div>
 
@@ -142,7 +142,7 @@
        Si antes del espacio está el signo <strong>+</strong>, hay <strong>dos respuestas posibles</strong>: escribe una, por ejemplo <strong>14x</strong> o <strong>−14x</strong>.
        Si ya está escrito el signo <strong>−</strong> (x² − ___ + 49), escribe sólo el número con la letra: <strong>14x</strong>, y el trinomio queda x² − 14x + 49.<br>
        <strong>3.</strong> <strong>Factoriza</strong> el trinomio que formaste: <strong>(x + 7)^2</strong> si el término de en medio quedó +14x, o <strong>(x − 7)^2</strong> si quedó −14x.</p>
-    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>50</strong>. Oprime
+    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>300</strong>. Oprime
        <strong>Otros 10 ejercicios</strong> para volver a intentar con ejercicios diferentes.</p>
   </div>
 
@@ -181,23 +181,59 @@
     var BOX = 'flex:0 1 5.5rem;';
 
     // ---------- Banco 1: x² + bx + ___ ----------  [letra, b]  (de menor a mayor dificultad)
-    //   1–15 b par positivo · 16–30 b par negativo · 31–50 b impar · 51–65 b fracción · 66–80 b decimal · 81–100 mezclados
+    //   abajo los primeros 100 por grupos (b par positivo · b par negativo · b impar · b fracción · b decimal · mezclados); cada grupo se triplica: 300
     var B1 = [];
-    function add1(bs) { bs.forEach(function (b) { var i = B1.length, L = i < 30 ? 'x' : ['y', 'a', 'x', 'm', 'n', 'x', 'p', 't', 'z', 'w'][i % 10]; B1.push([L, b]); }); }
-    add1(['6', '8', '4', '10', '2', '12', '14', '16', '18', '20', '22', '24', '26', '30', '40']);
-    add1(['-6', '-8', '-4', '-10', '-2', '-12', '-14', '-16', '-18', '-20', '-22', '-24', '-26', '-30', '-40']);
-    add1(['3', '-5', '7', '-3', '1', '-1', '9', '-7', '5', '-9', '11', '-11', '13', '-13', '15', '-15', '17', '-17', '19', '-21']);
-    add1(['1/2', '-1/2', '3/2', '-3/2', '5/2', '-5/2', '1/3', '-1/3', '2/3', '-2/3', '4/3', '-4/3', '3/4', '-3/4', '5/4']);
-    add1(['0.6', '-0.6', '0.4', '-0.4', '1.2', '-1.2', '0.8', '-0.8', '2.4', '-2.4', '1.6', '-1.6', '0.2', '-0.2', '3.2']);
-    add1(['5', '-7', '9', '-3', '2', '-12', '11', '-4', '7', '-15', '13', '-8', '3', '-9', '17', '-6', '1', '-5', '-1', '21']);
+    function add1(bs) { bs.forEach(function (b) { var i = B1.length, L = i < 90 ? 'x' : ['y', 'a', 'x', 'm', 'n', 'x', 'p', 't', 'z', 'w'][i % 10]; B1.push([L, b]); }); }
+    // Para llegar a 300, cada grupo se triplica con otros valores de b (siempre los mismos):
+    var MAS1 = (function () {
+      var s = 9091; function rnd() { s = (s + 0x6D2B79F5) | 0; var t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
+      function mezcla(l) { for (var i = l.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)), t = l[i]; l[i] = l[j]; l[j] = t; } return l; }
+      function g(a, b) { while (b) { var t = b; b = a % b; a = t; } return a; }
+      var usados = ['6', '8', '4', '10', '2', '12', '14', '16', '18', '20', '22', '24', '26', '30', '40', '-6', '-8', '-4', '-10', '-2', '-12', '-14', '-16', '-18', '-20', '-22', '-24', '-26', '-30', '-40',
+        '3', '-5', '7', '-3', '1', '-1', '9', '-7', '5', '-9', '11', '-11', '13', '-13', '15', '-15', '17', '-17', '19', '-21',
+        '1/2', '-1/2', '3/2', '-3/2', '5/2', '-5/2', '1/3', '-1/3', '2/3', '-2/3', '4/3', '-4/3', '3/4', '-3/4', '5/4',
+        '0.6', '-0.6', '0.4', '-0.4', '1.2', '-1.2', '0.8', '-0.8', '2.4', '-2.4', '1.6', '-1.6', '0.2', '-0.2', '3.2'], visto = {};
+      usados.forEach(function (b) { visto[b] = 1; });
+      function toma(lista, n) { return mezcla(lista.filter(function (b) { return !visto[b]; })).slice(0, n).map(function (b) { visto[b] = 1; return b; }); }
+      var par = [], impar = [], fra = [], dec = [], i;
+      for (i = 2; i <= 100; i += 2) par.push('' + i);
+      for (i = 1; i <= 59; i += 2) { impar.push('' + i); impar.push('-' + i); }
+      [2, 3, 4, 5, 6].forEach(function (d) { for (var n = 1; n <= 3 * d; n++) if (n % d && g(n, d) === 1) { fra.push(n + '/' + d); fra.push('-' + n + '/' + d); } });
+      for (i = 1; i <= 30; i++) if (i % 5) { dec.push(String(i / 5 * 1)); dec.push('-' + String(i / 5)); }
+      dec = dec.filter(function (x) { return x.indexOf('.') >= 0; });
+      var r = [toma(par, 30), toma(par.map(function (b) { return '-' + b; }), 30), toma(impar, 40), toma(fra, 30), toma(dec, 30)];
+      var mixtos = [], ya = ['5', '-7', '9', '-3', '2', '-12', '11', '-4', '7', '-15', '13', '-8', '3', '-9', '17', '-6', '1', '-5', '-1', '21'];   // como en el grupo original, pueden repetir valores de otros grupos
+      for (i = 1; i <= 40; i++) { mixtos.push('' + i); mixtos.push('-' + i); }
+      r.push(mezcla(mixtos.filter(function (b) { return ya.indexOf(b) < 0; })).slice(0, 40));
+      return r;
+    })();
+    add1(['6', '8', '4', '10', '2', '12', '14', '16', '18', '20', '22', '24', '26', '30', '40'].concat(MAS1[0]));
+    add1(['-6', '-8', '-4', '-10', '-2', '-12', '-14', '-16', '-18', '-20', '-22', '-24', '-26', '-30', '-40'].concat(MAS1[1]));
+    add1(['3', '-5', '7', '-3', '1', '-1', '9', '-7', '5', '-9', '11', '-11', '13', '-13', '15', '-15', '17', '-17', '19', '-21'].concat(MAS1[2]));
+    add1(['1/2', '-1/2', '3/2', '-3/2', '5/2', '-5/2', '1/3', '-1/3', '2/3', '-2/3', '4/3', '-4/3', '3/4', '-3/4', '5/4'].concat(MAS1[3]));
+    add1(['0.6', '-0.6', '0.4', '-0.4', '1.2', '-1.2', '0.8', '-0.8', '2.4', '-2.4', '1.6', '-1.6', '0.2', '-0.2', '3.2'].concat(MAS1[4]));
+    add1(['5', '-7', '9', '-3', '2', '-12', '11', '-4', '7', '-15', '13', '-8', '3', '-9', '17', '-6', '1', '-5', '-1', '21'].concat(MAS1[5]));
     function build1(ex) {
       var L = ex[0], b = parseNum(ex[1]), h = frac(b.n, b.d * 2), c = frac(h.n * h.n, h.d * h.d), X = parse(L).P;
       return { L: L, b: b, h: h, c: c, dec: ex[1].indexOf('.') >= 0,
                tri: padd(padd(pmul(X, X), pmul(pc(b), X), 1), pc(c), 1) };
     }
     // ---------- Banco 2: x² + ___ + c ----------  [letra, c]
-    //   1–15 c entero · 16–30 c entero (otras letras) · 31–40 c fracción · 41–50 c decimal
+    //   abajo los primeros 50 (c entero · c entero con otras letras · c fracción · c decimal); con los que se agregan quedan 300
     var B2 = [];
+    // Para llegar a 300: 50 con x y c entero, 100 con otras letras y c entero, 75 con c fracción y 75 con c decimal (siempre los mismos)
+    var MAS2 = (function () {
+      var s = 9092; function rnd() { s = (s + 0x6D2B79F5) | 0; var t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
+      function ri(a, b) { return a + Math.floor(rnd() * (b - a + 1)); }
+      function g(a, b) { while (b) { var t = b; b = a % b; a = t; } return a; }
+      function lista(n, haz) { var out = []; while (out.length < n) out.push(haz()); return out; }
+      return [
+        lista(35, function () { var k = ri(1, 25); return '' + k * k; }),
+        lista(85, function () { var k = ri(1, 25); return '' + k * k; }),
+        lista(65, function () { var n, d; do { n = ri(1, 9); d = ri(2, 9); } while (g(n, d) !== 1); return (n * n) + '/' + (d * d); }),
+        lista(65, function () { var k = ri(1, 25); if (k % 10 === 0) k++; return String(k * k / 100); })
+      ];
+    })();
     // el tercer dato es el signo que ya está escrito antes del espacio: algunos ejercicios traen − (2 de cada 5) y los demás +
     function add2(cs, others) {
       cs.forEach(function (c, i) {
@@ -205,10 +241,10 @@
         B2.push([others ? ['y', 'a', 'm', 'n', 'p', 't', 'z', 'w', 'k', 'r'][i % 10] : 'x', c, (k === 1 || k === 3) ? -1 : 1]);
       });
     }
-    add2(['4', '9', '16', '25', '36', '49', '64', '81', '100', '121', '144', '169', '196', '225', '1'], false);
-    add2(['1', '9', '25', '49', '81', '121', '169', '225', '4', '16', '36', '64', '100', '144', '196'], true);
-    add2(['1/4', '9/4', '1/9', '4/9', '25/4', '1/16', '9/16', '25/9', '49/4', '1/25'], true);
-    add2(['0.25', '0.09', '0.36', '0.49', '0.64', '0.01', '0.81', '2.25', '1.44', '0.04'], true);
+    add2(['4', '9', '16', '25', '36', '49', '64', '81', '100', '121', '144', '169', '196', '225', '1'].concat(MAS2[0]), false);
+    add2(['1', '9', '25', '49', '81', '121', '169', '225', '4', '16', '36', '64', '100', '144', '196'].concat(MAS2[1]), true);
+    add2(['1/4', '9/4', '1/9', '4/9', '25/4', '1/16', '9/16', '25/9', '49/4', '1/25'].concat(MAS2[2]), true);
+    add2(['0.25', '0.09', '0.36', '0.49', '0.64', '0.01', '0.81', '2.25', '1.44', '0.04'].concat(MAS2[3]), true);
     function build2(ex) {
       var L = ex[0], c = parseNum(ex[1]), r = isqrtF(c);
       if (!r) throw new Error('El último término no es un cuadrado perfecto: ' + ex[1]);

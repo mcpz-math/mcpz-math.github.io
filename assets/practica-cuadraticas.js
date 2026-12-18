@@ -1,4 +1,4 @@
-/* Funciones cuadráticas: análisis con revisión automática (10 al azar de un banco de 100) y gráfica interactiva.
+/* Funciones cuadráticas: análisis con revisión automática (10 al azar de un banco de 300) y gráfica interactiva.
    Tres formas (opción form):
      'vertice' : f(x) = a(x − h)² + b      banco: [a, h, b]
      'x2bxc'   : f(x) = x² + bx + c        banco: [b, c]
@@ -434,5 +434,34 @@
     draw();
   }
   window.practiceQuad = practiceQuad;
+
+  // ---------- 200 funciones más (siempre las mismas): el banco queda de 300 ----------
+  // Como en los primeros 100: vértice entero, raíces reales enteras (o repetidas) o imaginarias.
+  // Se agregan 100 con raíces reales y diferentes, 30 repetidas y 70 imaginarias.
+  function ampliarCuadraticas(BANCO, form, semilla) {
+    var s = semilla | 0;
+    function rnd() { s = (s + 0x6D2B79F5) | 0; var t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
+    function ri(a, b) { return a + Math.floor(rnd() * (b - a + 1)); }
+    function de(lista) { return lista[ri(0, lista.length - 1)]; }
+    var AS = form === 'x2bxc' ? [1] : form === 'vertice' ? [1, 1, 1, -1, -1, 2, 2, -2, 3, -3, 0.5, -0.5] : [2, 2, 3, 4, -2, -3, -4, 0.5, -0.5];
+    var HMAX = form === 'ax2bxc' ? 4 : form === 'x2bxc' ? 8 : 5, visto = {}, nuevos = [];
+    BANCO.forEach(function (r) { visto[r.join(',')] = 1; });
+    // si ya no hay más repetidas distintas, se completa con diferentes e imaginarias
+    [[100, 'dif'], [30, 'rep'], [70, 'imag'], [200, 'dif', 1], [200, 'imag', 1]].forEach(function (p) {
+      var hechos = 0, tope = 0;
+      while (hechos < p[0] && nuevos.length < (p[2] ? 200 : 300) && tope++ < 50000) {
+        var a = de(AS), h = ri(-HMAX, HMAX), t = ri(1, form === 'x2bxc' ? 8 : 4), k;
+        if (p[1] === 'dif') k = -a * t * t; else if (p[1] === 'rep') k = 0; else k = a > 0 ? ri(1, 16) : -ri(1, 16);
+        if (k !== Math.round(k) || abs(k) > (form === 'x2bxc' ? 49 : 32)) continue;
+        var b = -2 * a * h, c = a * h * h + k, r;
+        if (form === 'vertice') r = [a, h, k];
+        else { if (b !== Math.round(b) || c !== Math.round(c) || abs(c) > 60) continue; r = form === 'x2bxc' ? [b, c] : [a, b, c]; }
+        if (visto[r.join(',')]) continue;
+        visto[r.join(',')] = 1; nuevos.push(r); hechos++;
+      }
+    });
+    return BANCO.concat(nuevos);
+  }
+  window.ampliarCuadraticas = ampliarCuadraticas;
   window.quadLab = quadLab;
 })();

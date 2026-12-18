@@ -64,7 +64,7 @@
        <strong>multiplicaciones y divisiones</strong>, y al final <strong>sumas y restas</strong>, cuidando
        los signos en cada paso. Escribe el resultado y oprime <strong>Comprobar</strong> (o la tecla Enter).</p>
     <p>Resuélvelo primero en tu cuaderno, paso a paso. Si te equivocas, la página te muestra el procedimiento.</p>
-    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>100</strong>, de los más sencillos
+    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>300</strong>, de los más sencillos
        a los más largos. Oprime <strong>Otros 10 ejercicios</strong> para volver a intentar.</p>
   </div>
 
@@ -84,7 +84,7 @@
        Si una raíz tiene una operación adentro, como <span class='rad'>√<span class='radicand'>16 + 9</span></span>, primero se resuelve lo de adentro: <span class='rad'>√<span class='radicand'>25</span></span> = 5.</p>
     <p>Resuélvelo en tu cuaderno, escribe el resultado y oprime <strong>Comprobar</strong>. Si te equivocas, la página
        te muestra cómo va quedando toda la operación en cada paso. Te tocan <strong>10 ejercicios al azar</strong> de
-       un banco de <strong>100</strong>.</p>
+       un banco de <strong>300</strong>.</p>
   </div>
 
   <div class="practice-grid" id="jo2-grid"></div>
@@ -94,6 +94,7 @@
   </p>
 
   <script src="../assets/practica.js"></script>
+  <script src="../assets/jerarquia-pasos.js"></script>
   <script>
   (function () {
     // Jerarquía de operaciones, nivel 1: 10 formas, de la más sencilla a la más larga (10 de cada una)
@@ -305,6 +306,9 @@
       ["−11 − {−3 · [−8 − (4 + (−9))²] + (−2)}", -108, "= −11 − {−3 · [−8 − (−5)²] + (−2)}<br>= −11 − {−3 · [−8 − 25] + (−2)}<br>= −11 − {−3 · (−33) + (−2)}<br>= −11 − {99 + (−2)}<br>= −11 − 97<br>= <strong>−108</strong>", "Nivel 2 · Usa la jerarquía de operaciones"]
     ];
 
+    // Cada ejercicio va seguido de 2 de la misma forma con otros números (siempre los mismos): 300 por nivel
+    JERARQUIA = JerarquiaPasos.ampliar(JERARQUIA, 3, 401);
+    JERARQUIA2 = JerarquiaPasos.ampliar(JERARQUIA2, 3, 402);
     practice(JERARQUIA, 'jo', 'ejercicios-jerarquia');
     practice(JERARQUIA2, 'jo2', 'ejercicios-jerarquia-2');
   })();

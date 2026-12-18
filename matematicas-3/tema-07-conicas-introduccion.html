@@ -304,7 +304,7 @@
     <div class="k">Instrucciones</div>
     <p>Cada tarjeta trae una ecuación de segundo grado. Identifica los coeficientes, elige <strong>qué cónica es</strong>
        y oprime <strong>Comprobar</strong>.</p>
-    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de 100. Oprime <strong>Otros 10 ejercicios</strong>
+    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>300</strong>. Oprime <strong>Otros 10 ejercicios</strong>
        para volver a intentar con ejercicios diferentes.</p>
   </div>
 
@@ -571,19 +571,19 @@
     function mk(A, B, C, D, E, F) { return { A: A, B: B, C: C, D: D, E: E, F: F, t: tipo(A, B, C) }; }
 
     var BANK = [], i, h, k, s, a, c, m;
-    for (i = 0; i < 26; i++) { // circunferencias: a(x−h)² + a(y−k)² = a·r
+    for (i = 0; i < 75; i++) { // circunferencias: a(x−h)² + a(y−k)² = a·r
       a = pick([1, 1, 1, 2, 3, 4, 5, -1, -2, -3]); h = ri(-5, 5); k = ri(-5, 5); m = pick([1, 4, 9, 16, 25, 36]);
       BANK.push(mk(a, 0, a, -2 * a * h, -2 * a * k, a * (h * h + k * k - m)));
     }
-    for (i = 0; i < 26; i++) { // elipses: A(x−h)² + C(y−k)² = RHS (mismo signo)
+    for (i = 0; i < 75; i++) { // elipses: A(x−h)² + C(y−k)² = RHS (mismo signo)
       s = sgn(); a = ri(1, 7); do { c = ri(1, 7); } while (c === a); h = ri(-5, 5); k = ri(-5, 5); m = ri(3, 30);
       BANK.push(mk(s * a, 0, s * c, -2 * s * a * h, -2 * s * c * k, s * (a * h * h + c * k * k - m)));
     }
-    for (i = 0; i < 26; i++) { // hipérbolas: signos contrarios
+    for (i = 0; i < 75; i++) { // hipérbolas: signos contrarios
       s = sgn(); a = ri(1, 7); c = ri(1, 7); h = ri(-5, 5); k = ri(-5, 5); m = sgn() * ri(2, 30);
       BANK.push(mk(s * a, 0, -s * c, -2 * s * a * h, 2 * s * c * k, s * (a * h * h - c * k * k) - m));
     }
-    for (i = 0; i < 26; i++) { // parábolas: sólo una letra al cuadrado
+    for (i = 0; i < 75; i++) { // parábolas: sólo una letra al cuadrado
       s = sgn(); c = ri(1, 4); h = ri(-4, 4); k = ri(-4, 4); var d = sgn() * ri(1, 8);
       if (Math.random() < 0.5) BANK.push(mk(0, 0, s * c, d, -2 * s * c * k, s * c * k * k - d * h));      // (y−k)² = …
       else BANK.push(mk(s * c, 0, 0, -2 * s * c * h, d, s * c * h * h - d * k));                          // (x−h)² = …

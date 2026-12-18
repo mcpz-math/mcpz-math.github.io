@@ -163,7 +163,7 @@
        <a href="tema-01-operaciones-con-fracciones.html"><strong>Operaciones con fracciones</strong></a> (Tema 1):
        <a href="tema-01-operaciones-con-fracciones.html#sumar-y-restar">sumar y restar</a>,
        <a href="tema-01-operaciones-con-fracciones.html#multiplicar">multiplicar</a> y
-       <a href="tema-01-operaciones-con-fracciones.html#dividir">dividir</a>. Ahí hay pasos con colores, ejemplos y 100 ejercicios.</p>
+       <a href="tema-01-operaciones-con-fracciones.html#dividir">dividir</a>. Ahí hay pasos con colores, ejemplos y 300 ejercicios.</p>
   </div>
   <div class="prose"><p>Estas son las operaciones con fracciones que vas a necesitar:</p></div>
   <div class="table-scroll">
@@ -233,7 +233,7 @@
        <strong>y</strong> la longitud del segmento.</p>
     <p>Puedes escribir un número entero, un decimal con punto (por ejemplo −1.5) o una fracción con <strong>/</strong> (por ejemplo −3/2); si el resultado es una fracción, escríbela como fracción. Si necesitas repasar cómo se suman o se dividen las fracciones, entra a <a href="tema-01-operaciones-con-fracciones.html"><strong>Operaciones con fracciones</strong></a>.
        Para el signo menos usa el guion <strong>-</strong> o el botón <strong>−</strong>.
-       Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>100</strong>; cuando termines, oprime <strong>Otros 10 ejercicios</strong> para volver a intentar.</p>
+       Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>300</strong>; cuando termines, oprime <strong>Otros 10 ejercicios</strong> para volver a intentar.</p>
   </div>
 
   <div class="practice-grid" id="pm-grid"></div>
@@ -366,30 +366,30 @@
     var DPAIRS = [[2, 2], [3, 3], [4, 4], [5, 5], [6, 6], [8, 8], [2, 4], [4, 2], [3, 6], [6, 3], [2, 6], [6, 2], [4, 8], [8, 4]];
     function fpair() { var d = pick(DPAIRS); return [rf(d[0]), rf(d[1])]; }
     function nonInt(list) { return list.filter(function (c) { return c.d > 1; }).length; }
-    // ---- banco de 100 ejercicios ----
+    // ---- banco de 300 ejercicios ----
     var TERNAS = [[3, 4], [4, 3], [6, 8], [8, 6], [5, 12], [12, 5], [0, 3], [3, 0], [0, 4], [4, 0], [0, 5], [5, 0]];
     var BANK = [], i, x1, y1, u, w;
-    for (i = 0; i < 25; i++) {      // A: punto medio entero (25)
+    for (i = 0; i < 75; i++) {      // A: punto medio entero (75)
       x1 = ri(-9, 9); y1 = ri(-9, 9); do { u = ri(-6, 6); w = ri(-6, 6); } while (u === 0 && w === 0);
       BANK.push({ t: 'A', x1: x1, y1: y1, x2: x1 + 2 * u, y2: y1 + 2 * w });
     }
-    for (i = 0; i < 12; i++) {      // B: punto medio con resultado fraccionario (12)
+    for (i = 0; i < 36; i++) {      // B: punto medio con resultado fraccionario (36)
       x1 = ri(-9, 9); y1 = ri(-9, 9); var dx, dy; do { dx = ri(-9, 9); dy = ri(-9, 9); } while (dx % 2 === 0 && dy % 2 === 0);
       BANK.push({ t: 'B', x1: x1, y1: y1, x2: x1 + dx, y2: y1 + dy });
     }
-    for (i = 0; i < 13; i++) {      // C: encontrar el otro extremo (13)
+    for (i = 0; i < 39; i++) {      // C: encontrar el otro extremo (39)
       var mx = ri(-8, 8), my = ri(-8, 8); x1 = ri(-9, 9); y1 = ri(-9, 9);
       BANK.push({ t: 'C', x1: x1, y1: y1, mx: mx, my: my });
     }
-    for (i = 0; i < 10; i++) {      // D: punto medio y longitud (10)
+    for (i = 0; i < 30; i++) {      // D: punto medio y longitud (30)
       var m2x = ri(-6, 6), m2y = ri(-6, 6), v = pick(TERNAS), a = sg() * v[0], b = sg() * v[1];
       BANK.push({ t: 'D', x1: m2x - a, y1: m2y - b, x2: m2x + a, y2: m2y + b });
     }
-    for (i = 0; i < 25; i++) {      // F: punto medio con coordenadas fraccionarias (25)
+    for (i = 0; i < 75; i++) {      // F: punto medio con coordenadas fraccionarias (75)
       var px, py; do { px = fpair(); py = fpair(); } while (nonInt([px[0], px[1], py[0], py[1]]) < 3);
       BANK.push({ t: 'F', x1: px[0], x2: px[1], y1: py[0], y2: py[1] });
     }
-    for (i = 0; i < 15; i++) {      // G: otro extremo con coordenadas fraccionarias (15)
+    for (i = 0; i < 45; i++) {      // G: otro extremo con coordenadas fraccionarias (45)
       var qa, qb; do { qa = fpair(); qb = fpair(); } while (nonInt([qa[0], qa[1], qb[0], qb[1]]) < 3);
       BANK.push({ t: 'G', x1: qa[0], mx: qa[1], y1: qb[0], my: qb[1] });
     }    for (i = BANK.length - 1; i > 0; i--) { var j = ri(0, i), tmp = BANK[i]; BANK[i] = BANK[j]; BANK[j] = tmp; } // mezclar

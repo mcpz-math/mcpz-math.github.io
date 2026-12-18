@@ -123,7 +123,7 @@
        Todas las respuestas son números enteros (aunque el coeficiente a puede ser una fracción, como <span class="frac frac-inline"><span class="num">1</span><span class="den">2</span></span>); escríbelos con su signo, por ejemplo <strong>−3</strong>. Si las raíces son
        <strong>imaginarias</strong>, deja vacías las casillas de x₁ y x₂.</p>
     <p>Oprime <strong>Comprobar</strong>: aparecerá la gráfica de la parábola y la solución paso a paso para que revises tu procedimiento.</p>
-    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>100</strong>. Cuando termines,
+    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>300</strong>. Cuando termines,
        oprime <strong>Otros 10 ejercicios</strong> para volver a intentar con ejercicios diferentes.</p>
   </div>
 
@@ -136,8 +136,8 @@
   <script src="../assets/practica-cuadraticas.js?v=20261211h"></script>
   <script>
     quadLab({ form: 'ax2bxc', prefix: 'qc' });
-    // Banco de 100 funciones [a, b, c]: f(x) = ax² + bx + c. 50 o 55 con raíces reales y diferentes, 10 o 15 repetidas y 35 imaginarias.
-    practiceQuad({ form: 'ax2bxc', prefix: 'qc', anchorId: 'ejercicios-qc', bank: [
+    // Banco de 300 funciones (100 escritas aquí y 200 que se generan, siempre las mismas) [a, b, c]: f(x) = ax² + bx + c. las nuevas: 100 con raíces reales y diferentes, 30 repetidas y 70 imaginarias.
+    practiceQuad({ form: 'ax2bxc', prefix: 'qc', anchorId: 'ejercicios-qc', bank: ampliarCuadraticas([
       [-3, 0, 0], [-0.5, -2, 6], [-2, 0, -18], [2, -4, 10], [2, 8, 40],
       [3, 12, 24], [-0.5, 0, 8], [-2, 0, 2], [2, -12, 16], [-3, 12, 15],
       [-2, -16, -34], [-3, 0, -12], [0.5, -2, 2], [2, 12, -14], [0.5, 4, 6],
@@ -158,7 +158,7 @@
       [-0.5, 4, -6], [2, -8, 26], [-3, -12, 15], [4, -8, -12], [-3, -12, 0],
       [2, -4, 2], [-4, 0, -4], [-2, -16, -40], [3, -6, 30], [3, 0, -3],
       [-2, -16, -24], [-2, 16, -14], [0.5, -4, 10], [3, -12, 15], [-3, 12, -12]
-    ] });
+    ], 'ax2bxc', 3303) });
   </script>
 
   <p class="section-label no-caps" id="rubrica-qc">Rúbrica · f(x) = ax² + bx + c</p>

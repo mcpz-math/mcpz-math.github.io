@@ -64,7 +64,7 @@
     <p>Para escribir un exponente usa el signo <strong>^</strong> (por ejemplo <strong>x^2</strong>)
        o los botones <strong>²</strong>, <strong>³</strong>… que están debajo de cada cuadro.
        Las fracciones se escriben con <strong>/</strong> (por ejemplo <strong>1/4</strong>).</p>
-    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>100</strong>. Cuando termines,
+    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>300</strong>. Cuando termines,
        oprime <strong>Otros 10 ejercicios</strong> para volver a intentar con ejercicios diferentes.</p>
   </div>
 
@@ -75,11 +75,12 @@
   </p>
 
   <script src="../assets/practica-algebra.js"></script>
+  <script src="../assets/conjugados-variar.js"></script>
   <script>
   (function () {
     var MINUS = '−';
     function F(n, d) { return '<span class="frac frac-inline"><span class="num">' + n + '</span><span class="den">' + d + '</span></span>'; }
-    // Banco de 100 ejercicios (de menor a mayor dificultad).
+    // Banco de 300 ejercicios (de menor a mayor dificultad): abajo los primeros 100; cada uno va seguido de 2 de su misma forma.
     // q: producto; A y B: términos; a2 y b2: sus cuadrados (para revisar); a2H y b2H: cómo se muestran.
     // Las fracciones se escriben {n/d}.
     var BANK = [
@@ -184,6 +185,7 @@
       {"q": "(0.5m − 6)(0.5m + 6)", "A": "0.5m", "B": "6", "a2": "0.25m^2", "b2": "36", "a2H": "0.25m²", "b2H": "36"},
       {"q": "(0.2n − 5)(0.2n + 5)", "A": "0.2n", "B": "5", "a2": "0.04n^2", "b2": "25", "a2H": "0.04n²", "b2H": "25"}
     ];
+    BANK = ConjugadosVariar.conjugados(BANK, 2, 8081);   // cada ejercicio va seguido de 2 de su misma forma: 300
     function fx(s) { return s.replace(/\{(\d+)\/(\d+)\}/g, function (m, n, d) { return F(n, d); }); }
 
     var parse = Algebra.parse, padd = Algebra.padd, same = Algebra.same;
@@ -277,7 +279,7 @@
     <p>Escribe tu respuesta con paréntesis, por ejemplo <strong>(x + 5)(x − 5)</strong>, y oprime
        <strong>Comprobar</strong>. No importa cuál binomio escribas primero. Para los exponentes usa
        <strong>^</strong> o los botones de abajo de cada cuadro; las fracciones con <strong>/</strong>.</p>
-    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>100</strong>. Oprime
+    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>300</strong>. Oprime
        <strong>Otros 10 ejercicios</strong> para volver a intentar con ejercicios diferentes.</p>
   </div>
 
@@ -290,7 +292,7 @@
   <script>
   (function () {
     function F(n, d) { return '<span class="frac frac-inline"><span class="num">' + n + '</span><span class="den">' + d + '</span></span>'; }
-    // Banco de 100 ejercicios de DCP (de menor a mayor dificultad).
+    // Banco de 300 ejercicios de DCP (de menor a mayor dificultad): abajo los primeros 100; cada uno va seguido de 2 de su misma forma.
     // q: la diferencia de cuadrados; A y B: sus raíces (Ap, Bp para revisar); a2 y b2: los cuadrados.
     // Las fracciones se escriben {n/d}.
     var BANK = [
@@ -395,6 +397,7 @@
       {"q": "0.16b² − 1", "A": "0.4b", "B": "1", "Ap": "0.4b", "Bp": "1", "a2": "0.16b^2", "b2": "1"},
       {"q": "0.25m² − 9", "A": "0.5m", "B": "3", "Ap": "0.5m", "Bp": "3", "a2": "0.25m^2", "b2": "9"}
     ];
+    BANK = ConjugadosVariar.dcp(BANK, 2, 8082);   // cada ejercicio va seguido de 2 de su misma forma: 300
     function fx(s) { return s.replace(/\{(\d+)\/(\d+)\}/g, function (m, n, d) { return F(n, d); }); }
     var parse = Algebra.parse, padd = Algebra.padd, pmul = Algebra.pmul, same = Algebra.same;
 
@@ -501,7 +504,7 @@
        aunque es mejor simplificarlas (±3√2 i).</p>
     <p>Todas son de la forma <strong>ax² + b = 0</strong> con a y b del mismo signo: son una suma de
        cuadrados, <strong>no se pueden factorizar como DCP</strong> y sus raíces son imaginarias.
-       Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>100</strong>. Oprime
+       Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>300</strong>. Oprime
        <strong>Otros 10 ejercicios</strong> para volver a intentar con ejercicios diferentes.</p>
   </div>
 
@@ -515,7 +518,7 @@
   (function () {
     var MINUS = '−';
     function F(n, d) { return '<span class="frac frac-inline"><span class="num">' + n + '</span><span class="den">' + d + '</span></span>'; }
-    // Banco de 100 ecuaciones ax² + b = 0 con a y b del mismo signo (suma de cuadrados: no es DCP,
+    // Banco de 300 ecuaciones ax² + b = 0 con a y b del mismo signo (suma de cuadrados: no es DCP,
     // las raíces son imaginarias). Cada par es [a, b]; de menor a mayor dificultad:
     //  1–15   a = 1 y b cuadrado perfecto                (x = ±5i)
     //  16–35  a > 1 y b/a cuadrado perfecto               (2x² + 8 = 0)
@@ -531,6 +534,29 @@
       [4, 1], [9, 1], [16, 1], [25, 1], [4, 9], [9, 4], [4, 25], [16, 9], [25, 4], [9, 16], [9, 25], [25, 9], [16, 25], [4, 49], [36, 25],
       [-1, -4], [-1, -9], [-1, -25], [-2, -8], [-3, -12], [-5, -20], [-2, -18], [-4, -36], [-2, -32], [-1, -3], [-1, -7], [-2, -6], [-5, -35], [-3, -18], [-4, -32], [-2, -24], [-6, -60], [-4, -9], [-9, -16], [-25, -4]
     ];
+    // 200 más (siempre los mismos), cada uno en su grupo; el banco queda de 300
+    (function () {
+      var s = 8083; function rnd() { s = (s + 0x6D2B79F5) | 0; var t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
+      function ri(a, b) { return a + Math.floor(rnd() * (b - a + 1)); }
+      function cuad(n) { var r = Math.round(Math.sqrt(n)); return r * r === n; }
+      var visto = {}; BANK.forEach(function (p) { visto[p.join(',')] = 1; });
+      var cortes = [0, 15, 35, 50, 65, 80, 100], cuantos = [5, 45, 30, 40, 27, 100];   // el último grupo completa hasta 300
+      var haz = [
+        function () { var r = ri(16, 20); return [1, r * r]; },
+        function () { var a = ri(2, 10), k = ri(1, 8); return a * k * k <= 200 ? [a, a * k * k] : null; },
+        function () { var b = ri(2, 80); return cuad(b) ? null : [1, b]; },
+        function () { var a = ri(2, 6), m = ri(2, 15); return cuad(m) ? null : [a, a * m]; },
+        function () { var SQ = [4, 9, 16, 25, 36, 49, 64], a = SQ[ri(0, 6)], b = [1, 4, 9, 16, 25, 36, 49][ri(0, 6)], q = b / a; return a === b || Number.isInteger(Math.sqrt(q)) ? null : [a, b]; },
+        function () { var a = ri(1, 9); return [-a, -a * (ri(0, 1) ? ri(1, 8) * ri(1, 8) : ri(2, 10))]; }
+      ];
+      var nuevo = [];
+      haz.forEach(function (f, i) {
+        var g = BANK.slice(cortes[i], cortes[i + 1]), tope = 0, n = 0;
+        while (n < cuantos[i] && (i < 5 || nuevo.length + g.length < 300) && tope++ < 20000) { var p = f(); if (!p || visto[p.join(',')]) continue; visto[p.join(',')] = 1; g.push(p); n++; }
+        nuevo = nuevo.concat(g);
+      });
+      BANK = nuevo;
+    })();
 
     function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a; }
     function sqFree(n) { var c = 1, d = n; for (var f = 2; f * f <= d; f++) { while (d % (f * f) === 0) { d /= f * f; c *= f; } } return { c: c, d: d }; }

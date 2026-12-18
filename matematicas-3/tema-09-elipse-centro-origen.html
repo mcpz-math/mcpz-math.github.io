@@ -350,7 +350,7 @@
        de encontrar a, b y c, los vértices y los focos, de igualar la ecuación a 1, de escribir la ecuación a partir de sus
        elementos y de calcular el lado recto y la excentricidad. Recuerda: <strong>a² es el denominador más grande</strong> y
        <strong>c² = a² − b²</strong>.</p>
-    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>100</strong>. Cuando termines, oprime
+    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>300</strong>. Cuando termines, oprime
        <strong>Otros 10 ejercicios</strong> para volver a intentar con ejercicios diferentes.</p>
   </div>
 
@@ -433,7 +433,7 @@
 
   <script src="../assets/practica-tarjetas.js?v=20261030r"></script>
   <script>
-  // Ejercicios de la elipse con centro en (0,0): 10 al azar de un banco de 100 (de menor a mayor dificultad)
+  // Ejercicios de la elipse con centro en (0,0): 10 al azar de un banco de 300 (de menor a mayor dificultad)
   (function () {
     var h = Practica.h, M = '−', NUM = 'inputmode="numeric" ';
     function fr(n, d) { return '<span class="frac frac-inline"><span class="num">' + n + '</span><span class="den">' + d + '</span></span>'; }
@@ -482,7 +482,7 @@
     function solC(a, b, c) { return '<strong>Encuentra c:</strong><br>c² = a² − b²<br>c² = ' + (a * a) + ' − ' + (b * b) + '<br>c² = ' + (c * c) + '<br>c = √' + (c * c) + '<br>c = ' + c; }
     var hintC = 'c no es un denominador: se obtiene con <strong>c² = a² − b²</strong> y después se saca la raíz.';
 
-    // ---- banco de 100 ejercicios ----
+    // ---- banco de 300 ejercicios ----
     var BANK = [];
     // A (20): ¿horizontal o vertical?, a y b
     [[3, 2, 0], [4, 3, 0], [5, 2, 1], [6, 5, 1], [7, 3, 0], [8, 5, 1], [9, 4, 0], [10, 7, 1], [6, 2, 0], [5, 3, 1],
@@ -508,6 +508,30 @@
     // G (10): lado recto y excentricidad
     [[5, 4, 3, 0], [5, 3, 4, 1], [10, 8, 6, 1], [10, 6, 8, 0], [13, 12, 5, 0], [13, 5, 12, 1], [17, 15, 8, 0], [17, 8, 15, 1], [15, 12, 9, 1], [15, 9, 12, 0]]
       .forEach(function (e) { BANK.push({ t: 'G', a: e[0], b: e[1], c: e[2], v: e[3] }); });
+    // 200 más, sin repetir (al azar cada vez): A 60 · B 60 · C 45 · D 30 · E 30 · F 45 · G 30 = 300
+    (function () {
+      var R = function (a, b) { return a + Math.floor(Math.random() * (b - a + 1)); };
+      var TER = [[5, 4, 3], [10, 8, 6], [13, 12, 5], [15, 12, 9], [17, 15, 8], [20, 16, 12], [25, 24, 7], [25, 20, 15], [26, 24, 10], [29, 21, 20], [30, 24, 18], [34, 30, 16], [37, 35, 12], [39, 36, 15], [40, 32, 24], [41, 40, 9]];
+      TER = TER.concat(TER.map(function (t) { return [t[0], t[2], t[1]]; }));
+      var CU = [4, 9, 16, 25, 36, 49, 64, 81, 100], visto = {}, cuenta = {};
+      function clave(e) { return JSON.stringify(e); }
+      BANK.forEach(function (e) { visto[clave(e)] = 1; cuenta[e.t] = (cuenta[e.t] || 0) + 1; });
+      function llena(t, meta, haz) {
+        for (var tope = 0; (cuenta[t] || 0) < meta && tope < 20000; tope++) {
+          var e = haz(); if (!e || visto[clave(e)]) continue;
+          visto[clave(e)] = 1; cuenta[t] = (cuenta[t] || 0) + 1; BANK.push(e);
+        }
+      }
+      function ter() { return TER[R(0, TER.length - 1)]; }
+      llena('A', 60, function () { var a = R(3, 15), b = R(2, a - 1); return { t: 'A', a: a, b: b, v: R(0, 1) }; });
+      llena('B', 60, function () { var e = ter(); return { t: 'B', a: e[0], b: e[1], c: e[2], v: R(0, 1) }; });
+      llena('C', 45, function () { var e = ter(); return { t: 'C', a: e[0], b: e[1], c: e[2], v: R(0, 1) }; });
+      llena('D', 30, function () { var a = R(4, 15), b = R(2, a - 1); return { t: 'D', a: a, b: b, v: R(0, 1) }; });
+      llena('E', 30, function () { var A = CU[R(0, 8)], B = CU[R(0, 8)]; return A === B ? null : { t: 'E', A: A, B: B }; });
+      llena('F', 45, function () { var e = ter(), k = ['vf', 'fb', 'ae'][R(0, 2)], v = R(0, 1);
+        return k === 'fb' ? { t: 'F', k: k, b: e[1], c: e[2], v: v } : { t: 'F', k: k, a: e[0], c: e[2], v: v }; });
+      llena('G', 30, function () { var e = ter(); return { t: 'G', a: e[0], b: e[1], c: e[2], v: R(0, 1) }; });
+    })();
 
     Practica.setup({
       id: 'eo', bank: BANK, anchor: 'ejercicios-elipse-origen',
