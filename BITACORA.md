@@ -2583,3 +2583,9 @@ Registro de lo que vamos haciendo, en orden cronológico.
   Cada uno con actividad, práctica de 300 (10 al azar), evaluación de 10 y rúbrica. Porcentajes sigue en «Próximamente».
 - Matemáticas 4 · Funciones trigonométricas: en «Radianes» se agregó un recuadro «Repasa» con liga a proporciones directas.
 - Estilo: las tarjetas de ejercicio ya no se estiran cuando traen una tabla ancha.
+
+## 2026-12-18 (Matemáticas 4: presentaciones de seno, coseno y tangente)
+- Funciones trigonométricas: la sección 4 ahora explica y = a sen(b(x − h)) + d con el **desplazamiento horizontal h**
+  (a la derecha si h es positivo, a la izquierda si es negativo) y un ejemplo.
+- Tres presentaciones interactivas (seno, coseno y tangente) con deslizadores a, b, h y d; muestran la función sin mover
+  en línea punteada, y amplitud, periodo, desplazamientos, máximo, mínimo, rango y (en la tangente) asíntotas.

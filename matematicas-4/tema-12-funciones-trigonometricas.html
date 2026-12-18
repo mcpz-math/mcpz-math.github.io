@@ -112,26 +112,35 @@
     </table>
   </div>
 
-  <p class="section-label">4 · Amplitud, periodo y desplazamiento: y = a sen(bx) + d</p>
+  <p class="section-label">4 · Amplitud, periodo y desplazamientos: y = a sen(b(x − h)) + d</p>
   <div class="example-box">
     <ul class="def-list">
       <li><strong>Amplitud</strong> = |a|: qué tanto sube y baja la onda desde su línea media.</li>
       <li><strong>Periodo</strong> = <span class="frac frac-inline"><span class="num">2π</span><span class="den">|b|</span></span>: cuánto mide una onda completa.</li>
-      <li><strong>Línea media</strong>: y = d. La onda sube hasta d + |a| (<strong>máximo</strong>) y baja hasta d − |a| (<strong>mínimo</strong>).</li>
-      <li><strong>Rango</strong> = [d − |a|, d + |a|]. Lo mismo vale para y = a cos(bx) + d.</li>
+      <li><strong>Desplazamiento horizontal</strong> = h: si h es positivo, la gráfica se recorre h unidades a la <strong>derecha</strong>;
+          si h es negativo, se recorre a la <strong>izquierda</strong>. Cuidado con el signo: en y = sen(x − <span class="frac frac-inline"><span class="num">π</span><span class="den">4</span></span>) va a la derecha
+          y en y = sen(x + <span class="frac frac-inline"><span class="num">π</span><span class="den">4</span></span>) va a la izquierda.</li>
+      <li><strong>Desplazamiento vertical</strong>: la línea media es y = d. La onda sube hasta d + |a| (<strong>máximo</strong>) y baja hasta d − |a| (<strong>mínimo</strong>).</li>
+      <li><strong>Rango</strong> = [d − |a|, d + |a|]. Lo mismo vale para y = a cos(b(x − h)) + d.</li>
       <li>Si a es negativa, la gráfica se voltea (se refleja en la línea media).</li>
+      <li>En y = a tan(b(x − h)) + d no hay amplitud ni máximo: el <strong>periodo</strong> es <span class="frac frac-inline"><span class="num">π</span><span class="den">|b|</span></span>,
+          el rango son todos los números reales y las asíntotas verticales también se recorren h unidades.</li>
     </ul>
   </div>
-
-  <p class="section-label">Mueve a, b y d</p>
-  <div class="example-box" style="text-align:center;">
-    <p><label><select id="ctl-fun"><option value="sen">y = a sen(bx) + d</option><option value="cos">y = a cos(bx) + d</option></select></label></p>
-    <p><label>a = <strong id="lab-a"></strong><br><input type="range" id="ctl-a" min="-3" max="3" step="0.5" value="2" style="width:min(100%, 18rem);"></label></p>
-    <p><label>b = <strong id="lab-b"></strong><br><input type="range" id="ctl-b" min="0.5" max="4" step="0.5" value="1" style="width:min(100%, 18rem);"></label></p>
-    <p><label>d = <strong id="lab-d"></strong><br><input type="range" id="ctl-d" min="-2" max="2" step="1" value="0" style="width:min(100%, 18rem);"></label></p>
-    <div id="fig-mover"></div>
-    <p id="txt-mover" style="margin-top:0.6rem; font-family:'IBM Plex Mono',monospace; color:var(--forest); line-height:2;"></p>
+  <div class="example-box">
+    <h2>Ejemplo · y = sen(x − <span class="frac frac-inline"><span class="num">π</span><span class="den">2</span></span>)</h2>
+    <p><span class="calc"><span>h = <span class="frac frac-inline"><span class="num">π</span><span class="den">2</span></span>, positivo</span><span>La onda de sen x se recorre <span class="frac frac-inline"><span class="num">π</span><span class="den">2</span></span> a la derecha</span><span>Empieza en x = <span class="frac frac-inline"><span class="num">π</span><span class="den">2</span></span> en lugar de x = 0</span></span></p>
+    <p>En la presentación de abajo mueve <strong>h</strong> y compara con la curva punteada (la función sin mover).</p>
   </div>
+
+  <p class="section-label">Mueve a, b, h y d · Seno</p>
+  <div class="example-box" style="text-align:center;" id="mov-sen"></div>
+
+  <p class="section-label">Mueve a, b, h y d · Coseno</p>
+  <div class="example-box" style="text-align:center;" id="mov-cos"></div>
+
+  <p class="section-label">Mueve a, b, h y d · Tangente</p>
+  <div class="example-box" style="text-align:center;" id="mov-tan"></div>
 
   <div class="example-box">
     <h2>Ejemplo 3 · y = 3 sen(2x)</h2>
@@ -263,19 +272,47 @@
     document.getElementById('fig-tan').innerHTML = GF.dibujo({ v: [V2[0], V2[1], -4, 4], xpi: 2, ux: 40, uy: 24, f: [{ f: Math.tan }], av: [-1.5 * PI, -PI / 2, PI / 2, 1.5 * PI], nombre: 'Gráfica de tan x' });
     document.getElementById('fig-rueda').innerHTML = GF.dibujo({ v: [0, 16, 0, 24], ux: 18, uy: 8, pasoY: 2, pasoX: 2, f: [{ f: function (t) { return 12 - 10 * Math.cos(PI * t / 4); } }], ah: [12], puntos: [[4, 22], [0, 2], [8, 2]], nombre: 'Altura de la canastilla' });
 
-    // ---- figura con deslizadores ----
-    var cf = document.getElementById('ctl-fun'), ca = document.getElementById('ctl-a'), cb = document.getElementById('ctl-b'), cd = document.getElementById('ctl-d');
+    // ---- presentaciones con deslizadores: seno, coseno y tangente ----
     function medio(v) { return v % 1 ? q(Math.round(v * 2), 2) : num(v); }
-    function mover() {
-      var a = +ca.value, b = +cb.value, d = +cd.value, F = cf.value === 'sen' ? Math.sin : Math.cos;
-      document.getElementById('lab-a').innerHTML = medio(a); document.getElementById('lab-b').innerHTML = medio(b); document.getElementById('lab-d').innerHTML = num(d);
-      document.getElementById('fig-mover').innerHTML = GF.dibujo({ v: [V2[0], V2[1], -5, 5], xpi: 2, ux: 40, uy: 22, f: [{ f: function (x) { return a * F(b * x) + d; } }], ah: [d], nombre: 'Gráfica de la función' });
-      var A = Math.abs(a), bb = Math.round(b * 2);   // b = bb / 2;  periodo = 2π / b = 4π / bb
-      document.getElementById('txt-mover').innerHTML = a === 0
-        ? 'Con a = 0 queda la función constante y = ' + num(d) + '.'
-        : calc(['Amplitud = ' + medio(A), 'Periodo = ' + pi(4, bb), 'Máximo = ' + medio(d + A) + ',  mínimo = ' + medio(d - A), 'Rango = [' + medio(d - A) + ', ' + medio(d + A) + ']']);
+    function presentacion(id, tipo) {
+      var box = document.getElementById(id), F = { sen: Math.sin, cos: Math.cos, tan: Math.tan }[tipo];
+      function barra(k, min, max, paso, val) {
+        return '<p><label>' + k + ' = <strong data-lab="' + k + '"></strong><br><input type="range" data-k="' + k + '" min="' + min + '" max="' + max + '" step="' + paso + '" value="' + val + '" style="width:min(100%, 18rem);" aria-label="Valor de ' + k + '"></label></p>';
+      }
+      box.innerHTML = '<p data-eq style="font-family:\'IBM Plex Mono\',monospace; color:var(--forest); font-size:1.05rem;"></p>' +
+        barra('a', -3, 3, 0.5, tipo === 'tan' ? 1 : 2) + barra('b', 0.5, 4, 0.5, 1) +
+        '<p><label>h = <strong data-lab="h"></strong><br><input type="range" data-k="h" min="-4" max="4" step="1" value="0" style="width:min(100%, 18rem);" aria-label="Desplazamiento horizontal h"></label></p>' +
+        barra('d', -2, 2, 1, 0) + '<div data-fig></div>' +
+        '<p data-txt style="margin-top:0.6rem; font-family:\'IBM Plex Mono\',monospace; color:var(--forest); line-height:2;"></p>';
+      var el = {}; box.querySelectorAll('[data-k]').forEach(function (i) { el[i.getAttribute('data-k')] = i; });
+      function lab(k, t) { box.querySelector('[data-lab="' + k + '"]').innerHTML = t; }
+      function dibuja() {
+        var a = +el.a.value, b = +el.b.value, kh = +el.h.value, h = kh * PI / 4, d = +el.d.value, A = Math.abs(a), bb = Math.round(b * 2);
+        var hTxt = pi(kh, 4), hAbs = pi(Math.abs(kh), 4);
+        lab('a', medio(a)); lab('b', medio(b)); lab('h', hTxt); lab('d', num(d));
+        // la ecuación con los valores
+        var aT = a === 1 ? '' : a === -1 ? M : medio(a) + ' ', bT = b === 1 ? '' : medio(b), arg;
+        if (kh === 0) arg = bT + 'x';
+        else { var xh = 'x ' + (kh > 0 ? M : '+') + ' ' + hAbs; arg = bT === '' ? xh : bT + '(' + xh + ')'; }
+        var dT = d === 0 ? '' : (d > 0 ? ' + ' : ' ' + M + ' ') + num(Math.abs(d));
+        box.querySelector('[data-eq]').innerHTML = a === 0 ? 'y = ' + num(d) : 'y = ' + aT + tipo + '(' + arg + ')' + dT;
+        var f = function (x) { var t = b * (x - h); if (tipo === 'tan' && Math.abs(Math.cos(t)) < 0.02) return NaN; return a * F(t) + d; };
+        var av = [];
+        if (tipo === 'tan' && a !== 0) for (var j = -20; j <= 20; j++) { var xa = h + (PI / 2 + j * PI) / b; if (xa > V2[0] && xa < V2[1]) av.push(xa); }
+        box.querySelector('[data-fig]').innerHTML = GF.dibujo({ v: [V2[0], V2[1], tipo === 'tan' ? -6 : -5, tipo === 'tan' ? 6 : 5], xpi: 2, ux: 40, uy: tipo === 'tan' ? 18 : 22,
+          f: [{ f: function (x) { return F(x); }, color: '#9bb59a', rayas: 1, ancho: 2 }, { f: f }], av: av, ah: a === 0 ? [] : [d],
+          leyenda: [['#9bb59a', 'y = ' + tipo + ' x (sin mover)'], ['#14301f', 'la función con a, b, h y d']], nombre: 'Gráfica de la función ' + tipo });
+        var dh = kh === 0 ? 'Desplazamiento horizontal: ninguno' : 'Desplazamiento horizontal: ' + hAbs + ' a la ' + (kh > 0 ? 'derecha' : 'izquierda');
+        var dv = d === 0 ? 'Desplazamiento vertical: ninguno' : 'Desplazamiento vertical: ' + num(Math.abs(d)) + ' hacia ' + (d > 0 ? 'arriba' : 'abajo');
+        var L;
+        if (a === 0) L = ['Con a = 0 queda la función constante y = ' + num(d)];
+        else if (tipo === 'tan') L = ['Periodo = ' + pi(2, bb), dh, dv, 'Una asíntota: x = ' + pi(kh * bb + 4, 4 * bb) + ' (y otra cada periodo)', 'Rango = todos los números reales'];
+        else L = ['Amplitud = ' + medio(A), 'Periodo = ' + pi(4, bb), dh, dv, 'Máximo = ' + medio(d + A) + ',  mínimo = ' + medio(d - A), 'Rango = [' + medio(d - A) + ', ' + medio(d + A) + ']'];
+        box.querySelector('[data-txt]').innerHTML = calc(L);
+      }
+      Object.keys(el).forEach(function (k) { el[k].addEventListener('input', dibuja); }); dibuja();
     }
-    [cf, ca, cb, cd].forEach(function (c) { c.addEventListener('input', mover); }); mover();
+    presentacion('mov-sen', 'sen'); presentacion('mov-cos', 'cos'); presentacion('mov-tan', 'tan');
 
     // ---- banco de 300 (siempre el mismo) ----
     var NOT = { sen: { 0: [0, 1], 30: [1, 2], 90: [1, 1], 150: [1, 2], 180: [0, 1], 210: [-1, 2], 270: [-1, 1], 330: [-1, 2], 360: [0, 1] },
