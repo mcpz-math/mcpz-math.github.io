@@ -133,6 +133,34 @@
     <p><span class="calc"><span>C(3) = 10 000 · (1.05)³</span><span>C(3) = 10 000 · 1.157625</span><span>C(3) = 11 576.25</span><span>A los 3 años hay $11 576.25.</span></span></p>
   </div>
 
+  <p class="section-label" id="dominio-rango">Dominio y rango</p>
+  <div class="prose">
+    <p>En f(x) = a · bˣ + k, x puede ser <strong>cualquier número</strong>: positivo, negativo o cero (por ejemplo 2⁻³ = <span class="frac frac-inline"><span class="num">1</span><span class="den">8</span></span>).
+       Por eso el <strong>dominio</strong> siempre es (−∞, ∞). En cambio bˣ siempre es positivo y nunca llega a 0, así que la gráfica
+       se acerca a la asíntota y = k pero <strong>nunca la toca</strong>: el <strong>rango</strong> queda de un solo lado de k.
+       Repasa <a href="tema-02-dominio-y-rango.html">dominio y rango</a> en el tema 2.</p>
+  </div>
+  <ol class="steps">
+    <li data-step="1"><span><strong>Dominio:</strong> siempre (−∞, ∞), todos los reales.</span></li>
+    <li data-step="2"><span><strong>Asíntota:</strong> y = k (el número que se suma o se resta).</span></li>
+    <li data-step="3"><span><strong>Rango:</strong> si a es positiva, la gráfica queda arriba de la asíntota: (k, ∞).
+        Si a es negativa, queda abajo: (−∞, k). Se usan paréntesis porque k no se alcanza.</span></li>
+  </ol>
+  <div class="callout">
+    <div class="k">Fíjate</div>
+    <p>La base b sólo dice si la función crece o decrece; <strong>no cambia el rango</strong>. El rango depende del signo de a y de k.</p>
+  </div>
+  <div class="example-box">
+    <h2>Ejemplo · f(x) = 3 · 2ˣ − 4</h2>
+    <p><span class="calc"><span>Dominio = (−∞, ∞)</span><span>Asíntota: y = −4</span><span>a = 3 es positiva: la gráfica queda arriba</span><span>Rango = (−4, ∞)</span></span></p>
+    <div id="fig-dr1"></div>
+  </div>
+  <div class="example-box">
+    <h2>Ejemplo · f(x) = −2 · (<span class="frac frac-inline"><span class="num">1</span><span class="den">2</span></span>)ˣ + 1</h2>
+    <p><span class="calc"><span>Dominio = (−∞, ∞)</span><span>Asíntota: y = 1</span><span>a = −2 es negativa: la gráfica queda abajo</span><span>Rango = (−∞, 1)</span></span></p>
+    <div id="fig-dr2"></div>
+  </div>
+
   <p class="section-label">Actividad 1 · Tabla, gráfica y características</p>
   <div class="prose">
     <p>Para cada función haz una tabla con x de −2 a 3, su gráfica en tu hoja cuadriculada y escribe su asíntota,
@@ -168,6 +196,18 @@
   <p class="practice-score" id="ex-score"></p>
   <div class="page-next">
     <button type="button" class="pg-btn" id="ex-new">Otros 10 ejercicios (volver a intentar)</button>
+  </div>
+
+  <p class="section-label" id="ejercicios-dr">Ejercicios: dominio y rango de la función exponencial</p>
+  <div class="prose">
+    <p>Elige el dominio, escribe la asíntota y elige de qué lado queda el rango.</p>
+    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>300</strong>. Al oprimir <strong>Comprobar</strong> verás la
+       gráfica y la solución paso a paso. Cuando termines, oprime <strong>Otros 10 ejercicios</strong>.</p>
+  </div>
+  <div class="practice-grid" id="dr-grid"></div>
+  <p class="practice-score" id="dr-score"></p>
+  <div class="page-next">
+    <button type="button" class="pg-btn" id="dr-new">Otros 10 ejercicios (volver a intentar)</button>
   </div>
 
   <p class="section-label no-caps" id="rubrica-exponencial">Rúbrica · Función exponencial</p>
@@ -357,6 +397,35 @@
       }
     };
     Practica.setup({ id: 'ex', bank: BANK, anchor: 'ejercicios-exp', card: function (e, n) { return CARD[e.tipo](e, n); } });
+  })();
+  </script>
+  <script>
+  (function () {   // dominio y rango
+    var M = '−', num = P4.num, fr = GF.frac, calc = P4.calc;
+    function g(a, b, k) { return function (x) { return a * Math.pow(b, x) + k; }; }
+    function fig(a, b, k) { var lo = Math.min(-1, k - 6), hi = Math.max(1, k + 6); return GF.dibujo({ v: [-5, 5, lo, hi], uy: Math.min(22, 260 / (hi - lo)), pasoY: hi - lo > 14 ? 2 : 1, f: [{ f: g(a, b, k) }], ah: [k], nombre: 'Gráfica de la función con su asíntota' }); }
+    document.getElementById('fig-dr1').innerHTML = fig(3, 2, -4);
+    document.getElementById('fig-dr2').innerHTML = fig(-2, 0.5, 1);
+    var BS = [[2, 1], [3, 1], [4, 1], [5, 1], [10, 1], [1, 2], [1, 3], [1, 4]];
+    function fTxt(e) { var aT = e.a === 1 ? '' : e.a === -1 ? M : num(e.a) + ' · '; return 'f(x) = ' + aT + (e.d === 1 ? '' + e.n : '(' + fr(e.n, e.d) + ')') + 'ˣ' + (e.k ? (e.k > 0 ? ' + ' : ' ' + M + ' ') + Math.abs(e.k) : ''); }
+    var BANK = P4.banco(1323, [
+      ['dr', 300, function (i, R) { var B = R.de(BS), a = R.entre(1, 5) * (i % 2 ? -1 : 1); return { n: B[0], d: B[1], a: a, k: R.entre(-6, 6) }; }]
+    ]);
+    function card(e, n) {
+      var arriba = e.a > 0, rango = arriba ? '(' + num(e.k) + ', ∞)' : '(−∞, ' + num(e.k) + ')';
+      return {
+        head: 'Encuentra el dominio y el rango de ' + fTxt(e) + '.',
+        body: '<div class="practice-row" style="flex-wrap:wrap;">Dominio: ' + Practica.h.optsHTML('dom', [['todos', 'Todos los reales'], ['pos', 'Sólo x > 0']]) + '</div>' +
+              P4.fila('Asíntota: y =', P4.caja('k', 'Asíntota, ejercicio ' + n, '4rem')) +
+              '<div class="practice-row" style="flex-wrap:wrap;">Rango: ' + Practica.h.optsHTML('ran', [['arriba', 'Mayores que la asíntota: (k, ∞)'], ['abajo', 'Menores que la asíntota: (−∞, k)']]) + '</div>',
+        check: function (ctx) {
+          var d = ctx.chosen.dom, k = P4.leeNum(ctx, 'k'), r = ctx.chosen.ran; if (P4.falta([d, k, r])) return P4.FALTA;
+          return P4.califica([[d === 'todos', 'Dominio', 'x puede ser cualquier número, también negativo.'], [k === e.k, 'Asíntota', 'es y = k, el número que se suma o se resta.'], [r === (arriba ? 'arriba' : 'abajo'), 'Rango', 'si a es positiva la gráfica queda arriba de la asíntota; si es negativa, abajo.']]);
+        },
+        sol: fig(e.a, e.n / e.d, e.k) + calc(['Dominio = (−∞, ∞)', 'Asíntota: y = ' + num(e.k), 'a = ' + num(e.a) + (arriba ? ' es positiva: la gráfica queda arriba' : ' es negativa: la gráfica queda abajo'), 'Rango = ' + rango])
+      };
+    }
+    Practica.setup({ id: 'dr', bank: BANK, anchor: 'ejercicios-dr', card: card });
   })();
   </script>
   <script src="../assets/evaluacion.js?v=20261218"></script>

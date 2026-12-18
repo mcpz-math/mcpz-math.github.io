@@ -106,6 +106,35 @@
        x = <span class="frac frac-inline"><span class="num">log 50</span><span class="den">log 2</span></span> ≈ 5.64 horas.</p>
   </div>
 
+  <p class="section-label" id="dominio-rango">Dominio y rango</p>
+  <div class="prose">
+    <p>Sólo se puede sacar logaritmo de <strong>números positivos</strong>: log<sub>2</sub> 0 y log<sub>2</sub>(−4) no existen, porque 2
+       elevado a cualquier potencia da un número positivo. Por eso, para encontrar el <strong>dominio</strong>, lo de adentro del
+       logaritmo debe ser <strong>mayor que 0</strong> y se resuelve esa desigualdad (como en
+       <a href="../matematicas-3/tema-02-inecuaciones-lineales.html">inecuaciones</a>). El <strong>rango</strong> siempre es (−∞, ∞): junto a
+       la asíntota la gráfica baja sin límite y del otro lado sube despacio, pero sin detenerse.</p>
+  </div>
+  <ol class="steps">
+    <li data-step="1"><span><strong>Escribe</strong> lo de adentro del logaritmo &gt; 0.</span></li>
+    <li data-step="2"><span><strong>Resuelve</strong> la desigualdad. Si multiplicas o divides entre un número negativo, el signo se voltea.</span></li>
+    <li data-step="3"><span><strong>Dominio:</strong> si queda x &gt; c, es (c, ∞); si queda x &lt; c, es (−∞, c). La asíntota es x = c.</span></li>
+    <li data-step="4"><span><strong>Rango:</strong> siempre (−∞, ∞), todos los reales.</span></li>
+  </ol>
+  <div class="example-box">
+    <h2>Ejemplo · f(x) = log<sub>3</sub>(x + 2) − 1</h2>
+    <p><span class="calc"><span>x + 2 &gt; 0</span><span>x &gt; −2</span><span>Dominio = (−2, ∞)</span><span>Rango = (−∞, ∞)</span></span></p>
+    <div id="fig-dr1"></div>
+  </div>
+  <div class="example-box">
+    <h2>Ejemplo · f(x) = log<sub>10</sub>(2x − 6)</h2>
+    <p><span class="calc"><span>2x − 6 &gt; 0</span><span>2x &gt; 6</span><span>x &gt; <span class="frac frac-inline"><span class="num">6</span><span class="den">2</span></span></span><span>x &gt; 3</span><span>Dominio = (3, ∞)</span><span>Rango = (−∞, ∞)</span></span></p>
+  </div>
+  <div class="example-box">
+    <h2>Ejemplo · f(x) = log<sub>2</sub>(5 − x)</h2>
+    <p><span class="calc"><span>5 − x &gt; 0</span><span>−x &gt; −5</span><span>Multiplicamos por −1: el signo se voltea</span><span>x &lt; 5</span><span>Dominio = (−∞, 5)</span><span>Rango = (−∞, ∞)</span></span></p>
+    <div id="fig-dr2"></div>
+  </div>
+
   <p class="section-label">Actividad 1 · Calcula y convierte</p>
   <div class="exercise-grid">
     <div class="exercise-card"><span class="enum">1</span><span class="eqs">log<sub>5</sub> 125</span></div>
@@ -139,6 +168,19 @@
   <p class="practice-score" id="lg-score"></p>
   <div class="page-next">
     <button type="button" class="pg-btn" id="lg-new">Otros 10 ejercicios (volver a intentar)</button>
+  </div>
+
+  <p class="section-label" id="ejercicios-dr">Ejercicios: dominio y rango de la función logarítmica</p>
+  <div class="prose">
+    <p>Elige si el dominio es «x mayor que» o «x menor que», escribe el número límite (si es fracción, el numerador arriba y el
+       denominador abajo) y elige el rango.</p>
+    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>300</strong>. Al oprimir <strong>Comprobar</strong> verás la
+       gráfica y la solución paso a paso. Cuando termines, oprime <strong>Otros 10 ejercicios</strong>.</p>
+  </div>
+  <div class="practice-grid" id="dr-grid"></div>
+  <p class="practice-score" id="dr-score"></p>
+  <div class="page-next">
+    <button type="button" class="pg-btn" id="dr-new">Otros 10 ejercicios (volver a intentar)</button>
   </div>
 
   <p class="section-label no-caps" id="rubrica-logaritmica">Rúbrica · Función logarítmica</p>
@@ -316,6 +358,50 @@
       }
     };
     Practica.setup({ id: 'lg', bank: BANK, anchor: 'ejercicios-log', card: function (e, n) { return CARD[e.tipo](e, n); } });
+  })();
+  </script>
+  <script>
+  (function () {   // dominio y rango
+    var M = '−', num = P4.num, fr = GF.frac, q = GF.q, calc = P4.calc, gcd = GF.gcd;
+    function Lg(b) { return 'log<sub>' + b + '</sub>'; }
+    // argumento m·x + c  (m puede ser negativo)
+    function fig(b, m, c, k) {
+      var x0 = -c / m, f = function (x) { var u = m * x + c; return u > 0 ? Math.log(u) / Math.log(b) + k : NaN; };
+      return GF.dibujo({ v: [-8, 8, -6, 6], uy: 20, f: [{ f: f }], av: [x0], nombre: 'Gráfica de la función con su asíntota' });
+    }
+    document.getElementById('fig-dr1').innerHTML = fig(3, 1, 2, -1);
+    document.getElementById('fig-dr2').innerHTML = fig(2, -1, 5, 0);
+    var BS = [2, 3, 5, 10];
+    function argTxt(m, c) {
+      if (m > 0) return (m === 1 ? '' : m) + 'x' + (c > 0 ? ' + ' : ' ' + M + ' ') + Math.abs(c);
+      return num(c) + ' ' + M + ' ' + (m === -1 ? '' : -m) + 'x';
+    }
+    var BANK = P4.banco(1424, [
+      ['corre', 100, function (i, R) { return { b: R.de(BS), m: 1, c: R.noCero(-6, 6), k: R.entre(-3, 3) }; }],
+      ['lineal', 100, function (i, R) { var m = R.entre(2, 5), c = R.noCero(-14, 14); if (Math.abs(c / m) > 7 || c % m === 0 && i % 3) return null; return { b: R.de(BS), m: m, c: c, k: R.entre(-3, 3) }; }],
+      ['reversa', 100, function (i, R) { var m = R.entre(1, 4), c = R.noCero(-12, 12); if (Math.abs(c / m) > 7) return null; return { b: R.de(BS), m: -m, c: c, k: R.entre(-2, 2) }; }]
+    ]);
+    function card(e, n) {
+      var m = e.m, c = e.c, lim = -c / m, mayor = m > 0, arg = argTxt(m, c);
+      var fTxt = 'f(x) = ' + Lg(e.b) + '(' + arg + ')' + (e.k ? (e.k > 0 ? ' + ' : ' ' + M + ' ') + Math.abs(e.k) : '');
+      var L = [arg + ' &gt; 0'];
+      if (m === 1) L.push('x &gt; ' + num(-c));
+      else if (m > 1) { L.push(m + 'x &gt; ' + num(-c)); if (gcd(Math.abs(c), m) > 1) L.push('x &gt; ' + fr(num(-c), m)); L.push('x &gt; ' + q(-c, m)); }
+      else { L.push((m === -1 ? M : M + (-m)) + 'x &gt; ' + num(-c)); L.push(m === -1 ? 'Multiplicamos por −1: el signo se voltea' : 'Dividimos entre ' + num(m) + ': el signo se voltea'); if (m !== -1 && gcd(Math.abs(c), -m) > 1) L.push('x &lt; ' + fr(num(c), -m)); L.push('x &lt; ' + q(c, -m)); }
+      L.push('Dominio = ' + (mayor ? '(' + q(-c, m) + ', ∞)' : '(−∞, ' + q(c, -m) + ')'), 'Rango = (−∞, ∞)');
+      return {
+        head: 'Encuentra el dominio y el rango de ' + fTxt + '.',
+        body: '<div class="practice-row" style="flex-wrap:wrap;">Dominio: ' + Practica.h.optsHTML('dir', [['mayor', 'x mayor que el número: (número, ∞)'], ['menor', 'x menor que el número: (−∞, número)']]) + '</div>' +
+              P4.fila('Número límite =', P4.cajaFrac('v', 'Número límite del dominio, ejercicio ' + n)) +
+              '<div class="practice-row" style="flex-wrap:wrap;">Rango: ' + Practica.h.optsHTML('ran', [['todos', 'Todos los reales (−∞, ∞)'], ['pos', 'Sólo positivos (0, ∞)']]) + '</div>',
+        check: function (ctx) {
+          var d = ctx.chosen.dir, v = P4.leeFrac(ctx, 'v'), r = ctx.chosen.ran; if (P4.falta([d, v, r])) return P4.FALTA;
+          return P4.califica([[d === (mayor ? 'mayor' : 'menor'), 'Dirección', mayor ? 'al despejar queda x mayor que el número.' : 'al dividir entre un negativo el signo se voltea: queda x menor que el número.'], [P4.igual(v, lim), 'Número límite', 'resuelve ' + arg + ' > 0.'], [r === 'todos', 'Rango', 'el rango del logaritmo son todos los reales.']]);
+        },
+        sol: fig(e.b, m, c, e.k) + calc(L)
+      };
+    }
+    Practica.setup({ id: 'dr', bank: BANK, anchor: 'ejercicios-dr', card: card });
   })();
   </script>
   <script src="../assets/evaluacion.js?v=20261218"></script>

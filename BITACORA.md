@@ -2594,3 +2594,11 @@ Registro de lo que vamos haciendo, en orden cronológico.
 - `tema-04-ecuacion-general-de-la-recta.html`: además del video, ahora tiene explicación (forma Ax + By + C = 0, de la general
   a la ordinaria y al revés, cortes con los ejes, si un punto está en la recta), cuatro ejemplos, actividad para el cuaderno,
   práctica de 300 (10 al azar; tipos: a ordinaria, a general, cortes, pertenece), evaluación de 10 y rúbrica (m2general).
+
+## 2026-12-18 (Mate 4: dominio y rango; Mate 2: teorema de las proporciones)
+- Funciones trigonométricas (5 · Dominio y rango), exponencial y logarítmica: nueva sección «Dominio y rango» con
+  explicación, pasos, ejemplos con gráfica y una práctica aparte de 300 ejercicios (id `dr`, 10 al azar) con su evaluación.
+  Trigonométricas: rango [d − |a|, d + |a|] y valores excluidos de la tangente. Exponencial: dominio, asíntota y = k y lado del rango.
+  Logarítmica: lo de adentro > 0 (incluye casos donde el signo se voltea) y rango (−∞, ∞).
+- Proporciones directas: la sección 3 ahora es el «Teorema de las proporciones» (producto de extremos = producto de medios);
+  los ejemplos ya no usan tablas: muestran la proporción y su solución. Las soluciones de los problemas empiezan con la proporción.

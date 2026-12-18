@@ -5761,7 +5761,7 @@
       "file": "matematicas-2/tema-02-proporciones-directas.html",
       "ocurrencia": 0,
       "evidencia": [
-        "La Actividad: productos cruzados, el término que falta, la tabla con su constante y su gráfica, y los problemas con regla de tres.",
+        "La Actividad: productos cruzados, el término que falta, la tabla con su constante y su gráfica, y los problemas resueltos con el teorema de las proporciones.",
         "El problema inventado por el alumno, con su solución.",
         "Los ejercicios con revisión automática que resolvió en su cuaderno."
       ],
@@ -5795,19 +5795,19 @@
           ],
           "n1": "No multiplica en cruz; las operaciones tienen errores graves.",
           "n23": "Resuelve proporciones con números enteros, pero falla con fracciones o al dividir.",
-          "n4": "Resuelve proporciones, constantes y regla de tres sin errores.",
+          "n4": "Resuelve proporciones con el teorema y encuentra constantes sin errores.",
           "n5": "Dota de significado: explica por qué los productos cruzados son iguales en una proporción."
         },
         {
           "id": "MOD",
           "observar": [
             "Reconoce si las cantidades son directamente proporcionales.",
-            "Plantea la regla de tres con los datos en su lugar.",
+            "Plantea la proporción con los datos en su lugar.",
             "Revisa si el resultado tiene sentido (más litros, más kilómetros)."
           ],
           "n1": "No identifica las cantidades del problema ni su relación.",
-          "n23": "Plantea la regla de tres en problemas guiados, pero acomoda mal los datos o no revisa el resultado.",
-          "n45": "Identifica la proporcionalidad, plantea y resuelve la regla de tres, responde con unidades y explica si el resultado es razonable."
+          "n23": "Plantea la proporción en problemas guiados, pero acomoda mal los datos o no revisa el resultado.",
+          "n45": "Identifica la proporcionalidad, plantea la proporción y la resuelve con el teorema, responde con unidades y explica si el resultado es razonable."
         },
         {
           "id": "ARG",

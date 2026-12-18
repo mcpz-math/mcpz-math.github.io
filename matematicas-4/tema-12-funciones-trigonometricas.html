@@ -163,6 +163,44 @@
     <div id="fig-rueda"></div>
   </div>
 
+  <p class="section-label" id="dominio-rango">5 · Dominio y rango</p>
+  <div class="prose">
+    <p>Recuerda (<a href="tema-02-dominio-y-rango.html">tema 2</a>): el <strong>dominio</strong> son los valores que puede tomar x y el
+       <strong>rango</strong> son los valores que toma y. En la gráfica, el dominio se lee en el eje x y el rango en el eje y.</p>
+  </div>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Función</th><th>Dominio</th><th>Rango</th></tr></thead>
+      <tbody>
+        <tr><td><strong>y = a sen(bx) + d</strong></td><td>(−∞, ∞): todos los reales</td><td>[d − |a|, d + |a|]</td></tr>
+        <tr><td><strong>y = a cos(bx) + d</strong></td><td>(−∞, ∞): todos los reales</td><td>[d − |a|, d + |a|]</td></tr>
+        <tr><td><strong>y = a tan(bx) + d</strong></td><td>todos los reales menos x = <span class="frac frac-inline"><span class="num">π</span><span class="den">2b</span></span> + k · <span class="frac frac-inline"><span class="num">π</span><span class="den">b</span></span> (k entero)</td><td>(−∞, ∞): todos los reales</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout">
+    <div class="k">Fíjate</div>
+    <p>En el seno y el coseno el rango sólo depende de <strong>a</strong> y de <strong>d</strong>: b cambia el periodo y h recorre la
+       gráfica a los lados, pero ninguno de los dos cambia qué tan alto o qué tan bajo llega. El rango usa <strong>corchetes</strong>
+       porque la onda sí llega a su máximo y a su mínimo.</p>
+  </div>
+  <div class="example-box">
+    <h2>Ejemplo 6 · y = 3 cos(2x) − 1</h2>
+    <p><span class="calc"><span>Dominio = (−∞, ∞)</span><span>Máximo = −1 + 3</span><span>Máximo = 2</span><span>Mínimo = −1 − 3</span><span>Mínimo = −4</span><span>Rango = [−4, 2]</span></span></p>
+    <div id="fig-dr1"></div>
+  </div>
+  <div class="example-box">
+    <h2>Ejemplo 7 · y = −2 sen x + 5</h2>
+    <p><span class="calc"><span>Dominio = (−∞, ∞)</span><span>|a| = |−2|</span><span>|a| = 2</span><span>Máximo = 5 + 2</span><span>Máximo = 7</span><span>Mínimo = 5 − 2</span><span>Mínimo = 3</span><span>Rango = [3, 7]</span></span></p>
+    <p>Que a sea negativa voltea la onda, pero no cambia el rango.</p>
+    <div id="fig-dr2"></div>
+  </div>
+  <div class="example-box">
+    <h2>Ejemplo 8 · y = tan(2x)</h2>
+    <p><span class="calc"><span>No está definida donde cos(2x) = 0</span><span>2x = <span class="frac frac-inline"><span class="num">π</span><span class="den">2</span></span> + kπ</span><span>x = <span class="frac frac-inline"><span class="num">π</span><span class="den">4</span></span> + k · <span class="frac frac-inline"><span class="num">π</span><span class="den">2</span></span></span><span>Dominio: todos los reales menos …, −<span class="frac frac-inline"><span class="num">π</span><span class="den">4</span></span>, <span class="frac frac-inline"><span class="num">π</span><span class="den">4</span></span>, <span class="frac frac-inline"><span class="num">3π</span><span class="den">4</span></span>, …</span><span>Rango = (−∞, ∞)</span></span></p>
+    <div id="fig-dr3"></div>
+  </div>
+
   <p class="section-label">Actividad 1 · Radianes y valores</p>
   <div class="exercise-grid">
     <div class="exercise-card"><span class="enum">1</span><span class="eqs">150° a radianes</span></div>
@@ -198,6 +236,19 @@
   <p class="practice-score" id="tr-score"></p>
   <div class="page-next">
     <button type="button" class="pg-btn" id="tr-new">Otros 10 ejercicios (volver a intentar)</button>
+  </div>
+
+  <p class="section-label" id="ejercicios-dr">Ejercicios: dominio y rango de las funciones trigonométricas</p>
+  <div class="prose">
+    <p>Elige el dominio y escribe el mínimo y el máximo (seno y coseno) o el primer valor positivo de x que no está en el
+       dominio (tangente), como fracción por π.</p>
+    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>300</strong>. Al oprimir <strong>Comprobar</strong> verás la
+       gráfica y la solución paso a paso. Cuando termines, oprime <strong>Otros 10 ejercicios</strong>.</p>
+  </div>
+  <div class="practice-grid" id="dr-grid"></div>
+  <p class="practice-score" id="dr-score"></p>
+  <div class="page-next">
+    <button type="button" class="pg-btn" id="dr-new">Otros 10 ejercicios (volver a intentar)</button>
   </div>
 
   <p class="section-label no-caps" id="rubrica-trigonometricas">Rúbrica · Funciones trigonométricas</p>
@@ -429,6 +480,62 @@
       }
     };
     Practica.setup({ id: 'tr', bank: BANK, anchor: 'ejercicios-trig', card: function (e, n) { return CARD[e.tipo](e, n); } });
+  })();
+  </script>
+  <script>
+  (function () {   // dominio y rango
+    var M = '−', num = P4.num, fr = GF.frac, pi = GF.pi, calc = P4.calc, gcd = GF.gcd, PI = Math.PI, V = [-2 * PI, 2 * PI];
+    function avTan(b, h) { var r = []; for (var j = -30; j <= 30; j++) { var x = (h || 0) + (PI / 2 + j * PI) / b; if (x > V[0] && x < V[1]) r.push(x); } return r; }
+    function fTan(a, b, d) { return function (x) { var t = b * x; return Math.abs(Math.cos(t)) < 0.02 ? NaN : a * Math.tan(t) + d; }; }
+    document.getElementById('fig-dr1').innerHTML = GF.dibujo({ v: [V[0], V[1], -5, 3], xpi: 2, ux: 40, uy: 26, f: [{ f: function (x) { return 3 * Math.cos(2 * x) - 1; } }], ah: [2, -4], nombre: 'Gráfica de y = 3 cos 2x − 1 entre y = −4 y y = 2' });
+    document.getElementById('fig-dr2').innerHTML = GF.dibujo({ v: [V[0], V[1], -1, 8], xpi: 2, ux: 40, uy: 24, f: [{ f: function (x) { return -2 * Math.sin(x) + 5; } }], ah: [3, 7], nombre: 'Gráfica de y = −2 sen x + 5 entre y = 3 y y = 7' });
+    document.getElementById('fig-dr3').innerHTML = GF.dibujo({ v: [V[0], V[1], -5, 5], xpi: 2, ux: 40, uy: 22, f: [{ f: fTan(1, 2, 0) }], av: avTan(2), nombre: 'Gráfica de y = tan 2x con sus asíntotas' });
+
+    var BS = [[1, 1], [2, 1], [3, 1], [4, 1], [1, 2], [1, 3]];
+    function bT(e) { return e.bd === 1 ? (e.bn === 1 ? '' : '' + e.bn) : fr(e.bn, e.bd); }
+    function fTxt(e) {
+      var aT = e.a === 1 ? '' : e.a === -1 ? M : num(e.a) + ' ', arg = bT(e) === '' ? ' x' : '(' + bT(e) + 'x)';
+      return 'y = ' + aT + e.fn + arg + (e.d === 0 ? '' : (e.d > 0 ? ' + ' : ' ' + M + ' ') + Math.abs(e.d));
+    }
+    var BANK = P4.banco(1222, [
+      ['senCos', 200, function (i, R) { var B = R.de(BS); return { fn: i % 2 ? 'cos' : 'sen', a: R.noCero(-5, 5), bn: B[0], bd: B[1], d: R.entre(-6, 6) }; }],
+      ['tan', 100, function (i, R) { var B = R.de(BS.slice(0, 5)); return { fn: 'tan', a: R.de([1, 1, 2, 3, -1, -2]), bn: B[0], bd: B[1], d: R.entre(-3, 3) }; }]
+    ]);
+    var DOM = [['todos', 'Todos los reales'], ['excepto', 'Todos los reales menos algunos valores']];
+    var CARD = {
+      senCos: function (e, n) {
+        var A = Math.abs(e.a), mx = e.d + A, mn = e.d - A, b = e.bn / e.bd, F = e.fn === 'sen' ? Math.sin : Math.cos;
+        return {
+          head: 'Encuentra el dominio y el rango de ' + fTxt(e) + '.',
+          body: '<div class="practice-row" style="flex-wrap:wrap;">Dominio: ' + Practica.h.optsHTML('dom', DOM) + '</div>' +
+                P4.fila('Rango = [', P4.caja('mn', 'Mínimo, ejercicio ' + n, '4rem') + ' , ' + P4.caja('mx', 'Máximo, ejercicio ' + n, '4rem') + ' ]'),
+          check: function (ctx) {
+            var d = ctx.chosen.dom, a = P4.leeNum(ctx, 'mn'), c = P4.leeNum(ctx, 'mx'); if (P4.falta([d, a, c])) return P4.FALTA;
+            return P4.califica([[d === 'todos', 'Dominio', 'el seno y el coseno existen para cualquier x.'], [a === mn, 'Mínimo', 'es d − |a|.'], [c === mx, 'Máximo', 'es d + |a|.']]);
+          },
+          sol: GF.dibujo({ v: [V[0], V[1], Math.min(-1, mn - 1), Math.max(1, mx + 1)], xpi: 2, ux: 40, uy: Math.min(26, 230 / (Math.max(1, mx + 1) - Math.min(-1, mn - 1))), pasoY: mx - mn > 10 ? 2 : 1,
+                 f: [{ f: function (x) { return e.a * F(b * x) + e.d; } }], ah: [mn, mx], nombre: 'Gráfica de la función' }) +
+               calc(['Dominio = (−∞, ∞)', '|a| = ' + A, 'Máximo = ' + num(e.d) + ' + ' + A, 'Máximo = ' + num(mx), 'Mínimo = ' + num(e.d) + ' ' + M + ' ' + A, 'Mínimo = ' + num(mn), 'Rango = [' + num(mn) + ', ' + num(mx) + ']'])
+        };
+      },
+      tan: function (e, n) {
+        var b = e.bn / e.bd, x1n = e.bd, x1d = 2 * e.bn, L = ['No está definida donde cos(' + (bT(e) || '') + 'x) = 0', (bT(e) || '') + 'x = ' + fr('π', 2) + ' + kπ'];
+        if (b !== 1) L.push('x = ' + pi(x1n, x1d) + ' + k · ' + pi(e.bd, e.bn));
+        L.push('Primer valor positivo que no está: x = ' + pi(x1n, x1d), 'Dominio: todos los reales menos x = ' + pi(x1n, x1d) + ' + k · ' + pi(e.bd, e.bn), 'Rango = (−∞, ∞)');
+        return {
+          head: 'Encuentra el dominio y el rango de ' + fTxt(e) + '.',
+          body: '<div class="practice-row" style="flex-wrap:wrap;">Dominio: ' + Practica.h.optsHTML('dom', DOM) + '</div>' +
+                P4.fila('Primer x positivo que no está en el dominio: x =', P4.cajaFrac('x', 'Fracción que multiplica a pi, ejercicio ' + n) + ' π') +
+                '<div class="practice-row" style="flex-wrap:wrap;">Rango: ' + Practica.h.optsHTML('ran', [['todos', 'Todos los reales'], ['cerrado', 'Un intervalo [mínimo, máximo]']]) + '</div>',
+          check: function (ctx) {
+            var d = ctx.chosen.dom, x = P4.leeFrac(ctx, 'x'), r = ctx.chosen.ran; if (P4.falta([d, x, r])) return P4.FALTA;
+            return P4.califica([[d === 'excepto', 'Dominio', 'la tangente no existe donde el coseno vale 0.'], [P4.igual(x, x1n / x1d), 'Valor excluido', 'resuelve ' + (bT(e) || '') + 'x = π/2.'], [r === 'todos', 'Rango', 'la tangente sube y baja sin límite.']]);
+          },
+          sol: GF.dibujo({ v: [V[0], V[1], -6, 6], xpi: 2, ux: 40, uy: 18, f: [{ f: fTan(e.a, b, e.d) }], av: avTan(b), nombre: 'Gráfica de la función' }) + calc(L)
+        };
+      }
+    };
+    Practica.setup({ id: 'dr', bank: BANK, anchor: 'ejercicios-dr', card: function (e, n) { return CARD[e.tipo](e, n); } });
   })();
   </script>
   <script src="../assets/evaluacion.js?v=20261218"></script>
