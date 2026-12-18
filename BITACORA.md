@@ -2563,3 +2563,8 @@ Registro de lo que vamos haciendo, en orden cronológico.
 - Nuevo estilo `.trozos` en `assets/style.css` para escribir funciones a trozos con su llave.
 - Los materiales de `D:\prepa\Mate_IV` no estaban disponibles (unidad D desconectada); el contenido es
   el estándar del tema.
+
+## 2026-12-18 (Matemáticas 2: ejercicios de la ecuación ordinaria de la recta)
+- `matematicas-2/tema-04-ecuacion-ordinaria-y-grafica.html`: actividad para graficar en el cuaderno, práctica con
+  revisión automática (10 al azar de un banco de 300: identificar m y b, cruce con el eje y y segundo punto, leer la
+  ecuación de una gráfica, calcular y para un valor de x; la gráfica sale al comprobar) y rúbrica (m2ordinaria).

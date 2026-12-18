@@ -5685,6 +5685,75 @@
           "n5": "Generaliza: explica qué funciones son continuas en todo su dominio y distingue mostrar un caso de justificar para todos."
         }
       ]
+    },
+    {
+      "id": "m2ordinaria",
+      "titulo": "Matemáticas 2 · Tema 4 · Ecuación ordinaria de la recta y su gráfica",
+      "file": "matematicas-2/tema-04-ecuacion-ordinaria-y-grafica.html",
+      "ocurrencia": 0,
+      "evidencia": [
+        "La Actividad: m y b de cada recta, el punto (0, b), el segundo punto con la pendiente y la recta trazada en hoja cuadriculada.",
+        "Los ejercicios con revisión automática que resolvió en su cuaderno."
+      ],
+      "errores": [
+        "Toma como pendiente el número que se suma y como b el que multiplica a x.",
+        "Olvida el signo de m o de b (en y = 2x − 3 escribe b = 3).",
+        "Ubica (0, b) sobre el eje x en lugar del eje y.",
+        "Usa la pendiente al revés: corre el numerador y sube el denominador.",
+        "Con pendiente negativa sube en lugar de bajar.",
+        "Con b fraccionaria no ubica bien el punto entre dos rayas de la cuadrícula."
+      ],
+      "rows": [
+        {
+          "id": "COM",
+          "observar": [
+            "Escribe m y b con su signo, y las fracciones apiladas.",
+            "Nombra los puntos con sus coordenadas, como (0, b).",
+            "Rotula su gráfica: ejes, escala, puntos y la ecuación de la recta."
+          ],
+          "n1": "Dibuja una recta sin decir de dónde salieron los puntos; no escribe m ni b.",
+          "n23": "Escribe m y b, pero sin signo o sin nombrar los puntos; la gráfica tiene pocos rótulos.",
+          "n4": "Presenta m, b, los dos puntos y la gráfica rotulada con claridad; puede tener una omisión menor.",
+          "n5": "Explica con palabras, con la ecuación y con la gráfica qué significan la pendiente y la ordenada al origen, y lo comunica con claridad."
+        },
+        {
+          "id": "REP_GEO",
+          "observar": [
+            "Ubica (0, b) en el eje y, también cuando b es fracción.",
+            "Usa la pendiente: corre el denominador y sube o baja el numerador.",
+            "Lee m y b en una gráfica dada."
+          ],
+          "n1": "Marca puntos al azar o ubica b en el eje x.",
+          "n23": "Grafica bien con pendiente entera y b entera, pero falla con fracciones o con pendiente negativa.",
+          "n4": "Grafica correctamente cualquier recta y = mx + b y escribe la ecuación de una recta a partir de su gráfica.",
+          "n5": "Integra las representaciones: predice cómo cambia la recta al cambiar m o b y lo comprueba con la gráfica."
+        },
+        {
+          "id": "REP_ALG",
+          "observar": [
+            "Identifica m y b en la ecuación con su signo.",
+            "Sustituye un valor de x y opera con fracciones.",
+            "Escribe la ecuación a partir de m y b."
+          ],
+          "n1": "Confunde m con b o no reconoce la forma y = mx + b.",
+          "n23": "Identifica m y b en casos sencillos, pero falla con signos o al sumar fracciones al calcular y.",
+          "n4": "Identifica m y b, calcula y para cualquier x y escribe la ecuación sin errores.",
+          "n5": "Dota de significado: explica por qué el punto (0, b) siempre está en la recta y qué representa la pendiente."
+        },
+        {
+          "id": "ARG",
+          "observar": [
+            "Justifica por qué (0, b) es el cruce con el eje y.",
+            "Explica cómo sabe si la recta sube o baja.",
+            "Comprueba que su segundo punto cumple la ecuación."
+          ],
+          "n1": "Defiende su gráfica con «así se ve».",
+          "n2": "Explica con sus palabras («sube porque es positiva»), con pocos términos matemáticos.",
+          "n3": "Valida con ejemplos: sustituye las coordenadas de sus puntos en la ecuación para comprobarlos.",
+          "n4": "Explica la estructura del argumento: como en el eje y vale x = 0 (hipótesis), y = m · 0 + b = b (conclusión).",
+          "n5": "Generaliza: explica para cualquier m y b cómo es la recta y distingue comprobar un punto de justificar para todos."
+        }
+      ]
     }
   ]
 }

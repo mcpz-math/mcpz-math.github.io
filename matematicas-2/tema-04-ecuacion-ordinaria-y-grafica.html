@@ -103,6 +103,86 @@
     <li data-step="4"><span><strong>Traza la recta</strong> que pasa por ambos puntos, extendiéndola en ambas direcciones.</span></li>
   </ol>
 
+  <p class="section-label">Actividad · Grafica en tu cuaderno</p>
+  <div class="prose">
+    <p>En tu hoja cuadriculada, para cada recta escribe m y b, marca el punto (0, b), usa la pendiente para encontrar un
+       segundo punto y traza la recta.</p>
+  </div>
+  <div class="exercise-grid">
+    <div class="exercise-card"><span class="enum">1</span><span class="eqs">y = 2x − 3</span></div>
+    <div class="exercise-card"><span class="enum">2</span><span class="eqs">y = −x + 4</span></div>
+    <div class="exercise-card"><span class="enum">3</span><span class="eqs">y = <span class="frac frac-inline"><span class="num">3</span><span class="den">4</span></span>x + 1</span></div>
+    <div class="exercise-card"><span class="enum">4</span><span class="eqs">y = −<span class="frac frac-inline"><span class="num">2</span><span class="den">5</span></span>x − 2</span></div>
+    <div class="exercise-card"><span class="enum">5</span><span class="eqs">y = <span class="frac frac-inline"><span class="num">1</span><span class="den">3</span></span>x + <span class="frac frac-inline"><span class="num">5</span><span class="den">2</span></span></span></div>
+    <div class="exercise-card"><span class="enum">6</span><span class="eqs">y = −3x − <span class="frac frac-inline"><span class="num">1</span><span class="den">2</span></span></span></div>
+  </div>
+
+  <p class="section-label" id="ejercicios-ordinaria">Ejercicios: ecuación ordinaria de la recta</p>
+  <div class="prose">
+    <p>Hay cuatro tipos de ejercicios: identificar m y b, encontrar los dos puntos para graficar, leer la ecuación de una
+       gráfica y calcular y para un valor de x. Cuando la respuesta sea una fracción, escribe el numerador arriba y el
+       denominador abajo; si es entero, deja vacío el cuadro de abajo.</p>
+    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>300</strong>. Al oprimir
+       <strong>Comprobar</strong> verás la gráfica y la solución paso a paso. Cuando termines, oprime
+       <strong>Otros 10 ejercicios</strong>.</p>
+  </div>
+  <div class="practice-grid" id="or-grid"></div>
+  <p class="practice-score" id="or-score"></p>
+  <div class="page-next">
+    <button type="button" class="pg-btn" id="or-new">Otros 10 ejercicios (volver a intentar)</button>
+  </div>
+
+  <p class="section-label no-caps" id="rubrica-ordinaria">Rúbrica · Ecuación ordinaria de la recta y su gráfica</p>
+  <details class="rubric rubric-matriz">
+    <summary>Ver rúbrica por competencias</summary>
+    <div class="table-scroll">
+      <table class="matriz">
+        <thead>
+          <tr>
+            <th>Criterio</th>
+            <th>Nivel 1<small>Insuficiente</small></th>
+            <th>Nivel 2<small>En desarrollo</small></th>
+            <th>Nivel 3<small>En desarrollo · mínimo indispensable</small></th>
+            <th>Nivel 4<small>Suficiente</small></th>
+            <th>Nivel 5<small>Satisfactorio</small></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="crit"><strong>Comunicación</strong><span class="sub">Expresión escrita y oral</span><span class="crit-desc">Transmite sus ideas utilizando vocabulario matemático y con una variedad de representaciones (escrito, oral, visual, electrónico, etc.).</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Escribe m y b con su signo, y las fracciones apiladas.</li><li>Nombra los puntos con sus coordenadas, como (0, b).</li><li>Rotula su gráfica: ejes, escala, puntos y la ecuación de la recta.</li></ul></div></td>
+            <td>Dibuja una recta sin decir de dónde salieron los puntos; no escribe m ni b.</td>
+            <td colspan="2">Escribe m y b, pero sin signo o sin nombrar los puntos; la gráfica tiene pocos rótulos.</td>
+            <td>Presenta m, b, los dos puntos y la gráfica rotulada con claridad; puede tener una omisión menor.</td>
+            <td>Explica con palabras, con la ecuación y con la gráfica qué significan la pendiente y la ordenada al origen, y lo comunica con claridad.</td>
+          </tr>
+          <tr>
+            <td class="crit"><strong>Representación geométrica</strong><span class="crit-desc">Distingue, decodifica, selecciona e intercambia entre diferentes representaciones de objetos matemáticos.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Ubica (0, b) en el eje y, también cuando b es fracción.</li><li>Usa la pendiente: corre el denominador y sube o baja el numerador.</li><li>Lee m y b en una gráfica dada.</li></ul></div></td>
+            <td>Marca puntos al azar o ubica b en el eje x.</td>
+            <td colspan="2">Grafica bien con pendiente entera y b entera, pero falla con fracciones o con pendiente negativa.</td>
+            <td>Grafica correctamente cualquier recta y = mx + b y escribe la ecuación de una recta a partir de su gráfica.</td>
+            <td>Integra las representaciones: predice cómo cambia la recta al cambiar m o b y lo comprueba con la gráfica.</td>
+          </tr>
+          <tr>
+            <td class="crit"><strong>Representación algebraica</strong><span class="crit-desc">Distingue, decodifica, selecciona e intercambia entre diferentes representaciones de objetos matemáticos.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Identifica m y b en la ecuación con su signo.</li><li>Sustituye un valor de x y opera con fracciones.</li><li>Escribe la ecuación a partir de m y b.</li></ul></div></td>
+            <td>Confunde m con b o no reconoce la forma y = mx + b.</td>
+            <td colspan="2">Identifica m y b en casos sencillos, pero falla con signos o al sumar fracciones al calcular y.</td>
+            <td>Identifica m y b, calcula y para cualquier x y escribe la ecuación sin errores.</td>
+            <td>Dota de significado: explica por qué el punto (0, b) siempre está en la recta y qué representa la pendiente.</td>
+          </tr>
+          <tr>
+            <td class="crit"><strong>Argumentación</strong><span class="sub">Pensamiento y razonamiento matemático</span><span class="crit-desc">Seguir y elaborar cadenas de argumentos.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Justifica por qué (0, b) es el cruce con el eje y.</li><li>Explica cómo sabe si la recta sube o baja.</li><li>Comprueba que su segundo punto cumple la ecuación.</li></ul></div></td>
+            <td>Defiende su gráfica con «así se ve».</td>
+            <td>Explica con sus palabras («sube porque es positiva»), con pocos términos matemáticos.</td>
+            <td>Valida con ejemplos: sustituye las coordenadas de sus puntos en la ecuación para comprobarlos.</td>
+            <td>Explica la estructura del argumento: como en el eje y vale x = 0 (hipótesis), y = m · 0 + b = b (conclusión).</td>
+            <td>Generaliza: explica para cualquier m y b cómo es la recta y distingue comprobar un punto de justificar para todos.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="rubric-note"><strong>Nivel 0 · No hay elementos:</strong> no existen evidencias suficientes para evaluar (no se presentó o asistió a menos del 20% del curso).</p>
+  </details>
+
   <div class="page-next">
     <span class="lbl">Siguiente subtema</span>
     <a href="tema-04-ecuacion-general-de-la-recta.html">Ecuación general de la recta →</a>
@@ -477,6 +557,102 @@
     });
 
     updateAll(null);
+  })();
+  </script>
+
+  <script src="../assets/grafica-funcion.js?v=20261218"></script>
+  <script src="../assets/practica-tarjetas.js?v=20261129"></script>
+  <script src="../assets/practica-funciones4.js?v=20261218"></script>
+  <script>
+  (function () {
+    var M = '−', num = P4.num, fr = GF.frac, q = GF.q, calc = P4.calc, gcd = GF.gcd;
+    function lcm(a, b) { return a * b / gcd(a, b); }
+    function mTxt(e) { return e.run === 1 ? (e.rise === 1 ? '' : e.rise === -1 ? M : num(e.rise)) : (e.rise < 0 ? M : '') + fr(Math.abs(e.rise), e.run); }
+    function bTxt(e) { return e.bn === 0 ? '' : (e.bn > 0 ? ' + ' : ' ' + M + ' ') + (e.bd === 1 ? Math.abs(e.bn) : fr(Math.abs(e.bn), e.bd)); }
+    function ecu(e) { return 'y = ' + mTxt(e) + 'x' + bTxt(e); }
+    function mVal(e) { return e.rise / e.run; }
+    function bVal(e) { return e.bn / e.bd; }
+    function graf(e, marcas) {
+      var m = mVal(e), b = bVal(e);
+      return GF.dibujo({ v: [-7, 7, -7, 7], uy: 20, f: [{ f: function (x) { return m * x + b; } }], puntos: marcas === false ? [] : [[0, b], [e.run, b + e.rise]], nombre: 'Gráfica de la recta' });
+    }
+    function sube(e) { return 'Corre ' + e.run + ' a la derecha y ' + (e.rise > 0 ? 'sube ' : 'baja ') + Math.abs(e.rise); }
+    // pendiente sube/corre ya simplificada; ordenada bn/bd
+    function crea(bFrac, tope) {
+      return function (i, R) {
+        var run = R.entre(1, 5), rise = R.noCero(-6, 6), g = gcd(rise, run); rise /= g; run /= g;
+        var bd = bFrac && i % 3 === 2 ? R.de([2, 3, 4]) : 1, bn = bd === 1 ? R.entre(-6, 6) : R.noCero(-9, 9);
+        if (bd > 1 && gcd(bn, bd) !== 1) return null;
+        if (tope && (Math.abs(bn / bd + rise) > 6.5 || Math.abs(bn / bd) > 6.5)) return null;
+        return { rise: rise, run: run, bn: bn, bd: bd };
+      };
+    }
+    var BANK = P4.banco(2041, [
+      ['identifica', 75, crea(true, false)],
+      ['puntos', 75, crea(true, true)],
+      ['lee', 75, crea(false, true)],
+      ['evalua', 75, function (i, R) { var e = crea(true, false)(i, R); if (!e) return null; e.x = R.noCero(-6, 6); return e; }]
+    ]);
+
+    var CARD = {
+      identifica: function (e, n) {
+        return {
+          head: ecu(e) + '. Escribe la pendiente m y la ordenada al origen b.',
+          body: P4.fila('m =', P4.cajaFrac('m', 'Pendiente, ejercicio ' + n)) + P4.fila('b =', P4.cajaFrac('b', 'Ordenada al origen, ejercicio ' + n)),
+          check: function (ctx) {
+            var m = P4.leeFrac(ctx, 'm'), b = P4.leeFrac(ctx, 'b'); if (P4.falta([m, b])) return P4.FALTA;
+            return P4.califica([[P4.igual(m, mVal(e)), 'Pendiente', 'es el número que multiplica a x (con su signo).'], [P4.igual(b, bVal(e)), 'Ordenada al origen', 'es el número que se suma o se resta (con su signo); si no aparece, b = 0.']]);
+          },
+          sol: graf(e) + calc(['Comparamos con y = mx + b', 'm = ' + q(e.rise, e.run) + '   (el número que multiplica a x)', 'b = ' + q(e.bn, e.bd) + '   (el número que se suma)',
+            'Cruza el eje y en (0, ' + q(e.bn, e.bd) + ')', sube(e) + ' para el segundo punto'])
+        };
+      },
+      puntos: function (e, n) {
+        var y2n = e.bn + e.rise * e.bd, L = ['Cruce con el eje y: (0, ' + q(e.bn, e.bd) + ')', 'm = ' + q(e.rise, e.run) + ': ' + sube(e).toLowerCase(), 'x = 0 + ' + e.run, 'x = ' + e.run,
+          'y = ' + q(e.bn, e.bd) + (e.rise > 0 ? ' + ' : ' ' + M + ' ') + Math.abs(e.rise)];
+        if (e.bd > 1) L.push('y = ' + q(e.bn, e.bd) + (e.rise > 0 ? ' + ' : ' ' + M + ' ') + fr(Math.abs(e.rise) * e.bd, e.bd));
+        L.push('y = ' + q(y2n, e.bd), 'Segundo punto: (' + e.run + ', ' + q(y2n, e.bd) + ')');
+        return {
+          head: ecu(e) + '. ¿En qué punto cruza el eje y? Usa la pendiente para encontrar el segundo punto (avanzando hacia la derecha).',
+          body: P4.fila('Cruce: (0,', P4.cajaFrac('b', 'Ordenada del cruce, ejercicio ' + n) + '<span class="eq">)</span>') +
+                P4.fila('Segundo punto: (', P4.caja('x', 'Abscisa del segundo punto, ejercicio ' + n, '4rem') + '<span class="eq">,</span>' + P4.cajaFrac('y', 'Ordenada del segundo punto, ejercicio ' + n) + '<span class="eq">)</span>'),
+          check: function (ctx) {
+            var b = P4.leeFrac(ctx, 'b'), x = P4.leeNum(ctx, 'x'), y = P4.leeFrac(ctx, 'y'); if (P4.falta([b, x, y])) return P4.FALTA;
+            return P4.califica([[P4.igual(b, bVal(e)), 'Cruce con el eje y', 'es el punto (0, b).'], [x === e.run, 'Abscisa del segundo punto', 'corre a la derecha lo que dice el denominador de m.'],
+              [P4.igual(y, y2n / e.bd), 'Ordenada del segundo punto', 'a b súmale lo que sube (o réstale lo que baja) el numerador de m.']]);
+          },
+          sol: graf(e) + calc(L)
+        };
+      },
+      lee: function (e, n) {
+        var y2 = e.bn + e.rise;
+        return {
+          head: 'Escribe la ecuación ordinaria de esta recta (los puntos marcados tienen coordenadas enteras).' + graf(e),
+          body: P4.fila('y =', P4.cajaFrac('m', 'Pendiente, ejercicio ' + n) + '<span class="eq">x +</span>' + P4.caja('b', 'Ordenada al origen, ejercicio ' + n, '4rem')),
+          check: function (ctx) {
+            var m = P4.leeFrac(ctx, 'm'), b = P4.leeNum(ctx, 'b'); if (P4.falta([m, b])) return P4.FALTA;
+            return P4.califica([[P4.igual(m, mVal(e)), 'Pendiente', 'cuenta cuánto sube (o baja) y cuánto corre entre los dos puntos.'], [b === e.bn, 'Ordenada al origen', 'mira dónde cruza la recta el eje y (si es negativa, escribe el signo).']]);
+          },
+          sol: calc(['Cruza el eje y en (0, ' + num(e.bn) + '): b = ' + num(e.bn), 'De (0, ' + num(e.bn) + ') a (' + e.run + ', ' + num(y2) + '): corre ' + e.run + ' y ' + (e.rise > 0 ? 'sube ' : 'baja ') + Math.abs(e.rise),
+            'm = ' + fr(num(e.rise), e.run), e.run === 1 ? 'm = ' + num(e.rise) : null, '<strong>' + ecu(e) + '</strong>'].filter(Boolean))
+        };
+      },
+      evalua: function (e, n) {
+        var p1 = e.rise * e.x, d1 = e.run, g = gcd(p1, d1); p1 /= g; d1 /= g;
+        var Lc = lcm(d1, e.bd), tot = p1 * (Lc / d1) + e.bn * (Lc / e.bd);
+        var L = ['y = ' + mTxt(e) + '(' + num(e.x) + ')' + bTxt(e), 'y = ' + q(p1, d1) + bTxt(e)];
+        if (e.bn !== 0 && Lc > 1) L.push('y = ' + fr(num(p1 * Lc / d1), Lc) + (e.bn > 0 ? ' + ' : ' ' + M + ' ') + fr(Math.abs(e.bn) * Lc / e.bd, Lc), 'y = ' + fr(num(tot), Lc));
+        if (e.bn !== 0) L.push('y = ' + q(tot, Lc));
+        var G = GF.dibujo({ v: [-7, 7, -9, 9], uy: 16, f: [{ f: function (x) { return mVal(e) * x + bVal(e); } }], puntos: Math.abs(tot / Lc) <= 9 ? [[e.x, tot / Lc]] : [], nombre: 'Gráfica de la recta con el punto' });
+        return {
+          head: ecu(e) + '. Calcula el valor de y cuando x = ' + num(e.x) + '.',
+          body: P4.fila('y =', P4.cajaFrac('y', 'Valor de y, ejercicio ' + n)),
+          check: function (ctx) { var y = P4.leeFrac(ctx, 'y'); if (y === null) return P4.FALTA; return P4.califica([[P4.igual(y, tot / Lc), 'Valor de y', 'sustituye x = ' + num(e.x) + ', multiplica y después suma b.']]); },
+          sol: G + calc(L)
+        };
+      }
+    };
+    Practica.setup({ id: 'or', bank: BANK, anchor: 'ejercicios-ordinaria', card: function (e, n) { return CARD[e.tipo](e, n); } });
   })();
   </script>
 
