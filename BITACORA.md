@@ -2535,3 +2535,18 @@ Registro de lo que vamos haciendo, en orden cronológico.
 - Matemáticas 3 · Inecuaciones: nueva práctica con revisión automática (10 al azar de un banco de 300,
   `assets/practica-inecuaciones.js`): el alumno escribe el extremo y elige el intervalo; al comprobar
   se ve la solución en la recta numérica y el procedimiento paso a paso con comprobación.
+
+## 2026-12-18 (Matemáticas 4: temas 10 a 14)
+- Nuevos temas en el temario de Matemáticas 4, cada uno con explicación, ejemplos (un cálculo por
+  renglón), gráficas, actividades para el cuaderno, práctica con revisión automática (10 al azar de un
+  banco de 300; la gráfica aparece al oprimir Comprobar) y rúbrica con la matriz de niveles:
+  - 10 · Operaciones con funciones (suma, resta, producto, cociente y su dominio).
+  - 11 · Composición de funciones.
+  - 12 · Funciones trigonométricas (radianes, seno, coseno y tangente, amplitud y periodo, con deslizadores).
+  - 13 · Función exponencial (crecimiento y decaimiento, ecuaciones con la misma base, con deslizadores).
+  - 14 · Función logarítmica (definición, propiedades, ecuaciones y gráfica con traslaciones).
+- Límites y Continuidad pasan a ser los temas 15 y 16 (siguen en «Próximamente»).
+- Archivos de apoyo nuevos: `assets/grafica-funcion.js` (gráficas de funciones, con ejes en múltiplos
+  de π) y `assets/practica-funciones4.js` (herramientas comunes para las prácticas de Matemáticas 4).
+- Rúbricas nuevas en `materiales-fuente/rubricas-por-actividad.json` (m4operaciones, m4composicion,
+  m4trigonometricas, m4exponencial, m4logaritmica); también se actualizó la guía en Word en `IEMS`.

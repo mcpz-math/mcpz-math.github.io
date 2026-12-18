@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Función logarítmica — Matemáticas 4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Karla:wght@400;700&family=IBM+Plex+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+  <nav class="site-nav">
+    <a class="brand" href="../index.html"><span class="mark"></span> DTI. Maria del Carmen Pérez Zarate</a>
+    <a class="back" href="index.html">← Temario</a>
+  </nav>
+
+  <div class="course-header">
+    <div class="k">Matemáticas 4 · Tema 14</div>
+    <h1>Función logarítmica</h1>
+  </div>
+
+  <div class="callout">
+    <div class="k">Objetivo</div>
+    <p>Entender el <strong>logaritmo</strong> como el exponente al que hay que elevar la base, pasar de la forma
+       logarítmica a la exponencial, usar sus propiedades y graficar f(x) = log<sub>b</sub>(x − h) + k con su dominio,
+       rango y asíntota. Antes repasa la <a href="tema-13-funcion-exponencial.html">función exponencial</a>.</p>
+  </div>
+
+  <p class="section-label">Para empezar</p>
+  <div class="prose">
+    <p>Las 100 bacterias del tema anterior se duplican cada hora. ¿En cuántas horas habrá 3200? Hay que resolver
+       100 · 2ˣ = 3200, es decir 2ˣ = 32. La pregunta es: <strong>¿a qué exponente hay que elevar el 2 para que dé 32?</strong>
+       La respuesta (5) es un <strong>logaritmo</strong>: log<sub>2</sub> 32 = 5.</p>
+  </div>
+
+  <p class="section-label">Definición</p>
+  <div class="example-box">
+    <span class="eq">log<sub>b</sub> x = y  &nbsp;significa&nbsp;  bʸ = x</span>
+    <ul class="def-list" style="margin-top:1rem;">
+      <li>Se lee «logaritmo base b de x». El logaritmo <strong>es un exponente</strong>.</li>
+      <li>La base b es positiva y distinta de 1, y <strong>x tiene que ser positivo</strong> (no existe el logaritmo de 0 ni de negativos).</li>
+      <li>Si no se escribe la base, es 10: log 1000 = 3 porque 10³ = 1000. El <strong>logaritmo natural</strong> ln x tiene base e ≈ 2.718.</li>
+      <li>La función logarítmica es la <strong>inversa</strong> de la exponencial: deshace lo que hace bˣ.</li>
+    </ul>
+  </div>
+
+  <div class="example-box">
+    <h2>Ejemplo 1 · Calcular logaritmos</h2>
+    <p><span class="calc"><span>log<sub>2</sub> 8 = ?</span><span>2<sup>?</sup> = 8</span><span>2³ = 8</span><span>log<sub>2</sub> 8 = 3</span></span></p>
+    <p><span class="calc"><span>log<sub>3</sub> <span class="frac frac-inline"><span class="num">1</span><span class="den">9</span></span> = ?</span><span>3<sup>?</sup> = <span class="frac frac-inline"><span class="num">1</span><span class="den">9</span></span></span><span>3⁻² = <span class="frac frac-inline"><span class="num">1</span><span class="den">9</span></span></span><span>log<sub>3</sub> <span class="frac frac-inline"><span class="num">1</span><span class="den">9</span></span> = −2</span></span></p>
+  </div>
+  <div class="example-box">
+    <h2>Ejemplo 2 · De forma logarítmica a exponencial: log<sub>4</sub> x = 3</h2>
+    <p><span class="calc"><span>log<sub>4</sub> x = 3</span><span>x = 4³</span><span>x = 64</span></span></p>
+  </div>
+
+  <p class="section-label">Propiedades</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Propiedad</th><th>Se escribe</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Logaritmo de 1</strong></td><td>log<sub>b</sub> 1 = 0</td><td>log<sub>5</sub> 1 = 0</td></tr>
+        <tr><td><strong>Logaritmo de la base</strong></td><td>log<sub>b</sub> b = 1</td><td>log<sub>7</sub> 7 = 1</td></tr>
+        <tr><td><strong>Producto</strong></td><td>log<sub>b</sub>(M · N) = log<sub>b</sub> M + log<sub>b</sub> N</td><td>log<sub>2</sub> 4 + log<sub>2</sub> 8 = log<sub>2</sub> 32 = 5</td></tr>
+        <tr><td><strong>Cociente</strong></td><td>log<sub>b</sub>(<span class="frac frac-inline"><span class="num">M</span><span class="den">N</span></span>) = log<sub>b</sub> M − log<sub>b</sub> N</td><td>log<sub>3</sub> 54 − log<sub>3</sub> 2 = log<sub>3</sub> 27 = 3</td></tr>
+        <tr><td><strong>Potencia</strong></td><td>log<sub>b</sub>(Mⁿ) = n · log<sub>b</sub> M</td><td>log<sub>2</sub>(8⁵) = 5 · 3 = 15</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="example-box">
+    <h2>Ejemplo 3 · Usar las propiedades: log<sub>6</sub> 4 + log<sub>6</sub> 9</h2>
+    <p><span class="calc"><span>log<sub>6</sub> 4 + log<sub>6</sub> 9 = log<sub>6</sub>(4 · 9)</span><span>log<sub>6</sub> 4 + log<sub>6</sub> 9 = log<sub>6</sub> 36</span><span>log<sub>6</sub> 4 + log<sub>6</sub> 9 = 2</span></span></p>
+    <p>Solos, log<sub>6</sub> 4 y log<sub>6</sub> 9 no son enteros, pero juntos sí.</p>
+  </div>
+
+  <p class="section-label">La gráfica</p>
+  <div class="example-box" style="text-align:center;">
+    <div id="fig-inv"></div>
+    <p>La gráfica de log<sub>2</sub> x es la de 2ˣ reflejada en la recta y = x (se intercambian x y y).</p>
+  </div>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th></th><th>f(x) = log<sub>b</sub> x</th><th>f(x) = log<sub>b</sub>(x − h) + k</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Dominio</strong></td><td>(0, ∞)</td><td>(h, ∞)</td></tr>
+        <tr><td><strong>Rango</strong></td><td>(−∞, ∞)</td><td>(−∞, ∞)</td></tr>
+        <tr><td><strong>Asíntota vertical</strong></td><td>x = 0</td><td>x = h</td></tr>
+        <tr><td><strong>Punto que siempre pasa</strong></td><td>(1, 0)</td><td>(h + 1, k)</td></tr>
+        <tr><td><strong>¿Crece o decrece?</strong></td><td colspan="2">crece si b &gt; 1, decrece si 0 &lt; b &lt; 1</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="example-box">
+    <h2>Ejemplo 4 · f(x) = log<sub>2</sub>(x − 1) + 3</h2>
+    <p><span class="calc"><span>Asíntota: x − 1 = 0</span><span>x = 1</span><span>Dom = (1, ∞)</span><span>Punto: x − 1 = 1, o sea x = 2</span><span>f(2) = log<sub>2</sub>(1) + 3</span><span>f(2) = 0 + 3</span><span>f(2) = 3: pasa por (2, 3)</span><span>Otro punto: x − 1 = 4, o sea x = 5</span><span>f(5) = log<sub>2</sub> 4 + 3</span><span>f(5) = 2 + 3</span><span>f(5) = 5: pasa por (5, 5)</span><span>Ran = (−∞, ∞)</span></span></p>
+    <div id="fig-ej4"></div>
+  </div>
+
+  <div class="example-box">
+    <h2>Ejemplo 5 · ¿En cuántas horas habrá 3200 bacterias?</h2>
+    <p><span class="calc"><span>100 · 2ˣ = 3200</span><span>2ˣ = <span class="frac frac-inline"><span class="num">3200</span><span class="den">100</span></span></span><span>2ˣ = 32</span><span>x = log<sub>2</sub> 32</span><span>x = 5</span><span>En 5 horas.</span></span></p>
+    <p>Si el resultado no es exacto se usa la calculadora con el <strong>cambio de base</strong>:
+       log<sub>b</sub> x = <span class="frac frac-inline"><span class="num">log x</span><span class="den">log b</span></span>. Por ejemplo, 2ˣ = 50 da
+       x = <span class="frac frac-inline"><span class="num">log 50</span><span class="den">log 2</span></span> ≈ 5.64 horas.</p>
+  </div>
+
+  <p class="section-label">Actividad 1 · Calcula y convierte</p>
+  <div class="exercise-grid">
+    <div class="exercise-card"><span class="enum">1</span><span class="eqs">log<sub>5</sub> 125</span></div>
+    <div class="exercise-card"><span class="enum">2</span><span class="eqs">log<sub>2</sub> <span class="frac frac-inline"><span class="num">1</span><span class="den">16</span></span></span></div>
+    <div class="exercise-card"><span class="enum">3</span><span class="eqs">log 0.01</span></div>
+    <div class="exercise-card"><span class="enum">4</span><span class="eqs">log<sub>3</sub> x = 4</span></div>
+    <div class="exercise-card"><span class="enum">5</span><span class="eqs">log<sub>2</sub> 24 − log<sub>2</sub> 3</span></div>
+    <div class="exercise-card"><span class="enum">6</span><span class="eqs">log<sub>10</sub> 25 + log<sub>10</sub> 4</span></div>
+  </div>
+
+  <p class="section-label">Actividad 2 · Grafica</p>
+  <div class="prose">
+    <p>Para cada función escribe su asíntota, su dominio, su rango y dos puntos, y haz su gráfica en tu hoja cuadriculada.</p>
+  </div>
+  <div class="exercise-grid">
+    <div class="exercise-card"><span class="enum">1</span><span class="eqs">f(x) = log<sub>3</sub> x</span></div>
+    <div class="exercise-card"><span class="enum">2</span><span class="eqs">f(x) = log<sub>2</sub>(x + 3)</span></div>
+    <div class="exercise-card"><span class="enum">3</span><span class="eqs">f(x) = log<sub>2</sub> x − 2</span></div>
+    <div class="exercise-card"><span class="enum">4</span><span class="eqs">f(x) = log<sub><span class="frac frac-inline"><span class="num">1</span><span class="den">2</span></span></sub> x</span></div>
+  </div>
+
+  <p class="section-label" id="ejercicios-log">Ejercicios: función logarítmica</p>
+  <div class="prose">
+    <p>Cuando la respuesta sea una fracción, escribe el numerador arriba y el denominador abajo; si es entero, deja
+       vacío el cuadro de abajo.</p>
+    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>300</strong>. Al oprimir
+       <strong>Comprobar</strong> verás la solución paso a paso (en las gráficas, con la gráfica). Cuando termines,
+       oprime <strong>Otros 10 ejercicios</strong>.</p>
+  </div>
+  <div class="practice-grid" id="lg-grid"></div>
+  <p class="practice-score" id="lg-score"></p>
+  <div class="page-next">
+    <button type="button" class="pg-btn" id="lg-new">Otros 10 ejercicios (volver a intentar)</button>
+  </div>
+
+  <p class="section-label no-caps" id="rubrica-logaritmica">Rúbrica · Función logarítmica</p>
+  <details class="rubric rubric-matriz">
+    <summary>Ver rúbrica por competencias</summary>
+    <div class="table-scroll">
+      <table class="matriz">
+        <thead>
+          <tr>
+            <th>Criterio</th>
+            <th>Nivel 1<small>Insuficiente</small></th>
+            <th>Nivel 2<small>En desarrollo</small></th>
+            <th>Nivel 3<small>En desarrollo · mínimo indispensable</small></th>
+            <th>Nivel 4<small>Suficiente</small></th>
+            <th>Nivel 5<small>Satisfactorio</small></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="crit"><strong>Comunicación</strong><span class="sub">Expresión escrita y oral</span><span class="crit-desc">Transmite sus ideas utilizando vocabulario matemático y con una variedad de representaciones (escrito, oral, visual, electrónico, etc.).</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Escribe la base como subíndice y lee correctamente «logaritmo base b de x».</li><li>Escribe la equivalencia log_b x = y ⇔ bʸ = x en cada ejercicio.</li><li>Rotula su gráfica: ejes, escala, asíntota vertical y puntos.</li></ul></div></td>
+            <td>Escribe logaritmos sin base o mezcla la notación; la gráfica no tiene rótulos.</td>
+            <td colspan="2">Usa la notación, pero no escribe la equivalencia con la forma exponencial o la gráfica está incompleta.</td>
+            <td>Presenta cálculos, propiedades usadas y gráfica con notación y rótulos correctos; puede tener una omisión menor.</td>
+            <td>Explica el logaritmo por diferentes medios (como exponente, como inversa de la exponencial, en la gráfica) y lo comunica con claridad.</td>
+          </tr>
+          <tr>
+            <td class="crit"><strong>Representación geométrica</strong><span class="crit-desc">Distingue, decodifica, selecciona e intercambia entre diferentes representaciones de objetos matemáticos.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Traza la asíntota vertical antes de la curva.</li><li>Ubica el punto donde lo de adentro vale 1 y otro punto.</li><li>Relaciona la gráfica de log_b x con la de bˣ (reflejo en y = x).</li></ul></div></td>
+            <td>Dibuja una curva que cruza la asíntota o pasa por el origen.</td>
+            <td colspan="2">Grafica log_b x, pero falla al trasladar con h o k.</td>
+            <td>Grafica correctamente log_b(x − h) + k e interpreta asíntota, dominio y rango.</td>
+            <td>Integra las representaciones: obtiene la gráfica del logaritmo reflejando la exponencial y escribe la función a partir de una gráfica.</td>
+          </tr>
+          <tr>
+            <td class="crit"><strong>Representación algebraica</strong><span class="crit-desc">Distingue, decodifica, selecciona e intercambia entre diferentes representaciones de objetos matemáticos.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Pasa de la forma logarítmica a la exponencial y al revés.</li><li>Usa las propiedades del producto, del cociente y de la potencia.</li><li>Resuelve log_b(x − h) = c despejando x.</li></ul></div></td>
+            <td>No relaciona el logaritmo con un exponente; opera la base y el número.</td>
+            <td colspan="2">Calcula logaritmos enteros sencillos, pero falla con fracciones, exponentes negativos o al usar las propiedades.</td>
+            <td>Calcula logaritmos (también fraccionarios), resuelve ecuaciones y usa las propiedades sin errores.</td>
+            <td>Dota de significado: explica cada propiedad a partir de las leyes de los exponentes.</td>
+          </tr>
+          <tr>
+            <td class="crit"><strong>Argumentación</strong><span class="sub">Pensamiento y razonamiento matemático</span><span class="crit-desc">Seguir y elaborar cadenas de argumentos.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Justifica por qué no existe el logaritmo de 0 ni de un negativo.</li><li>Explica por qué log_b 1 = 0 y log_b b = 1.</li><li>Explica por qué la asíntota de log_b(x − h) está en x = h.</li></ul></div></td>
+            <td>Defiende su respuesta con «así lo da la calculadora».</td>
+            <td>Explica con sus palabras («no se puede sacar log de negativos»), con pocos términos matemáticos.</td>
+            <td>Valida con ejemplos: comprueba elevando la base al resultado que obtuvo.</td>
+            <td>Explica la estructura del argumento: como bʸ siempre es positivo (hipótesis), log_b x sólo existe para x positivo (conclusión).</td>
+            <td>Generaliza: justifica las propiedades para cualquier base y distingue comprobar con números de demostrar para todos.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="rubric-note"><strong>Nivel 0 · No hay elementos:</strong> no existen evidencias suficientes para evaluar (no se presentó o asistió a menos del 20% del curso).</p>
+  </details>
+
+  <footer class="site-footer">
+    DTI. Maria del Carmen Pérez Zarate · Matemáticas · IEMS
+  </footer>
+
+  <script src="../assets/grafica-funcion.js?v=20261218"></script>
+  <script src="../assets/practica-tarjetas.js?v=20261129"></script>
+  <script src="../assets/practica-funciones4.js?v=20261218"></script>
+  <script>
+  (function () {
+    var M = '−', num = P4.num, fr = GF.frac, q = GF.q, calc = P4.calc, sup = Practica.h.sup, VERDE = '#2f6f4f', GRIS = '#9aa594';
+    function ex(k) { return k < 0 ? '⁻' + sup(-k) : sup(k); }
+    function lg(b, x) { return Math.log(x) / Math.log(b); }
+    function L(b) { return 'log<sub>' + b + '</sub>'; }
+    document.getElementById('fig-inv').innerHTML = GF.dibujo({ v: [-4, 8, -4, 8], ux: 22, uy: 22, f: [{ f: function (x) { return Math.pow(2, x); }, color: VERDE, ancho: 2 }, { f: function (x) { return x; }, color: GRIS, ancho: 1.4, rayas: true }, { f: function (x) { return lg(2, x); } }],
+      av: [0], puntos: [[1, 0], [2, 1], [4, 2]], leyenda: [[VERDE, 'y = 2ˣ'], [GRIS, 'y = x'], ['#14301f', 'y = log₂ x']], nombre: 'Gráficas de 2 a la x y de logaritmo base 2' });
+    document.getElementById('fig-ej4').innerHTML = GF.dibujo({ v: [-1, 9, -2, 7], f: [{ f: function (x) { return lg(2, x - 1) + 3; } }], av: [1], puntos: [[2, 3], [5, 5]], nombre: 'Gráfica del Ejemplo 4' });
+
+    // ---- banco de 300 (siempre el mismo) ----
+    var BS = [2, 3, 4, 5, 10, 2, 3];
+    function lim(b) { return b === 2 ? 7 : b === 3 ? 5 : b === 4 ? 4 : 3; }
+    var BANK = P4.banco(1414, [
+      // log_b N con b = cᵐ y N = cᵏ: el resultado es k ÷ m (los primeros, con m = 1, dan enteros)
+      ['calcula', 75, function (i, R) {
+        var c = R.de([2, 3, 5, 10, 2, 3]), m = i < 45 ? 1 : R.de([2, 3, 2]), k = R.entre(-9, 9);
+        if (c === 10 && m > 1) return null;
+        var b = Math.pow(c, m), N = Math.pow(c, Math.abs(k));
+        if (b > 125 || N > 1000 || (m > 1 && k % m === 0 && i % 4)) return null;
+        return { c: c, m: m, k: k };
+      }],
+      ['despeja', 75, function (i, R) { var b = R.de(BS), p = R.entre(-3, lim(b)); if (Math.pow(b, Math.abs(p)) > 10000) return null; return { b: b, p: p, h: i % 2 ? R.entre(-6, 6) : 0 }; }],
+      ['propiedad', 75, function (i, R) {
+        var b = R.de([2, 3, 2, 3, 5, 6, 10]), cual = i % 3;
+        if (cual === 0) { var m = R.entre(2, 30), r = R.entre(1, 5), N = Math.pow(b, r); if (N % m || m === N || m === 1 || N / m === 1) return null; return { b: b, cual: 0, m: m, n: N / m, r: r }; }
+        if (cual === 1) { var r2 = R.entre(1, 4), d = R.entre(2, 12), N2 = Math.pow(b, r2) * d; if (Math.pow(b, r2) === d || N2 > 2000) return null; return { b: b, cual: 1, m: N2, n: d, r: r2 }; }
+        var k = R.entre(1, 3), e = R.entre(2, 6); return { b: b, cual: 2, k: k, e: e, r: k * e };
+      }],
+      ['grafica', 75, function (i, R) { return { b: R.de([2, 3, 2, 10]), h: R.entre(-5, 5), k: R.entre(-4, 4) }; }]
+    ]);
+
+    function potTxt(b, p) { return p >= 0 ? num(Math.pow(b, p)) : fr(1, Math.pow(b, -p)); }
+    var CARD = {
+      calcula: function (e, n) {
+        var b = Math.pow(e.c, e.m), arg = potTxt(e.c, e.k), r = e.k / e.m, Lc = [L(b) + ' ' + arg + ' = ?', b + '<sup>?</sup> = ' + arg];
+        if (e.m === 1) {
+          if (e.k < -1) Lc.push(b + '<sup>?</sup> = ' + fr(1, b + ex(-e.k)));
+          Lc.push(b + ex(e.k) + ' = ' + arg + (e.k === 0 ? '   (todo número elevado a 0 es 1)' : ''));
+        } else {
+          Lc.push(P4.H('Escribimos ' + b + ' y ' + arg + ' como potencias de ' + e.c + ':'));
+          Lc.push('(' + e.c + ex(e.m) + ')<sup>?</sup> = ' + e.c + ex(e.k));
+          Lc.push(e.c + '<sup>' + e.m + ' · ?</sup> = ' + e.c + ex(e.k));
+          Lc.push(e.m + ' · ? = ' + num(e.k));
+          Lc.push('? = ' + fr(num(e.k), e.m));
+          if (GF.gcd(e.k, e.m) !== 1) Lc.push('? = ' + q(e.k, e.m));
+        }
+        Lc.push('<strong>' + L(b) + ' ' + arg + ' = ' + q(e.k, e.m) + '</strong>');
+        return {
+          head: 'Calcula ' + L(b) + ' ' + arg + '.',
+          body: P4.fila(L(b) + ' ' + arg + ' =', P4.cajaFrac('r', 'Resultado, ejercicio ' + n)),
+          check: function (ctx) { var v = P4.leeFrac(ctx, 'r'); if (v === null) return P4.FALTA; return P4.califica([[P4.igual(v, r), 'Resultado', 'pregúntate a qué exponente hay que elevar ' + b + ' para obtener ' + arg.replace(/<[^>]+>/g, ' ') + '.']]); },
+          sol: calc(Lc)
+        };
+      },
+      despeja: function (e, n) {
+        var v = Math.pow(e.b, e.p), arg = e.h ? 'x ' + (e.h > 0 ? M + ' ' : '+ ') + Math.abs(e.h) : 'x', res = v + e.h;
+        var Ld = [L(e.b) + (e.h ? '(' + arg + ')' : ' x') + ' = ' + num(e.p), P4.H('Pasamos a la forma exponencial:'), arg + ' = ' + e.b + ex(e.p), arg + ' = ' + potTxt(e.b, e.p)];
+        if (e.h) {
+          var D = Math.pow(e.b, -e.p), sg = e.h > 0 ? ' + ' : ' ' + M + ' ';
+          Ld.push('x = ' + potTxt(e.b, e.p) + sg + Math.abs(e.h));
+          if (e.p < 0) Ld.push('x = ' + fr(1, D) + sg + fr(Math.abs(e.h) * D, D));
+          Ld.push('x = ' + (e.p >= 0 ? num(res) : q(1 + e.h * D, D)));
+        }
+        return {
+          head: 'Resuelve ' + L(e.b) + (e.h ? '(' + arg + ')' : ' x') + ' = ' + num(e.p) + '.',
+          body: P4.fila('x =', P4.cajaFrac('x', 'Valor de x, ejercicio ' + n)),
+          check: function (ctx) { var x = P4.leeFrac(ctx, 'x'); if (x === null) return P4.FALTA; return P4.califica([[P4.igual(x, res), 'Valor de x', 'log<sub>b</sub> A = c significa A = b<sup>c</sup>.']]); },
+          sol: calc(Ld)
+        };
+      },
+      propiedad: function (e, n) {
+        var txt, Lp;
+        if (e.cual === 0) {
+          txt = L(e.b) + ' ' + e.m + ' + ' + L(e.b) + ' ' + e.n;
+          Lp = [txt + ' = ' + L(e.b) + '(' + e.m + ' · ' + e.n + ')   (propiedad del producto)', txt + ' = ' + L(e.b) + ' ' + (e.m * e.n), txt + ' = ' + e.r + '   (porque ' + e.b + ex(e.r) + ' = ' + (e.m * e.n) + ')'];
+        } else if (e.cual === 1) {
+          txt = L(e.b) + ' ' + e.m + ' ' + M + ' ' + L(e.b) + ' ' + e.n;
+          Lp = [txt + ' = ' + L(e.b) + '(' + fr(e.m, e.n) + ')   (propiedad del cociente)', txt + ' = ' + L(e.b) + ' ' + (e.m / e.n), txt + ' = ' + e.r + '   (porque ' + e.b + ex(e.r) + ' = ' + (e.m / e.n) + ')'];
+        } else {
+          var base = Math.pow(e.b, e.k);
+          txt = L(e.b) + '(' + base + ex(e.e) + ')';
+          Lp = [txt + ' = ' + e.e + ' · ' + L(e.b) + ' ' + base + '   (propiedad de la potencia)', txt + ' = ' + e.e + ' · ' + e.k + '   (porque ' + e.b + ex(e.k) + ' = ' + base + ')', txt + ' = ' + e.r];
+        }
+        return {
+          head: 'Calcula ' + txt + ' usando las propiedades de los logaritmos.',
+          body: P4.fila(txt + ' =', P4.caja('r', 'Resultado, ejercicio ' + n, '5rem')),
+          check: function (ctx) { var v = P4.leeNum(ctx, 'r'); if (v === null) return P4.FALTA; return P4.califica([[v === e.r, 'Resultado']]); },
+          sol: calc(Lp)
+        };
+      },
+      grafica: function (e, n) {
+        var arg = e.h ? 'x ' + (e.h > 0 ? M + ' ' : '+ ') + Math.abs(e.h) : 'x', f = L(e.b) + (e.h ? '(' + arg + ')' : ' x') + (e.k ? (e.k > 0 ? ' + ' : ' ' + M + ' ') + Math.abs(e.k) : '');
+        var px = e.h + 1, py = e.k, x2 = e.h + e.b;
+        var g = GF.dibujo({ v: [Math.min(-2, e.h - 1), Math.max(3, e.h + Math.min(e.b, 10) + 2), Math.min(-2, e.k - 4), Math.max(2, e.k + 4)], ux: e.b === 10 ? 16 : 22, uy: 20,
+          f: [{ f: function (x) { return x > e.h ? lg(e.b, x - e.h) + e.k : NaN; } }], av: [e.h], puntos: [[px, py]].concat(e.b <= 3 ? [[x2, e.k + 1]] : []), nombre: 'Gráfica de la función logarítmica' });
+        var Lg = [P4.H('Asíntota: lo de adentro del logaritmo vale cero'), arg + ' = 0', 'x = ' + num(e.h), 'Dom = (' + num(e.h) + ', ∞)',
+          P4.H('Punto: lo de adentro vale 1 (y log<sub>' + e.b + '</sub> 1 = 0)'), arg + ' = 1', 'x = ' + num(px),
+          'f(' + num(px) + ') = ' + L(e.b) + ' 1' + (e.k ? (e.k > 0 ? ' + ' : ' ' + M + ' ') + Math.abs(e.k) : ''), 'f(' + num(px) + ') = ' + num(py) + ': pasa por (' + num(px) + ', ' + num(py) + ')', 'Ran = (−∞, ∞)'];
+        return {
+          head: 'f(x) = ' + f + '. Encuentra la asíntota vertical y el punto donde lo de adentro del logaritmo vale 1.',
+          body: P4.fila('Asíntota: x =', P4.caja('h', 'Asíntota, ejercicio ' + n, '4rem')) + P4.fila('Punto: (', P4.caja('px', 'Coordenada x del punto, ejercicio ' + n, '4rem') + '<span class="eq">,</span>' + P4.caja('py', 'Coordenada y del punto, ejercicio ' + n, '4rem') + '<span class="eq">)</span>'),
+          check: function (ctx) {
+            var h = P4.leeNum(ctx, 'h'), a = P4.leeNum(ctx, 'px'), b = P4.leeNum(ctx, 'py');
+            if (P4.falta([h, a, b])) return P4.FALTA;
+            return P4.califica([[h === e.h, 'Asíntota', 'iguala a cero lo de adentro del logaritmo (cuidado con el signo).'], [a === px, 'Coordenada x del punto'], [b === py, 'Coordenada y del punto', 'log de 1 es 0, así que y = k.']]);
+          },
+          sol: g + calc(Lg)
+        };
+      }
+    };
+    Practica.setup({ id: 'lg', bank: BANK, anchor: 'ejercicios-log', card: function (e, n) { return CARD[e.tipo](e, n); } });
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Composición de funciones — Matemáticas 4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Karla:wght@400;700&family=IBM+Plex+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+  <nav class="site-nav">
+    <a class="brand" href="../index.html"><span class="mark"></span> DTI. Maria del Carmen Pérez Zarate</a>
+    <a class="back" href="index.html">← Temario</a>
+  </nav>
+
+  <div class="course-header">
+    <div class="k">Matemáticas 4 · Tema 11</div>
+    <h1>Composición de funciones</h1>
+  </div>
+
+  <div class="callout">
+    <div class="k">Objetivo</div>
+    <p>Entender la composición como «una función dentro de otra», calcular (f ∘ g)(x) y (g ∘ f)(x),
+       evaluarlas y comprobar que el orden sí importa. Antes repasa
+       <a href="tema-10-operaciones-con-funciones.html">operaciones con funciones</a>.</p>
+  </div>
+
+  <p class="section-label">Para empezar: dos máquinas en fila</p>
+  <div class="prose">
+    <p>Una función es como una máquina: entra un número x y sale f(x). En la <strong>composición</strong> se ponen
+       dos máquinas en fila: lo que <strong>sale</strong> de la primera <strong>entra</strong> a la segunda.</p>
+    <p>Una tienda hace un <strong>descuento de $50</strong>: g(x) = x − 50. Después se cobra el
+       <strong>IVA</strong> (se multiplica por 1.16): f(x) = 1.16x. Si un tenis cuesta x pesos, primero se aplica g y
+       al resultado se le aplica f: se paga f(g(x)).</p>
+  </div>
+  <div class="example-box" style="text-align:center;">
+    <p style="font-family:'IBM Plex Mono',monospace; font-size:1.05rem; color:var(--forest); line-height:2;">
+      x &nbsp;→&nbsp; <strong>[ g ]</strong> &nbsp;→&nbsp; g(x) &nbsp;→&nbsp; <strong>[ f ]</strong> &nbsp;→&nbsp; f(g(x))</p>
+  </div>
+
+  <p class="section-label">Definición</p>
+  <div class="example-box">
+    <span class="eq">(f ∘ g)(x) = f(g(x))</span>
+    <ul class="def-list" style="margin-top:1rem;">
+      <li>Se lee «f compuesta con g» o «f de g de x».</li>
+      <li>Primero se aplica la función de la <strong>derecha</strong> (g) y después la de la izquierda (f).</li>
+      <li>Para obtenerla, en la fórmula de f se cambia cada <strong>x</strong> por <strong>(g(x))</strong>, con paréntesis.</li>
+      <li>En general <strong>(f ∘ g)(x) ≠ (g ∘ f)(x)</strong>: el orden importa.</li>
+      <li>El dominio de f ∘ g son los x del dominio de g para los que g(x) está en el dominio de f.</li>
+    </ul>
+  </div>
+
+  <p class="section-label">Ejemplos con f(x) = 2x + 1 y g(x) = x²</p>
+
+  <div class="example-box">
+    <h2>Ejemplo 1 · (f ∘ g)(x)</h2>
+    <p>En f(x) = 2x + 1 cambiamos la x por (x²):</p>
+    <p><span class="calc"><span>(f ∘ g)(x) = f(g(x))</span><span>(f ∘ g)(x) = f(x²)</span><span>(f ∘ g)(x) = 2(x²) + 1</span><span>(f ∘ g)(x) = 2x² + 1</span></span></p>
+  </div>
+
+  <div class="example-box">
+    <h2>Ejemplo 2 · (g ∘ f)(x)</h2>
+    <p>En g(x) = x² cambiamos la x por (2x + 1):</p>
+    <p><span class="calc"><span>(g ∘ f)(x) = g(f(x))</span><span>(g ∘ f)(x) = g(2x + 1)</span><span>(g ∘ f)(x) = (2x + 1)²</span><span>(g ∘ f)(x) = 4x² + 4x + 1</span></span></p>
+    <p>Salió distinto que en el Ejemplo 1: <strong>el orden importa</strong>. Para desarrollar (2x + 1)² usamos el
+       <a href="../matematicas-3/tema-06-binomio-al-cuadrado-y-tcp.html">binomio al cuadrado</a>.</p>
+  </div>
+
+  <div class="example-box">
+    <h2>Ejemplo 3 · Evaluar (f ∘ g)(3) de dos maneras</h2>
+    <p><strong>De adentro hacia afuera:</strong> primero g(3) y luego f de ese resultado.</p>
+    <p><span class="calc"><span>g(3) = 3²</span><span>g(3) = 9</span><span>f(9) = 2(9) + 1</span><span>f(9) = 19</span><span>(f ∘ g)(3) = 19</span></span></p>
+    <p><strong>Con la fórmula</strong> del Ejemplo 1:</p>
+    <p><span class="calc"><span>(f ∘ g)(3) = 2(3)² + 1</span><span>(f ∘ g)(3) = 2(9) + 1</span><span>(f ∘ g)(3) = 19 ✓</span></span></p>
+  </div>
+
+  <div class="example-box">
+    <h2>Ejemplo 4 · Dos funciones lineales: f(x) = 3x − 2 y g(x) = −x + 4</h2>
+    <p><span class="calc"><span>(f ∘ g)(x) = 3(−x + 4) − 2</span><span>(f ∘ g)(x) = −3x + 12 − 2</span><span>(f ∘ g)(x) = −3x + 10</span></span></p>
+    <p><span class="calc"><span>(g ∘ f)(x) = −(3x − 2) + 4</span><span>(g ∘ f)(x) = −3x + 2 + 4</span><span>(g ∘ f)(x) = −3x + 6</span></span></p>
+    <p>La composición de dos funciones lineales es otra función lineal.</p>
+  </div>
+
+  <div class="example-box">
+    <h2>Ejemplo 5 · El tenis con descuento e IVA</h2>
+    <p>Con f(x) = 1.16x (IVA) y g(x) = x − 50 (descuento), para un tenis de $850:</p>
+    <p><span class="calc"><span>g(850) = 850 − 50</span><span>g(850) = 800</span><span>f(800) = 1.16(800)</span><span>f(800) = 928</span><span>(f ∘ g)(850) = 928</span></span></p>
+    <p>Si primero se cobrara el IVA y después el descuento:</p>
+    <p><span class="calc"><span>f(850) = 1.16(850)</span><span>f(850) = 986</span><span>g(986) = 986 − 50</span><span>g(986) = 936</span><span>(g ∘ f)(850) = 936</span></span></p>
+    <p>¡Al cliente le conviene que primero se haga el descuento!</p>
+  </div>
+
+  <p class="section-label">Actividad 1 · Compón las funciones</p>
+  <div class="prose">
+    <p>Con f(x) = x + 5, g(x) = 2x − 3 y h(x) = x² − 1, encuentra en tu cuaderno (un cálculo por renglón):</p>
+  </div>
+  <div class="exercise-grid">
+    <div class="exercise-card"><span class="enum">1</span><span class="eqs">(f ∘ g)(x)</span></div>
+    <div class="exercise-card"><span class="enum">2</span><span class="eqs">(g ∘ f)(x)</span></div>
+    <div class="exercise-card"><span class="enum">3</span><span class="eqs">(h ∘ g)(x)</span></div>
+    <div class="exercise-card"><span class="enum">4</span><span class="eqs">(g ∘ h)(x)</span></div>
+    <div class="exercise-card"><span class="enum">5</span><span class="eqs">(f ∘ h)(−2) de dos maneras</span></div>
+    <div class="exercise-card"><span class="enum">6</span><span class="eqs">(g ∘ g)(x)</span></div>
+  </div>
+
+  <p class="section-label">Actividad 2 · Problemas</p>
+  <div class="prose">
+    <ol>
+      <li>Para pasar de kilómetros por hora a metros por segundo se usa g(x) = <span class="frac frac-inline"><span class="num">5</span><span class="den">18</span></span>x,
+          y la distancia recorrida en 10 segundos es f(x) = 10x. Encuentra (f ∘ g)(x) y úsala con 72 km/h.</li>
+      <li>El radio de una mancha de aceite crece como r(t) = 3t (en cm, t en minutos) y el área de un círculo es
+          A(r) = πr². Escribe (A ∘ r)(t) y calcula el área a los 2 minutos.</li>
+      <li>Encuentra dos funciones f y g tales que (f ∘ g)(x) = (x + 4)². ¿Hay una sola manera?</li>
+    </ol>
+  </div>
+
+  <p class="section-label" id="ejercicios-comp">Ejercicios: composición de funciones</p>
+  <div class="prose">
+    <p>Si un coeficiente es cero, escribe 0. Te tocan <strong>10 ejercicios al azar</strong> de un banco de
+       <strong>300</strong>. Al oprimir <strong>Comprobar</strong> verás la solución paso a paso. Cuando termines,
+       oprime <strong>Otros 10 ejercicios</strong>.</p>
+  </div>
+  <div class="practice-grid" id="cp-grid"></div>
+  <p class="practice-score" id="cp-score"></p>
+  <div class="page-next">
+    <button type="button" class="pg-btn" id="cp-new">Otros 10 ejercicios (volver a intentar)</button>
+  </div>
+
+  <p class="section-label no-caps" id="rubrica-composicion">Rúbrica · Composición de funciones</p>
+  <details class="rubric rubric-matriz">
+    <summary>Ver rúbrica por competencias</summary>
+    <div class="table-scroll">
+      <table class="matriz">
+        <thead>
+          <tr>
+            <th>Criterio</th>
+            <th>Nivel 1<small>Insuficiente</small></th>
+            <th>Nivel 2<small>En desarrollo</small></th>
+            <th>Nivel 3<small>En desarrollo · mínimo indispensable</small></th>
+            <th>Nivel 4<small>Suficiente</small></th>
+            <th>Nivel 5<small>Satisfactorio</small></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="crit"><strong>Comunicación</strong><span class="sub">Expresión escrita y oral</span><span class="crit-desc">Transmite sus ideas utilizando vocabulario matemático y con una variedad de representaciones (escrito, oral, visual, electrónico, etc.).</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Usa la notación (f ∘ g)(x) = f(g(x)) y la lee correctamente.</li><li>Escribe la sustitución con paréntesis y un cálculo por renglón.</li><li>Describe la composición como «dos máquinas en fila».</li></ul></div></td>
+            <td>Escribe resultados sin notación; no se entiende qué función aplicó primero.</td>
+            <td colspan="2">Usa la notación, pero se salta la sustitución o los paréntesis, y el procedimiento es difícil de seguir.</td>
+            <td>Presenta la composición con su notación, la sustitución con paréntesis y un cálculo por renglón; puede tener una omisión menor.</td>
+            <td>Explica la composición por diferentes medios (fórmula, diagrama de máquinas, tabla de valores) y la comunica con claridad.</td>
+          </tr>
+          <tr>
+            <td class="crit"><strong>Representación algebraica</strong><span class="crit-desc">Distingue, decodifica, selecciona e intercambia entre diferentes representaciones de objetos matemáticos.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Sustituye g(x) en cada x de f, con paréntesis.</li><li>Desarrolla productos y cuadrados de binomios y reduce términos semejantes.</li><li>Evalúa una composición de adentro hacia afuera.</li></ul></div></td>
+            <td>No sustituye una función en otra; multiplica o suma las funciones.</td>
+            <td colspan="2">Compone bien dos funciones lineales, pero falla al desarrollar el cuadrado o en el orden de la composición.</td>
+            <td>Obtiene sin errores (f ∘ g)(x) y (g ∘ f)(x) con funciones lineales y cuadráticas, y las evalúa correctamente.</td>
+            <td>Dota de significado: comprueba con un valor que su fórmula da lo mismo que evaluar de adentro hacia afuera y explica por qué.</td>
+          </tr>
+          <tr>
+            <td class="crit"><strong>Modelación y resolución de problemas</strong><span class="crit-desc">Formulación del problema y sistematización · Matematización y análisis del sistema matemático · Interpretación, evaluación y validación.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Identifica qué proceso se hace primero y cuál después en el problema.</li><li>Escribe la composición en el orden correcto y la evalúa.</li><li>Interpreta qué pasa si se cambia el orden (por ejemplo, descuento e IVA).</li></ul></div></td>
+            <td>No identifica las dos funciones del problema ni su orden.</td>
+            <td colspan="2">Encuentra las dos funciones, pero las compone en el orden equivocado o no interpreta el resultado.</td>
+            <td colspan="2">Plantea la composición en el orden del proceso, la evalúa, responde con unidades y compara qué pasa al invertir el orden.</td>
+          </tr>
+          <tr>
+            <td class="crit"><strong>Argumentación</strong><span class="sub">Pensamiento y razonamiento matemático</span><span class="crit-desc">Seguir y elaborar cadenas de argumentos.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Justifica por qué (f ∘ g)(x) y (g ∘ f)(x) son distintas.</li><li>Explica por qué se usan paréntesis al sustituir.</li><li>Valida su fórmula evaluando de dos maneras.</li></ul></div></td>
+            <td>Afirma que el orden no importa sin revisarlo.</td>
+            <td>Explica con sus palabras («primero entra a g»), con pocos términos matemáticos.</td>
+            <td>Valida con ejemplos: calcula (f ∘ g)(k) y (g ∘ f)(k) para mostrar que son distintos.</td>
+            <td>Explica la estructura del argumento: como la salida de g es la entrada de f (definición), cambiar el orden cambia qué número entra a cada función (conclusión).</td>
+            <td>Generaliza: explica cuándo dos composiciones sí dan lo mismo y distingue un ejemplo de una justificación para todos los valores.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="rubric-note"><strong>Nivel 0 · No hay elementos:</strong> no existen evidencias suficientes para evaluar (no se presentó o asistió a menos del 20% del curso).</p>
+  </details>
+
+  <div class="page-next">
+    <span class="lbl">Siguiente tema</span>
+    <a href="tema-12-funciones-trigonometricas.html">Funciones trigonométricas →</a>
+  </div>
+
+  <footer class="site-footer">
+    DTI. Maria del Carmen Pérez Zarate · Matemáticas · IEMS
+  </footer>
+
+  <script src="../assets/grafica-funcion.js?v=20261218"></script>
+  <script src="../assets/practica-tarjetas.js?v=20261129"></script>
+  <script src="../assets/practica-funciones4.js?v=20261218"></script>
+  <script>
+  (function () {
+    var M = '−', poli = P4.poli, num = P4.num, par = P4.par, calc = P4.calc;
+    function ev(c, x) { return c.reduce(function (s, a) { return s * x + a; }, 0); }
+    // polinomio por coeficientes: suma, producto
+    function mul(p, r) { var o = new Array(p.length + r.length - 1).fill(0); p.forEach(function (a, i) { r.forEach(function (b, j) { o[i + j] += a * b; }); }); return o; }
+    function add(p, r) { var n = Math.max(p.length, r.length), o = []; for (var i = 0; i < n; i++) o.push((p[p.length - n + i] || 0) + (r[r.length - n + i] || 0)); return o; }
+    function esc(k, p) { return p.map(function (a) { return k * a; }); }
+    // f(g(x)) para f de grado ≤ 2
+    function compone(f, g) { var r = [0]; f.forEach(function (a) { r = add(mul(r, g), [a]); }); while (r.length > 1 && r[0] === 0) r.shift(); return r; }
+    function cuad(c) { while (c.length < 3) c = [0].concat(c); return c; }
+    // texto de f con (inner) en lugar de x
+    function sustituye(f, inner) {
+      var g = f.length - 1, s = '';
+      f.forEach(function (c, i) {
+        var e = g - i; if (c === 0) return;
+        var a = Math.abs(c), body = e === 0 ? '' + a : (a === 1 ? '' : a) + '(' + inner + ')' + (e === 2 ? '²' : '');
+        s += s ? (c < 0 ? ' ' + M + ' ' : ' + ') + body : (c < 0 ? M : '') + body;
+      });
+      return s;
+    }
+    function terms(l) { // [[coef, exp], …] sin juntar
+      var s = '';
+      l.forEach(function (t) { var c = t[0], e = t[1]; if (c === 0) return; var a = Math.abs(c), body = e === 0 ? '' + a : (a === 1 ? '' : a) + 'x' + (e === 2 ? '²' : '');
+        s += s ? (c < 0 ? ' ' + M + ' ' : ' + ') + body : (c < 0 ? M : '') + body; });
+      return s || '0';
+    }
+    // pasos para desarrollar f(g(x)), un renglón por cálculo
+    function pasosComp(nom, f, g) {
+      var L = [nom + ' = ' + sustituye(f, poli(g))];
+      if (f.length === 2) { // f lineal: a(g) + b
+        var a = f[0], b = f[1], d = esc(a, g);
+        var dist = g.map(function (c, i) { return [a * c, g.length - 1 - i]; });
+        if (Math.abs(a) !== 1 || b !== 0) L.push(nom + ' = ' + terms(dist.concat([[b, 0]])));
+      } else { // f cuadrática: a(g)² + b(g) + c,  g lineal m x + n
+        var A = f[0], B = f[1], C = f[2], m = g[0], n = g[1], sq = mul(g, g);
+        if (n !== 0) L.push(nom + ' = ' + sustituye([A, 0, 0], poli(g)).replace('(' + poli(g) + ')²', '(' + poli(sq) + ')') + (B ? (B > 0 ? ' + ' : ' ' + M + ' ') + (Math.abs(B) === 1 ? '' : Math.abs(B)) + '(' + poli(g) + ')' : '') + (C ? (C > 0 ? ' + ' : ' ' + M + ' ') + Math.abs(C) : ''));
+        L.push(nom + ' = ' + terms([[A * sq[0], 2], [A * sq[1], 1], [A * sq[2], 0], [B * m, 1], [B * n, 0], [C, 0]]));
+      }
+      L.push('<strong>' + nom + ' = ' + poli(compone(f, g)) + '</strong>');
+      return L.filter(function (l, i) { return i === 0 || l.replace(/<[^>]+>/g, '') !== L[i - 1].replace(/<[^>]+>/g, ''); });
+    }
+    function evalPasos(nom, c, x) {
+      var L = [nom + '(' + num(x) + ') = ' + sustituye(c, num(x))];
+      if (c.length === 3 && c[0] !== 0) L.push(nom + '(' + num(x) + ') = ' + sustituye([c[0], 0, 0], num(x)).replace('(' + num(x) + ')²', '(' + (x * x) + ')') + (c[1] ? (c[1] > 0 ? ' + ' : ' ' + M + ' ') + (Math.abs(c[1]) === 1 ? '' : Math.abs(c[1])) + '(' + num(x) + ')' : '') + (c[2] ? (c[2] > 0 ? ' + ' : ' ' + M + ' ') + Math.abs(c[2]) : ''));
+      L.push(nom + '(' + num(x) + ') = ' + num(ev(c, x)));
+      return L;
+    }
+
+    var BANK = P4.banco(1111, [
+      ['valor', 75, function (i, R) {
+        var f = i % 3 ? [R.noCero(-4, 4), R.entre(-8, 8)] : [R.de([1, -1, 2]), 0, R.entre(-6, 6)];
+        var g = i % 3 === 1 ? [R.de([1, -1, 2]), 0, R.entre(-5, 5)] : [R.noCero(-3, 3), R.entre(-6, 6)], k = R.entre(-3, 3);
+        if (Math.abs(ev(f, ev(g, k))) > 200) return null;
+        return { f: f, g: g, k: k };
+      }],
+      ['lineal', 75, function (i, R) { return { f: [R.noCero(-6, 6), R.entre(-9, 9)], g: [R.noCero(-6, 6), R.entre(-9, 9)], cual: i % 2 }; }],
+      ['cuadratica', 75, function (i, R) {
+        var f = i % 2 ? [1, 0, R.entre(-9, 9)] : [R.de([1, -1, 2, -2, 3]), R.entre(-4, 4), R.entre(-6, 6)];
+        return { f: f, g: [R.de([1, 1, -1, 2, -2, 3]), R.noCero(-5, 5)] };
+      }],
+      ['orden', 75, function (i, R) {
+        var f = [R.noCero(-4, 4), R.entre(-6, 6)], g = i % 2 ? [R.de([1, -1, 2]), 0, R.entre(-5, 5)] : [R.noCero(-4, 4), R.entre(-6, 6)], k = R.entre(-3, 3);
+        var a = ev(f, ev(g, k)), b = ev(g, ev(f, k));
+        if (a === b || Math.abs(b) > 300) return null;
+        return { f: f, g: g, k: k };
+      }]
+    ]);
+
+    function fg(e) { return 'f(x) = ' + poli(e.f) + ' y g(x) = ' + poli(e.g); }
+    function cajasPoli(n, grado) {
+      return P4.fila('', (grado === 2 ? P4.caja('A', 'Coeficiente de x², ejercicio ' + n, '4rem') + '<span class="eq">x² +</span>' : '') +
+        P4.caja('B', 'Coeficiente de x, ejercicio ' + n, '4rem') + '<span class="eq">x +</span>' + P4.caja('C', 'Término independiente, ejercicio ' + n, '4rem'));
+    }
+    function revisa(ctx, R) {
+      var k = R.length === 3 ? ['A', 'B', 'C'] : ['B', 'C'], v = k.map(function (x) { return P4.leeNum(ctx, x); });
+      if (P4.falta(v)) return P4.FALTA;
+      var nom = R.length === 3 ? ['Coeficiente de x²', 'Coeficiente de x', 'Término independiente'] : ['Coeficiente de x', 'Término independiente'];
+      return P4.califica(R.map(function (r, i) { return [v[i] === r, nom[i]]; }));
+    }
+    function adentroAfuera(nf, f, ng, g, k) {   // (nf ∘ ng)(k): primero ng(k), luego nf de eso
+      var gk = ev(g, k), L = [P4.H('Primero ' + ng + '(' + num(k) + '):')].concat(evalPasos(ng, g, k));
+      L.push(P4.H('Después ' + nf + '(' + num(gk) + '):'));
+      L = L.concat(evalPasos(nf, f, gk));
+      L.push('(' + nf + ' ∘ ' + ng + ')(' + num(k) + ') = ' + num(ev(f, gk)));
+      return L;
+    }
+
+    var CARD = {
+      valor: function (e, n) {
+        var r = ev(e.f, ev(e.g, e.k));
+        return {
+          head: fg(e) + '. Calcula (f ∘ g)(' + num(e.k) + ').',
+          body: P4.fila('(f ∘ g)(' + num(e.k) + ') =', P4.caja('r', 'Resultado, ejercicio ' + n)),
+          check: function (ctx) { var v = P4.leeNum(ctx, 'r'); if (v === null) return P4.FALTA; return P4.califica([[v === r, 'Resultado', 'primero se calcula g(' + num(e.k) + ') y ese resultado entra a f.']]); },
+          sol: calc(adentroAfuera('f', e.f, 'g', e.g, e.k))
+        };
+      },
+      lineal: function (e, n) {
+        var A = e.cual ? e.g : e.f, B = e.cual ? e.f : e.g, nom = e.cual ? '(g ∘ f)(x)' : '(f ∘ g)(x)', R = compone(A, B);
+        return {
+          head: fg(e) + '. Encuentra ' + nom + '.',
+          body: P4.fila(nom + ' =', '') + cajasPoli(n, 1),
+          check: function (ctx) { return revisa(ctx, R); },
+          sol: calc(['En ' + (e.cual ? 'g' : 'f') + '(x) cambiamos la x por (' + poli(B) + '):'].concat(pasosComp(nom, A, B)))
+        };
+      },
+      cuadratica: function (e, n) {
+        var R = cuad(compone(e.f, e.g)), nom = '(f ∘ g)(x)';
+        return {
+          head: fg(e) + '. Encuentra ' + nom + '.',
+          body: P4.fila(nom + ' =', '') + cajasPoli(n, 2),
+          check: function (ctx) { return revisa(ctx, R); },
+          sol: calc(['En f(x) cambiamos la x por (' + poli(e.g) + ') y desarrollamos el cuadrado:'].concat(pasosComp(nom, e.f, e.g)))
+        };
+      },
+      orden: function (e, n) {
+        var a = ev(e.f, ev(e.g, e.k)), b = ev(e.g, ev(e.f, e.k));
+        return {
+          head: fg(e) + '. Calcula (f ∘ g)(' + num(e.k) + ') y (g ∘ f)(' + num(e.k) + ').',
+          body: P4.fila('(f ∘ g)(' + num(e.k) + ') =', P4.caja('a', '(f ∘ g), ejercicio ' + n)) + P4.fila('(g ∘ f)(' + num(e.k) + ') =', P4.caja('b', '(g ∘ f), ejercicio ' + n)),
+          check: function (ctx) {
+            var u = P4.leeNum(ctx, 'a'), w = P4.leeNum(ctx, 'b');
+            if (u === null || w === null) return P4.FALTA;
+            return P4.califica([[u === a, '(f ∘ g)(' + num(e.k) + ')', u === b ? 'ése es el valor de (g ∘ f): revisa el orden.' : ''], [w === b, '(g ∘ f)(' + num(e.k) + ')', w === a ? 'ése es el valor de (f ∘ g): revisa el orden.' : '']]);
+          },
+          sol: calc(adentroAfuera('f', e.f, 'g', e.g, e.k).concat(['&nbsp;'], adentroAfuera('g', e.g, 'f', e.f, e.k), ['Los resultados son distintos: <strong>el orden importa</strong>.']))
+        };
+      }
+    };
+    Practica.setup({ id: 'cp', bank: BANK, anchor: 'ejercicios-comp', card: function (e, n) { return CARD[e.tipo](e, n); } });
+  })();
+  </script>
+</body>
+</html>

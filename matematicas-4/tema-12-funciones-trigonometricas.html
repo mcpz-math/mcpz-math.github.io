@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Funciones trigonométricas — Matemáticas 4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Karla:wght@400;700&family=IBM+Plex+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+  <nav class="site-nav">
+    <a class="brand" href="../index.html"><span class="mark"></span> DTI. Maria del Carmen Pérez Zarate</a>
+    <a class="back" href="index.html">← Temario</a>
+  </nav>
+
+  <div class="course-header">
+    <div class="k">Matemáticas 4 · Tema 12</div>
+    <h1>Funciones trigonométricas</h1>
+  </div>
+
+  <div class="callout">
+    <div class="k">Objetivo</div>
+    <p>Medir ángulos en <strong>radianes</strong>, conocer las gráficas de <strong>seno, coseno y tangente</strong>
+       con su dominio, rango y periodo, y usar la <strong>amplitud</strong> y el <strong>periodo</strong> de
+       y = a sen(bx) + d para describir fenómenos que se repiten.</p>
+  </div>
+  <div class="callout">
+    <div class="k">Repasa</div>
+    <p>Las razones seno, coseno y tangente en el triángulo rectángulo y los valores de los ángulos más importantes
+       se vieron en <a href="../matematicas-2/tema-05-trigonometria.html" style="color:inherit; font-weight:700;">Matemáticas 2: trigonometría</a>.</p>
+  </div>
+
+  <p class="section-label">Para empezar</p>
+  <div class="prose">
+    <p>Una canastilla de la <strong>rueda de la fortuna</strong> sube, llega a lo más alto, baja, llega a lo más bajo
+       y vuelve a empezar. Su altura <strong>se repite</strong> cada vuelta. Las funciones que se repiten así se llaman
+       <strong>periódicas</strong>, y las más importantes son el seno y el coseno.</p>
+  </div>
+
+  <p class="section-label">1 · Radianes</p>
+  <div class="prose">
+    <p>Para graficar funciones trigonométricas los ángulos se miden en <strong>radianes</strong>. Una vuelta completa
+       mide 360°, que son <strong>2π radianes</strong>. Por eso:</p>
+  </div>
+  <div class="example-box">
+    <span class="eq">180° = π rad</span>
+    <ul class="def-list" style="margin-top:1rem;">
+      <li>De grados a radianes: se multiplica por <span class="frac frac-inline"><span class="num">π</span><span class="den">180</span></span>.</li>
+      <li>De radianes a grados: se multiplica por <span class="frac frac-inline"><span class="num">180</span><span class="den">π</span></span>.</li>
+    </ul>
+  </div>
+  <div class="example-box">
+    <h2>Ejemplo 1 · 120° a radianes</h2>
+    <p><span class="calc"><span>120° = 120 · <span class="frac frac-inline"><span class="num">π</span><span class="den">180</span></span></span><span>120° = <span class="frac frac-inline"><span class="num">120π</span><span class="den">180</span></span></span><span>120° = <span class="frac frac-inline"><span class="num">2π</span><span class="den">3</span></span> rad</span></span></p>
+  </div>
+  <div class="example-box">
+    <h2>Ejemplo 2 · <span class="frac frac-inline"><span class="num">5π</span><span class="den">4</span></span> rad a grados</h2>
+    <p><span class="calc"><span><span class="frac frac-inline"><span class="num">5π</span><span class="den">4</span></span> = <span class="frac frac-inline"><span class="num">5π</span><span class="den">4</span></span> · <span class="frac frac-inline"><span class="num">180</span><span class="den">π</span></span></span><span><span class="frac frac-inline"><span class="num">5π</span><span class="den">4</span></span> = <span class="frac frac-inline"><span class="num">900</span><span class="den">4</span></span></span><span><span class="frac frac-inline"><span class="num">5π</span><span class="den">4</span></span> = 225°</span></span></p>
+    <p>La π de arriba y la de abajo se cancelan.</p>
+  </div>
+
+  <p class="section-label">2 · Valores que conviene saber</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Ángulo</th><th>0°</th><th>30°</th><th>45°</th><th>60°</th><th>90°</th><th>180°</th><th>270°</th><th>360°</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Radianes</strong></td><td>0</td><td><span class="frac frac-inline"><span class="num">π</span><span class="den">6</span></span></td><td><span class="frac frac-inline"><span class="num">π</span><span class="den">4</span></span></td><td><span class="frac frac-inline"><span class="num">π</span><span class="den">3</span></span></td><td><span class="frac frac-inline"><span class="num">π</span><span class="den">2</span></span></td><td>π</td><td><span class="frac frac-inline"><span class="num">3π</span><span class="den">2</span></span></td><td>2π</td></tr>
+        <tr><td><strong>sen</strong></td><td>0</td><td><span class="frac frac-inline"><span class="num">1</span><span class="den">2</span></span></td><td><span class="frac frac-inline"><span class="num"><span class="rad">√<span class="radicand">2</span></span></span><span class="den">2</span></span></td><td><span class="frac frac-inline"><span class="num"><span class="rad">√<span class="radicand">3</span></span></span><span class="den">2</span></span></td><td>1</td><td>0</td><td>−1</td><td>0</td></tr>
+        <tr><td><strong>cos</strong></td><td>1</td><td><span class="frac frac-inline"><span class="num"><span class="rad">√<span class="radicand">3</span></span></span><span class="den">2</span></span></td><td><span class="frac frac-inline"><span class="num"><span class="rad">√<span class="radicand">2</span></span></span><span class="den">2</span></span></td><td><span class="frac frac-inline"><span class="num">1</span><span class="den">2</span></span></td><td>0</td><td>−1</td><td>0</td><td>1</td></tr>
+        <tr><td><strong>tan</strong></td><td>0</td><td><span class="frac frac-inline"><span class="num"><span class="rad">√<span class="radicand">3</span></span></span><span class="den">3</span></span></td><td>1</td><td><span class="rad">√<span class="radicand">3</span></span></td><td>no existe</td><td>0</td><td>no existe</td><td>0</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose">
+    <p>Para otros ángulos se usa el <strong>ángulo de referencia</strong> y los signos de cada cuadrante, como en
+       Matemáticas 2. Por ejemplo, sen 150° = sen 30° = <span class="frac frac-inline"><span class="num">1</span><span class="den">2</span></span>
+       (en el segundo cuadrante el seno es positivo) y cos 120° = −cos 60° = −<span class="frac frac-inline"><span class="num">1</span><span class="den">2</span></span>.</p>
+  </div>
+
+  <p class="section-label">3 · Las gráficas</p>
+  <div class="example-box">
+    <h2>f(x) = sen x</h2>
+    <div id="fig-sen"></div>
+  </div>
+  <div class="example-box">
+    <h2>f(x) = cos x</h2>
+    <div id="fig-cos"></div>
+  </div>
+  <div class="example-box">
+    <h2>f(x) = tan x</h2>
+    <div id="fig-tan"></div>
+    <p>La tangente tiene <strong>asíntotas verticales</strong> donde cos x = 0 (en x = <span class="frac frac-inline"><span class="num">π</span><span class="den">2</span></span>,
+       x = <span class="frac frac-inline"><span class="num">3π</span><span class="den">2</span></span>, …), porque tan x = <span class="frac frac-inline"><span class="num">sen x</span><span class="den">cos x</span></span>.</p>
+  </div>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th></th><th>sen x</th><th>cos x</th><th>tan x</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Dominio</strong></td><td>(−∞, ∞)</td><td>(−∞, ∞)</td><td>todos los reales menos <span class="frac frac-inline"><span class="num">π</span><span class="den">2</span></span> + kπ</td></tr>
+        <tr><td><strong>Rango</strong></td><td>[−1, 1]</td><td>[−1, 1]</td><td>(−∞, ∞)</td></tr>
+        <tr><td><strong>Periodo</strong></td><td>2π</td><td>2π</td><td>π</td></tr>
+        <tr><td><strong>Corte con el eje y</strong></td><td>(0, 0)</td><td>(0, 1)</td><td>(0, 0)</td></tr>
+        <tr><td><strong>Ceros</strong></td><td>0, π, 2π, …</td><td><span class="frac frac-inline"><span class="num">π</span><span class="den">2</span></span>, <span class="frac frac-inline"><span class="num">3π</span><span class="den">2</span></span>, …</td><td>0, π, 2π, …</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="section-label">4 · Amplitud, periodo y desplazamiento: y = a sen(bx) + d</p>
+  <div class="example-box">
+    <ul class="def-list">
+      <li><strong>Amplitud</strong> = |a|: qué tanto sube y baja la onda desde su línea media.</li>
+      <li><strong>Periodo</strong> = <span class="frac frac-inline"><span class="num">2π</span><span class="den">|b|</span></span>: cuánto mide una onda completa.</li>
+      <li><strong>Línea media</strong>: y = d. La onda sube hasta d + |a| (<strong>máximo</strong>) y baja hasta d − |a| (<strong>mínimo</strong>).</li>
+      <li><strong>Rango</strong> = [d − |a|, d + |a|]. Lo mismo vale para y = a cos(bx) + d.</li>
+      <li>Si a es negativa, la gráfica se voltea (se refleja en la línea media).</li>
+    </ul>
+  </div>
+
+  <p class="section-label">Mueve a, b y d</p>
+  <div class="example-box" style="text-align:center;">
+    <p><label><select id="ctl-fun"><option value="sen">y = a sen(bx) + d</option><option value="cos">y = a cos(bx) + d</option></select></label></p>
+    <p><label>a = <strong id="lab-a"></strong><br><input type="range" id="ctl-a" min="-3" max="3" step="0.5" value="2" style="width:min(100%, 18rem);"></label></p>
+    <p><label>b = <strong id="lab-b"></strong><br><input type="range" id="ctl-b" min="0.5" max="4" step="0.5" value="1" style="width:min(100%, 18rem);"></label></p>
+    <p><label>d = <strong id="lab-d"></strong><br><input type="range" id="ctl-d" min="-2" max="2" step="1" value="0" style="width:min(100%, 18rem);"></label></p>
+    <div id="fig-mover"></div>
+    <p id="txt-mover" style="margin-top:0.6rem; font-family:'IBM Plex Mono',monospace; color:var(--forest); line-height:2;"></p>
+  </div>
+
+  <div class="example-box">
+    <h2>Ejemplo 3 · y = 3 sen(2x)</h2>
+    <p><span class="calc"><span>Amplitud = |3|</span><span>Amplitud = 3</span><span>Periodo = <span class="frac frac-inline"><span class="num">2π</span><span class="den">2</span></span></span><span>Periodo = π</span><span>Máximo = 0 + 3 = 3,  mínimo = 0 − 3 = −3</span><span>Rango = [−3, 3]</span></span></p>
+    <p>Hace una onda completa en cada π: el doble de ondas que sen x.</p>
+  </div>
+  <div class="example-box">
+    <h2>Ejemplo 4 · y = −2 cos(x) + 1</h2>
+    <p><span class="calc"><span>Amplitud = |−2|</span><span>Amplitud = 2</span><span>Periodo = <span class="frac frac-inline"><span class="num">2π</span><span class="den">1</span></span></span><span>Periodo = 2π</span><span>Máximo = 1 + 2</span><span>Máximo = 3</span><span>Mínimo = 1 − 2</span><span>Mínimo = −1</span><span>Rango = [−1, 3]</span></span></p>
+    <p>Como a es negativa, en x = 0 empieza abajo: y = −2(1) + 1 = −1.</p>
+  </div>
+  <div class="example-box">
+    <h2>Ejemplo 5 · La rueda de la fortuna</h2>
+    <p>Una rueda tiene su centro a <strong>12 m</strong> del suelo, mide <strong>10 m de radio</strong> y da una vuelta cada
+       <strong>8 minutos</strong>. Si la canastilla empieza abajo, su altura es</p>
+    <p style="text-align:center;"><strong>h(t) = 12 − 10 cos(<span class="frac frac-inline"><span class="num">2π</span><span class="den">8</span></span> t)</strong></p>
+    <p><span class="calc"><span>Altura máxima = 12 + 10</span><span>Altura máxima = 22 m</span><span>Altura mínima = 12 − 10</span><span>Altura mínima = 2 m</span><span>Periodo = 8 minutos (una vuelta)</span></span></p>
+    <p>A los 4 minutos (media vuelta) está en lo más alto:</p>
+    <p><span class="calc"><span>h(4) = 12 − 10 cos(<span class="frac frac-inline"><span class="num">2π</span><span class="den">8</span></span> · 4)</span><span>h(4) = 12 − 10 cos(π)</span><span>h(4) = 12 − 10(−1)</span><span>h(4) = 22</span></span></p>
+    <div id="fig-rueda"></div>
+  </div>
+
+  <p class="section-label">Actividad 1 · Radianes y valores</p>
+  <div class="exercise-grid">
+    <div class="exercise-card"><span class="enum">1</span><span class="eqs">150° a radianes</span></div>
+    <div class="exercise-card"><span class="enum">2</span><span class="eqs">315° a radianes</span></div>
+    <div class="exercise-card"><span class="enum">3</span><span class="eqs"><span class="frac frac-inline"><span class="num">7π</span><span class="den">6</span></span> rad a grados</span></div>
+    <div class="exercise-card"><span class="enum">4</span><span class="eqs">sen 210°</span></div>
+    <div class="exercise-card"><span class="enum">5</span><span class="eqs">cos 240°</span></div>
+    <div class="exercise-card"><span class="enum">6</span><span class="eqs">tan 135°</span></div>
+  </div>
+
+  <p class="section-label">Actividad 2 · Grafica en tu hoja cuadriculada</p>
+  <div class="prose">
+    <p>Para cada función escribe su amplitud, su periodo, su máximo, su mínimo y su rango, y haz su gráfica en dos
+       periodos (marca en el eje x los múltiplos de <span class="frac frac-inline"><span class="num">π</span><span class="den">2</span></span>).</p>
+  </div>
+  <div class="exercise-grid">
+    <div class="exercise-card"><span class="enum">1</span><span class="eqs">y = 2 sen x</span></div>
+    <div class="exercise-card"><span class="enum">2</span><span class="eqs">y = cos(2x)</span></div>
+    <div class="exercise-card"><span class="enum">3</span><span class="eqs">y = sen x + 2</span></div>
+    <div class="exercise-card"><span class="enum">4</span><span class="eqs">y = −3 cos x − 1</span></div>
+  </div>
+
+  <p class="section-label" id="ejercicios-trig">Ejercicios: funciones trigonométricas</p>
+  <div class="prose">
+    <p>Cuando la respuesta sea una fracción, escribe el numerador arriba y el denominador abajo; si es entero, deja
+       vacío el cuadro de abajo. En las respuestas con π escribe sólo el número que acompaña a π (por ejemplo, para
+       <span class="frac frac-inline"><span class="num">2π</span><span class="den">3</span></span> escribe 2 arriba y 3 abajo).</p>
+    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>300</strong>. Al oprimir
+       <strong>Comprobar</strong> verás la solución paso a paso (en las funciones, con su gráfica). Cuando termines,
+       oprime <strong>Otros 10 ejercicios</strong>.</p>
+  </div>
+  <div class="practice-grid" id="tr-grid"></div>
+  <p class="practice-score" id="tr-score"></p>
+  <div class="page-next">
+    <button type="button" class="pg-btn" id="tr-new">Otros 10 ejercicios (volver a intentar)</button>
+  </div>
+
+  <p class="section-label no-caps" id="rubrica-trigonometricas">Rúbrica · Funciones trigonométricas</p>
+  <details class="rubric rubric-matriz">
+    <summary>Ver rúbrica por competencias</summary>
+    <div class="table-scroll">
+      <table class="matriz">
+        <thead>
+          <tr>
+            <th>Criterio</th>
+            <th>Nivel 1<small>Insuficiente</small></th>
+            <th>Nivel 2<small>En desarrollo</small></th>
+            <th>Nivel 3<small>En desarrollo · mínimo indispensable</small></th>
+            <th>Nivel 4<small>Suficiente</small></th>
+            <th>Nivel 5<small>Satisfactorio</small></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="crit"><strong>Comunicación</strong><span class="sub">Expresión escrita y oral</span><span class="crit-desc">Transmite sus ideas utilizando vocabulario matemático y con una variedad de representaciones (escrito, oral, visual, electrónico, etc.).</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Escribe los ángulos en grados con ° y en radianes con π, sin mezclarlos.</li><li>Usa el vocabulario adecuado (amplitud, periodo, línea media, máximo, mínimo).</li><li>Rotula su gráfica: ejes, escala con múltiplos de π y línea media.</li></ul></div></td>
+            <td>Escribe números sin unidades ni nombres; su gráfica no tiene escala.</td>
+            <td colspan="2">Usa grados y radianes, pero los mezcla o no rotula la gráfica.</td>
+            <td>Presenta conversiones, valores, características y gráfica con notación y rótulos correctos; puede tener una omisión menor.</td>
+            <td>Describe la función por diferentes medios (fórmula, tabla, gráfica y palabras, como la altura en la rueda de la fortuna) y lo comunica con claridad.</td>
+          </tr>
+          <tr>
+            <td class="crit"><strong>Representación geométrica</strong><span class="crit-desc">Distingue, decodifica, selecciona e intercambia entre diferentes representaciones de objetos matemáticos.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Grafica seno y coseno con su forma de onda y la tangente con sus asíntotas.</li><li>Ubica la línea media, el máximo y el mínimo, y una onda completa en un periodo.</li><li>Lee de la gráfica el rango y el periodo.</li></ul></div></td>
+            <td>Dibuja una curva que no se repite o sin relación con la función.</td>
+            <td colspan="2">Grafica sen x y cos x, pero falla al cambiar la amplitud, el periodo o la línea media.</td>
+            <td>Grafica correctamente y = a sen(bx) + d y y = a cos(bx) + d e interpreta en la gráfica amplitud, periodo y rango.</td>
+            <td>Integra las representaciones: escribe la función a partir de su gráfica y predice cómo cambia al mover a, b o d.</td>
+          </tr>
+          <tr>
+            <td class="crit"><strong>Representación aritmética</strong><span class="crit-desc">Distingue, decodifica, selecciona e intercambia entre diferentes representaciones de objetos matemáticos.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Convierte entre grados y radianes y simplifica la fracción.</li><li>Calcula el periodo dividiendo 2π entre b, también con fracciones.</li><li>Obtiene el máximo y el mínimo sumando y restando la amplitud a d.</li></ul></div></td>
+            <td>No sabe qué factor usar para convertir; las operaciones con fracciones tienen errores graves.</td>
+            <td colspan="2">Convierte en casos sencillos, pero falla al simplificar o al dividir 2π entre una fracción.</td>
+            <td>Hace todas las conversiones y cálculos de amplitud, periodo, máximo y mínimo sin errores.</td>
+            <td>Dota de significado: explica por qué 180° = π rad y por qué el periodo se divide entre b.</td>
+          </tr>
+          <tr>
+            <td class="crit"><strong>Argumentación</strong><span class="sub">Pensamiento y razonamiento matemático</span><span class="crit-desc">Seguir y elaborar cadenas de argumentos.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Justifica el signo de un valor con el cuadrante.</li><li>Explica por qué el rango de seno y coseno es [−1, 1].</li><li>Explica qué le pasa a la gráfica al cambiar a, b o d.</li></ul></div></td>
+            <td>Defiende su respuesta con «así me salió en la calculadora».</td>
+            <td>Explica con sus palabras («en el segundo cuadrante es positivo»), con pocos términos matemáticos.</td>
+            <td>Valida con ejemplos: evalúa la función en varios valores para mostrar el máximo o el periodo.</td>
+            <td>Explica la estructura del argumento: como sen está entre −1 y 1 (hipótesis), a sen(bx) + d está entre d − |a| y d + |a| (conclusión).</td>
+            <td>Generaliza: explica para cualesquiera a, b y d cómo cambian amplitud, periodo y rango, y distingue probar valores de justificar para todos.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="rubric-note"><strong>Nivel 0 · No hay elementos:</strong> no existen evidencias suficientes para evaluar (no se presentó o asistió a menos del 20% del curso).</p>
+  </details>
+
+  <div class="page-next">
+    <span class="lbl">Siguiente tema</span>
+    <a href="tema-13-funcion-exponencial.html">Función exponencial →</a>
+  </div>
+
+  <footer class="site-footer">
+    DTI. Maria del Carmen Pérez Zarate · Matemáticas · IEMS
+  </footer>
+
+  <script src="../assets/grafica-funcion.js?v=20261218"></script>
+  <script src="../assets/practica-tarjetas.js?v=20261129"></script>
+  <script src="../assets/practica-funciones4.js?v=20261218"></script>
+  <script>
+  (function () {
+    var M = '−', num = P4.num, fr = GF.frac, q = GF.q, pi = GF.pi, calc = P4.calc, PI = Math.PI;
+    var V2 = [-2 * PI, 2 * PI];
+    document.getElementById('fig-sen').innerHTML = GF.dibujo({ v: [V2[0], V2[1], -2, 2], xpi: 2, ux: 40, uy: 34, f: [{ f: Math.sin }], puntos: [[PI / 2, 1], [0, 0], [PI, 0]], nombre: 'Gráfica de sen x' });
+    document.getElementById('fig-cos').innerHTML = GF.dibujo({ v: [V2[0], V2[1], -2, 2], xpi: 2, ux: 40, uy: 34, f: [{ f: Math.cos }], puntos: [[0, 1], [PI, -1]], nombre: 'Gráfica de cos x' });
+    document.getElementById('fig-tan').innerHTML = GF.dibujo({ v: [V2[0], V2[1], -4, 4], xpi: 2, ux: 40, uy: 24, f: [{ f: Math.tan }], av: [-1.5 * PI, -PI / 2, PI / 2, 1.5 * PI], nombre: 'Gráfica de tan x' });
+    document.getElementById('fig-rueda').innerHTML = GF.dibujo({ v: [0, 16, 0, 24], ux: 18, uy: 8, pasoY: 2, pasoX: 2, f: [{ f: function (t) { return 12 - 10 * Math.cos(PI * t / 4); } }], ah: [12], puntos: [[4, 22], [0, 2], [8, 2]], nombre: 'Altura de la canastilla' });
+
+    // ---- figura con deslizadores ----
+    var cf = document.getElementById('ctl-fun'), ca = document.getElementById('ctl-a'), cb = document.getElementById('ctl-b'), cd = document.getElementById('ctl-d');
+    function medio(v) { return v % 1 ? q(Math.round(v * 2), 2) : num(v); }
+    function mover() {
+      var a = +ca.value, b = +cb.value, d = +cd.value, F = cf.value === 'sen' ? Math.sin : Math.cos;
+      document.getElementById('lab-a').innerHTML = medio(a); document.getElementById('lab-b').innerHTML = medio(b); document.getElementById('lab-d').innerHTML = num(d);
+      document.getElementById('fig-mover').innerHTML = GF.dibujo({ v: [V2[0], V2[1], -5, 5], xpi: 2, ux: 40, uy: 22, f: [{ f: function (x) { return a * F(b * x) + d; } }], ah: [d], nombre: 'Gráfica de la función' });
+      var A = Math.abs(a), bb = Math.round(b * 2);   // b = bb / 2;  periodo = 2π / b = 4π / bb
+      document.getElementById('txt-mover').innerHTML = a === 0
+        ? 'Con a = 0 queda la función constante y = ' + num(d) + '.'
+        : calc(['Amplitud = ' + medio(A), 'Periodo = ' + pi(4, bb), 'Máximo = ' + medio(d + A) + ',  mínimo = ' + medio(d - A), 'Rango = [' + medio(d - A) + ', ' + medio(d + A) + ']']);
+    }
+    [cf, ca, cb, cd].forEach(function (c) { c.addEventListener('input', mover); }); mover();
+
+    // ---- banco de 300 (siempre el mismo) ----
+    var NOT = { sen: { 0: [0, 1], 30: [1, 2], 90: [1, 1], 150: [1, 2], 180: [0, 1], 210: [-1, 2], 270: [-1, 1], 330: [-1, 2], 360: [0, 1] },
+                cos: { 0: [1, 1], 60: [1, 2], 90: [0, 1], 120: [-1, 2], 180: [-1, 1], 240: [-1, 2], 270: [0, 1], 300: [1, 2], 360: [1, 1] },
+                tan: { 0: [0, 1], 45: [1, 1], 135: [-1, 1], 180: [0, 1], 225: [1, 1], 315: [-1, 1], 360: [0, 1] } };
+    var REF = { sen: { 0: 'sen 0° = 0', 30: 'sen 30° = ' + fr(1, 2), 90: 'sen 90° = 1' }, cos: { 0: 'cos 0° = 1', 60: 'cos 60° = ' + fr(1, 2), 90: 'cos 90° = 0' }, tan: { 0: 'tan 0° = 0', 45: 'tan 45° = 1' } };
+    var BS = [[1, 1], [2, 1], [3, 1], [4, 1], [1, 2], [1, 3], [3, 2], [2, 3]];   // b = n / d
+    var BANK = P4.banco(1212, [
+      ['aRad', 60, function (i, R) { var g = 15 * R.entre(1, 48) * (i % 4 === 3 ? -1 : 1); if (g % 360 === 0 && i % 5) return null; return { g: g }; }],
+      ['aGrad', 60, function (i, R) { var d = R.de([1, 2, 3, 4, 6, 12]), k = R.entre(1, 6 * d); if (GF.gcd(k, d) !== 1) return null; return { k: k, d: d }; }],
+      ['valor', 60, function (i, R) {
+        var fn = R.de(['sen', 'cos', 'tan']), angs = Object.keys(NOT[fn]).map(Number), g = R.de(angs), signo = R.r() < 0.3 && g ? -1 : 1, rad = R.r() < 0.35, mas = signo > 0 && R.r() < 0.2 && g < 360 ? 360 : 0;
+        return { fn: fn, g: signo * g + mas, rad: rad };
+      }],
+      ['onda', 60, function (i, R) { var b = R.de(BS), a = R.noCero(-5, 5); return { fn: R.de(['sen', 'cos']), a: a, bn: b[0], bd: b[1], d: i % 2 ? R.entre(-4, 4) : 0 }; }],
+      ['rueda', 60, function (i, R) { var r = R.entre(4, 30), c = r + R.entre(1, 5), T = R.de([4, 6, 8, 10, 12, 16, 20, 24]); return { r: r, c: c, T: T, cual: i % 3 }; }]
+    ]);
+
+    // ángulo de referencia y signo, para la explicación
+    function explicaValor(fn, g) {
+      var L = [], gg = ((g % 360) + 360) % 360;
+      if (g < 0) L.push('Un ángulo negativo se mide en el sentido de las manecillas: ' + num(g) + '° está en el mismo lugar que ' + gg + '°.');
+      else if (g > 360) L.push(num(g) + '° es una vuelta completa (360°) más ' + gg + '°: está en el mismo lugar que ' + gg + '°.');
+      if (gg === 360) gg = 0;
+      var cuad = gg < 90 ? 1 : gg < 180 ? 2 : gg < 270 ? 3 : 4, ref = cuad === 1 ? gg : cuad === 2 ? 180 - gg : cuad === 3 ? gg - 180 : 360 - gg;
+      if (gg % 90 === 0) { L.push('El ángulo ' + gg + '° está sobre un eje: se lee el valor en el círculo unitario (sen es la altura y cos es la distancia horizontal del punto).'); return L; }
+      var pos = fn === 'sen' ? cuad <= 2 : fn === 'cos' ? cuad === 1 || cuad === 4 : cuad === 1 || cuad === 3;
+      L.push(gg + '° está en el cuadrante ' + ['I', 'II', 'III', 'IV'][cuad - 1] + '; su ángulo de referencia es ' + ref + '°.');
+      L.push('Ahí ' + fn + ' es ' + (pos ? 'positivo' : 'negativo') + ', y ' + REF[fn][ref] + '.');
+      return L;
+    }
+    function nomB(e, dentro) { // «2x», «x», texto con x entre d
+      if (e.bd === 1) return (e.bn === 1 ? '' : e.bn) + dentro;
+      return fr((e.bn === 1 ? '' : e.bn) + dentro, e.bd);
+    }
+    function onda(e) {
+      var aT = e.a === 1 ? '' : e.a === -1 ? M : num(e.a) + ' ';
+      return 'y = ' + aT + e.fn + '(' + nomB(e, 'x') + ')' + (e.d ? (e.d > 0 ? ' + ' : ' ' + M + ' ') + Math.abs(e.d) : '');
+    }
+
+    var CARD = {
+      aRad: function (e, n) {
+        return {
+          head: 'Convierte ' + e.g + '° a radianes.',
+          body: P4.fila(e.g + '° =', P4.cajaFrac('r', 'Número que acompaña a π, ejercicio ' + n) + '<span class="eq">π rad</span>'),
+          check: function (ctx) { var v = P4.leeFrac(ctx, 'r'); if (v === null) return P4.FALTA; return P4.califica([[P4.igual(v, e.g / 180), 'Radianes', 'multiplica por π y divide entre 180.']]); },
+          sol: calc([e.g + '° = ' + e.g + ' · ' + fr('π', 180), e.g + '° = ' + fr(e.g + 'π', 180), e.g + '° = ' + pi(e.g, 180) + ' rad'])
+        };
+      },
+      aGrad: function (e, n) {
+        var r = 180 * e.k / e.d, ang = pi(e.k, e.d);
+        return {
+          head: 'Convierte ' + ang + ' rad a grados.',
+          body: P4.fila(ang + ' =', P4.caja('r', 'Grados, ejercicio ' + n) + '<span class="eq">°</span>'),
+          check: function (ctx) { var v = P4.leeNum(ctx, 'r'); if (v === null) return P4.FALTA; return P4.califica([[v === r, 'Grados', 'multiplica por 180 y divide entre π (las π se cancelan).']]); },
+          sol: calc([ang + ' = ' + ang + ' · ' + fr(180, 'π'), ang + ' = ' + (e.d === 1 ? num(180 * e.k) : fr(180 * e.k, e.d)), ang + ' = ' + num(r) + '°'])
+        };
+      },
+      valor: function (e, n) {
+        var gg = ((e.g % 360) + 360) % 360, v = NOT[e.fn][gg];
+        var ang = e.rad ? pi(e.g, 180) : num(e.g) + '°', L = [], angP = e.g < 0 ? '(' + ang + ')' : ang;
+        if (e.rad) L.push(pi(e.g, 180) + ' = ' + pi(e.g, 180) + ' · ' + fr(180, 'π'), pi(e.g, 180) + ' = ' + num(e.g) + '°');
+        L = L.concat(explicaValor(e.fn, e.g));
+        L.push('<strong>' + e.fn + ' ' + angP + ' = ' + q(v[0], v[1]) + '</strong>');
+        return {
+          head: 'Calcula ' + e.fn + ' ' + angP + '.',
+          body: P4.fila(e.fn + ' ' + angP + ' =', P4.cajaFrac('r', 'Valor, ejercicio ' + n)),
+          check: function (ctx) { var x = P4.leeFrac(ctx, 'r'); if (x === null) return P4.FALTA; return P4.califica([[P4.igual(x, v[0] / v[1]), 'Valor', 'revisa el ángulo de referencia y el signo del cuadrante.']]); },
+          sol: calc(L)
+        };
+      },
+      onda: function (e, n) {
+        var A = Math.abs(e.a), per = [2 * e.bd, e.bn], b = e.bn / e.bd, F = e.fn === 'sen' ? Math.sin : Math.cos;
+        var bTxt = e.bd === 1 ? num(e.bn) : fr(e.bn, e.bd);
+        var Lp = ['Amplitud = |' + num(e.a) + '|', 'Amplitud = ' + A, 'Periodo = ' + fr('2π', bTxt)];
+        if (e.bd !== 1) Lp.push('Periodo = 2π · ' + fr(e.bd, e.bn));
+        Lp.push('Periodo = ' + pi(per[0], per[1]));
+        Lp.push('Máximo = ' + num(e.d) + ' + ' + A, 'Máximo = ' + num(e.d + A), 'Mínimo = ' + num(e.d) + ' ' + M + ' ' + A, 'Mínimo = ' + num(e.d - A), 'Rango = [' + num(e.d - A) + ', ' + num(e.d + A) + ']');
+        var vx = Math.min(4 * PI, Math.max(2 * PI, 2 * per[0] / per[1] * PI));
+        var g = GF.dibujo({ v: [0, vx, Math.min(-1, e.d - A - 1), Math.max(1, e.d + A + 1)], xpi: vx > 2 * PI ? 1 : 2, ux: 300 / vx, uy: 14, pasoY: 2,
+          f: [{ f: function (x) { return e.a * F(b * x) + e.d; } }], ah: [e.d], nombre: 'Gráfica de la función' });
+        return {
+          head: onda(e) + '. Encuentra la amplitud, el periodo, el máximo y el mínimo.',
+          body: P4.fila('Amplitud =', P4.caja('A', 'Amplitud, ejercicio ' + n, '4rem')) +
+                P4.fila('Periodo =', P4.cajaFrac('P', 'Número que acompaña a π en el periodo, ejercicio ' + n) + '<span class="eq">π</span>') +
+                P4.fila('Máximo =', P4.caja('mx', 'Máximo, ejercicio ' + n, '4rem')) + P4.fila('Mínimo =', P4.caja('mn', 'Mínimo, ejercicio ' + n, '4rem')),
+          check: function (ctx) {
+            var a = P4.leeNum(ctx, 'A'), p = P4.leeFrac(ctx, 'P'), x = P4.leeNum(ctx, 'mx'), y = P4.leeNum(ctx, 'mn');
+            if (P4.falta([a, p, x, y])) return P4.FALTA;
+            return P4.califica([[a === A, 'Amplitud', 'es el valor absoluto de a (siempre positiva).'], [P4.igual(p, per[0] / per[1]), 'Periodo', 'divide 2π entre b.'],
+              [x === e.d + A, 'Máximo'], [y === e.d - A, 'Mínimo']]);
+          },
+          sol: g + calc(Lp)
+        };
+      },
+      rueda: function (e, n) {
+        var preg = ['la altura máxima', 'la altura mínima', 'la altura a los ' + (e.T / 4) + ' minutos'][e.cual];
+        var arg = fr('2π', e.T) + ' t';
+        var L = ['La línea media es la altura del centro: d = ' + e.c, 'La amplitud es el radio: a = ' + e.r, 'El periodo es el tiempo de una vuelta: ' + e.T + ' min',
+          'h(t) = ' + e.c + ' ' + M + ' ' + e.r + ' cos(' + arg + ')',
+          'Altura máxima = ' + e.c + ' + ' + e.r, 'Altura máxima = ' + (e.c + e.r) + ' m', 'Altura mínima = ' + e.c + ' ' + M + ' ' + e.r, 'Altura mínima = ' + (e.c - e.r) + ' m'];
+        if (e.cual === 2) L.push('h(' + (e.T / 4) + ') = ' + e.c + ' ' + M + ' ' + e.r + ' cos(' + fr('2π', e.T) + ' · ' + (e.T / 4) + ')', 'h(' + (e.T / 4) + ') = ' + e.c + ' ' + M + ' ' + e.r + ' cos(' + fr('π', 2) + ')',
+          'h(' + (e.T / 4) + ') = ' + e.c + ' ' + M + ' ' + e.r + '(0)', 'h(' + (e.T / 4) + ') = ' + e.c + ' m (a un cuarto de vuelta está a la altura del centro)');
+        var r = [e.c + e.r, e.c - e.r, e.c][e.cual];
+        var g = GF.dibujo({ v: [0, 2 * e.T, 0, Math.ceil((e.c + e.r + 2) / 5) * 5], ux: 300 / (2 * e.T), uy: 160 / (Math.ceil((e.c + e.r + 2) / 5) * 5), pasoY: 5, pasoX: e.T / 2,
+          f: [{ f: function (t) { return e.c - e.r * Math.cos(2 * PI * t / e.T); } }], ah: [e.c], nombre: 'Altura de la canastilla' });
+        return {
+          head: 'Una rueda de la fortuna tiene su centro a ' + e.c + ' m del suelo, mide ' + e.r + ' m de radio y da una vuelta cada ' + e.T +
+                ' minutos. La canastilla empieza en lo más bajo. ¿Cuál es ' + preg + '?',
+          body: P4.fila('Respuesta =', P4.caja('r', 'Altura en metros, ejercicio ' + n) + '<span class="eq">m</span>'),
+          check: function (ctx) { var v = P4.leeNum(ctx, 'r'); if (v === null) return P4.FALTA; return P4.califica([[v === r, 'Altura']]); },
+          sol: g + calc(L)
+        };
+      }
+    };
+    Practica.setup({ id: 'tr', bank: BANK, anchor: 'ejercicios-trig', card: function (e, n) { return CARD[e.tipo](e, n); } });
+  })();
+  </script>
+</body>
+</html>

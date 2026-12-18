@@ -5188,6 +5188,363 @@
           "n5": "Generaliza: explica para cualquier función racional cuándo hay asíntota vertical, hueco o asíntota horizontal, y distingue revisar valores de justificar con límites."
         }
       ]
+    },
+    {
+      "id": "m4operaciones",
+      "titulo": "Matemáticas 4 · Tema 10 · Operaciones con funciones",
+      "file": "matematicas-4/tema-10-operaciones-con-funciones.html",
+      "ocurrencia": 0,
+      "evidencia": [
+        "La Actividad 1: suma, resta, producto y cociente de f y g con un cálculo por renglón, el dominio del cociente y la evaluación de dos maneras.",
+        "La Actividad 2: la función de ganancia, de área o de costo promedio, su evaluación y la respuesta con unidades.",
+        "Los ejercicios con revisión automática que resolvió en su cuaderno."
+      ],
+      "errores": [
+        "En la resta sólo cambia el signo del primer término de g (olvida el paréntesis).",
+        "Suma términos que no son semejantes (x² con x).",
+        "En el producto multiplica sólo primero por primero y último por último.",
+        "En el cociente no quita del dominio los valores que hacen cero al denominador.",
+        "Al evaluar (f − g)(k) resta mal un número negativo."
+      ],
+      "rows": [
+        {
+          "id": "COM",
+          "observar": [
+            "Escribe la notación (f + g)(x), (f − g)(x), (f · g)(x) y el cociente de forma correcta y con paréntesis.",
+            "Escribe un cálculo por renglón, en orden.",
+            "Expresa el dominio del cociente con intervalos o diciendo qué valores se quitan."
+          ],
+          "n1": "Escribe resultados sueltos sin decir qué operación hizo; no usa paréntesis ni la notación de funciones.",
+          "n23": "Usa la notación en la mayoría de los casos, pero se salta pasos u omite los paréntesis en la resta.",
+          "n4": "Presenta cada operación con su notación, un cálculo por renglón y el dominio bien escrito; puede tener una omisión menor.",
+          "n5": "Explica con palabras y con la notación qué significa cada operación (por ejemplo, la ganancia como ingreso menos costo) y lo comunica con claridad a otros."
+        },
+        {
+          "id": "REP_ALG",
+          "observar": [
+            "Reduce términos semejantes y cambia los signos de todo g al restar.",
+            "Multiplica cada término de f por cada término de g.",
+            "Encuentra los valores que hacen cero el denominador."
+          ],
+          "n1": "No relaciona la operación de funciones con la operación de polinomios; junta términos que no son semejantes.",
+          "n23": "Suma y multiplica bien en casos sencillos, pero falla en la resta (signos) o en el producto de binomios.",
+          "n4": "Obtiene sin errores la suma, la resta, el producto, el cociente y su dominio, y evalúa correctamente.",
+          "n5": "Dota de significado: comprueba su resultado evaluando de dos maneras y explica por qué coinciden."
+        },
+        {
+          "id": "MOD",
+          "observar": [
+            "Identifica qué funciones se deben sumar, restar, multiplicar o dividir en el problema.",
+            "Escribe la nueva función y la evalúa para responder la pregunta.",
+            "Revisa que la respuesta tenga sentido (unidades, valores negativos, dominio del problema)."
+          ],
+          "n1": "No identifica qué operación pide el problema; opera los números al azar.",
+          "n23": "Escribe la función correcta en problemas guiados (ganancia = ingreso − costo), pero no la evalúa bien o no revisa si la respuesta tiene sentido.",
+          "n45": "Plantea la operación adecuada, obtiene la función, responde con unidades e interpreta el resultado (por ejemplo, cuándo la ganancia es cero o negativa)."
+        },
+        {
+          "id": "ARG",
+          "observar": [
+            "Justifica por qué el signo menos afecta a todos los términos de g.",
+            "Explica por qué en el cociente se quitan valores del dominio.",
+            "Usa la evaluación de dos maneras para validar su resultado."
+          ],
+          "n1": "Defiende su resultado con «así me salió», sin dar razones.",
+          "n2": "Explica con sus palabras («no se puede dividir entre cero»), con pocos términos matemáticos.",
+          "n3": "Valida con ejemplos: evalúa en un número para comprobar que su función es correcta.",
+          "n4": "Explica la estructura del argumento: como (f − g)(x) = f(x) − g(x) (definición), el menos se aplica a todo g(x) (conclusión).",
+          "n5": "Generaliza: explica para cualesquiera f y g cómo se obtiene el dominio de cada operación y distingue comprobar con un valor de justificar para todos."
+        }
+      ]
+    },
+    {
+      "id": "m4composicion",
+      "titulo": "Matemáticas 4 · Tema 11 · Composición de funciones",
+      "file": "matematicas-4/tema-11-composicion-de-funciones.html",
+      "ocurrencia": 0,
+      "evidencia": [
+        "La Actividad 1: (f ∘ g)(x), (g ∘ f)(x) y las demás composiciones con un cálculo por renglón y la evaluación de dos maneras.",
+        "La Actividad 2: la composición que modela cada problema, su evaluación y la respuesta con unidades.",
+        "Los ejercicios con revisión automática que resolvió en su cuaderno."
+      ],
+      "errores": [
+        "Confunde la composición con el producto: escribe f(x) · g(x).",
+        "Aplica las funciones en el orden equivocado (primero f y luego g en f ∘ g).",
+        "Al sustituir no pone paréntesis y solo multiplica el primer término.",
+        "Desarrolla (mx + n)² como m²x² + n² (olvida el doble producto).",
+        "Supone que (f ∘ g)(x) = (g ∘ f)(x)."
+      ],
+      "rows": [
+        {
+          "id": "COM",
+          "observar": [
+            "Usa la notación (f ∘ g)(x) = f(g(x)) y la lee correctamente.",
+            "Escribe la sustitución con paréntesis y un cálculo por renglón.",
+            "Describe la composición como «dos máquinas en fila»."
+          ],
+          "n1": "Escribe resultados sin notación; no se entiende qué función aplicó primero.",
+          "n23": "Usa la notación, pero se salta la sustitución o los paréntesis, y el procedimiento es difícil de seguir.",
+          "n4": "Presenta la composición con su notación, la sustitución con paréntesis y un cálculo por renglón; puede tener una omisión menor.",
+          "n5": "Explica la composición por diferentes medios (fórmula, diagrama de máquinas, tabla de valores) y la comunica con claridad."
+        },
+        {
+          "id": "REP_ALG",
+          "observar": [
+            "Sustituye g(x) en cada x de f, con paréntesis.",
+            "Desarrolla productos y cuadrados de binomios y reduce términos semejantes.",
+            "Evalúa una composición de adentro hacia afuera."
+          ],
+          "n1": "No sustituye una función en otra; multiplica o suma las funciones.",
+          "n23": "Compone bien dos funciones lineales, pero falla al desarrollar el cuadrado o en el orden de la composición.",
+          "n4": "Obtiene sin errores (f ∘ g)(x) y (g ∘ f)(x) con funciones lineales y cuadráticas, y las evalúa correctamente.",
+          "n5": "Dota de significado: comprueba con un valor que su fórmula da lo mismo que evaluar de adentro hacia afuera y explica por qué."
+        },
+        {
+          "id": "MOD",
+          "observar": [
+            "Identifica qué proceso se hace primero y cuál después en el problema.",
+            "Escribe la composición en el orden correcto y la evalúa.",
+            "Interpreta qué pasa si se cambia el orden (por ejemplo, descuento e IVA)."
+          ],
+          "n1": "No identifica las dos funciones del problema ni su orden.",
+          "n23": "Encuentra las dos funciones, pero las compone en el orden equivocado o no interpreta el resultado.",
+          "n45": "Plantea la composición en el orden del proceso, la evalúa, responde con unidades y compara qué pasa al invertir el orden."
+        },
+        {
+          "id": "ARG",
+          "observar": [
+            "Justifica por qué (f ∘ g)(x) y (g ∘ f)(x) son distintas.",
+            "Explica por qué se usan paréntesis al sustituir.",
+            "Valida su fórmula evaluando de dos maneras."
+          ],
+          "n1": "Afirma que el orden no importa sin revisarlo.",
+          "n2": "Explica con sus palabras («primero entra a g»), con pocos términos matemáticos.",
+          "n3": "Valida con ejemplos: calcula (f ∘ g)(k) y (g ∘ f)(k) para mostrar que son distintos.",
+          "n4": "Explica la estructura del argumento: como la salida de g es la entrada de f (definición), cambiar el orden cambia qué número entra a cada función (conclusión).",
+          "n5": "Generaliza: explica cuándo dos composiciones sí dan lo mismo y distingue un ejemplo de una justificación para todos los valores."
+        }
+      ]
+    },
+    {
+      "id": "m4trigonometricas",
+      "titulo": "Matemáticas 4 · Tema 12 · Funciones trigonométricas",
+      "file": "matematicas-4/tema-12-funciones-trigonometricas.html",
+      "ocurrencia": 0,
+      "evidencia": [
+        "La Actividad 1: conversiones entre grados y radianes y valores de seno, coseno y tangente con ángulo de referencia.",
+        "La Actividad 2: amplitud, periodo, máximo, mínimo, rango y la gráfica en dos periodos en hoja cuadriculada.",
+        "Los ejercicios con revisión automática que resolvió en su cuaderno."
+      ],
+      "errores": [
+        "Multiplica por 180/π cuando debe multiplicar por π/180 (o al revés).",
+        "No simplifica la fracción de π.",
+        "Usa el ángulo de referencia pero olvida el signo del cuadrante.",
+        "Toma la amplitud con signo negativo.",
+        "Calcula el periodo como 2π · b en lugar de 2π entre b.",
+        "Dibuja la onda sin marcar en el eje x los múltiplos de π."
+      ],
+      "rows": [
+        {
+          "id": "COM",
+          "observar": [
+            "Escribe los ángulos en grados con ° y en radianes con π, sin mezclarlos.",
+            "Usa el vocabulario adecuado (amplitud, periodo, línea media, máximo, mínimo).",
+            "Rotula su gráfica: ejes, escala con múltiplos de π y línea media."
+          ],
+          "n1": "Escribe números sin unidades ni nombres; su gráfica no tiene escala.",
+          "n23": "Usa grados y radianes, pero los mezcla o no rotula la gráfica.",
+          "n4": "Presenta conversiones, valores, características y gráfica con notación y rótulos correctos; puede tener una omisión menor.",
+          "n5": "Describe la función por diferentes medios (fórmula, tabla, gráfica y palabras, como la altura en la rueda de la fortuna) y lo comunica con claridad."
+        },
+        {
+          "id": "REP_GEO",
+          "observar": [
+            "Grafica seno y coseno con su forma de onda y la tangente con sus asíntotas.",
+            "Ubica la línea media, el máximo y el mínimo, y una onda completa en un periodo.",
+            "Lee de la gráfica el rango y el periodo."
+          ],
+          "n1": "Dibuja una curva que no se repite o sin relación con la función.",
+          "n23": "Grafica sen x y cos x, pero falla al cambiar la amplitud, el periodo o la línea media.",
+          "n4": "Grafica correctamente y = a sen(bx) + d y y = a cos(bx) + d e interpreta en la gráfica amplitud, periodo y rango.",
+          "n5": "Integra las representaciones: escribe la función a partir de su gráfica y predice cómo cambia al mover a, b o d."
+        },
+        {
+          "id": "REP_ARI",
+          "observar": [
+            "Convierte entre grados y radianes y simplifica la fracción.",
+            "Calcula el periodo dividiendo 2π entre b, también con fracciones.",
+            "Obtiene el máximo y el mínimo sumando y restando la amplitud a d."
+          ],
+          "n1": "No sabe qué factor usar para convertir; las operaciones con fracciones tienen errores graves.",
+          "n23": "Convierte en casos sencillos, pero falla al simplificar o al dividir 2π entre una fracción.",
+          "n4": "Hace todas las conversiones y cálculos de amplitud, periodo, máximo y mínimo sin errores.",
+          "n5": "Dota de significado: explica por qué 180° = π rad y por qué el periodo se divide entre b."
+        },
+        {
+          "id": "ARG",
+          "observar": [
+            "Justifica el signo de un valor con el cuadrante.",
+            "Explica por qué el rango de seno y coseno es [−1, 1].",
+            "Explica qué le pasa a la gráfica al cambiar a, b o d."
+          ],
+          "n1": "Defiende su respuesta con «así me salió en la calculadora».",
+          "n2": "Explica con sus palabras («en el segundo cuadrante es positivo»), con pocos términos matemáticos.",
+          "n3": "Valida con ejemplos: evalúa la función en varios valores para mostrar el máximo o el periodo.",
+          "n4": "Explica la estructura del argumento: como sen está entre −1 y 1 (hipótesis), a sen(bx) + d está entre d − |a| y d + |a| (conclusión).",
+          "n5": "Generaliza: explica para cualesquiera a, b y d cómo cambian amplitud, periodo y rango, y distingue probar valores de justificar para todos."
+        }
+      ]
+    },
+    {
+      "id": "m4exponencial",
+      "titulo": "Matemáticas 4 · Tema 13 · Función exponencial",
+      "file": "matematicas-4/tema-13-funcion-exponencial.html",
+      "ocurrencia": 0,
+      "evidencia": [
+        "La Actividad 1: tablas, gráficas, asíntota, dominio, rango, corte con el eje y, y crecimiento o decrecimiento.",
+        "La Actividad 2: la función exponencial de cada problema, su evaluación y la respuesta con unidades.",
+        "Los ejercicios con revisión automática que resolvió en su cuaderno."
+      ],
+      "errores": [
+        "Calcula a · bˣ multiplicando primero a · b y luego elevando.",
+        "Con exponente negativo obtiene un número negativo en lugar de una fracción.",
+        "Dice que b⁰ = 0.",
+        "Dibuja la gráfica cruzando la asíntota horizontal.",
+        "En las ecuaciones iguala los exponentes sin tener la misma base.",
+        "En los problemas suma la misma cantidad cada periodo (piensa en forma lineal)."
+      ],
+      "rows": [
+        {
+          "id": "COM",
+          "observar": [
+            "Escribe la función, la asíntota (y = …), el dominio y el rango con la notación adecuada.",
+            "Rotula su gráfica: ejes, escala, asíntota y corte con el eje y.",
+            "Usa el vocabulario adecuado (base, valor inicial, crecimiento, decaimiento, asíntota)."
+          ],
+          "n1": "Escribe números sin decir qué son; la gráfica no tiene escala ni asíntota.",
+          "n23": "Escribe la función y algunas características, pero con notación incompleta o la gráfica poco rotulada.",
+          "n4": "Presenta tabla, gráfica, asíntota, dominio y rango con claridad; puede tener una omisión menor.",
+          "n5": "Expresa la función por diferentes medios (fórmula, tabla, gráfica y palabras) y explica cómo se ve en cada uno que se multiplica por lo mismo."
+        },
+        {
+          "id": "REP_GEO",
+          "observar": [
+            "Traza la asíntota antes de la curva y la curva se acerca sin tocarla.",
+            "Ubica el corte con el eje y y otros puntos de la tabla.",
+            "Distingue en la gráfica una función creciente de una decreciente."
+          ],
+          "n1": "Dibuja una recta o una curva sin relación con la tabla.",
+          "n23": "Grafica bien 2ˣ y (½)ˣ, pero falla al trasladar con k o cuando a es negativa.",
+          "n4": "Grafica correctamente a · bˣ + k e interpreta en la gráfica asíntota, corte, dominio y rango.",
+          "n5": "Integra las representaciones: escribe la función a partir de la gráfica y predice qué cambia al mover b o k."
+        },
+        {
+          "id": "REP_ALG",
+          "observar": [
+            "Usa las leyes de los exponentes (b⁰ = 1, exponente negativo).",
+            "Escribe los dos lados de una ecuación con la misma base e iguala exponentes.",
+            "Despeja x con un paso por renglón."
+          ],
+          "n1": "No usa las leyes de los exponentes; confunde bˣ con b · x.",
+          "n23": "Resuelve ecuaciones cuando el número ya es potencia de la base, pero falla con fracciones o con (1/b)ˣ.",
+          "n4": "Evalúa y resuelve ecuaciones exponenciales con fracciones y exponentes negativos sin errores.",
+          "n5": "Dota de significado: explica por qué si las bases son iguales los exponentes deben ser iguales."
+        },
+        {
+          "id": "MOD",
+          "observar": [
+            "Reconoce si una situación crece o decrece multiplicando por lo mismo.",
+            "Escribe la función con valor inicial y base, y cuenta cuántos periodos pasan.",
+            "Revisa que la respuesta tenga sentido (no puede quedar más medicamento del que había)."
+          ],
+          "n1": "No reconoce el crecimiento exponencial; suma la misma cantidad cada vez.",
+          "n23": "Escribe la función en problemas de duplicar, pero se equivoca al contar los periodos o en el decaimiento.",
+          "n45": "Plantea la función exponencial adecuada, la evalúa, responde con unidades e interpreta el resultado en el contexto."
+        },
+        {
+          "id": "ARG",
+          "observar": [
+            "Justifica por qué la gráfica nunca toca la asíntota.",
+            "Explica la diferencia entre crecimiento lineal y exponencial.",
+            "Explica por qué b⁰ = 1 y qué significa un exponente negativo."
+          ],
+          "n1": "Defiende su respuesta con «así se ve».",
+          "n2": "Explica con sus palabras («siempre es positivo»), con pocos términos matemáticos.",
+          "n3": "Valida con ejemplos: hace una tabla para mostrar que se multiplica por lo mismo o que nunca llega a cero.",
+          "n4": "Explica la estructura del argumento: como b es positiva (hipótesis), bˣ siempre es positivo y a · bˣ + k nunca vale k (conclusión).",
+          "n5": "Generaliza: explica para cualesquiera a, b y k el comportamiento de la función y distingue probar valores de justificar para todos."
+        }
+      ]
+    },
+    {
+      "id": "m4logaritmica",
+      "titulo": "Matemáticas 4 · Tema 14 · Función logarítmica",
+      "file": "matematicas-4/tema-14-funcion-logaritmica.html",
+      "ocurrencia": 0,
+      "evidencia": [
+        "La Actividad 1: logaritmos calculados pasando a la forma exponencial, ecuaciones logarítmicas y uso de las propiedades.",
+        "La Actividad 2: asíntota, dominio, rango, dos puntos y la gráfica en hoja cuadriculada.",
+        "Los ejercicios con revisión automática que resolvió en su cuaderno."
+      ],
+      "errores": [
+        "Divide en lugar de buscar el exponente: dice log₂ 8 = 4.",
+        "Al pasar a la forma exponencial intercambia la base y el resultado.",
+        "Usa log(M + N) = log M + log N (propiedad que no existe).",
+        "Toma la asíntota de log(x − h) en x = −h.",
+        "Incluye en el dominio el valor de la asíntota o valores negativos dentro del logaritmo.",
+        "Con resultados fraccionarios no escribe la base y el número como potencias de la misma base."
+      ],
+      "rows": [
+        {
+          "id": "COM",
+          "observar": [
+            "Escribe la base como subíndice y lee correctamente «logaritmo base b de x».",
+            "Escribe la equivalencia log_b x = y ⇔ bʸ = x en cada ejercicio.",
+            "Rotula su gráfica: ejes, escala, asíntota vertical y puntos."
+          ],
+          "n1": "Escribe logaritmos sin base o mezcla la notación; la gráfica no tiene rótulos.",
+          "n23": "Usa la notación, pero no escribe la equivalencia con la forma exponencial o la gráfica está incompleta.",
+          "n4": "Presenta cálculos, propiedades usadas y gráfica con notación y rótulos correctos; puede tener una omisión menor.",
+          "n5": "Explica el logaritmo por diferentes medios (como exponente, como inversa de la exponencial, en la gráfica) y lo comunica con claridad."
+        },
+        {
+          "id": "REP_GEO",
+          "observar": [
+            "Traza la asíntota vertical antes de la curva.",
+            "Ubica el punto donde lo de adentro vale 1 y otro punto.",
+            "Relaciona la gráfica de log_b x con la de bˣ (reflejo en y = x)."
+          ],
+          "n1": "Dibuja una curva que cruza la asíntota o pasa por el origen.",
+          "n23": "Grafica log_b x, pero falla al trasladar con h o k.",
+          "n4": "Grafica correctamente log_b(x − h) + k e interpreta asíntota, dominio y rango.",
+          "n5": "Integra las representaciones: obtiene la gráfica del logaritmo reflejando la exponencial y escribe la función a partir de una gráfica."
+        },
+        {
+          "id": "REP_ALG",
+          "observar": [
+            "Pasa de la forma logarítmica a la exponencial y al revés.",
+            "Usa las propiedades del producto, del cociente y de la potencia.",
+            "Resuelve log_b(x − h) = c despejando x."
+          ],
+          "n1": "No relaciona el logaritmo con un exponente; opera la base y el número.",
+          "n23": "Calcula logaritmos enteros sencillos, pero falla con fracciones, exponentes negativos o al usar las propiedades.",
+          "n4": "Calcula logaritmos (también fraccionarios), resuelve ecuaciones y usa las propiedades sin errores.",
+          "n5": "Dota de significado: explica cada propiedad a partir de las leyes de los exponentes."
+        },
+        {
+          "id": "ARG",
+          "observar": [
+            "Justifica por qué no existe el logaritmo de 0 ni de un negativo.",
+            "Explica por qué log_b 1 = 0 y log_b b = 1.",
+            "Explica por qué la asíntota de log_b(x − h) está en x = h."
+          ],
+          "n1": "Defiende su respuesta con «así lo da la calculadora».",
+          "n2": "Explica con sus palabras («no se puede sacar log de negativos»), con pocos términos matemáticos.",
+          "n3": "Valida con ejemplos: comprueba elevando la base al resultado que obtuvo.",
+          "n4": "Explica la estructura del argumento: como bʸ siempre es positivo (hipótesis), log_b x sólo existe para x positivo (conclusión).",
+          "n5": "Generaliza: justifica las propiedades para cualquier base y distingue comprobar con números de demostrar para todos."
+        }
+      ]
     }
   ]
 }

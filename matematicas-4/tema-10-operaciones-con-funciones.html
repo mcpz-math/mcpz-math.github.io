@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Operaciones con funciones — Matemáticas 4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Karla:wght@400;700&family=IBM+Plex+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+  <nav class="site-nav">
+    <a class="brand" href="../index.html"><span class="mark"></span> DTI. Maria del Carmen Pérez Zarate</a>
+    <a class="back" href="index.html">← Temario</a>
+  </nav>
+
+  <div class="course-header">
+    <div class="k">Matemáticas 4 · Tema 10</div>
+    <h1>Operaciones con funciones</h1>
+  </div>
+
+  <div class="callout">
+    <div class="k">Objetivo</div>
+    <p>Sumar, restar, multiplicar y dividir <a href="../matematicas-3/tema-04-funciones.html">funciones</a>, evaluar el
+       resultado y encontrar su <a href="tema-02-dominio-y-rango.html">dominio</a>. La composición de funciones está en el
+       <a href="tema-11-composicion-de-funciones.html">Tema 11</a>.</p>
+  </div>
+
+  <p class="section-label">Para empezar</p>
+  <div class="prose">
+    <p>Una tienda vende gorras a <strong>$25</strong> cada una. Su <strong>ingreso</strong> por vender x gorras es
+       I(x) = 25x. Producirlas le <strong>cuesta</strong> $10 cada una más $300 de renta: C(x) = 10x + 300.</p>
+    <p>La <strong>ganancia</strong> es lo que entra menos lo que se gasta. Es una nueva función que se obtiene
+       <strong>restando</strong> dos funciones: G(x) = I(x) − C(x).</p>
+  </div>
+
+  <p class="section-label">Definición</p>
+  <div class="example-box">
+    <p>Si f y g son dos funciones, se definen:</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Operación</th><th>Se escribe</th><th>Se calcula</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Suma</strong></td><td>(f + g)(x)</td><td>f(x) + g(x)</td></tr>
+          <tr><td><strong>Resta</strong></td><td>(f − g)(x)</td><td>f(x) − g(x)</td></tr>
+          <tr><td><strong>Producto</strong></td><td>(f · g)(x)</td><td>f(x) · g(x)</td></tr>
+          <tr><td><strong>Cociente</strong></td><td>(<span class="frac frac-inline"><span class="num">f</span><span class="den">g</span></span>)(x)</td><td><span class="frac frac-inline"><span class="num">f(x)</span><span class="den">g(x)</span></span>, con g(x) ≠ 0</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="def-list" style="margin-top:1rem;">
+      <li>El <strong>dominio</strong> de f + g, f − g y f · g son los números que están en el dominio de f <strong>y</strong> en el de g.</li>
+      <li>En el <strong>cociente</strong> además se quitan los valores de x que hacen <strong>g(x) = 0</strong> (no se puede dividir entre cero).</li>
+      <li>En la resta, el signo menos afecta a <strong>todos</strong> los términos de g: usa paréntesis.</li>
+    </ul>
+  </div>
+  <div class="callout">
+    <div class="k">Repasa</div>
+    <p>Para multiplicar funciones se multiplican polinomios. Si lo necesitas, repasa
+       <a href="../matematicas-3/tema-06-productos-notables-y-factorizacion.html" style="color:inherit; font-weight:700;">productos notables (Matemáticas 3)</a>.</p>
+  </div>
+
+  <p class="section-label">Ejemplos con f(x) = 2x + 3 y g(x) = x² − 1</p>
+
+  <div class="example-box">
+    <h2>Ejemplo 1 · Suma</h2>
+    <p><span class="calc"><span>(f + g)(x) = (2x + 3) + (x² − 1)</span><span>(f + g)(x) = x² + 2x + 3 − 1</span><span>(f + g)(x) = x² + 2x + 2</span></span></p>
+  </div>
+
+  <div class="example-box">
+    <h2>Ejemplo 2 · Resta (cuidado con los signos)</h2>
+    <p><span class="calc"><span>(f − g)(x) = (2x + 3) − (x² − 1)</span><span>(f − g)(x) = 2x + 3 − x² + 1</span><span>(f − g)(x) = −x² + 2x + 4</span></span></p>
+    <p>El menos cambió el signo de x² y el de −1.</p>
+  </div>
+
+  <div class="example-box">
+    <h2>Ejemplo 3 · Producto</h2>
+    <p>Cada término de la primera se multiplica por cada término de la segunda:</p>
+    <p><span class="calc"><span>(f · g)(x) = (2x + 3)(x² − 1)</span><span>(f · g)(x) = 2x³ − 2x + 3x² − 3</span><span>(f · g)(x) = 2x³ + 3x² − 2x − 3</span></span></p>
+  </div>
+
+  <div class="example-box">
+    <h2>Ejemplo 4 · Cociente y su dominio</h2>
+    <p><span class="calc"><span>(<span class="frac frac-inline"><span class="num">f</span><span class="den">g</span></span>)(x) = <span class="frac frac-inline"><span class="num">2x + 3</span><span class="den">x² − 1</span></span></span></span></p>
+    <p>Buscamos dónde el denominador vale cero:</p>
+    <p><span class="calc"><span>x² − 1 = 0</span><span>x² = 1</span><span>x = 1  o  x = −1</span></span></p>
+    <p><strong>Dom = (−∞, −1) ∪ (−1, 1) ∪ (1, ∞)</strong>: todos los reales menos −1 y 1.</p>
+  </div>
+
+  <div class="example-box">
+    <h2>Ejemplo 5 · Evaluar (f + g)(2) de dos maneras</h2>
+    <p><strong>Primera manera:</strong> evaluamos cada función y sumamos.</p>
+    <p><span class="calc"><span>f(2) = 2(2) + 3</span><span>f(2) = 7</span><span>g(2) = 2² − 1</span><span>g(2) = 3</span><span>(f + g)(2) = 7 + 3</span><span>(f + g)(2) = 10</span></span></p>
+    <p><strong>Segunda manera:</strong> usamos la función que ya obtuvimos en el Ejemplo 1.</p>
+    <p><span class="calc"><span>(f + g)(2) = 2² + 2(2) + 2</span><span>(f + g)(2) = 4 + 4 + 2</span><span>(f + g)(2) = 10 ✓</span></span></p>
+  </div>
+
+  <div class="example-box">
+    <h2>Ejemplo 6 · La ganancia de la tienda</h2>
+    <p><span class="calc"><span>G(x) = I(x) − C(x)</span><span>G(x) = 25x − (10x + 300)</span><span>G(x) = 25x − 10x − 300</span><span>G(x) = 15x − 300</span></span></p>
+    <p><strong>¿Cuánto gana si vende 50 gorras?</strong></p>
+    <p><span class="calc"><span>G(50) = 15(50) − 300</span><span>G(50) = 750 − 300</span><span>G(50) = 450</span><span>Gana $450.</span></span></p>
+  </div>
+
+  <p class="section-label">Las gráficas de f, g y f + g</p>
+  <div class="example-box" style="text-align:center;">
+    <p>En cada x, la altura de f + g es la altura de f <strong>más</strong> la altura de g.</p>
+    <div id="fig-suma"></div>
+  </div>
+
+  <p class="section-label">Actividad 1 · Opera las funciones</p>
+  <div class="prose">
+    <p>Con f(x) = 3x − 2 y g(x) = x² + x, encuentra en tu cuaderno (un cálculo por renglón):</p>
+  </div>
+  <div class="exercise-grid">
+    <div class="exercise-card"><span class="enum">1</span><span class="eqs">(f + g)(x)</span></div>
+    <div class="exercise-card"><span class="enum">2</span><span class="eqs">(f − g)(x)</span></div>
+    <div class="exercise-card"><span class="enum">3</span><span class="eqs">(g − f)(x)</span></div>
+    <div class="exercise-card"><span class="enum">4</span><span class="eqs">(f · g)(x)</span></div>
+    <div class="exercise-card"><span class="enum">5</span><span class="eqs">(<span class="frac frac-inline"><span class="num">f</span><span class="den">g</span></span>)(x) y su dominio</span></div>
+    <div class="exercise-card"><span class="enum">6</span><span class="eqs">(f + g)(−1) de dos maneras</span></div>
+  </div>
+
+  <p class="section-label">Actividad 2 · Problemas</p>
+  <div class="prose">
+    <ol>
+      <li>Un taller de pan tiene ingreso I(x) = 12x y costo C(x) = 4x + 640 por x panes. Escribe la función de ganancia,
+          calcula la ganancia con 200 panes y di cuántos panes debe vender para no perder (G(x) = 0).</li>
+      <li>El largo de un terreno es L(x) = x + 5 y el ancho es A(x) = x − 2. Escribe la función del área (L · A)(x) y
+          calcula el área cuando x = 10.</li>
+      <li>Un costo total es C(x) = 3x + 90 para x piezas. Escribe el costo promedio por pieza
+          (<span class="frac frac-inline"><span class="num">C</span><span class="den">x</span></span>)(x), di su dominio en el problema y calcúlalo para 30 piezas.</li>
+    </ol>
+  </div>
+
+  <p class="section-label" id="ejercicios-op">Ejercicios: operaciones con funciones</p>
+  <div class="prose">
+    <p>Cuando la respuesta sea una fracción, escribe el numerador arriba y el denominador abajo; si es un número entero,
+       deja vacío el cuadro de abajo. Si un coeficiente es cero, escribe 0.</p>
+    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>300</strong>. Al oprimir
+       <strong>Comprobar</strong> verás la solución paso a paso (en la suma y la resta, con la gráfica). Cuando termines,
+       oprime <strong>Otros 10 ejercicios</strong>.</p>
+  </div>
+  <div class="practice-grid" id="op-grid"></div>
+  <p class="practice-score" id="op-score"></p>
+  <div class="page-next">
+    <button type="button" class="pg-btn" id="op-new">Otros 10 ejercicios (volver a intentar)</button>
+  </div>
+
+  <p class="section-label no-caps" id="rubrica-operaciones">Rúbrica · Operaciones con funciones</p>
+  <details class="rubric rubric-matriz">
+    <summary>Ver rúbrica por competencias</summary>
+    <div class="table-scroll">
+      <table class="matriz">
+        <thead>
+          <tr>
+            <th>Criterio</th>
+            <th>Nivel 1<small>Insuficiente</small></th>
+            <th>Nivel 2<small>En desarrollo</small></th>
+            <th>Nivel 3<small>En desarrollo · mínimo indispensable</small></th>
+            <th>Nivel 4<small>Suficiente</small></th>
+            <th>Nivel 5<small>Satisfactorio</small></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="crit"><strong>Comunicación</strong><span class="sub">Expresión escrita y oral</span><span class="crit-desc">Transmite sus ideas utilizando vocabulario matemático y con una variedad de representaciones (escrito, oral, visual, electrónico, etc.).</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Escribe la notación (f + g)(x), (f − g)(x), (f · g)(x) y el cociente de forma correcta y con paréntesis.</li><li>Escribe un cálculo por renglón, en orden.</li><li>Expresa el dominio del cociente con intervalos o diciendo qué valores se quitan.</li></ul></div></td>
+            <td>Escribe resultados sueltos sin decir qué operación hizo; no usa paréntesis ni la notación de funciones.</td>
+            <td colspan="2">Usa la notación en la mayoría de los casos, pero se salta pasos u omite los paréntesis en la resta.</td>
+            <td>Presenta cada operación con su notación, un cálculo por renglón y el dominio bien escrito; puede tener una omisión menor.</td>
+            <td>Explica con palabras y con la notación qué significa cada operación (por ejemplo, la ganancia como ingreso menos costo) y lo comunica con claridad a otros.</td>
+          </tr>
+          <tr>
+            <td class="crit"><strong>Representación algebraica</strong><span class="crit-desc">Distingue, decodifica, selecciona e intercambia entre diferentes representaciones de objetos matemáticos.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Reduce términos semejantes y cambia los signos de todo g al restar.</li><li>Multiplica cada término de f por cada término de g.</li><li>Encuentra los valores que hacen cero el denominador.</li></ul></div></td>
+            <td>No relaciona la operación de funciones con la operación de polinomios; junta términos que no son semejantes.</td>
+            <td colspan="2">Suma y multiplica bien en casos sencillos, pero falla en la resta (signos) o en el producto de binomios.</td>
+            <td>Obtiene sin errores la suma, la resta, el producto, el cociente y su dominio, y evalúa correctamente.</td>
+            <td>Dota de significado: comprueba su resultado evaluando de dos maneras y explica por qué coinciden.</td>
+          </tr>
+          <tr>
+            <td class="crit"><strong>Modelación y resolución de problemas</strong><span class="crit-desc">Formulación del problema y sistematización · Matematización y análisis del sistema matemático · Interpretación, evaluación y validación.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Identifica qué funciones se deben sumar, restar, multiplicar o dividir en el problema.</li><li>Escribe la nueva función y la evalúa para responder la pregunta.</li><li>Revisa que la respuesta tenga sentido (unidades, valores negativos, dominio del problema).</li></ul></div></td>
+            <td>No identifica qué operación pide el problema; opera los números al azar.</td>
+            <td colspan="2">Escribe la función correcta en problemas guiados (ganancia = ingreso − costo), pero no la evalúa bien o no revisa si la respuesta tiene sentido.</td>
+            <td colspan="2">Plantea la operación adecuada, obtiene la función, responde con unidades e interpreta el resultado (por ejemplo, cuándo la ganancia es cero o negativa).</td>
+          </tr>
+          <tr>
+            <td class="crit"><strong>Argumentación</strong><span class="sub">Pensamiento y razonamiento matemático</span><span class="crit-desc">Seguir y elaborar cadenas de argumentos.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Justifica por qué el signo menos afecta a todos los términos de g.</li><li>Explica por qué en el cociente se quitan valores del dominio.</li><li>Usa la evaluación de dos maneras para validar su resultado.</li></ul></div></td>
+            <td>Defiende su resultado con «así me salió», sin dar razones.</td>
+            <td>Explica con sus palabras («no se puede dividir entre cero»), con pocos términos matemáticos.</td>
+            <td>Valida con ejemplos: evalúa en un número para comprobar que su función es correcta.</td>
+            <td>Explica la estructura del argumento: como (f − g)(x) = f(x) − g(x) (definición), el menos se aplica a todo g(x) (conclusión).</td>
+            <td>Generaliza: explica para cualesquiera f y g cómo se obtiene el dominio de cada operación y distingue comprobar con un valor de justificar para todos.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="rubric-note"><strong>Nivel 0 · No hay elementos:</strong> no existen evidencias suficientes para evaluar (no se presentó o asistió a menos del 20% del curso).</p>
+  </details>
+
+  <div class="page-next">
+    <span class="lbl">Siguiente tema</span>
+    <a href="tema-11-composicion-de-funciones.html">Composición de funciones →</a>
+  </div>
+
+  <footer class="site-footer">
+    DTI. Maria del Carmen Pérez Zarate · Matemáticas · IEMS
+  </footer>
+
+  <script src="../assets/grafica-funcion.js?v=20261218"></script>
+  <script src="../assets/practica-tarjetas.js?v=20261129"></script>
+  <script src="../assets/practica-funciones4.js?v=20261218"></script>
+  <script>
+  (function () {
+    var M = '−', poli = P4.poli, num = P4.num, par = P4.par, q = GF.q, fr = GF.frac, calc = P4.calc;
+    var VERDE = '#2f6f4f', NAR = '#d9650b', OSC = '#14301f';
+    function ev(c, x) { return c.reduce(function (s, a) { return s * x + a; }, 0); }
+    function pf(c) { return function (x) { return ev(c, x); }; }
+    // las gráficas de la sección «f, g y f + g»
+    document.getElementById('fig-suma').innerHTML = GF.dibujo({ v: [-4, 3, -4, 8], f: [
+      { f: pf([2, 3]), color: VERDE, ancho: 2 }, { f: pf([1, 0, -1]), color: NAR, ancho: 2 }, { f: pf([1, 2, 2]), color: OSC }],
+      leyenda: [[VERDE, 'f(x) = 2x + 3'], [NAR, 'g(x) = x² − 1'], [OSC, '(f + g)(x) = x² + 2x + 2']], nombre: 'Gráficas de f, g y f + g' });
+
+    // ---- banco de 300 (siempre el mismo), de menor a mayor dificultad ----
+    var BANK = P4.banco(1010, [
+      ['evalua', 60, function (i, R) {      // (f op g)(k) con f lineal y g lineal o cuadrática
+        var f = [R.noCero(-5, 5), R.entre(-8, 8)], g = i % 2 ? [R.noCero(-3, 3), R.entre(-6, 6)] : [R.noCero(-2, 2), 0, R.entre(-6, 6)];
+        var op = ['+', '−', '·', '÷'][i % 4], k = R.entre(-3, 3), gk = ev(g, k);
+        if (op === '÷' && gk === 0) return null;
+        return { f: f, g: g, op: op, k: k };
+      }],
+      ['suma', 60, function (i, R) { return { f: [R.entre(-4, 4), R.entre(-7, 7), R.entre(-9, 9)], g: [R.entre(-4, 4), R.entre(-7, 7), R.entre(-9, 9)], op: '+' }; }],
+      ['resta', 60, function (i, R) { return { f: [R.entre(-4, 4), R.entre(-7, 7), R.entre(-9, 9)], g: [R.noCero(-4, 4), R.noCero(-7, 7), R.noCero(-9, 9)], op: '−' }; }],
+      ['producto', 60, function (i, R) { return { f: [R.noCero(-5, 5), R.noCero(-9, 9)], g: [R.noCero(-5, 5), R.noCero(-9, 9)] }; }],
+      ['cociente', 60, function (i, R) {
+        var f = [R.noCero(-6, 6), R.entre(-9, 9)], g = [R.noCero(-5, 5), R.noCero(-9, 9)], k = R.entre(-4, 4);
+        if (ev(g, k) === 0 || f[0] * g[1] === f[1] * g[0]) return null;
+        return { f: f, g: g, k: k };
+      }]
+    ]);
+
+    function nombreOp(op) { return op === '÷' ? '(' + fr('f', 'g') + ')' : '(f ' + op + ' g)'; }
+    // escribe los términos [coef, exponente] en orden, sin juntar
+    function terminos(l) {
+      var s = '';
+      l.forEach(function (t) {
+        var c = t[0], e = t[1]; if (c === 0) return;
+        var a = Math.abs(c), body = e === 0 ? '' + a : (a === 1 ? '' : a) + 'x' + (e === 1 ? '' : Practica.h.sup(e));
+        s += s ? (c < 0 ? ' ' + M + ' ' : ' + ') + body : (c < 0 ? M : '') + body;
+      });
+      return s || '0';
+    }
+    function cuad(c) { return c.length === 2 ? [0, c[0], c[1]] : c; }
+    function cajasPoli(n) {
+      return P4.fila('', P4.caja('A', 'Coeficiente de x², ejercicio ' + n, '4rem') + '<span class="eq">x² +</span>' +
+        P4.caja('B', 'Coeficiente de x, ejercicio ' + n, '4rem') + '<span class="eq">x +</span>' + P4.caja('C', 'Término independiente, ejercicio ' + n, '4rem'));
+    }
+    function revisaPoli(ctx, R) {
+      var v = [P4.leeNum(ctx, 'A'), P4.leeNum(ctx, 'B'), P4.leeNum(ctx, 'C')];
+      if (P4.falta(v)) return P4.FALTA;
+      return P4.califica([[v[0] === R[0], 'Coeficiente de x²'], [v[1] === R[1], 'Coeficiente de x'], [v[2] === R[2], 'Término independiente']]);
+    }
+    function graf3(f, g, r, op) {
+      return GF.dibujo({ v: [-5, 5, -10, 10], uy: 12, pasoY: 2, f: [
+        { f: pf(f), color: VERDE, ancho: 2 }, { f: pf(g), color: NAR, ancho: 2 }, { f: pf(r), color: OSC }],
+        leyenda: [[VERDE, 'f(x)'], [NAR, 'g(x)'], [OSC, '(f ' + op + ' g)(x)']], nombre: 'Gráficas de f, g y el resultado' });
+    }
+
+    var CARD = {
+      evalua: function (e, n) {
+        var fk = ev(e.f, e.k), gk = ev(e.g, e.k), N = nombreOp(e.op) + '(' + num(e.k) + ')';
+        var R = e.op === '+' ? [fk + gk, 1] : e.op === '−' ? [fk - gk, 1] : e.op === '·' ? [fk * gk, 1] : [fk, gk];
+        function evalLin(nom, c) { // nom(k) = a(k) + b
+          var a = c[0], b = c[1], l = [];
+          l.push(nom + '(' + num(e.k) + ') = ' + (a === 1 ? '' : a === -1 ? M : num(a)) + '(' + num(e.k) + ')' + (b ? (b > 0 ? ' + ' : ' ' + M + ' ') + Math.abs(b) : ''));
+          l.push(nom + '(' + num(e.k) + ') = ' + num(ev(c, e.k)));
+          return l;
+        }
+        function evalCuad(nom, c) {
+          var a = c[0], b = c[2], l = [];
+          l.push(nom + '(' + num(e.k) + ') = ' + (a === 1 ? '' : a === -1 ? M : num(a)) + '(' + num(e.k) + ')²' + (b ? (b > 0 ? ' + ' : ' ' + M + ' ') + Math.abs(b) : ''));
+          if (a !== 1) l.push(nom + '(' + num(e.k) + ') = ' + (a === -1 ? M : num(a)) + '(' + (e.k * e.k) + ')' + (b ? (b > 0 ? ' + ' : ' ' + M + ' ') + Math.abs(b) : ''));
+          l.push(nom + '(' + num(e.k) + ') = ' + num(ev(c, e.k)));
+          return l;
+        }
+        var L = [P4.H('Evaluamos cada función en x = ' + num(e.k) + ':')].concat(evalLin('f', e.f), e.g.length === 3 ? evalCuad('g', e.g) : evalLin('g', e.g));
+        L.push(P4.H('Operamos los resultados:'));
+        if (e.op === '÷') { L.push(N + ' = ' + fr(num(fk), num(gk))); L.push(N + ' = ' + q(fk, gk)); }
+        else { L.push(N + ' = ' + num(fk) + ' ' + e.op + ' ' + par(gk)); L.push(N + ' = ' + num(R[0])); }
+        return {
+          head: 'f(x) = ' + poli(e.f) + ' y g(x) = ' + poli(e.g) + '. Calcula ' + N + '.',
+          body: P4.fila(N + ' =', P4.cajaFrac('r', 'Resultado, ejercicio ' + n)),
+          check: function (ctx) { var v = P4.leeFrac(ctx, 'r'); if (v === null) return P4.FALTA; return P4.califica([[P4.igual(v, R[0] / R[1]), 'Resultado']]); },
+          sol: calc(L)
+        };
+      },
+      suma: function (e, n) {
+        var f = e.f, g = e.g, R = [f[0] + g[0], f[1] + g[1], f[2] + g[2]], N = '(f ' + e.op + ' g)(x)';
+        var L = [N + ' = (' + poli(f) + ') + (' + poli(g) + ')',
+          N + ' = ' + terminos([[f[0], 2], [g[0], 2], [f[1], 1], [g[1], 1], [f[2], 0], [g[2], 0]]),
+          '<strong>' + N + ' = ' + poli(R) + '</strong>'];
+        return {
+          head: 'f(x) = ' + poli(f) + ' y g(x) = ' + poli(g) + '. Encuentra ' + N + '.',
+          body: cajasPoli(n), check: function (ctx) { return revisaPoli(ctx, R); },
+          sol: graf3(f, g, R, '+') + calc(['Juntamos los términos semejantes (los de x² con los de x², etc.):'].concat(L))
+        };
+      },
+      resta: function (e, n) {
+        var f = e.f, g = e.g, R = [f[0] - g[0], f[1] - g[1], f[2] - g[2]], N = '(f − g)(x)';
+        var L = [N + ' = (' + poli(f) + ') − (' + poli(g) + ')',
+          N + ' = ' + terminos([[f[0], 2], [f[1], 1], [f[2], 0], [-g[0], 2], [-g[1], 1], [-g[2], 0]]),
+          N + ' = ' + terminos([[f[0], 2], [-g[0], 2], [f[1], 1], [-g[1], 1], [f[2], 0], [-g[2], 0]]),
+          '<strong>' + N + ' = ' + poli(R) + '</strong>'];
+        return {
+          head: 'f(x) = ' + poli(f) + ' y g(x) = ' + poli(g) + '. Encuentra ' + N + '.',
+          body: cajasPoli(n), check: function (ctx) { return revisaPoli(ctx, R); },
+          sol: graf3(f, g, R, '−') + calc(['El signo menos cambia el signo de <strong>todos</strong> los términos de g:'].concat(L))
+        };
+      },
+      producto: function (e, n) {
+        var a = e.f[0], b = e.f[1], c = e.g[0], d = e.g[1], R = [a * c, a * d + b * c, b * d], N = '(f · g)(x)';
+        return {
+          head: 'f(x) = ' + poli(e.f) + ' y g(x) = ' + poli(e.g) + '. Encuentra ' + N + '.',
+          body: cajasPoli(n), check: function (ctx) { return revisaPoli(ctx, R); },
+          sol: calc(['Cada término de f se multiplica por cada término de g:',
+            N + ' = (' + poli(e.f) + ')(' + poli(e.g) + ')',
+            N + ' = ' + terminos([[a * c, 2], [a * d, 1], [b * c, 1], [b * d, 0]]),
+            '<strong>' + N + ' = ' + poli(R) + '</strong>'])
+        };
+      },
+      cociente: function (e, n) {
+        var a = e.f[0], b = e.f[1], c = e.g[0], d = e.g[1], N = '(' + fr('f', 'g') + ')', fk = ev(e.f, e.k), gk = ev(e.g, e.k);
+        var L = [N + '(x) = ' + fr(poli(e.f), poli(e.g)), P4.H('Dominio: el denominador no puede valer cero.'),
+          poli(e.g) + ' = 0'];
+        if (d) L.push(poli([c, 0]) + ' = ' + num(-d));
+        if (c !== 1) L.push('x = ' + fr(num(-d), num(c)));
+        if (c !== 1 && GF.gcd(d, c) !== 1 || c < 0) L.push('x = ' + q(-d, c));
+        L.push('Dom: todos los reales menos x = ' + q(-d, c));
+        L.push(P4.H('Valor en x = ' + num(e.k) + ':'));
+        L.push(N + '(' + num(e.k) + ') = ' + fr((a === 1 ? '' : a === -1 ? M : num(a)) + '(' + num(e.k) + ')' + (b ? (b > 0 ? ' + ' : ' ' + M + ' ') + Math.abs(b) : ''),
+                                             (c === 1 ? '' : c === -1 ? M : num(c)) + '(' + num(e.k) + ')' + (d > 0 ? ' + ' : ' ' + M + ' ') + Math.abs(d)));
+        L.push(N + '(' + num(e.k) + ') = ' + fr(num(fk), num(gk)));
+        if (GF.gcd(fk, gk) !== 1 || gk < 0) L.push(N + '(' + num(e.k) + ') = ' + q(fk, gk));
+        return {
+          head: 'f(x) = ' + poli(e.f) + ' y g(x) = ' + poli(e.g) + '. ¿Qué valor de x se quita del dominio de ' + N + '? ¿Cuánto vale ' + N + '(' + num(e.k) + ')?',
+          body: P4.fila('Se quita x =', P4.cajaFrac('x', 'Valor que se quita del dominio, ejercicio ' + n)) +
+                P4.fila(N + '(' + num(e.k) + ') =', P4.cajaFrac('r', 'Valor del cociente, ejercicio ' + n)),
+          check: function (ctx) {
+            var x = P4.leeFrac(ctx, 'x'), r = P4.leeFrac(ctx, 'r');
+            if (x === null || r === null) return P4.FALTA;
+            return P4.califica([[P4.igual(x, -d / c), 'Valor que se quita', 'es donde el denominador vale cero.'], [P4.igual(r, fk / gk), 'Valor del cociente']]);
+          },
+          sol: calc(L)
+        };
+      }
+    };
+    Practica.setup({ id: 'op', bank: BANK, anchor: 'ejercicios-op', card: function (e, n) { return CARD[e.tipo](e, n); } });
+  })();
+  </script>
+</body>
+</html>

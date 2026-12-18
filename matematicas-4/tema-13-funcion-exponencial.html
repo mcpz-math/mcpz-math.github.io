@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Función exponencial — Matemáticas 4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Karla:wght@400;700&family=IBM+Plex+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+  <nav class="site-nav">
+    <a class="brand" href="../index.html"><span class="mark"></span> DTI. Maria del Carmen Pérez Zarate</a>
+    <a class="back" href="index.html">← Temario</a>
+  </nav>
+
+  <div class="course-header">
+    <div class="k">Matemáticas 4 · Tema 13</div>
+    <h1>Función exponencial</h1>
+  </div>
+
+  <div class="callout">
+    <div class="k">Objetivo</div>
+    <p>Reconocer una <strong>función exponencial</strong> f(x) = a · bˣ, graficarla, decir su
+       <a href="tema-02-dominio-y-rango.html">dominio y rango</a>, su asíntota y si crece o decrece, resolver ecuaciones
+       exponenciales sencillas y usarla en problemas de crecimiento y decaimiento.</p>
+  </div>
+
+  <p class="section-label">Para empezar</p>
+  <div class="prose">
+    <p>En un cultivo hay <strong>100 bacterias</strong> y cada hora <strong>se duplican</strong>.</p>
+  </div>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Horas (x)</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead>
+      <tbody><tr><td>Bacterias</td><td class="ans">100</td><td class="ans">200</td><td class="ans">400</td><td class="ans">800</td><td class="ans">1600</td><td class="ans">3200</td></tr></tbody>
+    </table>
+  </div>
+  <div class="prose">
+    <p>No aumenta <strong>lo mismo</strong> cada hora (como en la <a href="tema-04-funcion-lineal.html">función lineal</a>):
+       se <strong>multiplica por lo mismo</strong>. La función es <strong>f(x) = 100 · 2ˣ</strong>: la x está en el exponente.</p>
+  </div>
+
+  <p class="section-label">Definición</p>
+  <div class="example-box">
+    <span class="eq">f(x) = a · bˣ</span>
+    <ul class="def-list" style="margin-top:1rem;">
+      <li><strong>b</strong> es la <strong>base</strong>: un número positivo distinto de 1. Es el número por el que se multiplica cada vez que x aumenta 1.</li>
+      <li><strong>a</strong> es el <strong>valor inicial</strong>: f(0) = a · b⁰ = a, así que la gráfica corta al eje y en (0, a).</li>
+      <li>Si <strong>b &gt; 1</strong> la función <strong>crece</strong> (crecimiento exponencial); si <strong>0 &lt; b &lt; 1</strong> <strong>decrece</strong> (decaimiento).</li>
+    </ul>
+  </div>
+  <div class="callout">
+    <div class="k">Recuerda las leyes de los exponentes</div>
+    <p>b⁰ = 1 &nbsp;·&nbsp; b⁻ⁿ = <span class="frac frac-inline"><span class="num">1</span><span class="den">bⁿ</span></span> &nbsp;·&nbsp;
+       (<span class="frac frac-inline"><span class="num">1</span><span class="den">b</span></span>)ⁿ = <span class="frac frac-inline"><span class="num">1</span><span class="den">bⁿ</span></span> &nbsp;·&nbsp;
+       bᵐ · bⁿ = bᵐ⁺ⁿ &nbsp;·&nbsp; (bᵐ)ⁿ = bᵐⁿ</p>
+  </div>
+
+  <p class="section-label">Tabla y gráfica de 2ˣ y de (½)ˣ</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>x</th><th>−3</th><th>−2</th><th>−1</th><th>0</th><th>1</th><th>2</th><th>3</th></tr></thead>
+      <tbody>
+        <tr><td><strong>2ˣ</strong></td><td><span class="frac frac-inline"><span class="num">1</span><span class="den">8</span></span></td><td><span class="frac frac-inline"><span class="num">1</span><span class="den">4</span></span></td><td><span class="frac frac-inline"><span class="num">1</span><span class="den">2</span></span></td><td>1</td><td>2</td><td>4</td><td>8</td></tr>
+        <tr><td><strong>(<span class="frac frac-inline"><span class="num">1</span><span class="den">2</span></span>)ˣ</strong></td><td>8</td><td>4</td><td>2</td><td>1</td><td><span class="frac frac-inline"><span class="num">1</span><span class="den">2</span></span></td><td><span class="frac frac-inline"><span class="num">1</span><span class="den">4</span></span></td><td><span class="frac frac-inline"><span class="num">1</span><span class="den">8</span></span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="example-box" style="text-align:center;">
+    <div id="fig-dos"></div>
+    <p>Las dos pasan por (0, 1), nunca tocan el eje x (la <strong>asíntota horizontal</strong> es y = 0) y son
+       simétricas respecto al eje y.</p>
+  </div>
+
+  <p class="section-label">Características (con a &gt; 0)</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th></th><th>f(x) = a · bˣ</th><th>f(x) = a · bˣ + k</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Dominio</strong></td><td>(−∞, ∞)</td><td>(−∞, ∞)</td></tr>
+        <tr><td><strong>Rango</strong></td><td>(0, ∞)</td><td>(k, ∞)</td></tr>
+        <tr><td><strong>Asíntota horizontal</strong></td><td>y = 0</td><td>y = k</td></tr>
+        <tr><td><strong>Corte con el eje y</strong></td><td>(0, a)</td><td>(0, a + k)</td></tr>
+        <tr><td><strong>¿Crece o decrece?</strong></td><td colspan="2">crece si b &gt; 1, decrece si 0 &lt; b &lt; 1</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="prose">
+    <p>Si a es negativa, la gráfica se voltea: queda debajo de la asíntota, el rango es (−∞, k) y crece cuando
+       0 &lt; b &lt; 1 y decrece cuando b &gt; 1.</p>
+  </div>
+
+  <p class="section-label">Mueve b y k</p>
+  <div class="example-box" style="text-align:center;">
+    <p><label>b = <strong id="lab-b"></strong><br><input type="range" id="ctl-b" min="0" max="8" step="1" value="6" style="width:min(100%, 18rem);"></label></p>
+    <p><label>k = <strong id="lab-k"></strong><br><input type="range" id="ctl-k" min="-3" max="3" step="1" value="0" style="width:min(100%, 18rem);"></label></p>
+    <div id="fig-mover"></div>
+    <p id="txt-mover" style="margin-top:0.6rem; font-family:'IBM Plex Mono',monospace; color:var(--forest); line-height:2;"></p>
+  </div>
+
+  <p class="section-label">Ejemplos</p>
+  <div class="example-box">
+    <h2>Ejemplo 1 · Evaluar f(x) = 3 · 2ˣ en x = −2</h2>
+    <p><span class="calc"><span>f(−2) = 3 · 2⁻²</span><span>f(−2) = 3 · <span class="frac frac-inline"><span class="num">1</span><span class="den">4</span></span></span><span>f(−2) = <span class="frac frac-inline"><span class="num">3</span><span class="den">4</span></span></span></span></p>
+  </div>
+  <div class="example-box">
+    <h2>Ejemplo 2 · f(x) = 2ˣ − 3</h2>
+    <p><span class="calc"><span>Asíntota: y = −3</span><span>f(0) = 2⁰ − 3</span><span>f(0) = 1 − 3</span><span>f(0) = −2: corta al eje y en (0, −2)</span><span>b = 2 &gt; 1: es creciente</span><span>Dom = (−∞, ∞)</span><span>Ran = (−3, ∞)</span></span></p>
+    <div id="fig-ej2"></div>
+  </div>
+  <div class="example-box">
+    <h2>Ejemplo 3 · Ecuación exponencial: 2ˣ⁺¹ = 32</h2>
+    <p>Escribimos los dos lados con la <strong>misma base</strong> y después igualamos los exponentes:</p>
+    <p><span class="calc"><span>2ˣ⁺¹ = 32</span><span>2ˣ⁺¹ = 2⁵</span><span>x + 1 = 5</span><span>x = 4</span></span></p>
+  </div>
+  <div class="example-box">
+    <h2>Ejemplo 4 · Ecuación con fracción: 3ˣ = <span class="frac frac-inline"><span class="num">1</span><span class="den">9</span></span></h2>
+    <p><span class="calc"><span>3ˣ = <span class="frac frac-inline"><span class="num">1</span><span class="den">9</span></span></span><span>3ˣ = <span class="frac frac-inline"><span class="num">1</span><span class="den">3²</span></span></span><span>3ˣ = 3⁻²</span><span>x = −2</span></span></p>
+  </div>
+  <div class="example-box">
+    <h2>Ejemplo 5 · Decaimiento: un medicamento</h2>
+    <p>Una persona toma <strong>800 mg</strong> de un medicamento y cada <strong>4 horas</strong> su cuerpo elimina la mitad.
+       La cantidad que queda después de t horas es A(t) = 800 · (<span class="frac frac-inline"><span class="num">1</span><span class="den">2</span></span>)<sup>t ÷ 4</sup>.</p>
+    <p><strong>¿Cuánto queda a las 12 horas?</strong></p>
+    <p><span class="calc"><span>A(12) = 800 · (<span class="frac frac-inline"><span class="num">1</span><span class="den">2</span></span>)<sup>12 ÷ 4</sup></span><span>A(12) = 800 · (<span class="frac frac-inline"><span class="num">1</span><span class="den">2</span></span>)³</span><span>A(12) = 800 · <span class="frac frac-inline"><span class="num">1</span><span class="den">8</span></span></span><span>A(12) = 100</span><span>Quedan 100 mg.</span></span></p>
+  </div>
+  <div class="example-box">
+    <h2>Ejemplo 6 · Interés compuesto</h2>
+    <p>Se invierten <strong>$10 000</strong> al <strong>5% anual</strong>. Cada año el dinero se multiplica por 1.05, así que
+       C(t) = 10 000 · (1.05)ᵗ. Con calculadora:</p>
+    <p><span class="calc"><span>C(3) = 10 000 · (1.05)³</span><span>C(3) = 10 000 · 1.157625</span><span>C(3) = 11 576.25</span><span>A los 3 años hay $11 576.25.</span></span></p>
+  </div>
+
+  <p class="section-label">Actividad 1 · Tabla, gráfica y características</p>
+  <div class="prose">
+    <p>Para cada función haz una tabla con x de −2 a 3, su gráfica en tu hoja cuadriculada y escribe su asíntota,
+       su dominio, su rango, el corte con el eje y, y si crece o decrece.</p>
+  </div>
+  <div class="exercise-grid">
+    <div class="exercise-card"><span class="enum">1</span><span class="eqs">f(x) = 3ˣ</span></div>
+    <div class="exercise-card"><span class="enum">2</span><span class="eqs">f(x) = (<span class="frac frac-inline"><span class="num">1</span><span class="den">3</span></span>)ˣ</span></div>
+    <div class="exercise-card"><span class="enum">3</span><span class="eqs">f(x) = 2ˣ + 1</span></div>
+    <div class="exercise-card"><span class="enum">4</span><span class="eqs">f(x) = −2ˣ + 4</span></div>
+  </div>
+
+  <p class="section-label">Actividad 2 · Problemas</p>
+  <div class="prose">
+    <ol>
+      <li>Una colonia de 50 hormigas se triplica cada mes. Escribe la función, calcula cuántas hay a los 4 meses y di
+          en cuántos meses habrá 4050.</li>
+      <li>Un coche de $240 000 pierde la mitad de su valor cada 5 años. ¿Cuánto vale a los 15 años?</li>
+      <li>Un rumor lo conocen 3 personas y cada día cada una se lo cuenta a otras 2 (el número se triplica). ¿En cuántos
+          días lo sabrán 729 personas?</li>
+    </ol>
+  </div>
+
+  <p class="section-label" id="ejercicios-exp">Ejercicios: función exponencial</p>
+  <div class="prose">
+    <p>Cuando la respuesta sea una fracción, escribe el numerador arriba y el denominador abajo; si es entero, deja
+       vacío el cuadro de abajo.</p>
+    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>300</strong>. Al oprimir
+       <strong>Comprobar</strong> verás la solución paso a paso (en las gráficas, con la gráfica). Cuando termines,
+       oprime <strong>Otros 10 ejercicios</strong>.</p>
+  </div>
+  <div class="practice-grid" id="ex-grid"></div>
+  <p class="practice-score" id="ex-score"></p>
+  <div class="page-next">
+    <button type="button" class="pg-btn" id="ex-new">Otros 10 ejercicios (volver a intentar)</button>
+  </div>
+
+  <p class="section-label no-caps" id="rubrica-exponencial">Rúbrica · Función exponencial</p>
+  <details class="rubric rubric-matriz">
+    <summary>Ver rúbrica por competencias</summary>
+    <div class="table-scroll">
+      <table class="matriz">
+        <thead>
+          <tr>
+            <th>Criterio</th>
+            <th>Nivel 1<small>Insuficiente</small></th>
+            <th>Nivel 2<small>En desarrollo</small></th>
+            <th>Nivel 3<small>En desarrollo · mínimo indispensable</small></th>
+            <th>Nivel 4<small>Suficiente</small></th>
+            <th>Nivel 5<small>Satisfactorio</small></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="crit"><strong>Comunicación</strong><span class="sub">Expresión escrita y oral</span><span class="crit-desc">Transmite sus ideas utilizando vocabulario matemático y con una variedad de representaciones (escrito, oral, visual, electrónico, etc.).</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Escribe la función, la asíntota (y = …), el dominio y el rango con la notación adecuada.</li><li>Rotula su gráfica: ejes, escala, asíntota y corte con el eje y.</li><li>Usa el vocabulario adecuado (base, valor inicial, crecimiento, decaimiento, asíntota).</li></ul></div></td>
+            <td>Escribe números sin decir qué son; la gráfica no tiene escala ni asíntota.</td>
+            <td colspan="2">Escribe la función y algunas características, pero con notación incompleta o la gráfica poco rotulada.</td>
+            <td>Presenta tabla, gráfica, asíntota, dominio y rango con claridad; puede tener una omisión menor.</td>
+            <td>Expresa la función por diferentes medios (fórmula, tabla, gráfica y palabras) y explica cómo se ve en cada uno que se multiplica por lo mismo.</td>
+          </tr>
+          <tr>
+            <td class="crit"><strong>Representación geométrica</strong><span class="crit-desc">Distingue, decodifica, selecciona e intercambia entre diferentes representaciones de objetos matemáticos.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Traza la asíntota antes de la curva y la curva se acerca sin tocarla.</li><li>Ubica el corte con el eje y y otros puntos de la tabla.</li><li>Distingue en la gráfica una función creciente de una decreciente.</li></ul></div></td>
+            <td>Dibuja una recta o una curva sin relación con la tabla.</td>
+            <td colspan="2">Grafica bien 2ˣ y (½)ˣ, pero falla al trasladar con k o cuando a es negativa.</td>
+            <td>Grafica correctamente a · bˣ + k e interpreta en la gráfica asíntota, corte, dominio y rango.</td>
+            <td>Integra las representaciones: escribe la función a partir de la gráfica y predice qué cambia al mover b o k.</td>
+          </tr>
+          <tr>
+            <td class="crit"><strong>Representación algebraica</strong><span class="crit-desc">Distingue, decodifica, selecciona e intercambia entre diferentes representaciones de objetos matemáticos.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Usa las leyes de los exponentes (b⁰ = 1, exponente negativo).</li><li>Escribe los dos lados de una ecuación con la misma base e iguala exponentes.</li><li>Despeja x con un paso por renglón.</li></ul></div></td>
+            <td>No usa las leyes de los exponentes; confunde bˣ con b · x.</td>
+            <td colspan="2">Resuelve ecuaciones cuando el número ya es potencia de la base, pero falla con fracciones o con (1/b)ˣ.</td>
+            <td>Evalúa y resuelve ecuaciones exponenciales con fracciones y exponentes negativos sin errores.</td>
+            <td>Dota de significado: explica por qué si las bases son iguales los exponentes deben ser iguales.</td>
+          </tr>
+          <tr>
+            <td class="crit"><strong>Modelación y resolución de problemas</strong><span class="crit-desc">Formulación del problema y sistematización · Matematización y análisis del sistema matemático · Interpretación, evaluación y validación.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Reconoce si una situación crece o decrece multiplicando por lo mismo.</li><li>Escribe la función con valor inicial y base, y cuenta cuántos periodos pasan.</li><li>Revisa que la respuesta tenga sentido (no puede quedar más medicamento del que había).</li></ul></div></td>
+            <td>No reconoce el crecimiento exponencial; suma la misma cantidad cada vez.</td>
+            <td colspan="2">Escribe la función en problemas de duplicar, pero se equivoca al contar los periodos o en el decaimiento.</td>
+            <td colspan="2">Plantea la función exponencial adecuada, la evalúa, responde con unidades e interpreta el resultado en el contexto.</td>
+          </tr>
+          <tr>
+            <td class="crit"><strong>Argumentación</strong><span class="sub">Pensamiento y razonamiento matemático</span><span class="crit-desc">Seguir y elaborar cadenas de argumentos.</span><div class="en-act"><strong>Qué observar:</strong><ul><li>Justifica por qué la gráfica nunca toca la asíntota.</li><li>Explica la diferencia entre crecimiento lineal y exponencial.</li><li>Explica por qué b⁰ = 1 y qué significa un exponente negativo.</li></ul></div></td>
+            <td>Defiende su respuesta con «así se ve».</td>
+            <td>Explica con sus palabras («siempre es positivo»), con pocos términos matemáticos.</td>
+            <td>Valida con ejemplos: hace una tabla para mostrar que se multiplica por lo mismo o que nunca llega a cero.</td>
+            <td>Explica la estructura del argumento: como b es positiva (hipótesis), bˣ siempre es positivo y a · bˣ + k nunca vale k (conclusión).</td>
+            <td>Generaliza: explica para cualesquiera a, b y k el comportamiento de la función y distingue probar valores de justificar para todos.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="rubric-note"><strong>Nivel 0 · No hay elementos:</strong> no existen evidencias suficientes para evaluar (no se presentó o asistió a menos del 20% del curso).</p>
+  </details>
+
+  <div class="page-next">
+    <span class="lbl">Siguiente tema</span>
+    <a href="tema-14-funcion-logaritmica.html">Función logarítmica →</a>
+  </div>
+
+  <footer class="site-footer">
+    DTI. Maria del Carmen Pérez Zarate · Matemáticas · IEMS
+  </footer>
+
+  <script src="../assets/grafica-funcion.js?v=20261218"></script>
+  <script src="../assets/practica-tarjetas.js?v=20261129"></script>
+  <script src="../assets/practica-funciones4.js?v=20261218"></script>
+  <script>
+  (function () {
+    var M = '−', num = P4.num, fr = GF.frac, q = GF.q, calc = P4.calc, sup = Practica.h.sup, VERDE = '#2f6f4f';
+    function ex(k) { return k < 0 ? '⁻' + sup(-k) : sup(k); }   // exponente en superíndice
+    document.getElementById('fig-dos').innerHTML = GF.dibujo({ v: [-4, 4, -1, 8], f: [{ f: function (x) { return Math.pow(2, x); } }, { f: function (x) { return Math.pow(0.5, x); }, color: VERDE }],
+      ah: [0], puntos: [[0, 1]], leyenda: [['#14301f', 'y = 2ˣ'], [VERDE, 'y = (½)ˣ']], nombre: 'Gráficas de 2 a la x y de un medio a la x' });
+    document.getElementById('fig-ej2').innerHTML = GF.dibujo({ v: [-5, 4, -4, 6], f: [{ f: function (x) { return Math.pow(2, x) - 3; } }], ah: [-3], puntos: [[0, -2]], nombre: 'Gráfica de 2 a la x menos 3' });
+
+    // ---- figura con deslizadores ----
+    var BASES = [[1, 4], [1, 3], [1, 2], [2, 3], [3, 2], [2, 1], [3, 1], [4, 1], [5, 1]];
+    var cb = document.getElementById('ctl-b'), ck = document.getElementById('ctl-k');
+    function mover() {
+      var B = BASES[+cb.value], b = B[0] / B[1], k = +ck.value;
+      document.getElementById('lab-b').innerHTML = q(B[0], B[1]); document.getElementById('lab-k').innerHTML = num(k);
+      document.getElementById('fig-mover').innerHTML = GF.dibujo({ v: [-5, 5, -4, 8], f: [{ f: function (x) { return Math.pow(b, x) + k; } }], ah: [k], puntos: [[0, 1 + k]], nombre: 'Gráfica de la función exponencial' });
+      document.getElementById('txt-mover').innerHTML = calc(['<strong>f(x) = ' + (B[1] === 1 ? B[0] : '(' + fr(B[0], B[1]) + ')') + 'ˣ' + (k ? (k > 0 ? ' + ' : ' ' + M + ' ') + Math.abs(k) : '') + '</strong>',
+        b > 1 ? 'Creciente' : 'Decreciente', 'Asíntota: y = ' + num(k), 'Corta al eje y en (0, ' + num(1 + k) + ')', 'Dom = (−∞, ∞)', 'Ran = (' + num(k) + ', ∞)']);
+    }
+    cb.addEventListener('input', mover); ck.addEventListener('input', mover); mover();
+
+    // ---- banco de 300 (siempre el mismo) ----
+    var BS = [[2, 1], [3, 1], [4, 1], [5, 1], [10, 1], [1, 2], [1, 3], [1, 4]];
+    function pw(n, d, k) { return k >= 0 ? [Math.pow(n, k), Math.pow(d, k)] : [Math.pow(d, -k), Math.pow(n, -k)]; }
+    function baseTxt(B) { return B[1] === 1 ? '' + B[0] : '(' + fr(B[0], B[1]) + ')'; }
+    var BANK = P4.banco(1313, [
+      ['valor', 60, function (i, R) { var B = R.de(BS), x = R.entre(-3, 4), a = R.de([1, 1, 2, 3, 4, 5, -1, -2]); var p = pw(B[0], B[1], x); if (p[0] * Math.abs(a) > 2000 || p[1] > 1000) return null; return { n: B[0], d: B[1], x: x, a: a }; }],
+      ['grafica', 60, function (i, R) { var B = R.de(BS); return { n: B[0], d: B[1], a: R.de([1, 1, 2, 3, -1, -2]), k: R.entre(-5, 5) }; }],
+      ['ecuacion', 60, function (i, R) {
+        var b = R.de([2, 3, 5, 2, 3]), m = R.de([1, 1, 1, 2, 3]), x = R.entre(-3, 5), c = R.entre(-4, 4), inv = i % 3 === 2, p = (inv ? -1 : 1) * (m * x + c);
+        if (Math.abs(p) > (b === 2 ? 7 : b === 3 ? 5 : 3)) return null;
+        return { b: b, m: m, c: c, p: p, x: x, inv: inv };
+      }],
+      ['crece', 60, function (i, R) { var f = R.de([2, 2, 3]), T = R.de([1, 2, 3, 4, 5, 6]), n = R.entre(1, f === 2 ? 6 : 4); return { P: R.de([10, 20, 25, 50, 100, 150, 200, 500]), f: f, T: T, t: T * n, que: R.de(['bacterias', 'hormigas', 'personas que conocen un rumor', 'conejos']) }; }],
+      ['decae', 60, function (i, R) { var n = R.entre(1, 5), T = R.de([2, 3, 4, 5, 6, 8, 10]); return { A: Math.pow(2, n) * R.entre(3, 30) * 5, T: T, t: T * n, que: R.de(['mg de un medicamento', 'gramos de una sustancia radiactiva', 'litros de agua en un tanque que se vacía']) }; }]
+    ]);
+
+    function fTxt(e) { var aT = e.a === 1 ? '' : e.a === -1 ? M : num(e.a) + ' · '; return aT + baseTxt([e.n, e.d]) + 'ˣ' + (e.k ? (e.k > 0 ? ' + ' : ' ' + M + ' ') + Math.abs(e.k) : ''); }
+    var CARD = {
+      valor: function (e, n) {
+        var p = pw(e.n, e.d, e.x), R = [e.a * p[0], p[1]], B = baseTxt([e.n, e.d]), aT = e.a === 1 ? '' : num(e.a) + ' · ';
+        var L = ['f(' + num(e.x) + ') = ' + aT + B + ex(e.x)];
+        if (e.x < 0) L.push('f(' + num(e.x) + ') = ' + aT + (e.d === 1 ? fr(1, e.n + ex(-e.x)) : e.d + ex(-e.x)) + '   (exponente negativo: se voltea la base)');
+        if (e.x === 0) L.push('f(0) = ' + aT + '1   (todo número elevado a 0 es 1)');
+        else L.push('f(' + num(e.x) + ') = ' + aT + q(p[0], p[1]));
+        if (e.a !== 1) L.push('f(' + num(e.x) + ') = ' + q(R[0], R[1]));
+        return {
+          head: 'f(x) = ' + (e.a === 1 ? '' : e.a === -1 ? M : num(e.a) + ' · ') + B + 'ˣ. Calcula f(' + num(e.x) + ').',
+          body: P4.fila('f(' + num(e.x) + ') =', P4.cajaFrac('r', 'Resultado, ejercicio ' + n)),
+          check: function (ctx) { var v = P4.leeFrac(ctx, 'r'); if (v === null) return P4.FALTA; return P4.califica([[P4.igual(v, R[0] / R[1]), 'Resultado']]); },
+          sol: calc(L)
+        };
+      },
+      grafica: function (e, n) {
+        var b = e.n / e.d, y0 = e.a + e.k, crece = (b > 1) === (e.a > 0);
+        var g = GF.dibujo({ v: [-5, 5, Math.min(-2, e.k - 4), Math.max(2, e.k + 6)], uy: 18, f: [{ f: function (x) { return e.a * Math.pow(b, x) + e.k; } }], ah: [e.k], puntos: [[0, y0]], nombre: 'Gráfica de la función' });
+        var L = ['Asíntota horizontal: y = ' + num(e.k) + ' (es el número que se suma)', 'f(0) = ' + (e.a === 1 ? '' : num(e.a) + ' · ') + baseTxt([e.n, e.d]) + '⁰' + (e.k ? (e.k > 0 ? ' + ' : ' ' + M + ' ') + Math.abs(e.k) : ''),
+          'f(0) = ' + num(e.a) + ' · 1' + (e.k ? (e.k > 0 ? ' + ' : ' ' + M + ' ') + Math.abs(e.k) : ''), 'f(0) = ' + num(y0) + ': corta al eje y en (0, ' + num(y0) + ')',
+          'b = ' + q(e.n, e.d) + (b > 1 ? ' > 1' : ' está entre 0 y 1') + (e.a < 0 ? ' y a es negativa (la gráfica se voltea)' : '') + ': es <strong>' + (crece ? 'creciente' : 'decreciente') + '</strong>',
+          'Ran = ' + (e.a > 0 ? '(' + num(e.k) + ', ∞)' : '(−∞, ' + num(e.k) + ')')];
+        return {
+          head: 'f(x) = ' + fTxt(e) + '. Encuentra la asíntota, el corte con el eje y, y si es creciente o decreciente.',
+          body: P4.fila('Asíntota: y =', P4.caja('k', 'Asíntota, ejercicio ' + n, '4rem')) + P4.fila('Corta al eje y en (0,', P4.caja('y', 'Corte con el eje y, ejercicio ' + n, '4rem') + '<span class="eq">)</span>') +
+                '<div class="practice-row" style="margin-top:0.4rem;">' + Practica.h.optsHTML('cd', [['c', 'Creciente'], ['d', 'Decreciente']]) + '</div>',
+          check: function (ctx) {
+            var k = P4.leeNum(ctx, 'k'), y = P4.leeNum(ctx, 'y'), c = ctx.chosen.cd;
+            if (P4.falta([k, y, c])) return P4.FALTA;
+            return P4.califica([[k === e.k, 'Asíntota', 'es el número que se suma o se resta al final.'], [y === y0, 'Corte con el eje y', 'calcula f(0): b⁰ = 1.'], [c === (crece ? 'c' : 'd'), 'Creciente o decreciente']]);
+          },
+          sol: g + calc(L)
+        };
+      },
+      ecuacion: function (e, n) {
+        var b = e.b, lado = e.m === 1 ? 'x' : e.m + 'x', expo = lado + (e.c ? (e.c > 0 ? '+' : M) + Math.abs(e.c) : '');
+        var N = Math.pow(b, Math.abs(e.p)), der = e.p >= 0 ? '' + N : fr(1, N), izq = e.inv ? '(' + fr(1, b) + ')<sup>' + expo + '</sup>' : b + '<sup>' + expo + '</sup>';
+        var L = [izq + ' = ' + der];
+        if (e.inv) { L.push(b + '<sup>' + M + '(' + expo + ')</sup> = ' + der + '   (porque ' + fr(1, b) + ' = ' + b + '⁻¹)'); }
+        if (e.p < -1) L.push((e.inv ? b + '<sup>' + M + '(' + expo + ')</sup>' : izq) + ' = ' + fr(1, b + ex(-e.p)));
+        var P = e.inv ? -e.p : e.p;
+        L.push((e.inv ? b + '<sup>' + M + '(' + expo + ')</sup>' : izq) + ' = ' + b + ex(e.p));
+        L.push(P4.H('Misma base: igualamos los exponentes'));
+        L.push((e.inv ? M + '(' + expo.replace(/<[^>]+>/g, '') + ')' : expo) + ' = ' + num(e.p));
+        if (e.inv) L.push(expo + ' = ' + num(-e.p));
+        var rhs = e.inv ? -e.p : e.p;
+        if (e.c) L.push(lado + ' = ' + num(rhs) + (e.c > 0 ? ' ' + M + ' ' : ' + ') + Math.abs(e.c), lado + ' = ' + num(rhs - e.c));
+        var xx = (rhs - e.c) / e.m;
+        if (e.m !== 1) L.push('x = ' + fr(num(rhs - e.c), e.m), 'x = ' + num(xx));
+        return {
+          head: 'Resuelve ' + izq + ' = ' + der + '.',
+          body: P4.fila('x =', P4.cajaFrac('x', 'Valor de x, ejercicio ' + n)),
+          check: function (ctx) { var v = P4.leeFrac(ctx, 'x'); if (v === null) return P4.FALTA; return P4.califica([[P4.igual(v, xx), 'Valor de x', 'escribe los dos lados con la misma base y después iguala los exponentes.']]); },
+          sol: calc(L)
+        };
+      },
+      crece: function (e, n) {
+        var veces = e.t / e.T, r = e.P * Math.pow(e.f, veces), nom = e.f === 2 ? 'se duplica' : 'se triplica';
+        var L = ['Cada ' + e.T + (e.T === 1 ? ' hora' : ' horas') + ' se multiplica por ' + e.f + ':',
+          'N(t) = ' + e.P + ' · ' + e.f + '<sup>t ÷ ' + e.T + '</sup>', 'N(' + e.t + ') = ' + e.P + ' · ' + e.f + '<sup>' + e.t + ' ÷ ' + e.T + '</sup>',
+          'N(' + e.t + ') = ' + e.P + ' · ' + e.f + ex(veces), 'N(' + e.t + ') = ' + e.P + ' · ' + Math.pow(e.f, veces), 'N(' + e.t + ') = ' + r];
+        return {
+          head: 'Hay ' + e.P + ' ' + e.que + ' y el número ' + nom + ' cada ' + e.T + (e.T === 1 ? ' hora' : ' horas') + '. ¿Cuántos hay después de ' + e.t + ' horas?',
+          body: P4.fila('Respuesta =', P4.caja('r', 'Cantidad, ejercicio ' + n, '8rem')),
+          check: function (ctx) { var v = P4.leeNum(ctx, 'r'); if (v === null) return P4.FALTA; return P4.califica([[v === r, 'Cantidad', 'cuenta cuántas veces se ' + (e.f === 2 ? 'duplica' : 'triplica') + ': ' + e.t + ' ÷ ' + e.T + '.']]); },
+          sol: calc(L)
+        };
+      },
+      decae: function (e, n) {
+        var veces = e.t / e.T, r = e.A / Math.pow(2, veces);
+        var L = ['Cada ' + e.T + ' horas queda la mitad:', 'A(t) = ' + e.A + ' · (' + fr(1, 2) + ')<sup>t ÷ ' + e.T + '</sup>', 'A(' + e.t + ') = ' + e.A + ' · (' + fr(1, 2) + ')<sup>' + e.t + ' ÷ ' + e.T + '</sup>',
+          'A(' + e.t + ') = ' + e.A + ' · (' + fr(1, 2) + ')' + ex(veces), 'A(' + e.t + ') = ' + e.A + ' · ' + fr(1, Math.pow(2, veces)), 'A(' + e.t + ') = ' + num(r)];
+        return {
+          head: 'Hay ' + e.A + ' ' + e.que + ' y cada ' + e.T + ' horas queda la mitad. ¿Cuánto queda después de ' + e.t + ' horas?',
+          body: P4.fila('Respuesta =', P4.cajaFrac('r', 'Cantidad, ejercicio ' + n)),
+          check: function (ctx) { var v = P4.leeFrac(ctx, 'r'); if (v === null) return P4.FALTA; return P4.califica([[P4.igual(v, r), 'Cantidad', 'cuenta cuántas veces se divide entre 2: ' + e.t + ' ÷ ' + e.T + '.']]); },
+          sol: calc(L)
+        };
+      }
+    };
+    Practica.setup({ id: 'ex', bank: BANK, anchor: 'ejercicios-exp', card: function (e, n) { return CARD[e.tipo](e, n); } });
+  })();
+  </script>
+</body>
+</html>
