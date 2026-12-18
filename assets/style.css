@@ -1160,3 +1160,12 @@ details.rubric .interval-card svg { display: block; width: 100%; max-width: 260p
 .trozos .si { margin-left: 0.9rem; opacity: 0.85; }
 .lim { white-space: nowrap; }
 .lim sub { font-size: 0.72em; }
+
+/* Evaluación de 10 ejercicios (evaluacion.js) */
+.ev-aviso { border-color: #d9b44a; background: #fbf3dc; }
+.practice-card.ev-lock { opacity: 0.92; }
+.practice-card.ev-lock input:disabled, .practice-card.ev-lock button:disabled { cursor: not-allowed; }
+.ev-resultado { width: min(100% - 3rem, 760px); margin: 0.8rem auto 0; text-align: center; font-size: 0.95rem; }
+.ev-final { margin-top: 0.7rem; padding: 0.8rem 1rem; border-radius: 0.8rem; font-weight: 700; }
+.ev-final.ev-si { background: #e3f1d0; color: #1f5b2c; }
+.ev-final.ev-no { background: #fbe3dc; color: #8a2b14; }

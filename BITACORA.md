@@ -2568,3 +2568,10 @@ Registro de lo que vamos haciendo, en orden cronológico.
 - `matematicas-2/tema-04-ecuacion-ordinaria-y-grafica.html`: actividad para graficar en el cuaderno, práctica con
   revisión automática (10 al azar de un banco de 300: identificar m y b, cruce con el eje y y segundo punto, leer la
   ecuación de una gráfica, calcular y para un valor de x; la gráfica sale al comprobar) y rúbrica (m2ordinaria).
+
+## 2026-12-18 (evaluación de 10 ejercicios en todos los temas)
+- Nuevo `assets/evaluacion.js`: debajo de cada práctica con revisión automática aparece una **Evaluación** con
+  10 ejercicios al azar del mismo banco. Cada ejercicio se califica una sola vez (sólo «Correcto» o «Incorrecto»,
+  sin solución y sin poder corregir); la leyenda dice que se aprueba con 9 de 10; al terminar dice si aprobó; el
+  botón «Otra evaluación» da otros 10 en las mismas condiciones. Ya está en las 56 páginas con práctica y será la
+  regla para todo lo nuevo (anotado en CLAUDE.md).

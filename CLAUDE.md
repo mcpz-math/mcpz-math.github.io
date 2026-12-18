@@ -63,6 +63,15 @@ y Karla (texto). Estilos compartidos en `assets/style.css`.
   práctica con revisión automática.
 - En sustitución, de cada 10 ejercicios al menos 3 tienen todos los coeficientes distintos de 1 y −1.
 
+## Evaluación de cada tema
+- **Toda página con práctica de revisión automática lleva además una EVALUACIÓN de 10 ejercicios al azar**
+  (pedido de Carmen, 2026-12-18): cada ejercicio se califica una sola vez y sólo dice «Correcto» o «Incorrecto»
+  (sin solución y sin poder corregir), con la leyenda de que **se aprueba con 9 de 10 correctos**, y un botón
+  «Otra evaluación» para repetir con otros 10 en las mismas condiciones.
+- Se hace sola con `assets/evaluacion.js`: basta poner `<script src="../assets/evaluacion.js?v=..."></script>` justo
+  antes de `</body>` en la página (después de los demás scripts). Arma la evaluación debajo de cada `.practice-grid`
+  con id `P-grid`, usando el mismo banco y el mismo motor de la práctica.
+
 ## Geometría plana
 - Todas las construcciones se hacen **con regla y compás, sin medir**: la regla sólo sirve para
   trazar rectas. No se dan medidas de los lados (no hace falta conocerlas). Por ejemplo, el punto
