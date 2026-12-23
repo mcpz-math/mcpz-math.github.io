@@ -327,6 +327,54 @@
     <button type="button" class="pg-btn" id="fl-new">Otros 10 ejercicios (volver a intentar)</button>
   </p>
 
+  <p class="section-label">Dominio y rango cuando la gráfica es un pedazo</p>
+  <div class="prose">
+    <p>La función lineal completa tiene Dom = ℝ y Ran = ℝ. Pero muchas veces sólo se usa un pedazo de la recta
+       (en un problema, por ejemplo, el tiempo no puede ser negativo). Entonces:</p>
+    <ul>
+      <li>El <strong>dominio</strong> son las x donde hay gráfica (se lee en el eje x).</li>
+      <li>El <strong>rango</strong> son las y donde hay gráfica (se lee en el eje y). Si la función está dada con
+          una condición, se <strong>evalúa en los extremos del dominio</strong>.</li>
+      <li><strong>Punto relleno</strong> (≤, ≥): corchete <strong>[ ]</strong>. <strong>Punto hueco</strong> (&lt;, &gt;):
+          paréntesis <strong>( )</strong>. <strong>Flecha</strong>: sigue hasta ∞ o −∞, siempre con paréntesis.</li>
+    </ul>
+  </div>
+
+  <div class="example-box">
+    <h2>Ejemplo · f(x) = 2x − 1, con −1 ≤ x &lt; 3</h2>
+    <p>La condición es el dominio:</p>
+    <p><span class="calc"><span>Dom = [−1, 3)</span></span></p>
+    <p>Evaluamos en los extremos del dominio:</p>
+    <p><span class="calc"><span>f(−1) = 2(−1) − 1</span><span>f(−1) = −2 − 1</span><span>f(−1) = −3</span><span>f(3) = 2(3) − 1</span><span>f(3) = 6 − 1</span><span>f(3) = 5</span></span></p>
+    <p>Como x = 3 no se incluye, y = 5 tampoco:</p>
+    <div style="text-align:center;" id="fig-drl1"></div>
+    <p><span class="calc"><span>Ran = [−3, 5)</span></span></p>
+  </div>
+
+  <div class="example-box">
+    <h2>Ejemplo · Una función decreciente: f(x) = −x + 2, con x ≥ −1</h2>
+    <p><span class="calc"><span>Dom = [−1, ∞)</span><span>f(−1) = −(−1) + 2</span><span>f(−1) = 1 + 2</span><span>f(−1) = 3</span><span>Como m &lt; 0, al crecer x la función decrece sin fin.</span></span></p>
+    <div style="text-align:center;" id="fig-drl2"></div>
+    <p><span class="calc"><span>Ran = (−∞, 3]</span></span></p>
+    <p>Fíjate: en el rango el número menor siempre va primero, aunque venga del otro extremo del dominio.</p>
+  </div>
+
+  <p class="section-label" id="ejercicios-dominio-lineal">Ejercicios · Dominio y rango</p>
+  <div class="callout">
+    <div class="k">Instrucciones</div>
+    <p>Escribe el dominio y el rango de cada función y oprime <strong>Comprobar</strong>: verás la gráfica con el dominio
+       sombreado en verde y el rango en naranja, y la solución paso a paso.</p>
+    <p>Escribe los intervalos así: <strong>[−2, 5)</strong>, <strong>(−∞, 3]</strong>; todos los reales como <strong>ℝ</strong>
+       o <strong>(−∞, ∞)</strong>. Puedes usar los botones de los símbolos.</p>
+    <p>Te tocan <strong>10 ejercicios al azar</strong> de un banco de <strong>300</strong>. Cuando termines, oprime
+       <strong>Otros 10 ejercicios</strong> para volver a intentar con ejercicios diferentes.</p>
+  </div>
+  <div class="practice-grid" id="drl-grid"></div>
+  <p class="practice-score" id="drl-score"></p>
+  <p style="text-align:center; margin:-1.6rem 0 2.5rem;">
+    <button type="button" class="pg-btn" id="drl-new">Otros 10 ejercicios (volver a intentar)</button>
+  </p>
+
   <p class="section-label no-caps" id="rubrica-funcion-lineal">Rúbrica · Función lineal</p>
   <details class="rubric rubric-matriz">
     <summary>Ver rúbrica por competencias</summary>
@@ -641,6 +689,16 @@
       },
       card: function (e, n) { return CARD[e.tipo](e, n); }
     });
+  })();
+  </script>
+
+  <script src="../assets/practica-dominio-rango-m3.js?v=20261223"></script>
+  <script>
+  (function () {
+    var E = DR.E, T = DR.T, INF = Infinity;
+    document.getElementById('fig-drl1').innerHTML = DR.dibujo({ v: [-4, 5, -5, 6], t: [T(E(-1, -3, 'c'), E(3, 5, 'o'))] }, { dom: true, ran: true });
+    document.getElementById('fig-drl2').innerHTML = DR.dibujo({ v: [-3, 7, -5, 5], t: [T(E(-1, 3, 'c'), E(6.6, -4.6, 'f', INF, -INF))] }, { dom: true, ran: true });
+    DRM3.practica({ id: 'drl', anchor: 'ejercicios-dominio-lineal', tipo: 'lineal' });
   })();
   </script>
 

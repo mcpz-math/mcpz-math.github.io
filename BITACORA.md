@@ -2614,3 +2614,12 @@ Registro de lo que vamos haciendo, en orden cronológico.
   problemas (10 al azar), evaluación de 10 y rúbrica (`m2porcentajes`). Con esto el Tema 2 queda completo.
 - Proporciones inversas: las soluciones de los ejercicios ya muestran la proporción con una razón volteada; rúbrica ajustada.
 - Estilo: más espacio entre renglones seguidos con fracciones.
+
+## 2026-12-23 (Matemáticas 3 · dominio y rango en función constante y lineal)
+- Se quitó la «Actividad 1 · Tabla de valores» de f(x) = 3 en `matematicas-3/tema-04-constante.html`; las demás
+  actividades se renumeraron (ahora 1 a 4) y se ajustaron los textos de la gráfica y de la rúbrica (también en
+  `materiales-fuente/rubricas-por-actividad.json`).
+- En la función constante y en la función lineal se agregó la sección «Dominio y rango cuando la gráfica es un
+  pedazo», con ejemplos (gráficas con el dominio sombreado en verde y el rango en naranja) y una práctica de
+  dominio y rango con revisión automática: banco de 300, 10 al azar (expresión, recta completa, rayos, segmentos,
+  dominio dado con desigualdades y problemas), con su evaluación de 10. Motor en `assets/practica-dominio-rango-m3.js`.
